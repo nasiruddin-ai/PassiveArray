@@ -315,7 +315,7 @@ function authPage(mode) {
       : "Sign in with Google, a password, or a link emailed to you.",
     path: signup ? "/signup/" : "/login/",
     active: "",
-    head: '<meta name="robots" content="noindex">',
+    head: '<meta name="robots" content="noindex, nofollow">',
     body,
   });
 }
@@ -507,7 +507,7 @@ function accountPage() {
   <div class="card" data-account-loading>
     <p class="muted">Checking your session…</p>
   </div>`;
-  return site.shell({ title: "Account", ogTitle: "Your Passive Array account", description: "Your watchlist, plan, email preferences and data.", path: "/account/", active: "", head: '<meta name="robots" content="noindex">', body });
+  return site.shell({ title: "Account", ogTitle: "Your Passive Array account", description: "Your watchlist, plan, email preferences and data.", path: "/account/", active: "", head: '<meta name="robots" content="noindex, nofollow">', body });
 }
 
 /* ------------------------------------------------------------ comparisons
@@ -574,11 +574,14 @@ function comparePage(opts) {
     </div>
   </div>
 
+  ${opts.faq && opts.faq.length ? `<section class="card faq" style="margin-top:28px"><h2 style="margin-bottom:10px">Frequently asked questions</h2>${opts.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>` : ""}
+
   <div class="cta-band">
     <div><h3>Nothing to sign up for. Pick a tool and get an answer.</h3><p>${n} tools, no account, no card, no trial that expires.</p></div>
     <a class="btn mint" href="../../creator-tools/">Browse all ${n} tools</a>
   </div>`;
 
+  const pageLd = site.webPageLd(opts.h1, SITE + opts.path, opts.description);
   return site.shell({
     title: opts.title,
     ogTitle: opts.h1,
@@ -586,12 +589,7 @@ function comparePage(opts) {
     path: opts.path,
     active: "compare",
     body,
-    jsonld: {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: opts.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-    },
-    head: opts.faqHtml ? "" : "",
+    jsonld: opts.faq && opts.faq.length ? [pageLd, site.faqLd(opts.faq)] : pageLd,
   });
 }
 

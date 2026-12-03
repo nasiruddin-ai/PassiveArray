@@ -257,7 +257,7 @@
   }
 
   function buyLinks(domain) {
-    return REGISTRARS.map(r => `<a href="${esc(r.url(domain))}" target="_blank" rel="noopener">${r.name}</a>`).join("");
+    return REGISTRARS.map(r => "<a " + 'href="' + esc(r.url(domain)) + '" target="_blank" rel="noopener">' + r.name + "</a>").join("");
   }
 
   function renderRow(domain) {

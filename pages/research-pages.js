@@ -20,7 +20,7 @@ const rguide = (k) => (RG[k] ? site.guideHtml({ guide: RG[k].sections, faq: RG[k
 const rld = (base, k) => (RG[k] && RG[k].faq && RG[k].faq.length ? [base, site.faqLd(RG[k].faq)] : base);
 
 function tabs(active, root) {
-  return `<nav class="rtabs" aria-label="Research sections">${TABS.map(([key, label, href]) => `<a href="${root}${href}"${key === active ? ' class="on"' : ""}>${esc(label)}</a>`).join("")}<a href="${root}research/outliers/?view=thumbs">Thumbnails</a><a href="${root}creator-tools/find-youtube-influencers-by-niche/">Channels <span class="soon">GROWTH SOON</span></a></nav>`;
+  return `<nav class="rtabs" aria-label="Research sections">${TABS.map(([key, label, href]) => `<a href="${root}${href}"${key === active ? ' class="on"' : ""}>${esc(label)}</a>`).join("")}<a href="${root}research/outliers/#thumbs">Thumbnails</a><a href="${root}creator-tools/find-youtube-influencers-by-niche/">Channels <span class="soon">GROWTH SOON</span></a></nav>`;
 }
 
 function keywordsPage() {
@@ -70,7 +70,7 @@ function keywordsPage() {
       <h2>More research</h2>
       <a href="${root}research/outliers/">Videos doing 3x to 100x their channel's normal, updated daily <b>Outliers</b></a>
       <a href="${root}research/shorts/">The same feed, Shorts only <b>Shorts</b></a>
-      <a href="${root}research/outliers/?view=thumbs">Study the thumbnails that broke out <b>Thumbnails</b></a>
+      <a href="${root}research/outliers/#thumbs">Study the thumbnails that broke out <b>Thumbnails</b></a>
       <a href="${root}youtube-extension/">The same keyword score inside YouTube search <b>Extension</b></a>
     </section>
   </div>

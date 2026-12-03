@@ -46,11 +46,6 @@
       "destination": "/mcp-docs/index.html"
     },
     {
-      "source": "/mcp/",
-      "has": [{ "type": "header", "key": "accept", "value": ".*text/html.*" }],
-      "destination": "/mcp-docs/index.html"
-    },
-    {
       "source": "/mcp",
       "destination": "/api/pro?fn=mcp"
     },
@@ -81,6 +76,19 @@
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/(api|creator-tools/api|research/api|domain-age-checker/api|domain-finder/api|plagiarism-checker/api)/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/(login|signup|account|app)/",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/.well-known/mcp-registry-auth",
       "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
     },
@@ -99,6 +107,33 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/blog/(.*)\\.(webp|jpg|png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/youtube-extension/(.*)\\.(webp|png|jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon\\.ico|favicon\\.svg|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-image-1200x630\\.png|founder-nasir\\.jpg|founder-nasir-192\\.webp|site\\.webmanifest)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     }
@@ -126,7 +161,7 @@
   },
   "redirects": [
     {
-      "source": "/:path((?!api/|creator-tools/api/|research/api/|plagiarism-checker/api/|domain-age-checker/api/|domain-finder/api/|mcp).*)",
+      "source": "/:path((?!api/|creator-tools/api/|research/api/|plagiarism-checker/api/|domain-age-checker/api/|domain-finder/api/).*)",
       "has": [
         {
           "type": "host",
@@ -137,9 +172,15 @@
       "statusCode": 301
     },
     {
-      "source": "/:path((?!api/|creator-tools/api/|research/api/|plagiarism-checker/api/|domain-age-checker/api/|domain-finder/api/|mcp)(?:[^/.]+/)*[^/.]+)",
-      "destination": "/:path/",
-      "permanent": true
+      "source": "/mcp-docs{/}?",
+      "destination": "/mcp",
+      "statusCode": 301
+    },
+    {
+      "source": "/mcp/",
+      "has": [{ "type": "header", "key": "accept", "value": ".*text/html.*" }],
+      "destination": "/mcp",
+      "statusCode": 301
     },
     {
       "source": "/creator-tools/:tool/privacy{/}?",
@@ -155,6 +196,11 @@
       "source": "/(blog|compare|research)/:slug/:page(privacy|terms){/}?",
       "destination": "/:page/",
       "statusCode": 301
+    },
+    {
+      "source": "/:path((?!api/|creator-tools/api/|research/api/|plagiarism-checker/api/|domain-age-checker/api/|domain-finder/api/|mcp(?:/|$))(?:[^/.]+/)*[^/.]+)",
+      "destination": "/:path/",
+      "permanent": true
     }
   ]
 }

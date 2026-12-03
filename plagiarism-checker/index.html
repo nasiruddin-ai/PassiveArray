@@ -141,12 +141,19 @@
 
   // ----- status -----
   // API paths are relative on purpose: they work at http://localhost:3100/ and at https://site/plagiarism-checker/
-  fetch("api/status").then((r) => r.json()).then((s) => {
-    WORD_LIMIT = s.wordLimit || 1000;
-    WEB_OK = !!s.webCheck;
-    $("nokey").hidden = WEB_OK;
-    updateCounts();
-  }).catch(() => {});
+  // Deferred until first interaction so search crawlers do not hit serverless functions on initial load.
+  let statusChecked = false;
+  function checkStatusOnce() {
+    if (statusChecked) return;
+    statusChecked = true;
+    fetch("api/status").then((r) => r.json()).then((s) => {
+      WORD_LIMIT = s.wordLimit || 1000;
+      WEB_OK = !!s.webCheck;
+      $("nokey").hidden = WEB_OK;
+      updateCounts();
+    }).catch(() => {});
+  }
+  ["pointerdown", "focusin", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, checkStatusOnce, { once: true, passive: true }));
 
   // ----- tabs -----
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
@@ -315,7 +322,7 @@
       const cls = s.matched ? "plag" : "uniq";
       const tag = s.matched ? "Plagiarized" : "Unique";
       let extra = "";
-      if (s.matched && s.source) extra = `<span class="src">Source: <a href="${esc(s.source.link)}" target="_blank" rel="noopener">${esc(s.source.title || s.source.link)}</a></span>`;
+      if (s.matched && s.source) extra = `<span class="src">Source: ${"<a " + 'href="' + esc(s.source.link) + '" target="_blank" rel="noopener">' + esc(s.source.title || s.source.link) + "</a>"}</span>`;
       if (s.matched && !isWeb && s.matchText) extra = `<span class="match">Matches in Text 2: “${esc(s.matchText)}”</span>`;
       return `<div class="sent ${cls}"><span class="tag">${tag}${s.score ? " · " + s.score + "%" : ""}</span>${esc(s.sentence)}${extra}</div>`;
     }).join("");

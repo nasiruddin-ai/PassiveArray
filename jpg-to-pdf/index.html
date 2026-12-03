@@ -313,7 +313,7 @@ function render() {
     el.dataset.id = it.id;
     el.innerHTML = `
       <span class="num">${i + 1}</span>
-      <div class="pic"><img src="${it.url}" alt="" style="transform:rotate(${it.rotation}deg)"></div>
+      <div class="pic">${"<img " + 'src="' + it.url + '" alt="" style="transform:rotate(' + it.rotation + 'deg)">'}</div>
       <div class="name" title="${esc(it.name)}">${esc(it.name)}</div>
       <div class="dims">${it.width} × ${it.height} px</div>
       <div class="tools">

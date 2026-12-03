@@ -176,7 +176,7 @@
   var sortSel = document.getElementById("osort");
   var viewBtn = document.getElementById("oview");
   var params = new URLSearchParams(location.search);
-  var view = params.get("view") === "thumbs" ? "thumbs" : "cards";
+  var view = params.get("view") === "thumbs" || location.hash === "#thumbs" ? "thumbs" : "cards";
   var topicsLoaded = false;
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -238,33 +238,42 @@
   exportBtn.className = "fbtn export";
   exportBtn.innerHTML = "Export CSV <span class=\"pro-tag\">PRO</span>";
   filters.appendChild(exportBtn);
-  fetch("/api/auth?action=me", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (me) {
-    var pro = !!(me && me.ok && me.pro);
-    if (pro) exportBtn.textContent = "Export CSV";
-    exportBtn.addEventListener("click", function () {
-      if (!pro) { location.href = "../../pricing/"; return; }
-      if (!lastItems.length) return;
-      var head = ["Title", "URL", "Channel", "Channel subscribers", "Views", "Channel median views", "Multiplier", "Published days ago", "Seconds", "Topic"];
-      var lines = [head.join(",")].concat(lastItems.map(function (i) {
-        return [i.title, i.url, i.channelTitle, i.hiddenSubscribers ? "" : i.subscribers, i.views, i.median, i.multiplier, i.ageDays, i.seconds || "", i.topic || ""].map(function (v) {
-          v = v == null ? "" : String(v);
-          return /[",\n]/.test(v) ? "\"" + v.replace(/"/g, "\"\"") + "\"" : v;
-        }).join(",");
-      }));
-      var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "passive-array-" + kind + "-" + new Date().toISOString().slice(0, 10) + ".csv";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  var pro = false;
+  var hasSession = false;
+  try { hasSession = !!localStorage.getItem("pa-user"); } catch (e) { hasSession = false; }
+  if (hasSession) {
+    fetch("/api/auth?action=me", { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (me) {
+      pro = !!(me && me.ok && me.pro);
+      if (pro) exportBtn.textContent = "Export CSV";
     });
+  }
+  exportBtn.addEventListener("click", function () {
+    if (!pro) { location.href = "../../pricing/"; return; }
+    if (!lastItems.length) return;
+    var head = ["Title", "URL", "Channel", "Channel subscribers", "Views", "Channel median views", "Multiplier", "Published days ago", "Seconds", "Topic"];
+    var lines = [head.join(",")].concat(lastItems.map(function (i) {
+      return [i.title, i.url, i.channelTitle, i.hiddenSubscribers ? "" : i.subscribers, i.views, i.median, i.multiplier, i.ageDays, i.seconds || "", i.topic || ""].map(function (v) {
+        v = v == null ? "" : String(v);
+        return /[",\n]/.test(v) ? "\"" + v.replace(/"/g, "\"\"") + "\"" : v;
+      }).join(",");
+    }));
+    var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "passive-array-" + kind + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   });
 
   [topicSel, minSel, daysSel, sortSel].forEach(function (s) { s.addEventListener("change", load); });
   viewBtn.addEventListener("click", function () {
     view = view === "thumbs" ? "cards" : "thumbs";
     applyView();
-    try { var u = new URL(location.href); if (view === "thumbs") u.searchParams.set("view", "thumbs"); else u.searchParams.delete("view"); history.replaceState(null, "", u.toString()); } catch (e) { /* file:// */ }
+    try { var u = new URL(location.href); u.searchParams.delete("view"); u.hash = view === "thumbs" ? "#thumbs" : ""; history.replaceState(null, "", u.toString()); } catch (e) { /* file:// */ }
+  });
+  window.addEventListener("hashchange", function () {
+    if (location.hash === "#thumbs" && view !== "thumbs") { view = "thumbs"; applyView(); }
+    else if (!location.hash && view === "thumbs" && params.get("view") !== "thumbs") { view = "cards"; applyView(); }
   });
   applyView();
   load();

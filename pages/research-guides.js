@@ -67,7 +67,7 @@ module.exports = {
         list: [
           "Filter by topic and raise the minimum to 10x or 25x to see only the clearest breakouts in your area.",
           "Look for patterns, not single videos. Three channels breaking out on the same subject is a signal; one is a story.",
-          "Switch to the <a href=\"/research/outliers/?view=thumbs\">thumbnail grid</a> to study how breakout videos are packaged.",
+          "Switch to the <a href=\"/research/outliers/#thumbs\">thumbnail grid</a> to study how breakout videos are packaged.",
           "Run the subject through <a href=\"/research/\">keyword research</a> to see whether the search results are still beatable.",
           "Find more channels like the one that broke out with the <a href=\"/creator-tools/youtube-lookalike-finder/\">lookalike finder</a>.",
         ],

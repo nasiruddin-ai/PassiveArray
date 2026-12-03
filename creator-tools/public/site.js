@@ -467,30 +467,41 @@
     var paintLife = function () {
       if (!lifeOpen) { lifeCta.textContent = "Lifetime opens soon"; lifeCta.setAttribute("aria-disabled", "true"); return; }
       lifeCta.removeAttribute("aria-disabled");
-      lifeCta.textContent = (markedEmail() ? "Get Lifetime — $" : "Sign in to get Lifetime ($") + lifePrice + (markedEmail() ? "" : ")");
-      lifeCta.setAttribute("href", markedEmail() ? ROOT + "account/?plan=lifetime" : ROOT + "login/?next=" + encodeURIComponent("/account/?plan=lifetime"));
+      var signedIn = !!markedEmail();
+      lifeCta.textContent = (signedIn ? "Get Lifetime — $" : "Sign in to get Lifetime ($") + lifePrice + (signedIn ? "" : ")");
+      lifeCta.setAttribute("href", ROOT + (signedIn ? "account/" : "login/"));
+      if (signedIn) lifeCta.removeAttribute("data-next");
+      else lifeCta.setAttribute("data-next", "/account/?plan=lifetime");
     };
     paintLife();
-    fetch("/api/billing?action=status", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (st) {
-      var l = st && st.lifetime;
-      if (!l) return;
-      lifeOpen = !!l.configured;
-      if (!lifeOpen) { paintLife(); return; } // not on sale yet: keep the page's own wording
-      lifePrice = l.price;
-      var set = function (sel, text) { var el = lifeBox.querySelector(sel); if (el) el.textContent = text; };
-      set("[data-life-price]", "$" + l.price);
-      var was = lifeBox.querySelector("[data-life-was]");
-      if (was) was.style.display = l.launch ? "" : "none";
-      set("[data-life-badge]", l.launch ? "Launch price" : "One payment");
-      set("[data-life-sub]", l.launch ? "One payment, no renewals. $" + l.launchPrice + " for the first " + l.seats + " buyers, then $" + l.regular + "." : "One payment, no renewals.");
-      set("[data-life-left]", l.launch ? l.launchLeft + " of " + l.seats + " launch places left." : "The launch price has ended.");
-      paintLife();
+    var lifeStatusLoaded = false;
+    var loadLifeStatus = function () {
+      if (lifeStatusLoaded) return;
+      lifeStatusLoaded = true;
+      fetch("/api/billing?action=status", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (st) {
+        var l = st && st.lifetime;
+        if (!l) return;
+        lifeOpen = !!l.configured;
+        if (!lifeOpen) { paintLife(); return; } // not on sale yet: keep the page's own wording
+        lifePrice = l.price;
+        var set = function (sel, text) { var el = lifeBox.querySelector(sel); if (el) el.textContent = text; };
+        set("[data-life-price]", "$" + l.price);
+        var was = lifeBox.querySelector("[data-life-was]");
+        if (was) was.style.display = l.launch ? "" : "none";
+        set("[data-life-badge]", l.launch ? "Launch price" : "One payment");
+        set("[data-life-sub]", l.launch ? "One payment, no renewals. $" + l.launchPrice + " for the first " + l.seats + " buyers, then $" + l.regular + "." : "One payment, no renewals.");
+        set("[data-life-left]", l.launch ? l.launchLeft + " of " + l.seats + " launch places left." : "The launch price has ended.");
+        paintLife();
+      });
+    };
+    ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"].forEach(function (ev) {
+      addEventListener(ev, loadLifeStatus, { once: true, passive: true });
     });
     lifeCta.addEventListener("click", function (e) {
       if (!lifeOpen) { e.preventDefault(); return; }
       if (!markedEmail()) {
         window.paTrackCheckout({ plan: "lifetime", value: lifePrice, sourcePage: "pricing", signedIn: false, nextStep: "login_required", buttonText: lifeCta.textContent });
-        return; // the link goes to the login page
+        return; // the data-next listener navigates to login/?next=...
       }
       e.preventDefault();
       if (lifeCta.getAttribute("aria-busy") === "true") return;
@@ -549,9 +560,9 @@
       var priceLabel = isYr ? "$" + yr + "/year" : "$" + mo + "/month";
       var signedIn = !!markedEmail();
       proCta.textContent = signedIn ? "Go Pro — " + priceLabel : "Sign in to go Pro (" + priceLabel + ")";
-      proCta.setAttribute("href", signedIn
-        ? ROOT + "account/?plan=" + currentPlan
-        : ROOT + "login/?next=" + encodeURIComponent("/account/?plan=" + currentPlan));
+      proCta.setAttribute("href", ROOT + (signedIn ? "account/" : "login/"));
+      if (signedIn) proCta.removeAttribute("data-next");
+      else proCta.setAttribute("data-next", "/account/?plan=" + currentPlan);
       if (proMsg) { proMsg.textContent = ""; proMsg.className = "fmsg"; }
     }
 
@@ -575,7 +586,9 @@
           return;
         }
         e.preventDefault();
-        var loginHref = proCta.getAttribute("href");
+        e.stopPropagation();
+        var nextAttr = proCta.getAttribute("data-next");
+        var loginHref = proCta.getAttribute("href") + (nextAttr ? "?next=" + encodeURIComponent(nextAttr) : "");
         window.paTrackCheckout({ plan: currentPlan, sourcePage: "pricing", signedIn: false, nextStep: "login_required", buttonText: proCta.textContent }, function () {
           location.href = loginHref;
         });

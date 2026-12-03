@@ -14,7 +14,8 @@ module.exports = async (req, res) => {
   const ip = String(req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "").split(",")[0].trim();
   const { code, body } = await research.handleRequest(params.action, params, { apiKey, ip });
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", code === 200 ? "public, max-age=300" : "no-store");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("Cache-Control", code === 200 ? "public, max-age=300, s-maxage=900, stale-while-revalidate=86400" : "no-store");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.status(code).send(JSON.stringify(body));
 };

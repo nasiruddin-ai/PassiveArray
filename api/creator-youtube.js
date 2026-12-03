@@ -20,7 +20,8 @@ module.exports = async (req, res) => {
         ? await require("../lib/top-country.js").topByCountry(params)
         : await handleRequest(params.action, params);
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", code === 200 ? "public, max-age=600" : "no-store");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("Cache-Control", code === 200 ? "public, max-age=600, s-maxage=1800, stale-while-revalidate=86400" : "no-store");
   // Public read-only data; lets the Passive Array browser extension call this from youtube.com.
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.status(code).send(JSON.stringify(body));

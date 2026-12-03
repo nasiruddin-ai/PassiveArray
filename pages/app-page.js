@@ -226,7 +226,7 @@ function appPage(posts = []) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard | ${site.BRAND}</title>
 <meta name="description" content="Your Passive Array dashboard: watchlist, monetization progress, research feeds and every tool in one place.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${site.SITE}/app/">
 ${site.VERIFY_TAG}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

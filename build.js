@@ -125,12 +125,12 @@ fs.writeFileSync(path.join(DIST, "youtube-extension", "privacy", "index.html"), 
 const extStore = path.join(ROOT, "chrome-extension", "store");
 if (fs.existsSync(extStore)) {
   for (const f of fs.readdirSync(extStore)) {
-    if (/\.(png|jpg|webp)$/i.test(f)) {
+    if (/\.webp$/i.test(f)) {
       fs.copyFileSync(path.join(extStore, f), path.join(DIST, "youtube-extension", f));
     }
   }
 }
-console.log("youtube-extension/pages.js -> dist/youtube-extension/ (landing + privacy + screenshots)");
+console.log("youtube-extension/pages.js -> dist/youtube-extension/ (landing + privacy + webp screenshots)");
 
 // Blog: blog/posts/*.md -> dist/blog/ plus one page per category
 const built = blog.buildInto(path.join(DIST, "blog"), posts);
@@ -280,12 +280,54 @@ ${rssItems.map((it) => `  <item>
 `;
 fs.writeFileSync(path.join(DIST, "rss.xml"), rssXml);
 
-// Only the API is blocked. Login, sign-up, account and dashboard carry noindex tags,
-// which Google can only see if it may crawl them, so they are not disallowed here.
-const disallow = ["/api/"].map((p) => "Disallow: " + p).join("\n");
+// Block serverless API endpoints that are not needed for initial page rendering, plus query-string
+// crawl traps (?channel=, ?q=, ?view=, ?next=, ?utm_*, etc.) that otherwise fire live lookups and
+// generate "Alternate page with proper canonical tag" bloat. Login, sign-up, account and dashboard
+// carry noindex tags, which Google can only see if it may crawl their bare paths, so bare paths stay
+// allowed while parameterized variants are disallowed.
+const disallow = [
+  "/api/",
+  "/creator-tools/api/ai",
+  "/creator-tools/api/twitch",
+  "/research/api/keyword",
+  "/research/api/suggest",
+  "/domain-age-checker/api/",
+  "/domain-finder/api/",
+  "/plagiarism-checker/api/",
+  "/creator-tools/?*",
+  "/creator-tools/*/?*",
+  "/research/?*",
+  "/research/*/?*",
+  "/login/?*",
+  "/signup/?*",
+  "/account/?*",
+  "/app/?*",
+  "/*?*utm_*",
+  "/*?*fbclid=*",
+  "/*?*gclid=*",
+].map((p) => "Disallow: " + p).join("\n");
 fs.writeFileSync(path.join(DIST, "robots.txt"), "User-agent: *\nAllow: /\n" + disallow + "\n\nSitemap: " + site.SITE + "/sitemap.xml\n");
 const totalUrls = childSitemaps.reduce((sum, s) => sum + s.count, 0);
 console.log("sitemap.xml index (" + childSitemaps.map((s) => s.file + "=" + s.count).join(", ") + "; total=" + totalUrls + "), rss.xml (" + rssItems.length + " items) and robots.txt -> dist/");
+
+// Custom 404 page (dist/404.html): root-relative assets so it works at any URL depth, noindex and
+// no canonical tag so search engines treat missing URLs as true HTTP 404s rather than soft-404s.
+const notFoundHtml = site.shell({
+  title: "Page Not Found (404)",
+  description: "The page you requested could not be found on Passive Array.",
+  path: "/404",
+  head: '<meta name="robots" content="noindex, nofollow">',
+  narrow: true,
+  body: `<div class="page-head"><div class="crumbs"><a href="/">Home</a> / 404</div><h1>Page not found</h1><p class="lead">That address does not exist or may have moved. Try one of the main sections below.</p></div>
+  <div class="card" style="display:grid;gap:10px;max-width:520px">
+    <a class="btn" href="/creator-tools/">Browse all ${site.tools.length} free creator tools</a>
+    <a class="btn ghost" href="/research/">YouTube Keyword &amp; Outlier Research</a>
+    <a class="btn ghost" href="/blog/">Read Creator SEO &amp; Monetization Guides</a>
+    <a class="btn ghost" href="/">Back to Passive Array Home</a>
+  </div>`,
+}).replace(/<link rel="canonical"[^>]*>\n?/i, "").replace(/<meta property="og:url"[^>]*>\n?/i, "");
+fs.writeFileSync(path.join(DIST, "404.html"), notFoundHtml);
+console.log("404.html -> dist/404.html");
 
 // llms.txt: a plain-text site map for AI assistants, built from the same lists as the sitemap.
 const llms = require("./pages/llms-txt.js");
@@ -380,6 +422,12 @@ let stamped = 0;
     out = out.replace(/<table class="cmp">[\s\S]*?<\/table>/g, (t) => t
       .replace(/<th><\/th>/, '<th><span class="sr">Feature</span></th>')
       .replace(/<tr><td>([\s\S]*?)<\/td>/g, '<tr><th scope="row">$1</th>'));
+    // Crawl budget: add rel="nofollow" on links pointing to functional noindex shells
+    // (/login/, /signup/, /account/, /app/) so internal link equity and crawl priority stay on indexable pages.
+    out = out.replace(/<a\b([^>]*?\bhref="(?:https:\/\/passivearray\.com)?(?:\.\.\/)*\/?(?:login|signup|account|app)\/(?:[#?][^"]*)?"[^>]*)>/gi, (m, attrs) => {
+      if (/\brel=/i.test(attrs)) return m;
+      return `<a${attrs} rel="nofollow">`;
+    });
     out = seoTags(out, p);
     if (out !== html) { fs.writeFileSync(p, out); stamped++; }
   }
@@ -391,6 +439,7 @@ let stamped = 0;
 function seoTags(html, file) {
   const rel = path.relative(DIST, file).split(path.sep).join("/");
   if (!/(^|\/)index\.html$/.test(rel)) return html;
+  if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) return html;
   const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
   const url = canonMatch ? canonMatch[1] : site.SITE + "/" + rel.replace(/index\.html$/, "");
   const strip = (s) => String(s || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
