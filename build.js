@@ -378,6 +378,12 @@ for (const f of fs.readdirSync(path.join(ROOT, "assets", "well-known"))) fs.copy
 const INDEXNOW_KEY = "e3928c4f16234a16a612080c80a35cd8";
 fs.writeFileSync(path.join(DIST, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY);
 
+// Yandex Webmaster ownership proof, served at /yandex_bc6cb82cb824bb55.html. Keep it: Yandex
+// rechecks ownership periodically and drops the site from Webmaster if the file disappears.
+const YANDEX_VERIFICATION = "bc6cb82cb824bb55";
+fs.writeFileSync(path.join(DIST, "yandex_" + YANDEX_VERIFICATION + ".html"),
+  '<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: ' + YANDEX_VERIFICATION + '</body>\n</html>\n');
+
 
 // Minify every JS and CSS file in dist/ before computing cache-busting hashes so browsers,
 // Vercel's immutable CDN cache, and SEO crawlers all receive compact production assets.
