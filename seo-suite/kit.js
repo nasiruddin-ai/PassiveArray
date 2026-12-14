@@ -345,7 +345,7 @@
         Object.keys(params || {}).forEach(function (k) { if (params[k] != null && params[k] !== "") p[k] = params[k]; });
         return env.call("up", p, body).then(function (d) {
           if (d && d.ok) return d;
-          if (d && d.code === "no_key") return d;
+          if (d && (d.code === "no_key" || d.code === "premium")) return d;
           throw fail(d, "The data source did not answer.");
         });
       },

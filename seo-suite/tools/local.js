@@ -375,6 +375,7 @@
     },
     {
       slug: "google-review-link-generator", name: "Google Review Link Generator", kind: "A", button: "Create review link",
+      premium: [{ feature: "places", fields: ["q"], title: "Business name search", text: "Type your business name and town and get the review link in one step. Until it opens, paste your Place ID instead; it gives exactly the same link." }],
       lead: "Create a direct link that opens the write-a-review box for your business on Google.",
       fields: [{ id: "q", label: "Business name and town", type: "text", placeholder: "Northfield Leather, Leeds", half: true }, { id: "pid", label: "Or your Place ID", hint: "starts with ChIJ; skips the search", type: "text", placeholder: "ChIJ...", half: true }],
       test: { pid: "ChIJN1t_tDeuEmsRUsoyG83frY4" },
@@ -383,9 +384,9 @@
         var links = function (id, label) { var u = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(id); return [{ title: "Review link" + (label ? " for " + label : ""), code: u }, { html: '<p><a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">Test the link</a></p>' }, { title: "Link to the listing", code: "https://www.google.com/maps/place/?q=place_id:" + encodeURIComponent(id) }, { note: "Share the review link by email, text or a QR code. Google's rules allow asking every customer for an honest review, but not offering rewards or asking only satisfied customers." }]; };
         var manual = { title: "Find your Place ID yourself", text: ["Search for Google's Place ID Finder, type your business name into its map, and copy the ID that starts with ChIJ.", "Or sign in to your Google Business Profile, choose Ask for reviews, and copy the short link Google gives you. That link does the same job."] };
         if (pid) { if (!/^[A-Za-z0-9_-]{20,}$/.test(pid)) throw new Error("That does not look like a Place ID. It is a long code that usually starts with ChIJ."); return links(pid, ""); }
-        if (!q) throw new Error("Type your business name and town, or paste a Place ID.");
+        if (!q) throw new Error(ctx.features && ctx.features.places ? "Type your business name and town, or paste a Place ID." : "Paste your Place ID to build the link. It is a long code that usually starts with ChIJ.");
         return ctx.up("places", { q: q }).then(null, function () { return { ok: false }; }).then(function (d) {
-          if (d && d.ok === false) return [{ verdict: ["warn", "Search unavailable", "Business search is not available right now, but you can still build your link with your Place ID."] }, manual, { note: "Paste the Place ID into the second box above to build your link." }];
+          if (d && d.ok === false) return [{ premium: ["Business name search", "Finding your business by name is a premium feature, coming soon. You can build the same link right now with your Place ID."] }, manual, { note: "Paste the Place ID into the second box above to build your link." }];
           if (!d.results || !d.results.length) return [{ verdict: ["warn", "No match", "Google returned no business for \"" + q + "\". Add the town, or paste the Place ID."] }, manual];
           var r = d.results[0];
           return [{ title: "Matches", table: { head: ["Business", "Address", "Rating", "Reviews", "Place ID"], rows: d.results.map(function (x) { return [x.maps ? { href: x.maps, text: x.name } : x.name, x.address, x.rating === null ? "None" : x.rating, fmt(x.reviews), x.placeId]; }) } }].concat(links(r.placeId, r.name));

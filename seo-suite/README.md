@@ -164,3 +164,13 @@ selftest: function () { /* optional, runs in Node: test your pure helper functio
 - `csv` and `empty` sit on the block, beside `table`, not inside it.
 - Tools that depend on a quota-limited upstream (PageSpeed Insights) return a `verdict` when the quota is used up instead of throwing.
 - `node seo-suite/smoke.js` runs vendored libraries (`qrcode`, `terser`) from `dist/creator-tools/suite/vendor/`.
+
+## Premium features
+
+Features that need a paid key are shown as "Premium, coming soon" until they are switched on, and the free version of the tool keeps working.
+
+- `/api/seo/features` returns `{ places, ai }`. A feature is on when its key is set (`GOOGLE_PLACES_KEY`, `ANTHROPIC_API_KEY`) and it is not listed in `PREMIUM_LOCKED` (comma separated, for example `places,ai`).
+- A tool declares `premium: [{ feature, fields, title, text }]`. While the feature is off the engine disables those fields and shows a premium card above the button. Every kind AI tool gets an "AI writing" card automatically, and `ctx.ai` resolves to `null` without calling the server.
+- `ctx.features` holds the answer in the browser (undefined in Node tests).
+- A result block `{ premium: ["Title", "Text"] }` renders the same card, for a paid call that fails at run time.
+- `ctx.up` resolves (does not throw) for `code: "premium"`, like `no_key`.

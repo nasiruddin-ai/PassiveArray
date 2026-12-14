@@ -31,7 +31,7 @@ function call(action, params, body) {
 }
 const ctx = PA.makeCtx({ call, parse: (html) => new JSDOM(html).window.document, progress() {}, ai: () => Promise.resolve(null), lib: () => Promise.reject(new Error("no libs in tests")) });
 
-const BLOCK_KEYS = ["title", "stats", "checks", "verdict", "table", "code", "text", "html", "bars", "note", "error", "csv", "download", "mime", "empty"];
+const BLOCK_KEYS = ["title", "stats", "checks", "verdict", "table", "code", "text", "html", "bars", "note", "error", "csv", "download", "mime", "empty", "premium"];
 function checkBlocks(result) {
   const problems = [];
   const blocks = [].concat(result).filter(Boolean);

@@ -110,6 +110,7 @@ module.exports = async (req, res) => {
     try { body = JSON.parse(body); } catch (_) { return send(res, 400, { ok: false, error: "Body must be JSON." }); }
   }
   body = body || {};
+  if (/^seo_/.test(String(body.action || "")) && String(process.env.PREMIUM_LOCKED || "").toLowerCase().split(/[\s,]+/).includes("ai")) return send(res, 200, { ok: false, code: "premium" });
   const spec = SCHEMAS[body.action];
   if (!spec) return send(res, 400, { ok: false, error: "Unknown action." });
 

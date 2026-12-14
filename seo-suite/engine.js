@@ -51,12 +51,19 @@
   }
   function plain(c) { return c == null ? "" : typeof c === "object" ? String(c.text != null ? c.text : c.href || "") : String(c); }
 
+  /* ------------------------------------------------------------------ premium features */
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  function premiumHtml(title, text) {
+    return '<div class="su-premium">' + LOCK_SVG + '<div><div class="su-premium-head"><b>' + esc(title) + '</b><span class="su-pill">Premium</span><span class="su-pill soft">Coming soon</span></div><p>' + esc(text) + "</p></div></div>";
+  }
+
   function blockHtml(b, i) {
     var h = "", actions = "";
     if (b.error) return '<section class="card su-card"><div class="seo-verdict"><span class="seo-badge bad">Problem</span><span>' + esc(b.error) + "</span></div></section>";
     if (b.code != null) actions += '<button type="button" class="btn" data-su-copy="' + i + '">Copy</button>' + (b.download ? '<button type="button" class="btn ghost" data-su-dl="' + i + '">Download ' + esc(b.download) + "</button>" : "");
     if (b.table && b.csv) actions += '<button type="button" class="btn ghost" data-su-csv="' + i + '">Download CSV</button><button type="button" class="btn ghost" data-su-copytable="' + i + '">Copy</button>';
     if (b.title || actions) h += '<div class="seo-head-row">' + (b.title ? '<h2 class="seo-h">' + esc(b.title) + "</h2>" : "<span></span>") + (actions ? '<div class="seo-actions">' + actions + "</div>" : "") + "</div>";
+    if (b.premium) h += premiumHtml(b.premium[0], b.premium[1]);
     if (b.verdict) h += '<div class="seo-verdict"><span class="seo-badge ' + esc(b.verdict[0]) + '">' + esc(b.verdict[1]) + "</span><span>" + esc(b.verdict[2] || "") + "</span></div>";
     if (b.stats) h += '<div class="seo-stats">' + b.stats.map(function (s) { return '<div class="seo-stat"><b>' + esc(s[1]) + "</b><span>" + esc(s[0]) + (s[2] ? '<br><em>' + esc(s[2]) + "</em>" : "") + "</span></div>"; }).join("") + "</div>";
     if (b.checks) h += '<ul class="seo-checks">' + b.checks.map(function (c) { return '<li class="' + esc(c[0]) + '"><i></i><span>' + esc(c[1]) + (c[2] ? '<br><span class="su-fix">' + esc(c[2]) + "</span>" : "") + "</span></li>"; }).join("") + "</ul>";
@@ -104,6 +111,7 @@
     parse: function (html) { return new DOMParser().parseFromString(html, "text/html"); },
     progress: function (m) { say(m); },
     ai: function (action, inputs) {
+      if (ctx.features && !ctx.features.ai) return Promise.resolve(null);
       return fetch("/creator-tools/api/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: action, inputs: inputs }) }).then(function (r) { return r.json(); }).then(function (d) { return d && d.ok ? d.result : null; });
     },
     lib: function (name) {
@@ -118,6 +126,29 @@
         document.head.appendChild(s);
       });
     },
+  });
+
+  // Which paid features this site has switched on. Unknown means locked.
+  var PREMIUM = [].concat(tool.premium || []);
+  if (tool.kind === "AI") PREMIUM.push({ feature: "ai", title: "AI writing", text: "Results written by AI for your exact input. Until it opens, this tool runs free with results built from proven templates." });
+  var featuresReady = fetch("/api/seo/features").then(function (r) { return r.json(); }).then(function (d) { return (d && d.features) || {}; }, function () { return {}; });
+  featuresReady.then(function (f) {
+    ctx.features = f;
+    PREMIUM.forEach(function (p) {
+      if (f[p.feature]) return;
+      (p.fields || []).forEach(function (id) {
+        var el = form.elements[id];
+        if (!el) return;
+        el.value = ""; el.disabled = true; el.setAttribute("placeholder", "Premium feature, coming soon");
+        if (el.parentNode && el.parentNode.classList) el.parentNode.classList.add("su-locked");
+        var lab = form.querySelector('label[for="su-' + id + '"]');
+        if (lab) lab.insertAdjacentHTML("beforeend", ' <span class="su-pill">Premium</span>');
+      });
+      var box = document.createElement("div");
+      box.innerHTML = premiumHtml(p.title, p.text);
+      var row = form.querySelector(".su-run");
+      if (row) form.insertBefore(box.firstChild, row); else form.appendChild(box.firstChild);
+    });
   });
 
   /* ------------------------------------------------------------------ custom-UI tools */

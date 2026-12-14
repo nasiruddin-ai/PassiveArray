@@ -47,6 +47,14 @@ const CSS = `<style>
 .su-form .su-run{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .su-form .fmsg{max-width:none;margin:0;font-size:.88rem}
 .su-kind{margin-top:10px}
+.su-premium{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border:1px dashed var(--teal);border-radius:12px;background:var(--soft)}
+.su-card .su-premium{margin-top:0}
+.su-premium>svg{flex:none;width:20px;height:20px;color:var(--teal);margin-top:1px}
+.su-premium-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.su-premium p{margin:4px 0 0;font-size:.88rem;color:var(--muted)}
+.su-pill{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.5;padding:1px 8px;border-radius:999px;background:var(--teal);color:#fff;vertical-align:middle}
+.su-pill.soft{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.su-locked input,.su-locked textarea,.su-locked select{opacity:.55;cursor:not-allowed}
 .su-card{margin-top:16px}
 .su-card p{margin:0 0 10px}.su-card p:last-child{margin-bottom:0}
 .su-fix{color:var(--muted);font-size:.85rem}
