@@ -157,6 +157,11 @@ console.log("pages/site-pages.js -> dist/ (" + pagePaths.all.join(", ") + ")");
 const seoTools = require("./pages/seo-tools.js");
 console.log("pages/seo-tools.js -> dist/ (" + seoTools.buildInto(DIST).join(", ") + ")");
 
+// The SEO suite (pages/seo-suite.js): one page per tool in seo-suite/tools/, plus the /seo-tools/ hub.
+const seoSuite = require("./pages/seo-suite.js");
+const suitePaths = seoSuite.buildInto(DIST);
+console.log("pages/seo-suite.js -> dist/ (" + suitePaths.length + " tool pages and /seo-tools/)");
+
 // The signed-in dashboard (pages/app-page.js), noindex.
 const appPage = require("./pages/app-page.js");
 appPage.buildInto(DIST, posts);
@@ -179,6 +184,7 @@ const coreUrls = [
 const toolUrls = [
   ...site.tools.map((t) => ["/creator-tools/" + t.slug + "/"]),
   ...site.WEB_TOOLS.map(([href]) => ["/" + href]),
+  ...suitePaths.map((p) => [p]),
 ];
 const blogUrls = [
   ["/blog/"],
@@ -382,7 +388,7 @@ let minifiedAssets = 0, savedBytes = 0;
 (function minifyWalk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) { minifyWalk(p); continue; }
+    if (entry.isDirectory()) { if (entry.name === "vendor" && path.basename(dir) === "suite") continue; minifyWalk(p); continue; } // vendored libraries are already minified
     if (entry.name.endsWith(".js")) {
       const raw = fs.readFileSync(p, "utf8");
       const out = minifyJs(raw, { compress: true, mangle: true, format: { comments: false } });

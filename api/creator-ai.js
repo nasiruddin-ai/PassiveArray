@@ -44,6 +44,43 @@ const SCHEMAS = {
     task: "Write a YouTube script outline for the topic, timed across the requested length in minutes. Return sections in order, each with a timestamp like 0:00, a short section name, and a detail line saying what happens. Write the hook section out as the actual words to say, in quotes, because the first thirty seconds decide retention. Later sections describe what to cover rather than full script. Use 4 sections for a Short and 8 to 9 for long-form. Never open with a greeting or channel branding.",
     shape: '{"sections":[{"at":"0:00","name":"Hook","detail":"..."}]}',
   },
+  /* SEO suite generators (seo-suite/tools/*.js, kind "AI"). Each tool also has built-in templates. */
+  seo_titles: {
+    task: "Write 8 HTML title tags for a web page. Each 30 to 60 characters, main keyword in the first half, written for the given page type. If a brand is given, end about half of them with a separator and the brand. If an extra benefit, number or place is given, use it in some. Vary the angle. No clickbait, no ALL CAPS, no claims the inputs do not support.",
+    shape: '{"titles":["..."]}',
+  },
+  seo_descriptions: {
+    task: "Write 6 meta descriptions for a web page. Each 120 to 158 characters, one or two sentences, containing the keyword once, stating what the page offers using only the summary given, and ending with the call to action. Vary the opening.",
+    shape: '{"descriptions":["..."]}',
+  },
+  seo_seed_keywords: {
+    task: "List seed keyword topics for SEO research in the given niche and audience. Return 6 to 8 topic groups, each with a short topic name and 6 to 8 realistic search phrases of 2 to 5 words that real people would type. Mix informational, commercial and comparison phrases. Do not include search volumes or any numbers.",
+    shape: '{"groups":[{"topic":"...","keywords":["..."]}]}',
+  },
+  seo_blog_titles: {
+    task: "Write 12 blog post titles for the keyword and audience. Each under 65 characters with the keyword or a close variant. Vary the angle: how-to, list, mistakes, comparison, question, beginner guide, checklist, case for or against. Specific, never clickbait.",
+    shape: '{"titles":[{"title":"...","angle":"how-to|list|mistakes|comparison|question|beginner|checklist|opinion"}]}',
+  },
+  seo_outline: {
+    task: "Write a blog post outline for the topic, target keyword and audience. Return a working title, then 5 to 8 H2 sections in a logical reading order, each with 2 to 4 H3 subheadings and a one sentence note on what the section must cover. Include a section that answers the main question directly near the top, and a FAQ section last.",
+    shape: '{"title":"...","sections":[{"h2":"...","h3":["..."],"note":"..."}]}',
+  },
+  seo_faq: {
+    task: "Write 8 frequently asked questions with answers for a page about the topic, for the given audience. Questions phrased the way people search. Answers 2 to 3 sentences, direct, starting with the answer itself. Where a fact depends on details you were not given, say what it depends on instead of inventing a figure.",
+    shape: '{"faq":[{"q":"...","a":"..."}]}',
+  },
+  seo_brief: {
+    task: "Write a content brief for a writer. From the topic, keyword, audience and goal, return: the search intent in one sentence, who the reader is, the angle that would make this page better than existing ones, a working title, 6 to 9 headings in order, 12 to 18 related terms and entities to cover, 5 to 8 reader questions to answer, 3 to 5 kinds of internal or external pages worth linking to (described, not URLs), and a suggested word count as a number.",
+    shape: '{"intent":"...","audience":"...","angle":"...","title":"...","headings":["..."],"terms":["..."],"questions":["..."],"links":["..."],"wordCount":1500}',
+  },
+  seo_review_reply: {
+    task: "Write 3 replies a business owner could post to the customer review given, in the requested tone, for the star rating given. Each 40 to 90 words. Thank the reviewer, refer to something specific they said, and for ratings of 3 or below apologise once, do not argue, and invite them to continue by contacting the business directly. Do not promise refunds or compensation, and do not include personal details.",
+    shape: '{"replies":["..."]}',
+  },
+  seo_fanout: {
+    task: "An AI search engine answers a question by running several related searches (query fan-out). For the query given, list 12 to 16 sub-queries it is likely to run, each tagged with a type: definition, comparison, how-to, cost, alternatives, problems, reviews, local, recent, specification. Phrase them as real searches.",
+    shape: '{"queries":[{"q":"...","type":"..."}]}',
+  },
 };
 
 function extractJson(text) {
@@ -77,7 +114,7 @@ module.exports = async (req, res) => {
   if (!spec) return send(res, 400, { ok: false, error: "Unknown action." });
 
   const inputs = {};
-  for (const [k, v] of Object.entries(body.inputs || {})) inputs[k] = String(v).slice(0, k === "notes" ? 1500 : 300);
+  for (const [k, v] of Object.entries(body.inputs || {})) inputs[k] = String(v).slice(0, k === "notes" || k === "review" || k === "summary" ? 1500 : 300);
 
   try {
     const mod = require("@anthropic-ai/sdk");
@@ -90,7 +127,7 @@ module.exports = async (req, res) => {
       fallbacks: "default",
       output_config: { effort: "low" },
       system:
-        "You write social media assets for a free web tool. Reply with JSON only, no markdown fences, no commentary, exactly this shape: " +
+        (String(body.action).startsWith("seo_") ? "You write SEO copy for a free web tool." : "You write social media assets for a free web tool.") + " Reply with JSON only, no markdown fences, no commentary, exactly this shape: " +
         spec.shape +
         ". Content must be safe for a general audience and must not include anything hateful, sexual or misleading. " +
         "Never invent facts, numbers, client counts, awards or testimonials. Use only what the inputs say; if an input is empty, write around it instead of making something up.",

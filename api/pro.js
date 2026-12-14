@@ -8,6 +8,7 @@
 //   /api/channel        -> /api/pro?fn=channel          lib/api-channel.js      (your own channel)
 //   /mcp                -> /api/pro?fn=mcp              lib/api-mcp.js          (MCP server for AI assistants)
 //   /api/mcp-account    -> /api/pro?fn=mcp-account      lib/api-mcp-account.js  (MCP keys, credits, activity)
+//   /api/seo/:action    -> /api/pro?fn=seo&action=..    lib/api-seo.js          (SEO suite data layer, seo-suite/)
 //
 // Body parsing is off so the billing webhook signature can be checked over the exact bytes
 // it sent; the raw body is read once here and parsed as JSON for the others.
@@ -23,6 +24,7 @@ const HANDLERS = {
   "mcp": () => require("../lib/api-mcp.js"),
   "mcp-account": () => require("../lib/api-mcp-account.js"),
   "meta": () => require("../lib/api-meta.js"),
+  "seo": () => require("../lib/api-seo.js"),
   "domain-age": () => async (req, res) => {
     const { configure, handleAgeRequest } = require("../domain-age-checker/lib/age.js");
     configure({ timeoutMs: 4000 });

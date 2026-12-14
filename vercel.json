@@ -58,6 +58,10 @@
       "destination": "/api/pro?fn=mcp-account"
     },
     {
+      "source": "/api/seo/:action",
+      "destination": "/api/pro?fn=seo&action=:action"
+    },
+    {
       "source": "/api/meta",
       "destination": "/api/pro?fn=meta"
     },

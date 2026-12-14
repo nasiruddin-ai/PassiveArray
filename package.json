@@ -10,6 +10,10 @@
   "dependencies": {
     "@anthropic-ai/sdk": "latest",
     "clean-css": "^5.3.3",
+    "qrcode-generator": "^2.0.4",
     "terser": "^5.51.4"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
   }
 }

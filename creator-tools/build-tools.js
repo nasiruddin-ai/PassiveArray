@@ -181,6 +181,7 @@ function header(root, active, withSearch) {
 const POPULAR_SLUGS = ["youtube-monetization-checker", "youtube-money-calculator", "youtube-tag-generator", "youtube-subscriber-count-checker", "youtube-engagement-rate-calculator", "youtube-keyword-generator", "youtube-title-generator", "youtube-sponsorship-price-calculator"];
 
 const WEB_TOOLS = [
+  ["seo-tools/", "All Free SEO Tools", "Every Passive Array SEO tool in one searchable list: checkers, generators, lookups and calculators."],
   ["meta-tag-checker/", "Meta Tag Checker", "Check any page's title, description, robots, canonical, headings, Open Graph and schema, with a fix for each."],
   ["serp-snippet-preview/", "SERP Snippet Preview", "See how your title and meta description look in Google, measured in pixels on desktop and mobile."],
   ["schema-markup-generator/", "Schema Markup Generator", "Build valid JSON-LD for FAQs, local businesses, articles, products, organisations and people."],
@@ -236,6 +237,7 @@ function footer(root, note) {
       ["domain-finder/", "Domain Name Finder"],
       ["domain-age-checker/", "Domain Age Checker"],
       ["seo-roi-calculator/", "SEO ROI Calculator"],
+      ["seo-tools/", "All SEO Tools"],
     ])}
     ${col("Company", [
       ["about/", "About Us"],
