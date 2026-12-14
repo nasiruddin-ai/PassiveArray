@@ -384,8 +384,8 @@
         var manual = { title: "Find your Place ID yourself", text: ["Search for Google's Place ID Finder, type your business name into its map, and copy the ID that starts with ChIJ.", "Or sign in to your Google Business Profile, choose Ask for reviews, and copy the short link Google gives you. That link does the same job."] };
         if (pid) { if (!/^[A-Za-z0-9_-]{20,}$/.test(pid)) throw new Error("That does not look like a Place ID. It is a long code that usually starts with ChIJ."); return links(pid, ""); }
         if (!q) throw new Error("Type your business name and town, or paste a Place ID.");
-        return ctx.up("places", { q: q }).then(function (d) {
-          if (d && d.ok === false) return [{ verdict: ["warn", "Search unavailable", d.error || "Business search is not available right now."] }, manual, { note: "Paste the Place ID into the second box above to build your link." }];
+        return ctx.up("places", { q: q }).then(null, function () { return { ok: false }; }).then(function (d) {
+          if (d && d.ok === false) return [{ verdict: ["warn", "Search unavailable", "Business search is not available right now, but you can still build your link with your Place ID."] }, manual, { note: "Paste the Place ID into the second box above to build your link." }];
           if (!d.results || !d.results.length) return [{ verdict: ["warn", "No match", "Google returned no business for \"" + q + "\". Add the town, or paste the Place ID."] }, manual];
           var r = d.results[0];
           return [{ title: "Matches", table: { head: ["Business", "Address", "Rating", "Reviews", "Place ID"], rows: d.results.map(function (x) { return [x.maps ? { href: x.maps, text: x.name } : x.name, x.address, x.rating === null ? "None" : x.rating, fmt(x.reviews), x.placeId]; }) } }].concat(links(r.placeId, r.name));
