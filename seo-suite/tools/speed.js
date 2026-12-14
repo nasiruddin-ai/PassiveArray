@@ -244,8 +244,8 @@
       run: function (v, ctx) {
         var u = needUrl(v.url), label = (v.scope === "url" ? "this page" : "whole site") + (v.form === "PHONE" ? ", phones" : v.form === "DESKTOP" ? ", desktop" : "");
         var none = [{ verdict: ["warn", "No data", "The Chrome UX Report has no real-user data for " + (v.scope === "url" ? "this page" : u.origin) + ". Only sites and pages with enough Chrome visitors are included."] }, { note: v.scope === "url" ? "Try checking the whole site instead of this page." : "Use the PageSpeed checker for lab measurements instead." }];
-        return ctx.up("crux", { url: u.toString(), scope: v.scope, form: v.form }).then(function (d) {
-          if (d && d.ok === false && d.code === "no_key") {
+        return ctx.up("crux", { url: u.toString(), scope: v.scope, form: v.form }).then(null, function (e) { return { ok: false, code: "unavailable", error: e && e.message }; }).then(function (d) {
+          if (d && d.ok === false) {
             // Fall back to the field data PageSpeed Insights returns, which needs no key.
             return psi(ctx, u.toString(), v.form === "DESKTOP" ? "desktop" : "mobile").then(function (p) {
           if (p.busy) return p.busy;
@@ -281,8 +281,8 @@
       test: { url: "https://www.wikipedia.org/" },
       run: function (v, ctx) {
         var u = needUrl(v.url);
-        return ctx.up("crux", { url: u.toString(), scope: v.scope, form: v.form, history: "1" }).then(function (d) {
-          if (d && d.ok === false) return [{ verdict: ["warn", "Not available", d.error || "History is not available right now."] }, { note: "History needs a Chrome UX Report API key on this site. The Core Web Vitals checker still shows the current figures without one." }];
+        return ctx.up("crux", { url: u.toString(), scope: v.scope, form: v.form, history: "1" }).then(null, function (e) { return { ok: false, error: e && e.message }; }).then(function (d) {
+          if (d && d.ok === false) return [{ verdict: ["warn", "Not available", "Core Web Vitals history is not available on this site right now."] }, { note: "The history comes from Google's Chrome UX Report API, which this site cannot reach at the moment. The Core Web Vitals checker still shows the current figures." }];
           if (!d.found || !d.record) return [{ verdict: ["warn", "No data", "The Chrome UX Report has no history for " + (v.scope === "url" ? "this page" : u.origin) + "."] }];
           var rec = d.record, periods = (rec.collectionPeriods || []).map(function (p) { var x = p.lastDate; return x ? x.year + "-" + ("0" + x.month).slice(-2) + "-" + ("0" + x.day).slice(-2) : ""; }), out = [], stats = [], rows = periods.map(function (p) { return [p]; });
           CWV.forEach(function (m) {
