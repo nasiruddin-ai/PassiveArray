@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "ca8dcd4fadcdf286",
-  "date": "2026-11-24"
+  "hash": "2e2ad72ccb974192",
+  "date": "2026-12-15"
  },
  "/creator-tools/": {
   "hash": "fc20eb3032d7b6dc",
@@ -436,8 +436,8 @@
   "date": "2026-11-14"
  },
  "/schema-markup-generator/": {
-  "hash": "c4f6650cfe12b4ec",
-  "date": "2026-11-14"
+  "hash": "2915d7c3f7ad1265",
+  "date": "2026-12-15"
  },
  "/robots-txt-generator/": {
   "hash": "ad1807ab329d0fcb",
@@ -492,904 +492,904 @@
   "date": "2026-12-14"
  },
  "/ai-crawler-access-checker/": {
-  "hash": "d268bf5b5798dd04",
-  "date": "2026-12-14"
+  "hash": "269ea2c6f6876edc",
+  "date": "2026-12-15"
  },
  "/ai-bot-robots-txt-generator/": {
-  "hash": "6744c255fd274dea",
-  "date": "2026-12-14"
+  "hash": "5e35925fa63fd2fa",
+  "date": "2026-12-15"
  },
  "/llms-txt-generator/": {
-  "hash": "ddfa14ba537798a9",
-  "date": "2026-12-14"
+  "hash": "5c1b5806722b2743",
+  "date": "2026-12-15"
  },
  "/llms-txt-validator/": {
-  "hash": "d3173f738bc9d29c",
-  "date": "2026-12-14"
+  "hash": "56a4c3283c41fb34",
+  "date": "2026-12-15"
  },
  "/ai-traffic-regex-generator/": {
-  "hash": "12cbc01f89c5dc89",
-  "date": "2026-12-14"
+  "hash": "5ac9947773114d2e",
+  "date": "2026-12-15"
  },
  "/ai-citation-readiness-checker/": {
-  "hash": "9944650f2ce108bf",
-  "date": "2026-12-14"
+  "hash": "d497c9ad85faf8f4",
+  "date": "2026-12-15"
  },
  "/wikidata-entity-lookup/": {
-  "hash": "d8b969cf3b6a1f01",
-  "date": "2026-12-14"
+  "hash": "e2c5ac835e2b67dc",
+  "date": "2026-12-15"
  },
  "/token-counter/": {
-  "hash": "0c2110496aad8351",
-  "date": "2026-12-14"
+  "hash": "0d58f0f7f13f7cbe",
+  "date": "2026-12-15"
  },
  "/google-search-by-country/": {
-  "hash": "1774e2affbaa81cf",
-  "date": "2026-12-14"
+  "hash": "8e66163892175dc7",
+  "date": "2026-12-15"
  },
  "/hreflang-sitemap-generator/": {
-  "hash": "491d07408191995e",
-  "date": "2026-12-14"
+  "hash": "7216daaf168335f2",
+  "date": "2026-12-15"
  },
  "/hreflang-language-codes/": {
-  "hash": "dc8bd0daad6ee456",
-  "date": "2026-12-14"
+  "hash": "c05bd7dc74aef12e",
+  "date": "2026-12-15"
  },
  "/query-fan-out-generator/": {
-  "hash": "60d0c3d4e707f30b",
-  "date": "2026-12-14"
+  "hash": "b749cf83d3e1fdfe",
+  "date": "2026-12-15"
  },
  "/search-console-export-analyzer/": {
-  "hash": "4987d45260290b2b",
-  "date": "2026-12-14"
+  "hash": "debe2e52724bd205",
+  "date": "2026-12-15"
  },
  "/brand-vs-non-brand-traffic-splitter/": {
-  "hash": "86c551f0f8eee03e",
-  "date": "2026-12-14"
+  "hash": "2001df5e380e9eee",
+  "date": "2026-12-15"
  },
  "/ctr-curve-builder/": {
-  "hash": "2dfc196f43805d7b",
-  "date": "2026-12-14"
+  "hash": "d364b5ba4740d6d3",
+  "date": "2026-12-15"
  },
  "/ctr-calculator/": {
-  "hash": "17cf473751ff7e5b",
-  "date": "2026-12-14"
+  "hash": "673488a919e93c7d",
+  "date": "2026-12-15"
  },
  "/organic-traffic-estimator/": {
-  "hash": "cdf2c1aa8ffde643",
-  "date": "2026-12-14"
+  "hash": "9d1f1b5220cb8333",
+  "date": "2026-12-15"
  },
  "/organic-traffic-value-calculator/": {
-  "hash": "df72a8fc44825aa2",
-  "date": "2026-12-14"
+  "hash": "c9b07bc0ad7becf9",
+  "date": "2026-12-15"
  },
  "/traffic-forecast-calculator/": {
-  "hash": "3d4a730f315bf9e1",
-  "date": "2026-12-14"
+  "hash": "695331cbb53e394f",
+  "date": "2026-12-15"
  },
  "/conversion-rate-calculator/": {
-  "hash": "ac1f436f9b11fffa",
-  "date": "2026-12-14"
+  "hash": "a3a816254c984222",
+  "date": "2026-12-15"
  },
  "/ab-test-significance-calculator/": {
-  "hash": "7fc54bcd501d712b",
-  "date": "2026-12-14"
+  "hash": "82fcdec9b91d2d22",
+  "date": "2026-12-15"
  },
  "/ab-test-sample-size-calculator/": {
-  "hash": "25540ccee2f34070",
-  "date": "2026-12-14"
+  "hash": "45c965c9646dfeee",
+  "date": "2026-12-15"
  },
  "/roas-calculator/": {
-  "hash": "ca982eb40cf6b01c",
-  "date": "2026-12-14"
+  "hash": "80ab8865616a41ac",
+  "date": "2026-12-15"
  },
  "/share-of-voice-calculator/": {
-  "hash": "dc6abc00fa8490bf",
-  "date": "2026-12-14"
+  "hash": "201b80bfc5a78fe3",
+  "date": "2026-12-15"
  },
  "/adsense-revenue-calculator/": {
-  "hash": "a7e55c4831c61830",
-  "date": "2026-12-14"
+  "hash": "3c0b6ba4162d0c77",
+  "date": "2026-12-15"
  },
  "/seo-pricing-calculator/": {
-  "hash": "fc19c85aba60d5ac",
-  "date": "2026-12-14"
+  "hash": "2e0e87c906086f4d",
+  "date": "2026-12-15"
  },
  "/percentage-change-calculator/": {
-  "hash": "c456901f96873ddc",
-  "date": "2026-12-14"
+  "hash": "2d457e946d2af5cb",
+  "date": "2026-12-15"
  },
  "/seo-audit-checklist/": {
-  "hash": "dd7f6094b7885d23",
-  "date": "2026-12-14"
+  "hash": "cf529f9a343c6b13",
+  "date": "2026-12-15"
  },
  "/site-migration-checklist/": {
-  "hash": "f9ec4a3ab000b36f",
-  "date": "2026-12-14"
+  "hash": "6663952cff682620",
+  "date": "2026-12-15"
  },
  "/word-counter/": {
-  "hash": "720da12b62af5806",
-  "date": "2026-12-14"
+  "hash": "2af3ae755ba5b23c",
+  "date": "2026-12-15"
  },
  "/character-counter/": {
-  "hash": "030f95bb674bc8f0",
-  "date": "2026-12-14"
+  "hash": "7e257496ea654f27",
+  "date": "2026-12-15"
  },
  "/reading-time-calculator/": {
-  "hash": "15c0f4586f1b541c",
-  "date": "2026-12-14"
+  "hash": "fb716263f6dfe002",
+  "date": "2026-12-15"
  },
  "/sentence-length-checker/": {
-  "hash": "e17ed58e8a3d6b36",
-  "date": "2026-12-14"
+  "hash": "1c7a4d18e8106a3d",
+  "date": "2026-12-15"
  },
  "/passive-voice-checker/": {
-  "hash": "6261f52f99a20148",
-  "date": "2026-12-14"
+  "hash": "f968510acd0a0a83",
+  "date": "2026-12-15"
  },
  "/transition-word-checker/": {
-  "hash": "36f6f38a97218cf4",
-  "date": "2026-12-14"
+  "hash": "7d32010f1cfdfd4d",
+  "date": "2026-12-15"
  },
  "/case-converter/": {
-  "hash": "664426cf64009f4d",
-  "date": "2026-12-14"
+  "hash": "917ed2b876773c06",
+  "date": "2026-12-15"
  },
  "/headline-analyzer/": {
-  "hash": "ec0526cf97644c69",
-  "date": "2026-12-14"
+  "hash": "fdd6c003c0caf40d",
+  "date": "2026-12-15"
  },
  "/featured-snippet-checker/": {
-  "hash": "f08430d6dde0dc89",
-  "date": "2026-12-14"
+  "hash": "05596607d99e47de",
+  "date": "2026-12-15"
  },
  "/text-diff-checker/": {
-  "hash": "bb38fca7e251e73e",
-  "date": "2026-12-14"
+  "hash": "0f966325822c9590",
+  "date": "2026-12-15"
  },
  "/page-similarity-checker/": {
-  "hash": "296d94ff7d71bdd9",
-  "date": "2026-12-14"
+  "hash": "f2df3aad760e68f4",
+  "date": "2026-12-15"
  },
  "/thin-content-checker/": {
-  "hash": "c93b6de38929f239",
-  "date": "2026-12-14"
+  "hash": "2b721552ae571504",
+  "date": "2026-12-15"
  },
  "/publish-date-finder/": {
-  "hash": "93322efb77303604",
-  "date": "2026-12-14"
+  "hash": "03d81548896aa81e",
+  "date": "2026-12-15"
  },
  "/table-of-contents-generator/": {
-  "hash": "807299607306159c",
-  "date": "2026-12-14"
+  "hash": "890b176ceb7481b0",
+  "date": "2026-12-15"
  },
  "/text-summarizer/": {
-  "hash": "b32d963459678fe4",
-  "date": "2026-12-14"
+  "hash": "9779fe3469a7a292",
+  "date": "2026-12-15"
  },
  "/stop-word-remover/": {
-  "hash": "7600f6bffdf10aee",
-  "date": "2026-12-14"
+  "hash": "4b108729937cf640",
+  "date": "2026-12-15"
  },
  "/duplicate-line-remover/": {
-  "hash": "40845162ec5fc86a",
-  "date": "2026-12-14"
+  "hash": "a85d2c9b28969d02",
+  "date": "2026-12-15"
  },
  "/html-to-text-converter/": {
-  "hash": "ba80e1bb0ec38f57",
-  "date": "2026-12-14"
+  "hash": "94a91892314ae336",
+  "date": "2026-12-15"
  },
  "/markdown-to-html-converter/": {
-  "hash": "c7d74a76eafc453c",
-  "date": "2026-12-14"
+  "hash": "b17f0e1110633164",
+  "date": "2026-12-15"
  },
  "/lorem-ipsum-generator/": {
-  "hash": "2b936e51f110acaf",
-  "date": "2026-12-14"
+  "hash": "d958d2a9e20671fa",
+  "date": "2026-12-15"
  },
  "/eeat-checklist/": {
-  "hash": "972e902cfd4e67cb",
-  "date": "2026-12-14"
+  "hash": "4e1ad91f722949dd",
+  "date": "2026-12-15"
  },
  "/grammar-checker/": {
-  "hash": "5c53d826df2e8784",
-  "date": "2026-12-14"
+  "hash": "ac9e2177c3085a3b",
+  "date": "2026-12-15"
  },
  "/blog-title-generator/": {
-  "hash": "f394c2ba32a881be",
-  "date": "2026-12-14"
+  "hash": "7c0460a3a9ad47b4",
+  "date": "2026-12-15"
  },
  "/blog-outline-generator/": {
-  "hash": "e48445d71cad2957",
-  "date": "2026-12-14"
+  "hash": "985527cf89331e0c",
+  "date": "2026-12-15"
  },
  "/faq-generator/": {
-  "hash": "d846321bd60c1e38",
-  "date": "2026-12-14"
+  "hash": "6971977a0a7a1b71",
+  "date": "2026-12-15"
  },
  "/content-brief-generator/": {
-  "hash": "33d701cb9758d0b6",
-  "date": "2026-12-14"
+  "hash": "cb8b4ab77878a718",
+  "date": "2026-12-15"
  },
  "/whois-lookup/": {
-  "hash": "68084678980dfdd6",
-  "date": "2026-12-14"
+  "hash": "ec6de8bcd0570721",
+  "date": "2026-12-15"
  },
  "/domain-expiry-checker/": {
-  "hash": "866c624496eb6739",
-  "date": "2026-12-14"
+  "hash": "07776bb9915ea6f5",
+  "date": "2026-12-15"
  },
  "/dns-record-lookup/": {
-  "hash": "a02ba6ae2462a7d4",
-  "date": "2026-12-14"
+  "hash": "28ce6e96eed63a8d",
+  "date": "2026-12-15"
  },
  "/dns-propagation-checker/": {
-  "hash": "788b540068adb9e2",
-  "date": "2026-12-14"
+  "hash": "816f37f6fe7947f6",
+  "date": "2026-12-15"
  },
  "/mx-lookup/": {
-  "hash": "97ec121e097a7d92",
-  "date": "2026-12-14"
+  "hash": "b9ecca0db6919e0a",
+  "date": "2026-12-15"
  },
  "/spf-checker/": {
-  "hash": "3bb4ed4c5f47855a",
-  "date": "2026-12-14"
+  "hash": "348aaa979d799f3c",
+  "date": "2026-12-15"
  },
  "/dkim-checker/": {
-  "hash": "5fa66339f8957407",
-  "date": "2026-12-14"
+  "hash": "20ed84cbf47d5a77",
+  "date": "2026-12-15"
  },
  "/dmarc-checker/": {
-  "hash": "872936d9fd98c5af",
-  "date": "2026-12-14"
+  "hash": "240c16cd7234df83",
+  "date": "2026-12-15"
  },
  "/spf-dmarc-record-generator/": {
-  "hash": "a89a3c5686401402",
-  "date": "2026-12-14"
+  "hash": "53a67149a52f59c5",
+  "date": "2026-12-15"
  },
  "/website-hosting-lookup/": {
-  "hash": "eb889915ca4418db",
-  "date": "2026-12-14"
+  "hash": "af20fe0690aebaa9",
+  "date": "2026-12-15"
  },
  "/what-is-my-ip/": {
-  "hash": "ef841fbe71559581",
-  "date": "2026-12-14"
+  "hash": "b36c734377d4f89c",
+  "date": "2026-12-15"
  },
  "/ip-blacklist-checker/": {
-  "hash": "07197808e7cdbcb7",
-  "date": "2026-12-14"
+  "hash": "6bf8bbd59613ca14",
+  "date": "2026-12-15"
  },
  "/subdomain-finder/": {
-  "hash": "8b9f120bb59a4cdb",
-  "date": "2026-12-14"
+  "hash": "2a656e190b4a5fb3",
+  "date": "2026-12-15"
  },
  "/ssl-certificate-checker/": {
-  "hash": "7dfb56e48fb495d7",
-  "date": "2026-12-14"
+  "hash": "58f6a2bf0185cb97",
+  "date": "2026-12-15"
  },
  "/website-down-checker/": {
-  "hash": "a1debb1911da51b2",
-  "date": "2026-12-14"
+  "hash": "5a94411a4d82bcfc",
+  "date": "2026-12-15"
  },
  "/server-response-time-checker/": {
-  "hash": "a6ce463093d617be",
-  "date": "2026-12-14"
+  "hash": "8b77ed60b16fb549",
+  "date": "2026-12-15"
  },
  "/cms-detector/": {
-  "hash": "39079d0272a36997",
-  "date": "2026-12-14"
+  "hash": "6a56ff77910ecdf3",
+  "date": "2026-12-15"
  },
  "/wordpress-theme-detector/": {
-  "hash": "ba52860280ca97ff",
-  "date": "2026-12-14"
+  "hash": "db0deda99526f553",
+  "date": "2026-12-15"
  },
  "/shopify-theme-detector/": {
-  "hash": "38e1f94f59192aaf",
-  "date": "2026-12-14"
+  "hash": "d451b30ad1274c8e",
+  "date": "2026-12-15"
  },
  "/squarespace-template-detector/": {
-  "hash": "e7af4b36e7c4858a",
-  "date": "2026-12-14"
+  "hash": "e1501cd2ab8d3c30",
+  "date": "2026-12-15"
  },
  "/cdn-detector/": {
-  "hash": "11f1b03e0b0d8ce8",
-  "date": "2026-12-14"
+  "hash": "0725824c3c6aa0dd",
+  "date": "2026-12-15"
  },
  "/punycode-converter/": {
-  "hash": "a017d00b1444582d",
-  "date": "2026-12-14"
+  "hash": "ab7131d25c59b7df",
+  "date": "2026-12-15"
  },
  "/google-autocomplete-keyword-tool/": {
-  "hash": "d6e45eace79e671e",
-  "date": "2026-12-14"
+  "hash": "adf85a5e1af14611",
+  "date": "2026-12-15"
  },
  "/bing-keyword-suggestions/": {
-  "hash": "2556b395debce675",
-  "date": "2026-12-14"
+  "hash": "3033b31b25987fb9",
+  "date": "2026-12-15"
  },
  "/amazon-keyword-tool/": {
-  "hash": "1a98c1a1e67aaadb",
-  "date": "2026-12-14"
+  "hash": "a040420d9b95718b",
+  "date": "2026-12-15"
  },
  "/duckduckgo-keyword-suggestions/": {
-  "hash": "37e815027658fbab",
-  "date": "2026-12-14"
+  "hash": "17ec60de01a89e15",
+  "date": "2026-12-15"
  },
  "/app-store-keyword-suggestions/": {
-  "hash": "fce277028ebe44aa",
-  "date": "2026-12-14"
+  "hash": "92abd663be44bab1",
+  "date": "2026-12-15"
  },
  "/question-keyword-generator/": {
-  "hash": "9b9d90efb736c629",
-  "date": "2026-12-14"
+  "hash": "c9dd440b0bd5910b",
+  "date": "2026-12-15"
  },
  "/alphabet-soup-keyword-tool/": {
-  "hash": "778e671cbfc50247",
-  "date": "2026-12-14"
+  "hash": "ab6d22db2d9031e3",
+  "date": "2026-12-15"
  },
  "/comparison-keyword-finder/": {
-  "hash": "7ba99a2d4023e02e",
-  "date": "2026-12-14"
+  "hash": "be10b020e25bb4ac",
+  "date": "2026-12-15"
  },
  "/wikipedia-topic-finder/": {
-  "hash": "813b36f02a0be4e6",
-  "date": "2026-12-14"
+  "hash": "23b959b7b022a490",
+  "date": "2026-12-15"
  },
  "/wikipedia-pageviews-trend/": {
-  "hash": "8ca3f7026e19412a",
-  "date": "2026-12-14"
+  "hash": "b5019996aa64244d",
+  "date": "2026-12-15"
  },
  "/keyword-combiner/": {
-  "hash": "1c337b733d349a68",
-  "date": "2026-12-14"
+  "hash": "ca936f1ba8f38b74",
+  "date": "2026-12-15"
  },
  "/keyword-match-type-tool/": {
-  "hash": "ce3d7b92c10ed468",
-  "date": "2026-12-14"
+  "hash": "406a59e7a3799625",
+  "date": "2026-12-15"
  },
  "/keyword-list-cleaner/": {
-  "hash": "711631be22e8bc82",
-  "date": "2026-12-14"
+  "hash": "2df1404a95863392",
+  "date": "2026-12-15"
  },
  "/keyword-grouper/": {
-  "hash": "c1e6f1fb86c5342a",
-  "date": "2026-12-14"
+  "hash": "7458759b05edac59",
+  "date": "2026-12-15"
  },
  "/keyword-intent-classifier/": {
-  "hash": "b5816489e418689b",
-  "date": "2026-12-14"
+  "hash": "f4bd9ca48761440e",
+  "date": "2026-12-15"
  },
  "/ngram-analyzer/": {
-  "hash": "9133ac09c920d46d",
-  "date": "2026-12-14"
+  "hash": "1bb4698f6598b612",
+  "date": "2026-12-15"
  },
  "/local-keyword-generator/": {
-  "hash": "85bb2f6333001806",
-  "date": "2026-12-14"
+  "hash": "0b9f78614900ebe0",
+  "date": "2026-12-15"
  },
  "/negative-keyword-list-builder/": {
-  "hash": "d1039f1f781664fe",
-  "date": "2026-12-14"
+  "hash": "e975481dee7b3ea2",
+  "date": "2026-12-15"
  },
  "/typo-keyword-generator/": {
-  "hash": "3038e660a61e4956",
-  "date": "2026-12-14"
+  "hash": "b805238a2ec6770f",
+  "date": "2026-12-15"
  },
  "/keyword-to-url-mapping-builder/": {
-  "hash": "ff980c679e97ae92",
-  "date": "2026-12-14"
+  "hash": "a9d455daf72fe0dc",
+  "date": "2026-12-15"
  },
  "/search-operator-query-builder/": {
-  "hash": "4cf3028c0e98a4b7",
-  "date": "2026-12-14"
+  "hash": "eecc8d476ffda3a4",
+  "date": "2026-12-15"
  },
  "/term-comparison-tool/": {
-  "hash": "3875b284777090b2",
-  "date": "2026-12-14"
+  "hash": "d3e6525e1f81bad6",
+  "date": "2026-12-15"
  },
  "/content-gap-finder/": {
-  "hash": "9ad1549beca2cae7",
-  "date": "2026-12-14"
+  "hash": "66bd6dee2cbbbeab",
+  "date": "2026-12-15"
  },
  "/keyword-cannibalization-checker/": {
-  "hash": "324acfe98a10eba1",
-  "date": "2026-12-14"
+  "hash": "8029a267b7d68ee7",
+  "date": "2026-12-15"
  },
  "/seed-keyword-generator/": {
-  "hash": "0d810e91ccd147fe",
-  "date": "2026-12-14"
+  "hash": "e21b5b70fb27efb7",
+  "date": "2026-12-15"
  },
  "/google-trends-comparison/": {
-  "hash": "40fe92a0a9266bcf",
-  "date": "2026-12-14"
+  "hash": "8798e2dbe8505a77",
+  "date": "2026-12-15"
  },
  "/live-backlink-checker/": {
-  "hash": "4193768ff875d7a4",
-  "date": "2026-12-14"
+  "hash": "9c72d3aec72c4577",
+  "date": "2026-12-15"
  },
  "/reciprocal-link-checker/": {
-  "hash": "51d97bf88b13af51",
-  "date": "2026-12-14"
+  "hash": "d4d80190a136701f",
+  "date": "2026-12-15"
  },
  "/internal-link-finder/": {
-  "hash": "45d7b53c8245c94e",
-  "date": "2026-12-14"
+  "hash": "c2fd6c4f23c535db",
+  "date": "2026-12-15"
  },
  "/orphan-page-finder/": {
-  "hash": "fc569c7a2b2d3e26",
-  "date": "2026-12-14"
+  "hash": "6e93ad52f6398061",
+  "date": "2026-12-15"
  },
  "/click-depth-checker/": {
-  "hash": "5ae4c65600b799fe",
-  "date": "2026-12-14"
+  "hash": "2a536a34b1966634",
+  "date": "2026-12-15"
  },
  "/domain-rank-checker/": {
-  "hash": "bb779472949333ad",
-  "date": "2026-12-14"
+  "hash": "c753a4bd86a069d4",
+  "date": "2026-12-15"
  },
  "/bulk-domain-rank-checker/": {
-  "hash": "577a260094fe6de8",
-  "date": "2026-12-14"
+  "hash": "a9b6fb81e1a0bb6f",
+  "date": "2026-12-15"
  },
  "/tranco-rank-lookup/": {
-  "hash": "2aef9c931388c11f",
-  "date": "2026-12-14"
+  "hash": "f711be57e796d825",
+  "date": "2026-12-15"
  },
  "/lost-page-finder/": {
-  "hash": "90c0f6f9f69bc285",
-  "date": "2026-12-14"
+  "hash": "c86965a6ad4c9ce3",
+  "date": "2026-12-15"
  },
  "/domain-history-checker/": {
-  "hash": "7efe885205b443b9",
-  "date": "2026-12-14"
+  "hash": "6637bf045d775811",
+  "date": "2026-12-15"
  },
  "/wayback-snapshot-viewer/": {
-  "hash": "8038b9c084bfcd97",
-  "date": "2026-12-14"
+  "hash": "a780a3943cd547b6",
+  "date": "2026-12-15"
  },
  "/common-crawl-checker/": {
-  "hash": "23c5e4516494f816",
-  "date": "2026-12-14"
+  "hash": "5df2301ccd8e52cb",
+  "date": "2026-12-15"
  },
  "/anchor-text-analyzer/": {
-  "hash": "0225a3f15c7fa269",
-  "date": "2026-12-14"
+  "hash": "d8ec2c0fc6881679",
+  "date": "2026-12-15"
  },
  "/disavow-file-generator/": {
-  "hash": "564831159ccf3a7e",
-  "date": "2026-12-14"
+  "hash": "26e136be96f3a695",
+  "date": "2026-12-15"
  },
  "/link-rel-attribute-generator/": {
-  "hash": "6d8b96476f2bfc0b",
-  "date": "2026-12-14"
+  "hash": "cc48c34e4b3f755b",
+  "date": "2026-12-15"
  },
  "/link-prospect-query-generator/": {
-  "hash": "300da5b7fc4812d1",
-  "date": "2026-12-14"
+  "hash": "edb02736cde1d62f",
+  "date": "2026-12-15"
  },
  "/review-rating-calculator/": {
-  "hash": "e9a9f479d2a3d21a",
-  "date": "2026-12-14"
+  "hash": "c645b78bd22f24b5",
+  "date": "2026-12-15"
  },
  "/nap-consistency-checker/": {
-  "hash": "ab01962198664313",
-  "date": "2026-12-14"
+  "hash": "0aca8b8dcb4b89e9",
+  "date": "2026-12-15"
  },
  "/google-maps-embed-generator/": {
-  "hash": "84c81f5bfec1254c",
-  "date": "2026-12-14"
+  "hash": "92acf36eebb887b5",
+  "date": "2026-12-15"
  },
  "/opening-hours-schema-generator/": {
-  "hash": "d301e26aa0c8ceaa",
-  "date": "2026-12-14"
+  "hash": "dba3080957c0a457",
+  "date": "2026-12-15"
  },
  "/business-profile-post-preview/": {
-  "hash": "72d9fbd8dde53353",
-  "date": "2026-12-14"
+  "hash": "ff4760bacbfd0bda",
+  "date": "2026-12-15"
  },
  "/service-area-title-generator/": {
-  "hash": "b1707e0135bbff69",
-  "date": "2026-12-14"
+  "hash": "302a50384d30da01",
+  "date": "2026-12-15"
  },
  "/citation-tracker-builder/": {
-  "hash": "bd4fe173865ff6fd",
-  "date": "2026-12-14"
+  "hash": "b8bb932307416e17",
+  "date": "2026-12-15"
  },
  "/qr-code-generator/": {
-  "hash": "57dcc0a6bd01f4cb",
-  "date": "2026-12-14"
+  "hash": "3b0bd1be9689782d",
+  "date": "2026-12-15"
  },
  "/geo-meta-tag-generator/": {
-  "hash": "fd4fe0f1a30532b2",
-  "date": "2026-12-14"
+  "hash": "6669be2bcb38a1f3",
+  "date": "2026-12-15"
  },
  "/coordinates-finder/": {
-  "hash": "3607e317617d4e51",
-  "date": "2026-12-14"
+  "hash": "70c4971a64dd447a",
+  "date": "2026-12-15"
  },
  "/google-review-link-generator/": {
-  "hash": "8fb46f9327494324",
-  "date": "2026-12-14"
+  "hash": "b6ee43892a83038a",
+  "date": "2026-12-15"
  },
  "/review-reply-generator/": {
-  "hash": "8ed8f6e33bda3da6",
-  "date": "2026-12-14"
+  "hash": "99cbfca1dde91b21",
+  "date": "2026-12-15"
  },
  "/title-tag-length-checker/": {
-  "hash": "c8331870717cc61d",
-  "date": "2026-12-14"
+  "hash": "301e3cde6f299131",
+  "date": "2026-12-15"
  },
  "/meta-description-length-checker/": {
-  "hash": "1139faf56b4a05ae",
-  "date": "2026-12-14"
+  "hash": "4556493b1120d43a",
+  "date": "2026-12-15"
  },
  "/bulk-meta-tag-checker/": {
-  "hash": "af39cda1b5b71f20",
-  "date": "2026-12-14"
+  "hash": "65e82cd7b71012aa",
+  "date": "2026-12-15"
  },
  "/meta-robots-checker/": {
-  "hash": "3c6edab35829ba92",
-  "date": "2026-12-14"
+  "hash": "3d683b8fd4a2bf15",
+  "date": "2026-12-15"
  },
  "/canonical-tag-checker/": {
-  "hash": "ec50a5d4b4d9e9ef",
-  "date": "2026-12-14"
+  "hash": "6fc308e883229a05",
+  "date": "2026-12-15"
  },
  "/heading-extractor/": {
-  "hash": "a24bfc48e44d896b",
-  "date": "2026-12-14"
+  "hash": "c5962ea71449e7f7",
+  "date": "2026-12-15"
  },
  "/image-alt-text-checker/": {
-  "hash": "b7a38a9c2b9fff23",
-  "date": "2026-12-14"
+  "hash": "ac69ccf6e04b4df0",
+  "date": "2026-12-15"
  },
  "/link-extractor/": {
-  "hash": "775560ee1eec242d",
-  "date": "2026-12-14"
+  "hash": "3889ebb8ff175a54",
+  "date": "2026-12-15"
  },
  "/nofollow-link-checker/": {
-  "hash": "e2dff0350a47bd2d",
-  "date": "2026-12-14"
+  "hash": "8b9f23e1e6fe964a",
+  "date": "2026-12-15"
  },
  "/anchor-text-extractor/": {
-  "hash": "26d706893220fd45",
-  "date": "2026-12-14"
+  "hash": "e73bddc34bfd934a",
+  "date": "2026-12-15"
  },
  "/page-word-counter/": {
-  "hash": "96e5db6cd01471e6",
-  "date": "2026-12-14"
+  "hash": "540f393e03b8d93b",
+  "date": "2026-12-15"
  },
  "/text-to-html-ratio-checker/": {
-  "hash": "9ecc79f1cfd9e072",
-  "date": "2026-12-14"
+  "hash": "d0d3aeb7327a9b00",
+  "date": "2026-12-15"
  },
  "/keyword-placement-checker/": {
-  "hash": "09ca37b58ebf3e69",
-  "date": "2026-12-14"
+  "hash": "64e79cedbb593de7",
+  "date": "2026-12-15"
  },
  "/on-page-seo-checker/": {
-  "hash": "8c4e0bd13e6f36d0",
-  "date": "2026-12-14"
+  "hash": "169bca8712ccee20",
+  "date": "2026-12-15"
  },
  "/seo-page-comparison/": {
-  "hash": "b6e198bd65c67759",
-  "date": "2026-12-14"
+  "hash": "1d73ca3f4d8f58d0",
+  "date": "2026-12-15"
  },
  "/duplicate-title-finder/": {
-  "hash": "b90d5d4198b01df3",
-  "date": "2026-12-14"
+  "hash": "b5ceafc2fb74c743",
+  "date": "2026-12-15"
  },
  "/meta-tag-generator/": {
-  "hash": "73c59b673f955838",
-  "date": "2026-12-14"
+  "hash": "45bfd2997cbcc573",
+  "date": "2026-12-15"
  },
  "/title-tag-generator/": {
-  "hash": "8ecf34c9bcd39ed2",
-  "date": "2026-12-14"
+  "hash": "771cd143202827e2",
+  "date": "2026-12-15"
  },
  "/meta-description-generator/": {
-  "hash": "66ece102a496bf19",
-  "date": "2026-12-14"
+  "hash": "bf6524e0049b9b78",
+  "date": "2026-12-15"
  },
  "/viewport-meta-tag-checker/": {
-  "hash": "59df21f5ac85ff9f",
-  "date": "2026-12-14"
+  "hash": "cc9c12a2366a4075",
+  "date": "2026-12-15"
  },
  "/schema-validator/": {
-  "hash": "ba934b5e05c80ccf",
-  "date": "2026-12-14"
+  "hash": "a0fea00293bf39ca",
+  "date": "2026-12-15"
  },
  "/schema-extractor/": {
-  "hash": "a38f48846d155549",
-  "date": "2026-12-14"
+  "hash": "9c92c8f254c96be0",
+  "date": "2026-12-15"
  },
  "/rich-result-eligibility-checker/": {
-  "hash": "c42fca67105a2ac6",
-  "date": "2026-12-14"
+  "hash": "8b50535189b823ff",
+  "date": "2026-12-15"
  },
  "/microdata-to-json-ld-converter/": {
-  "hash": "65201666dcac071f",
-  "date": "2026-12-14"
+  "hash": "199e0a33e5e07ffd",
+  "date": "2026-12-15"
  },
  "/faq-schema-generator/": {
-  "hash": "0038848a74e9b93d",
-  "date": "2026-12-14"
+  "hash": "66ef26f425a7e134",
+  "date": "2026-12-15"
  },
  "/howto-schema-generator/": {
-  "hash": "3bac0bab39af377f",
-  "date": "2026-12-14"
+  "hash": "1d1fac302a1ef0a7",
+  "date": "2026-12-15"
  },
  "/local-business-schema-generator/": {
-  "hash": "bc7abb6fe8b1cdf5",
-  "date": "2026-12-14"
+  "hash": "68da48cef94fa93c",
+  "date": "2026-12-15"
  },
  "/product-schema-generator/": {
-  "hash": "56314018d47e7773",
-  "date": "2026-12-14"
+  "hash": "da9c0f3c4a3e33ea",
+  "date": "2026-12-15"
  },
  "/article-schema-generator/": {
-  "hash": "1f22bcf3b10b2f64",
-  "date": "2026-12-14"
+  "hash": "0cb5bfe154980b50",
+  "date": "2026-12-15"
  },
  "/breadcrumb-schema-generator/": {
-  "hash": "137630384a83545e",
-  "date": "2026-12-14"
+  "hash": "4878b4b5aec7a1c3",
+  "date": "2026-12-15"
  },
  "/organization-schema-generator/": {
-  "hash": "619422dbf0c0be75",
-  "date": "2026-12-14"
+  "hash": "f036f0fac57f35a5",
+  "date": "2026-12-15"
  },
  "/review-schema-generator/": {
-  "hash": "75ecd7bcace8fce2",
-  "date": "2026-12-14"
+  "hash": "68a2b487044bc024",
+  "date": "2026-12-15"
  },
  "/event-schema-generator/": {
-  "hash": "a70372496b1bd47f",
-  "date": "2026-12-14"
+  "hash": "fa9bbdfbfaed14a7",
+  "date": "2026-12-15"
  },
  "/video-schema-generator/": {
-  "hash": "57fb396b5cb0de11",
-  "date": "2026-12-14"
+  "hash": "faee705eb82bdf9c",
+  "date": "2026-12-15"
  },
  "/recipe-schema-generator/": {
-  "hash": "bda531a1d9d9df56",
-  "date": "2026-12-14"
+  "hash": "4f45a2189aa6fa8a",
+  "date": "2026-12-15"
  },
  "/job-posting-schema-generator/": {
-  "hash": "d8608e553008c548",
-  "date": "2026-12-14"
+  "hash": "aa0a8f294ce25df9",
+  "date": "2026-12-15"
  },
  "/json-ld-formatter/": {
-  "hash": "c4433caa8f13d58b",
-  "date": "2026-12-14"
+  "hash": "540b5bdb30f77d3b",
+  "date": "2026-12-15"
  },
  "/rich-snippet-preview/": {
-  "hash": "871cc8432f16b26a",
-  "date": "2026-12-14"
+  "hash": "7032d67d86929753",
+  "date": "2026-12-15"
  },
  "/pagespeed-checker/": {
-  "hash": "96db7cbc89fadf5c",
-  "date": "2026-12-14"
+  "hash": "a3ef744bf19348c2",
+  "date": "2026-12-15"
  },
  "/bulk-pagespeed-checker/": {
-  "hash": "cd2c81f4b81e4a9e",
-  "date": "2026-12-14"
+  "hash": "a77c5d56db5ac149",
+  "date": "2026-12-15"
  },
  "/core-web-vitals-checker/": {
-  "hash": "7d118fc467a8f283",
-  "date": "2026-12-14"
+  "hash": "cb5758a43d8bfa85",
+  "date": "2026-12-15"
  },
  "/core-web-vitals-history/": {
-  "hash": "f324339ec35e8c7d",
-  "date": "2026-12-14"
+  "hash": "e2c2abce85202c52",
+  "date": "2026-12-15"
  },
  "/render-blocking-resource-finder/": {
-  "hash": "dd6c66ff9e2b47a3",
-  "date": "2026-12-14"
+  "hash": "ff3b4c95bb222a70",
+  "date": "2026-12-15"
  },
  "/page-weight-breakdown/": {
-  "hash": "46fcf4f90812b7cc",
-  "date": "2026-12-14"
+  "hash": "1446ee4fe329db8f",
+  "date": "2026-12-15"
  },
  "/page-size-checker/": {
-  "hash": "9893618a53fba433",
-  "date": "2026-12-14"
+  "hash": "456aeaa8c9f75e08",
+  "date": "2026-12-15"
  },
  "/page-image-audit/": {
-  "hash": "c190edcc9c688263",
-  "date": "2026-12-14"
+  "hash": "a142a519c2913b88",
+  "date": "2026-12-15"
  },
  "/lazy-load-checker/": {
-  "hash": "622c5667dd0743fc",
-  "date": "2026-12-14"
+  "hash": "6bd1967f4e5d5636",
+  "date": "2026-12-15"
  },
  "/third-party-script-detector/": {
-  "hash": "fc3e0ac375a1c240",
-  "date": "2026-12-14"
+  "hash": "22585437f1ae7372",
+  "date": "2026-12-15"
  },
  "/font-checker/": {
-  "hash": "baf3da28d96535ee",
-  "date": "2026-12-14"
+  "hash": "4896640fd51d734e",
+  "date": "2026-12-15"
  },
  "/image-compressor/": {
-  "hash": "c20266c227b60802",
-  "date": "2026-12-14"
+  "hash": "4809b48d4498bfa5",
+  "date": "2026-12-15"
  },
  "/webp-converter/": {
-  "hash": "ae327018fc9841d4",
-  "date": "2026-12-14"
+  "hash": "5aec3081b7b32952",
+  "date": "2026-12-15"
  },
  "/image-resizer/": {
-  "hash": "0f2fcfeb1433641b",
-  "date": "2026-12-14"
+  "hash": "b0377b25affb221d",
+  "date": "2026-12-15"
  },
  "/svg-optimizer/": {
-  "hash": "2beeb13f882f7e4b",
-  "date": "2026-12-14"
+  "hash": "d83f5d57ea225b63",
+  "date": "2026-12-15"
  },
  "/favicon-generator/": {
-  "hash": "bf42b41e3c6d48b5",
-  "date": "2026-12-14"
+  "hash": "1f7edd5def392829",
+  "date": "2026-12-15"
  },
  "/srcset-generator/": {
-  "hash": "1b93090491b483ce",
-  "date": "2026-12-14"
+  "hash": "57e458f67db104bc",
+  "date": "2026-12-15"
  },
  "/preload-tag-generator/": {
-  "hash": "7d4e45902d95d401",
-  "date": "2026-12-14"
+  "hash": "d47fd9a07e6dd2e8",
+  "date": "2026-12-15"
  },
  "/html-minifier/": {
-  "hash": "356f921ed14e6e3a",
-  "date": "2026-12-14"
+  "hash": "fbd7e8c71bccc8dc",
+  "date": "2026-12-15"
  },
  "/css-minifier/": {
-  "hash": "154e3ea174645b4b",
-  "date": "2026-12-14"
+  "hash": "03a8df19e77449f7",
+  "date": "2026-12-15"
  },
  "/javascript-minifier/": {
-  "hash": "2a4d7a2b9c6e3629",
-  "date": "2026-12-14"
+  "hash": "79fc9335dc6df250",
+  "date": "2026-12-15"
  },
  "/website-carbon-calculator/": {
-  "hash": "751d779b31061042",
-  "date": "2026-12-14"
+  "hash": "21e99ed2faafeb52",
+  "date": "2026-12-15"
  },
  "/http-status-code-checker/": {
-  "hash": "02c8df13ea6273e8",
-  "date": "2026-12-14"
+  "hash": "b6e0a880c68f0937",
+  "date": "2026-12-15"
  },
  "/redirect-chain-checker/": {
-  "hash": "69c1f979af881619",
-  "date": "2026-12-14"
+  "hash": "5625d291aa2fadb6",
+  "date": "2026-12-15"
  },
  "/http-header-checker/": {
-  "hash": "b1432993d6e5668c",
-  "date": "2026-12-14"
+  "hash": "25227371c4df0df6",
+  "date": "2026-12-15"
  },
  "/broken-link-checker/": {
-  "hash": "e9f054d8c2c432ac",
-  "date": "2026-12-14"
+  "hash": "ecc220e7edcdcda3",
+  "date": "2026-12-15"
  },
  "/www-redirect-checker/": {
-  "hash": "ee0ec58e297c8c27",
-  "date": "2026-12-14"
+  "hash": "9b740cf02a44509d",
+  "date": "2026-12-15"
  },
  "/indexability-checker/": {
-  "hash": "28b18517e7b37187",
-  "date": "2026-12-14"
+  "hash": "d4b535bc7e9e5a89",
+  "date": "2026-12-15"
  },
  "/sitemap-finder/": {
-  "hash": "c04f859a6a8377a3",
-  "date": "2026-12-14"
+  "hash": "e37931018e5bfca1",
+  "date": "2026-12-15"
  },
  "/sitemap-url-extractor/": {
-  "hash": "a315c8cde179c6a8",
-  "date": "2026-12-14"
+  "hash": "c70da5ba60ee6339",
+  "date": "2026-12-15"
  },
  "/sitemap-status-checker/": {
-  "hash": "3f33eb610497adff",
-  "date": "2026-12-14"
+  "hash": "7c968a0dbad8d2f5",
+  "date": "2026-12-15"
  },
  "/googlebot-simulator/": {
-  "hash": "38e94018b05f3257",
-  "date": "2026-12-14"
+  "hash": "607c3ffd3048bde0",
+  "date": "2026-12-15"
  },
  "/text-only-page-viewer/": {
-  "hash": "b5a2f1bf8402659b",
-  "date": "2026-12-14"
+  "hash": "7595245c6303f16e",
+  "date": "2026-12-15"
  },
  "/raw-html-content-checker/": {
-  "hash": "8f8773add34a9b73",
-  "date": "2026-12-14"
+  "hash": "7c7c53965293cd78",
+  "date": "2026-12-15"
  },
  "/soft-404-checker/": {
-  "hash": "8790204ae46983d3",
-  "date": "2026-12-14"
+  "hash": "8ad19b417ec80cb0",
+  "date": "2026-12-15"
  },
  "/mixed-content-checker/": {
-  "hash": "a8c0a4a1f8fbe449",
-  "date": "2026-12-14"
+  "hash": "8b27f82f0d826e39",
+  "date": "2026-12-15"
  },
  "/security-headers-checker/": {
-  "hash": "0f24199b94296a69",
-  "date": "2026-12-14"
+  "hash": "3065efd6b9bec847",
+  "date": "2026-12-15"
  },
  "/gzip-compression-checker/": {
-  "hash": "2614ceb8cedead40",
-  "date": "2026-12-14"
+  "hash": "b51ad5636e19525b",
+  "date": "2026-12-15"
  },
  "/http2-checker/": {
-  "hash": "f46f83be6a969d58",
-  "date": "2026-12-14"
+  "hash": "f5028fe85b60e370",
+  "date": "2026-12-15"
  },
  "/cache-header-checker/": {
-  "hash": "be6461e15e7b611e",
-  "date": "2026-12-14"
+  "hash": "af68bf03f0af745c",
+  "date": "2026-12-15"
  },
  "/trailing-slash-checker/": {
-  "hash": "66e90b2a1f3f1a3f",
-  "date": "2026-12-14"
+  "hash": "4cdf6a95aa0edc13",
+  "date": "2026-12-15"
  },
  "/hreflang-checker/": {
-  "hash": "a035bc822eba5c25",
-  "date": "2026-12-14"
+  "hash": "7d7f26dcc19e2922",
+  "date": "2026-12-15"
  },
  "/ads-txt-checker/": {
-  "hash": "fb3abf4e60714191",
-  "date": "2026-12-14"
+  "hash": "2e0d0720a867df94",
+  "date": "2026-12-15"
  },
  "/googlebot-ip-verifier/": {
-  "hash": "56572f0c34e8d187",
-  "date": "2026-12-14"
+  "hash": "6698247679172275",
+  "date": "2026-12-15"
  },
  "/indexnow-submitter/": {
-  "hash": "93c9b961e5300949",
-  "date": "2026-12-14"
+  "hash": "3f34fe5f2b034afd",
+  "date": "2026-12-15"
  },
  "/log-file-analyzer/": {
-  "hash": "5b5c2c774fc718c9",
-  "date": "2026-12-14"
+  "hash": "3c51860f4f88a078",
+  "date": "2026-12-15"
  },
  "/redirect-map-builder/": {
-  "hash": "f78a8bdda55c1d99",
-  "date": "2026-12-14"
+  "hash": "b25daaddbdef083f",
+  "date": "2026-12-15"
  },
  "/htaccess-generator/": {
-  "hash": "9c22f8aa5f8c277c",
-  "date": "2026-12-14"
+  "hash": "46a27a2331b52619",
+  "date": "2026-12-15"
  },
  "/robots-meta-tag-generator/": {
-  "hash": "c35bfd0eaa0c4b71",
-  "date": "2026-12-14"
+  "hash": "51995fe80dfef0c5",
+  "date": "2026-12-15"
  },
  "/search-console-regex-tester/": {
-  "hash": "29491444eb3a9c05",
-  "date": "2026-12-14"
+  "hash": "9495206ad775012a",
+  "date": "2026-12-15"
  },
  "/search-console-regex-generator/": {
-  "hash": "c543513965b50281",
-  "date": "2026-12-14"
+  "hash": "ac7f0ab26bb17c00",
+  "date": "2026-12-15"
  },
  "/crawl-budget-calculator/": {
-  "hash": "18248d5fdc73ad07",
-  "date": "2026-12-14"
+  "hash": "bf8065c5c6449271",
+  "date": "2026-12-15"
  },
  "/url-parser/": {
-  "hash": "35ae880673ba29a7",
-  "date": "2026-12-14"
+  "hash": "856f8bee3be8c8d6",
+  "date": "2026-12-15"
  },
  "/url-encoder-decoder/": {
-  "hash": "f508a5864fd8a07c",
-  "date": "2026-12-14"
+  "hash": "f1c1c8d8d383dd10",
+  "date": "2026-12-15"
  },
  "/url-list-cleaner/": {
-  "hash": "fdeccbbc32ed48b0",
-  "date": "2026-12-14"
+  "hash": "6f6fd0f148fc0ac0",
+  "date": "2026-12-15"
  },
  "/bulk-url-opener/": {
-  "hash": "6183299446b3f800",
-  "date": "2026-12-14"
+  "hash": "df9196b965f5c214",
+  "date": "2026-12-15"
  },
  "/blog/": {
   "hash": "673ff56726cb0993",
