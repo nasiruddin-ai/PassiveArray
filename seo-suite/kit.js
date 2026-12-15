@@ -209,30 +209,33 @@
   };
 
   /* ------------------------------------------------------------------ robots.txt */
-  /* robotsAllowed(robotsText, "/path", "Googlebot") -> { allowed, rule, group } using longest-match, Allow wins ties. */
+  /* robotsAllowed(robotsText, "/path", "Googlebot") -> { allowed, rule, group } per RFC 9309: a group matches when a User-agent
+     value (lower-cased, anything from "/" removed) equals the token; all matching groups are combined, else all "*" groups.
+     Longest match wins, Allow wins ties. */
   PA.robotsAllowed = function (text, path, ua) {
-    ua = String(ua || "*").toLowerCase();
+    ua = String(ua || "*").toLowerCase().trim();
     var groups = [], cur = null, lastWasUa = false;
     String(text || "").split(/\r?\n/).forEach(function (line) {
       line = line.replace(/#.*$/, "").trim();
       var m = line.match(/^([a-z\-]+)\s*:\s*(.*)$/i);
       if (!m) return;
       var k = m[1].toLowerCase(), v = m[2].trim();
-      if (k === "user-agent") { if (!lastWasUa) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase()); lastWasUa = true; }
+      if (k === "user-agent") { if (!lastWasUa) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase().replace(/\/.*$/, "").trim()); lastWasUa = true; }
       else if ((k === "allow" || k === "disallow") && cur) { cur.rules.push({ allow: k === "allow", path: v }); lastWasUa = false; }
       else lastWasUa = false;
     });
-    var best = null, bestLen = -1;
-    groups.forEach(function (gp) { gp.agents.forEach(function (a) { if (a !== "*" && ua.indexOf(a) > -1 && a.length > bestLen) { best = gp; bestLen = a.length; } }); });
-    if (!best) best = groups.filter(function (gp) { return gp.agents.indexOf("*") > -1; })[0] || null;
-    if (!best) return { allowed: true, rule: null, group: null };
+    var named = function (name) { return groups.filter(function (gp) { return gp.agents.indexOf(name) > -1; }); };
+    var hits = ua !== "*" ? named(ua) : [];
+    if (!hits.length) hits = named("*");
+    if (!hits.length) return { allowed: true, rule: null, group: null };
+    var rules = [].concat.apply([], hits.map(function (gp) { return gp.rules; }));
     var win = null, winLen = -1;
-    best.rules.forEach(function (r) {
+    rules.forEach(function (r) {
       if (!r.path) return;
       var re = new RegExp("^" + r.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"));
       if (re.test(path) && (r.path.length > winLen || (r.path.length === winLen && r.allow))) { win = r; winLen = r.path.length; }
     });
-    return { allowed: !win || win.allow, rule: win ? (win.allow ? "Allow: " : "Disallow: ") + win.path : null, group: best.agents.join(", ") };
+    return { allowed: !win || win.allow, rule: win ? (win.allow ? "Allow: " : "Disallow: ") + win.path : null, group: hits[0].agents.join(", ") };
   };
 
   /* ------------------------------------------------------------------ XML sitemaps */

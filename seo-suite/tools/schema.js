@@ -14,7 +14,7 @@
     if (o === null || o === undefined || o === "" || (typeof o === "number" && isNaN(o))) return undefined;
     return typeof o === "string" ? o.trim() || undefined : o;
   }
-  var script = function (ld) { return '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + "\n</script>"; };
+  var script = function (ld) { return '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2).replace(/</g, "\\u003c") + "\n</script>"; };
   var isDate = function (s) { return /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/.test(String(s || "").trim()); };
   var isUrl = function (s) { return /^https?:\/\/[^\s]+\.[^\s]+/i.test(String(s || "").trim()); };
   var numOr = function (s) { var n = parseFloat(String(s || "").replace(/,/g, "")); return isNaN(n) ? undefined : n; };
@@ -41,7 +41,7 @@
     Article: { rich: "Article", req: [], rec: ["headline", "image", "datePublished", "dateModified", "author"] },
     BreadcrumbList: { rich: "Breadcrumb", req: ["itemListElement"], rec: [] },
     Event: { rich: "Event", req: ["name", "startDate", "location"], rec: ["endDate", "description", "image", "offers", "organizer", "performer", "eventStatus"] },
-    FAQPage: { rich: "FAQ", req: ["mainEntity"], rec: [], note: "Google shows FAQ rich results only for well-known government and health sites." },
+    FAQPage: { rich: null, req: ["mainEntity"], rec: [], note: "Google no longer shows FAQ rich results: the feature was removed from Google Search on May 7, 2026. FAQPage is still valid schema.org vocabulary." },
     HowTo: { rich: null, req: ["name", "step"], rec: [], note: "Google retired HowTo rich results in 2023. The markup is still valid vocabulary." },
     JobPosting: { rich: "Job posting", req: ["title", "description", "datePosted", "hiringOrganization"], any: [["jobLocation", "applicantLocationRequirements"]], rec: ["baseSalary", "employmentType", "validThrough", "identifier"] },
     LocalBusiness: { rich: "Local business", req: ["name", "address"], rec: ["telephone", "url", "openingHoursSpecification", "geo", "image", "priceRange"] },
@@ -56,7 +56,7 @@
     QAPage: { rich: "Q&A", req: ["mainEntity"], rec: [] },
     ProfilePage: { rich: "Profile page", req: ["mainEntity"], rec: ["dateCreated", "dateModified"] },
     DiscussionForumPosting: { rich: "Discussion forum", req: ["author", "datePublished"], any: [["text", "image", "video"]], rec: ["headline", "url"] },
-    Dataset: { rich: "Dataset", req: ["name", "description"], rec: ["creator", "license"] },
+    Dataset: { rich: "Dataset", req: ["name", "description"], rec: ["creator", "license"], note: "On November 5, 2025 Google announced it is phasing Dataset structured data out of Google Search results; it says the markup is used by Dataset Search, not Google Search." },
     Movie: { rich: "Movie carousel", req: ["name", "image"], rec: ["dateCreated", "director", "aggregateRating"] },
     WebSite: { rich: "Site name", req: ["name", "url"], rec: ["alternateName"] },
     Person: { rich: null, req: [], rec: ["name", "url", "sameAs"] },
@@ -187,7 +187,7 @@
             p: [
               "Items counts the top-level objects that were found. A block using @graph contributes each object in the graph as its own item, while nested objects, such as an Offer inside a Product or a PostalAddress inside a LocalBusiness, are checked as part of their parent. Errors adds up every failing check plus every syntax problem. Warnings counts warning lines: one per item that lacks recommended properties, however many are missing, plus softer format concerns such as an image address that is not a full URL.",
               "The verdict has four forms. Valid means no errors and no warnings. Valid, with warnings means nothing required is missing but recommended properties could be added. Errors gives the number of failures to fix. No JSON-LD means nothing was found; on a URL check that usually means the markup is added by a script after the page loads, which this check cannot see.",
-              "Each item's heading shows its number, its type and, in brackets, the Google rich result its rules were written for. Read the bracket as the source of the rules, not as a feature Google is showing today. Google retired HowTo results in 2023 and, according to its Search Central changelog, stopped showing FAQ rich results on May 7, 2026, so a FAQPage item can pass every check and still produce nothing visible in Google.",
+              "Each item's heading shows its number, its type and, in brackets, the Google rich result its rules were written for. Read the bracket as the source of the rules, not as a promise that Google will show it. HowTo and FAQPage items get no bracket: Google retired HowTo results in 2023 and, according to its Search Central changelog, stopped showing FAQ rich results on May 7, 2026, so a FAQPage item can pass every check and still produce nothing visible in Google. A note under the item says so.",
               "A type with no rule set gets an information line saying no Google rich result uses it. The tool does not look the type up in the schema.org vocabulary, so a misspelling such as Prodcut or product also lands here. Check spelling and capital letters before deciding the type is simply unsupported.",
             ],
           },
@@ -271,7 +271,7 @@
             { stats: [["Items", res.length], ["Eligible", ok], ["Blocked by errors", res.filter(function (r) { return r.rich && r.fails; }).length]] },
             { verdict: ok ? ["ok", "Eligible", ok + " item(s) meet the requirements for a rich result."] : ["warn", "Not eligible", "None of the items on this page currently qualifies for a rich result."] },
             { title: "Structured data found", csv: "rich-results.csv", table: { head: ["Type", "Rich result", "Status", "Details"], rows: rows } },
-            { note: "Eligible means the required properties are present. Google shows rich results at its own discretion, and some types are limited: FAQ results appear only for well-known government and health sites, and HowTo results were retired in 2023." },
+            { note: "Eligible means the required properties are present. Google shows rich results at its own discretion, and some types are no longer shown: Google removed FAQ results from Google Search on May 7, 2026, and HowTo results were retired in 2023." },
           ];
         });
       },
@@ -282,7 +282,7 @@
         ],
         faq: [
           ["Which schema types give rich results?", "Among the common ones: Product, Review, Recipe, Event, Article, Breadcrumb, Video, Job posting, Local business and Organization. Google's search gallery documentation has the current list."],
-          ["Does FAQ schema still work?", "Google shows FAQ rich results only for well-known, authoritative government and health sites. Other sites can keep the markup but should not expect the expanded listing."],
+          ["Does FAQ schema still work?", "Not in Google: the FAQ rich result was removed from Google Search on May 7, 2026, for every site. The markup is still valid schema.org vocabulary and can stay, but it will not bring back the expanded listing."],
           ["How long until a rich result appears?", "After Google recrawls the page, which can take days or weeks. Search Console's enhancement reports show what Google has detected."],
         ],
       },
@@ -317,7 +317,7 @@
       slug: "faq-schema-generator", name: "FAQ Schema Generator",
       lead: "Create FAQPage JSON-LD from your questions and answers, ready to paste into a page.",
       fields: [{ id: "qa", label: "Questions and answers", hint: "question on one line, answer on the next, blank line between pairs", type: "textarea", rows: 9, value: "How long does delivery take?\nOrders ship within two working days and arrive in three to five days.\n\nCan I return an item?\nYes. Returns are accepted within 30 days of delivery." }],
-      note: "Google shows FAQ rich results only for well-known government and health sites; on other sites the markup still describes the content to search engines and AI systems.",
+      note: "Google no longer shows FAQ rich results (removed May 7, 2026). The markup still describes the page's questions and answers to any system that reads schema.org.",
       build: function (v, c) {
         var pairs = v.qa.split(/\n\s*\n/).map(function (b) { var l = PA.lines(b); return { q: l[0] || "", a: l.slice(1).join(" ") }; }).filter(function (p) { return p.q; });
         if (!pairs.length) return null;
@@ -714,7 +714,7 @@
         c.push(v.desc.trim().length > 160 ? ["warn", "The description is " + v.desc.trim().length + " characters and is shown shortened here."] : ["pass", "The description fits in about 160 characters."]);
         if (rating !== undefined) c.push(["info", "Stars need Review or AggregateRating markup for a supported item type, with ratings visible on the page."]);
         if (v.price.trim()) c.push(["info", "Price and stock come from an Offer inside Product markup."]);
-        if (faq.length) c.push(["info", "Google shows FAQ questions only for well-known government and health sites."]);
+        if (faq.length) c.push(["info", "Google removed FAQ rich results from Google Search on May 7, 2026, so the questions are shown here only as an illustration."]);
         return [{ title: "Preview", html: html }, { title: "Notes", checks: c }, { note: "An illustration of the layout, not a copy of any search engine's page. Real results vary by device and query, and the search engine decides which extras to show." }];
       },
       guide: {

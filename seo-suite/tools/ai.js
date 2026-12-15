@@ -18,7 +18,7 @@
     if (!u) return Promise.reject(new Error(String(raw || "").trim() ? "That does not look like a web address." : "Enter a website address first, for example example.com."));
     return ctx.page(u.origin + "/robots.txt", { accept: "text/plain" }).then(function (pg) {
       var ok = pg.status === 200 && !/<html[\s>]/i.test(pg.body.slice(0, 600));
-      return { origin: u.origin, path: u.pathname || "/", status: pg.status, text: ok ? pg.body : "", found: ok };
+      return { origin: u.origin, path: u.pathname || "/", status: pg.status, text: ok ? pg.body : "", found: ok, error: pg.status >= 500 };
     });
   }
 
@@ -56,11 +56,11 @@
       test: { url: TEST_URL },
       run: function (v, ctx) {
         return robotsFor(ctx, v.url).then(function (r) {
-          var rows = BOTS.map(function (b) { var a = PA.robotsAllowed(r.text, r.path, b[0]); return [b[0], b[1], b[2], a.allowed ? { badge: "ok", text: "Allowed" } : { badge: "bad", text: "Blocked" }, a.rule ? a.rule + " (group: " + a.group + ")" : a.group ? "No matching rule in group " + a.group : "No rule applies"]; });
+          var rows = BOTS.map(function (b) { if (r.error) return [b[0], b[1], b[2], { badge: "bad", text: "Blocked" }, "robots.txt answered " + r.status]; var a = PA.robotsAllowed(r.text, r.path, b[0]); return [b[0], b[1], b[2], a.allowed ? { badge: "ok", text: "Allowed" } : { badge: "bad", text: "Blocked" }, a.rule ? a.rule + " (group: " + a.group + ")" : a.group ? "No matching rule in group " + a.group : "No rule applies"]; });
           var blocked = rows.filter(function (x) { return x[3].text === "Blocked"; }), searchBlocked = blocked.filter(function (x) { return SEARCH_BOTS.indexOf(x[0]) > -1; });
           return [
-            { stats: [["Crawlers checked", rows.length], ["Allowed", rows.length - blocked.length], ["Blocked", blocked.length], ["robots.txt", r.found ? "Found" : "Status " + r.status]] },
-            { verdict: !r.found ? ["ok", "No robots.txt", "There is no readable robots.txt at " + r.origin + "/robots.txt, so every crawler is allowed by default."] : searchBlocked.length ? ["warn", "AI search blocked", "AI search crawlers are blocked (" + searchBlocked.map(function (x) { return x[0]; }).join(", ") + "), so those assistants cannot index this path for answers."] : blocked.length ? ["ok", "Partly blocked", blocked.length + " crawler(s) are blocked. AI search crawlers are allowed."] : ["ok", "All allowed", "No AI crawler is blocked for this path."] },
+            { stats: [["Crawlers checked", rows.length], ["Allowed", rows.length - blocked.length], ["Blocked", blocked.length], ["robots.txt", r.found ? "Found" : r.error ? "Error " + r.status : "Status " + r.status]] },
+            { verdict: r.error ? ["bad", "robots.txt error", "robots.txt at " + r.origin + "/robots.txt answered " + r.status + ". RFC 9309 says a crawler that gets a server error must assume it may fetch nothing, so treat every crawler as blocked until the file returns 200 or 404."] : !r.found ? ["ok", "No robots.txt", "There is no readable robots.txt at " + r.origin + "/robots.txt, so every crawler is allowed by default."] : searchBlocked.length ? ["warn", "AI search blocked", "AI search crawlers are blocked (" + searchBlocked.map(function (x) { return x[0]; }).join(", ") + "), so those assistants cannot index this path for answers."] : blocked.length ? ["ok", "Partly blocked", blocked.length + " crawler(s) are blocked. AI search crawlers are allowed."] : ["ok", "All allowed", "No AI crawler is blocked for this path."] },
             { title: "Path tested: " + r.path, csv: "ai-crawlers.csv", table: { head: ["Crawler", "Operator", "Purpose", "Access", "Deciding rule"], rows: rows } },
             { note: "robots.txt is a voluntary standard: it shows what you asked for, not what a crawler did. Google-Extended and Applebot-Extended are control tokens, not separate crawlers; blocking Google-Extended does not remove a site from Google Search or AI Overviews." },
           ];
@@ -76,7 +76,7 @@
         how: [
           "Type the site into Website or page URL. A bare domain tests the home page path, a single slash. A full address such as https://example.com/blog/post/ tests that path, which matters when your rules differ by folder. Anything after a question mark is left out of the tested path.",
           "Press Check AI crawlers. The robots.txt file is requested from the root of the host you typed, with redirects followed, so if your site answers on both www and the bare domain, check the one your visitors end up on.",
-          "Read the robots.txt figure in the summary first. Found means the request returned status 200 with a file that is not an HTML page; anything else shows the status code instead.",
+          "Read the robots.txt figure in the summary first. Found means the request returned status 200 with a file that is not an HTML page. A server error shows as Error with its code, and any other answer shows as Status with its code.",
           "Scan the Access column, then read Deciding rule on every Blocked row to find the line in your file that is responsible.",
           "Edit robots.txt, upload it, and run the check again. Download the CSV if you want a before and after record.",
         ],
@@ -84,10 +84,10 @@
           {
             h: "How the checker decides, and how to read Deciding rule",
             p: [
-              "For each token, the tool first picks a group in your file. It looks for groups whose User-agent name appears within the token, case ignored, and takes the longest such name; if none match, it uses the first group for the asterisk. Inside that group the longest Allow or Disallow path that matches the tested path wins, and Allow wins a tie. The asterisk and dollar wildcards are understood.",
-              "Deciding rule then reads, for example, Disallow: / (group: gptbot), which means the GPTBot group's block on everything applies. No matching rule in group * means the asterisk group was used but none of its lines covers this path, so the bot is allowed. No rule applies means there is no robots.txt to read, or the file has neither a group for the bot nor an asterisk group.",
-              "Two cases need care. RFC 9309, the Robots Exclusion Protocol, says that when more than one group matches a user agent, their rules must be combined; this checker reads only one group, so if your file names the same bot in two places, merge them into one group. And because a name only has to appear within the token, a group for Applebot also decides Applebot-Extended here. If you mean different things for the two, give each token its own group.",
-              "The no robots.txt verdict says every crawler is allowed, and that is what RFC 9309 says for a file that answers with a 4xx status. A 5xx status is different: the RFC says the crawler must then assume complete disallow. If the summary shows a status in the 500s, read the result as everything blocked and fix the server error.",
+              "For each token, the tool first collects the groups in your file that apply to it. A group applies when one of its User-agent values equals the token, case ignored, once anything from a slash onward is dropped, so GPTBot/1.1 counts as GPTBot. A name that only appears inside the token does not count: a group for Applebot says nothing about Applebot-Extended. If no group names the token, every asterisk group applies instead. The Allow and Disallow lines of all the groups that apply are pooled, the longest path that matches the tested path wins, and Allow wins a tie. The asterisk and dollar wildcards are understood.",
+              "Deciding rule then reads, for example, Disallow: / (group: gptbot), which means a GPTBot group's block on everything applies; when several groups apply, the bracket names the first of them. No matching rule in group * means the asterisk groups were used but none of their lines covers this path, so the bot is allowed. No rule applies means there is no robots.txt to read, or the file has neither a group for the bot nor an asterisk group.",
+              "These rules come from RFC 9309, the Robots Exclusion Protocol. It says crawlers must use case-insensitive matching to find the group for their product token, that the rules of every group matching a user agent must be combined into one group, and that a crawler with no matching group must obey the asterisk group if there is one. So a file that names GPTBot in two places is read here as one GPTBot group, as the RFC asks, and an Applebot-Extended row is decided only by a group that names Applebot-Extended or, failing that, by the asterisk groups.",
+              "The no robots.txt verdict says every crawler is allowed, and that is what RFC 9309 says for a file that answers with a 4xx status. A 5xx status is different: the RFC says the crawler must then assume complete disallow, and the checker follows it. A status in the 500s gives the verdict robots.txt error, marks every row Blocked with the status as its deciding rule, and shows Error and the code in the summary. Fix the server error, then check again.",
             ],
           },
           {
@@ -100,7 +100,7 @@
               "ClaudeBot, Claude-SearchBot and Claude-User: Anthropic says its bots honour robots.txt. Disallowing ClaudeBot excludes the site's future materials from its training data; blocking Claude-SearchBot may reduce the site's visibility in user search results; blocking Claude-User stops Claude fetching your pages for user queries. Rules have to be set on every subdomain.",
               "PerplexityBot and Perplexity-User: Perplexity says PerplexityBot is not used to crawl content for AI foundation models, and that Perplexity-User generally ignores robots.txt rules because a user asked for the fetch.",
               "Google-Extended: Google says it controls whether content Google crawls is used to train future generations of its foundation models and for grounding in its generative AI products, aside from Search. It does not affect inclusion in Google Search and is not a ranking signal.",
-              "Applebot-Extended: Apple says pages that disallow it can still be included in search results and remain discoverable through Spotlight, Siri and Safari.",
+              "Applebot-Extended: Apple says it does not crawl webpages, that pages which disallow it can still be included in search results, and that site rules for it are not considered in ranking for Search.",
               "CCBot: Common Crawl's page tells sites to add a User-agent: CCBot group with Disallow: / to stop it crawling, and warns that some crawlers falsely identify themselves as CCBot.",
             ],
           },
@@ -167,15 +167,17 @@
         var given = {}, urls = [];
         lines.forEach(function (l) { var p = l.split(/\s*\|\s*/), u = PA.url(p[0]); if (!u) return; urls.push(u.toString()); if (p[1]) given[u.toString()] = { title: p[1], desc: p[2] || "" }; });
         if (!urls.length) throw new Error("No valid URLs found. Start each line with a full address.");
-        var capped = 0;
-        var list = urls.length === 1 && /sitemap|\.xml/i.test(urls[0]) ? ctx.page(urls[0]).then(function (pg) { var s = PA.sitemapUrls(pg.body); if (s.isIndex && !s.urls.length) throw new Error("That is a sitemap index. Use one of the sitemaps it lists: " + s.sitemaps.slice(0, 3).join(", ")); if (!s.urls.length) throw new Error("No URLs found in that sitemap."); return s.urls.map(function (x) { return x.loc; }); }) : Promise.resolve(PA.uniq(urls));
+        var capped = 0, fromSitemap = urls.length === 1 && /sitemap|\.xml/i.test(urls[0]);
+        var list = fromSitemap ? ctx.page(urls[0]).then(function (pg) { var s = PA.sitemapUrls(pg.body); if (s.isIndex && !s.urls.length) throw new Error("That is a sitemap index. Use one of the sitemaps it lists: " + s.sitemaps.slice(0, 3).join(", ")); if (!s.urls.length) throw new Error("No URLs found in that sitemap."); return s.urls.map(function (x) { return x.loc; }); }) : Promise.resolve(PA.uniq(urls));
         return list.then(function (all) {
           if (all.length > 40) { capped = all.length; all = all.slice(0, 40); }
           var done = 0;
           return PA.pool(all, 4, function (u) {
             if (given[u]) return { url: u, title: given[u].title, desc: given[u].desc };
-            return PA.getPage(ctx, u).then(function (pg) { ctx.progress("Read " + (++done) + " pages"); return { url: pg.url, title: P.title(pg.doc).replace(/\s*[|\-:]\s*[^|\-:]{2,40}$/, "") || pg.url, desc: P.meta(pg.doc, "description") || "" }; });
+            return PA.getPage(ctx, u).then(function (pg) { ctx.progress("Read " + (++done) + " pages"); if (pg.status !== 200) return { url: u, error: "status " + pg.status }; return { url: pg.url, title: P.title(pg.doc).replace(/\s+[|\-–]\s+[^|–]{2,40}$/, "") || pg.url, desc: P.meta(pg.doc, "description") || "" }; });
           }).then(function (pages) {
+            var skipped = [];
+            pages.forEach(function (p, i) { if (!p || p.error) skipped.push(all[i] + " (" + (p && p.error || "not read") + ")"); });
             var ok = pages.filter(function (p) { return p && !p.error; }), origin = new URL(ok.length ? ok[0].url : all[0]).origin, groups = {};
             ok.forEach(function (p) { var seg = new URL(p.url).pathname.split("/").filter(Boolean); var g = seg.length > 1 ? PA.titleCase(seg[0].replace(/[-_]+/g, " ")) : "Main pages"; (groups[g] = groups[g] || []).push(p); });
             var md = ["# " + (v.name.trim() || PA.host(origin)), "", "> " + (v.summary.trim() || "Add a one sentence summary of what this site offers."), ""];
@@ -187,7 +189,8 @@
             return [
               { stats: [["Pages listed", ok.length], ["Sections", Object.keys(groups).length], ["Skipped", pages.length - ok.length]] },
               { title: "llms.txt", code: md.join("\n").trim() + "\n", download: "llms.txt", mime: "text/markdown;charset=utf-8" },
-              { note: "Upload it as " + origin + "/llms.txt. Edit the list down to the pages that best explain your site; it is meant to be a curated guide, not a second sitemap." + (capped ? " The sitemap has " + capped + " URLs; the first 40 were used." : "") },
+              { note: "Upload it as " + origin + "/llms.txt. Edit the list down to the pages that best explain your site; it is meant to be a curated guide, not a second sitemap." + (capped ? (fromSitemap ? " The sitemap has " + capped + " URLs; the first 40 were used." : " You gave " + capped + " addresses; the first 40 were used.") : "") },
+              skipped.length ? { note: "Skipped: " + skipped.slice(0, 10).join("; ") + (skipped.length > 10 ? "; and " + (skipped.length - 10) + " more" : "") + "." } : null,
               { note: "llms.txt is a community proposal. The major AI providers have not confirmed that their systems read it, so treat it as low-cost preparation, not a ranking lever." },
             ];
           });
@@ -202,23 +205,23 @@
         ],
         how: [
           "Fill in Site or project name and One sentence about the site. Both are optional, but without them the heading falls back to your domain and the summary line holds a reminder to write one.",
-          "In Sitemap URL, or pages, paste a single sitemap address or a list of page addresses, one per line. One address that contains the word sitemap or ends in .xml is read as a sitemap. A sitemap index is refused, with up to three of the sitemaps it lists named so you can use one of those instead.",
+          "In Sitemap URL, or pages, paste a single sitemap address or a list of page addresses, one per line. One address that contains the word sitemap or .xml is read as a sitemap. A sitemap index is refused, with up to three of the sitemaps it lists named so you can use one of those instead.",
           "To set a page's link text yourself, write its line as URL | Title | Description. Pages given this way are not fetched, which is also how to include pages that refuse automated requests.",
-          "Press Generate llms.txt. Up to 40 pages are used and fetched four at a time; a page that cannot be fetched or does not return HTML is left out and counted under Skipped.",
+          "Press Generate llms.txt. Up to 40 pages are used and fetched four at a time; a page that cannot be fetched, does not return HTML or answers with any status other than 200 is left out and counted under Skipped.",
           "Edit the draft, download llms.txt and upload it to the root of your site so it answers at /llms.txt. Then run the llms.txt Validator on your domain.",
         ],
         sections: [
           {
             h: "How the draft is put together",
             p: [
-              "Link text comes from each page's title tag. A trailing segment of 2 to 40 characters after the last vertical bar, hyphen or colon is trimmed, on the assumption that it is a brand name, so Oiling a wallet | Northfield becomes Oiling a wallet. A hyphen inside a word counts too, which turns Full-grain leather care into Full, so read every title in the draft. Square brackets are removed so they cannot break the link syntax. The note after the colon is the page's meta description; a page without one gets a bare link. The address used is the one the page finally loaded from, after any redirects.",
+              "Link text comes from each page's title tag. A trailing segment of 2 to 40 characters that follows a vertical bar, hyphen or en dash with a space on each side is trimmed, on the assumption that it is a brand name, so Oiling a wallet | Northfield becomes Oiling a wallet and Care guide - Northfield becomes Care guide. A hyphen inside a word is left alone, and colons never count as separators, so a title such as Guide: oiling a wallet stays whole. Square brackets are removed so they cannot break the link syntax. The note after the colon is the page's meta description; a page without one gets a bare link. The address used is the one the page finally loaded from, after any redirects.",
               "Pages at least two folders deep, such as /guides/oiling/, are grouped under a heading made from their first folder, here Guides. The home page and single-level pages such as /about/ or /pricing/ go under Main pages, which always comes first; the other sections follow from largest to smallest. The summary counts the pages listed, the sections and the pages skipped. If a sitemap or list holds more than 40 addresses, only the first 40 are used and a note gives the full count.",
             ],
           },
           {
             h: "Edit the draft before you upload it",
             p: [
-              "Treat the output as a first draft of a reading list, not a finished file. The tool does not look at status codes when it reads pages, so an address that serves a not found page as HTML is listed with that error page's title. Scan the titles and delete any line that reads like an error, then run the llms.txt Validator, which checks the format and whether up to 15 of the linked addresses load.",
+              "Treat the output as a first draft of a reading list, not a finished file. A page that answers with any status other than 200, such as a removed page that serves a not found page, is skipped, and a note under the file lists each skipped address with its reason. Scan the titles that remain and delete any line that does not belong, then run the llms.txt Validator, which checks the format and whether up to 15 of the linked addresses load.",
               "Cut the list down to the pages that explain what you do: core product or service pages, documentation, pricing, policies and contact details. Rewrite descriptions that are slogans into a plain statement of what each page contains, rename Main pages if a better heading fits, and reorder the sections so the most useful one comes first. Keep the summary to one specific sentence about who the site is for and what it offers.",
               "The proposal also suggests offering clean Markdown versions of key pages at the same address with .md added. That is optional and outside what this generator does.",
             ],
@@ -227,7 +230,7 @@
             h: "llms.txt, robots.txt and sitemap.xml",
             p: [
               "robots.txt, defined in RFC 9309, tells crawlers which paths they may fetch. llms.txt grants and blocks nothing; llmstxt.org says it can complement robots.txt by providing context for content that is allowed. Do not list pages in llms.txt that your robots.txt disallows, since the two files would then contradict each other.",
-              "A sitemap lists every address you want indexed. The proposal says a sitemap is not a substitute for llms.txt, because sitemaps often leave out readable versions of pages, links to outside resources and a short overview. Keep your sitemap complete and your llms.txt selective.",
+              "A sitemap lists every address you want indexed. The proposal says a sitemap is not a substitute for llms.txt, because sitemaps often leave out readable versions of pages and links to outside resources, and usually list far more than fits in a language model's context window. Keep your sitemap complete and your llms.txt selective.",
             ],
           },
         ],
@@ -236,7 +239,7 @@
           ["What is the difference between llms.txt and robots.txt?", "robots.txt tells crawlers what they may fetch. llms.txt is a suggested reading list. It grants and blocks nothing."],
           ["Which pages should be in it?", "The pages that best explain what you offer: key product or service pages, documentation, pricing and policies. Leave out tag pages, pagination and thin content."],
           ["Where does the file go, and in what format?", "At the root of the site, so it loads at /llms.txt. The proposal also allows files at deeper paths covering the pages beneath them, but this tool writes one for the root. Serve it as plain text or Markdown; the llms.txt Validator warns when it is served as anything else."],
-          ["Why are some of my pages missing from the output?", "A page is left out when it cannot be fetched or does not return HTML, and the count shows under Skipped. Lines that do not start with a valid web address are ignored, and only the first 40 addresses are used. Add missing pages as URL | Title | Description lines and they are included without being fetched."],
+          ["Why are some of my pages missing from the output?", "A page is left out when it cannot be fetched, does not return HTML or does not answer with status 200. The count shows under Skipped, and a note names each skipped address and the reason. Lines that do not start with a valid web address are ignored, and only the first 40 addresses are used. Add missing pages as URL | Title | Description lines and they are included without being fetched."],
         ],
       },
     },
@@ -331,7 +334,8 @@
           add("Access", pg.status === 200 ? "pass" : "fail", "Status " + pg.status + ".", "Pages must load with 200 to be used.");
           add("Access", rob.noindex ? "fail" : "pass", rob.noindex ? "The page is noindex." : "The page is indexable.", "Remove noindex.");
           add("Access", /nosnippet|max-snippet:\s*0\b/.test(rob.all) ? "fail" : "pass", /nosnippet|max-snippet:\s*0\b/.test(rob.all) ? "nosnippet or max-snippet:0 is set, which prevents quoting." : "Snippets are allowed.", "Remove nosnippet if you want to be quoted.");
-          add("Access", blocked.length ? "warn" : "pass", blocked.length ? "robots.txt blocks AI search crawlers: " + blocked.join(", ") + "." : "AI search crawlers are not blocked by robots.txt.", "Allow the search crawlers of assistants you want to be cited by.");
+          if (rb && rb.error) add("Access", "fail", "robots.txt answers " + rb.status + ", so crawlers must treat the whole site as blocked.", "Make /robots.txt return 200 or 404.");
+          else add("Access", blocked.length ? "warn" : "pass", blocked.length ? "robots.txt blocks AI search crawlers: " + blocked.join(", ") + "." : "AI search crawlers are not blocked by robots.txt.", "Allow the search crawlers of assistants you want to be cited by.");
           add("Access", words >= 150 ? "pass" : "warn", fmt(words) + " words in the HTML the server sends.", "If the content is loaded by JavaScript, many AI crawlers will not see it. Render it on the server.");
           var author = P.meta(d, "author") || (/"author"\s*:/.test(flat) ? "in structured data" : "") || (d.querySelector('[rel~="author"], [itemprop~="author"], .author, .byline') ? "byline on page" : "");
           add("Trust", author ? "pass" : "warn", author ? "Author identified (" + author + ")." : "No author found in meta tags, structured data or a byline.", "Name the person or organisation responsible for the content.");
