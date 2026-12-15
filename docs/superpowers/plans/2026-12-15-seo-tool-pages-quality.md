@@ -17,7 +17,7 @@
 - Browser code (`seo-suite/engine.js`, `seo-suite/tools/*.js`) stays ES5-style: `var`, `function`, no arrow functions, no `require`, no DOM access at load time inside tool files.
 - No invented figures: no `aggregateRating`, no made-up statistics, percentages or search volumes. A claim about how Google, Bing or a browser behaves appears only if the vendor's own documentation says it; if unsure, leave the claim out.
 - Guide text is plain text (it is HTML-escaped): no HTML tags, no Markdown, no em dashes (—). Match the spelling already used in the same tool file. Voice: plain, direct, second person, no marketing words ("powerful", "ultimate", "seamless", "unlock", "boost").
-- After every task: `node --test seo-suite/` passes and `node seo-suite/test.js --offline` still reports `0 failed`.
+- After every task: `node --test seo-suite/pages.test.js` passes and `node seo-suite/test.js --offline` still reports `0 failed`.
 - Do not run `node build.js` before Task 9 (it rewrites `sitemap-dates.json`).
 
 ## Review Focus
@@ -90,7 +90,7 @@ test("SEO tool pages drop the gradient 'Free, no sign-up' card", () => {
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `node --test seo-suite/`
+Run: `node --test seo-suite/pages.test.js`
 Expected: FAIL (`suite.relatedFor is not a function`, `suite.page is not a function`).
 
 - [ ] **Step 3: Implement**
@@ -105,7 +105,7 @@ In `creator-tools/build-tools.js` `guideHtml`: render the `<div class="ga-box ga
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `node --test seo-suite/` then `node seo-suite/test.js --offline`
+Run: `node --test seo-suite/pages.test.js` then `node seo-suite/test.js --offline`
 Expected: all pass; suite test ends `0 failed`.
 
 - [ ] **Step 5: Commit**
@@ -165,7 +165,7 @@ test("clicking Try an example fills the form from the sample and runs the tool",
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `node --test seo-suite/`
+Run: `node --test seo-suite/pages.test.js`
 Expected: FAIL (`suite.exampleOf is not a function`).
 
 - [ ] **Step 3: Implement**
@@ -174,7 +174,7 @@ Expected: FAIL (`suite.exampleOf is not a function`).
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `node --test seo-suite/` then `node seo-suite/test.js --offline`
+Run: `node --test seo-suite/pages.test.js` then `node seo-suite/test.js --offline`
 Expected: all pass; `0 failed`.
 
 - [ ] **Step 5: Commit**
@@ -224,14 +224,14 @@ test("toolAppLd survives quotes, ampersands and angle brackets", () => {
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `node --test seo-suite/`
+Run: `node --test seo-suite/pages.test.js`
 Expected: FAIL (`site.toolAppLd is not a function`).
 
 - [ ] **Step 3: Implement** `toolAppLd` in `creator-tools/build-tools.js` next to `webPageLd`; add it to `module.exports`; in `jsonLd(t, url)` include `toolAppLd({ name: t.name, url, description: t.short, category: "MultimediaApplication" })` in the emitted list. In `pages/seo-suite.js` `page()`, `jsonld` becomes the array `[pageLd, appLd]` plus `faqLd` when there is an FAQ.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `node --test seo-suite/` then `node seo-suite/test.js --offline`
+Run: `node --test seo-suite/pages.test.js` then `node seo-suite/test.js --offline`
 Expected: all pass; `0 failed`.
 
 - [ ] **Step 5: Commit**
@@ -287,14 +287,14 @@ test("llms.txt tool lines are single lines starting with '- ['", () => {
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `node --test seo-suite/`
+Run: `node --test seo-suite/pages.test.js`
 Expected: FAIL on the `## SEO tools` assertion.
 
 - [ ] **Step 3: Implement** in `pages/llms-txt.js` per the Interfaces block, and pass `seoTools: seoSuite.TOOLS, seoCategories: seoSuite.CATEGORIES, webTools: site.WEB_TOOLS.filter(([href]) => href !== "seo-tools/")` from `build.js`.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `node --test seo-suite/`
+Run: `node --test seo-suite/pages.test.js`
 Expected: all pass.
 
 - [ ] **Step 5: Commit**
@@ -357,14 +357,14 @@ test("priority guides do not repeat each other", () => {
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `node --test seo-suite/`
+Run: `node --test seo-suite/pages.test.js`
 Expected: FAIL in "priority tools have full guides" for this task's slugs.
 
 - [ ] **Step 3: Write the five guides** in the files listed, per the Interfaces block and the Global Constraints on claims and style.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `node --test seo-suite/` then `node seo-suite/test.js --offline`
+Run: `node --test seo-suite/pages.test.js` then `node seo-suite/test.js --offline`
 Expected: all pass; `0 failed`.
 
 - [ ] **Step 5: Commit** (paths = the task's tool files + `seo-suite/pages.test.js`)
