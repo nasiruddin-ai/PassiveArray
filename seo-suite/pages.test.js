@@ -129,6 +129,7 @@ test("llms.txt collapses whitespace inside a tool name or lead", () => {
 const DEEP = [
   "http-status-code-checker", "redirect-chain-checker", "broken-link-checker", "sitemap-url-extractor", "on-page-seo-checker",
   "pagespeed-checker", "core-web-vitals-checker", "image-compressor", "webp-converter", "word-counter",
+  "dns-record-lookup", "whois-lookup", "ssl-certificate-checker", "cms-detector", "google-autocomplete-keyword-tool",
 ];
 const guideText = (t) => { const g = t.guide || {}; return [].concat(g.about || [], g.how || [], ...(g.sections || []).map((s) => [s.h].concat(s.p || [], s.list || [])), ...(g.faq || []).map((f) => f)).join(" "); };
 const shingles = (s) => { const w = s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean), out = new Set(); for (let i = 0; i + 5 <= w.length; i++) out.add(w.slice(i, i + 5).join(" ")); return out; };

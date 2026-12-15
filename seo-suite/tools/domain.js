@@ -302,15 +302,55 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against ICANN's RDAP pages and Registration Data Policy, RFC 3912 (WHOIS), RFC 9083 (RDAP responses), RFC 5731, RFC 3915 and RFC 8056 (domain status values), and the RDAP.org service documentation",
       guide: {
         about: [
-          "A WHOIS lookup shows who a domain is registered through and when. This tool asks the registry's RDAP service, the modern replacement for the old WHOIS protocol, and shows the registrar, the registration, expiry and last change dates, the nameservers, DNSSEC and every status code with a plain explanation.",
-          "Since privacy rules such as GDPR came in, most records hide the owner's name and contact details, so expect to see the registrar and dates but rarely a person. Some country extensions do not publish RDAP data at all, and for those the tool reports that no record is available.",
+          "A WHOIS lookup answers three questions about a domain: which registrar manages it, when the current registration began and when it runs out. Type a domain and this tool fetches its public registration record, then shows the registrar with its IANA ID, the registered, expiry and last changed dates, the nameservers, whether DNSSEC is signed, the registrar's abuse contact when the record carries one, and every status code with a plain English meaning.",
+          "Under the hood it uses RDAP, the Registration Data Access Protocol, which ICANN describes as the replacement for the WHOIS protocol. Old WHOIS sent free text with no fixed layout (RFC 3912), so every registry's output looked different. RDAP returns structured JSON over HTTPS (RFC 9083). ICANN states that since 28 January 2025 registries and registrars for generic extensions, apart from a few named exceptions, are no longer required to run the old WHOIS service.",
+          "The query goes through RDAP.org, which redirects it to the RDAP server registered with IANA for that extension, normally the registry's own. Only the registrable domain has a record, so blog.example.com is looked up as example.com and a note says so. The tool finds that domain by keeping the last two labels, or three for endings such as co.uk and com.au, so a rare suffix outside those patterns can be cut in the wrong place.",
+        ],
+        how: [
+          "Type the domain into the Domain box. A full address such as https://www.example.com/page also works: the tool keeps only the host name.",
+          "Press Look up domain.",
+          "Read the verdict first. Registered means at least 30 days remain, Expires soon means fewer than 30, and Expired means the date has passed. No verdict appears when the registry publishes no expiry date.",
+          "Check the Registration record table for the registrar and the dates, then compare the Nameservers list with the DNS provider you expect to be in charge.",
+          "Go through Status codes. Hold, pending delete and redemption states are marked in red, inactive and renew prohibited in amber, and everything else is shown for information.",
+        ],
+        sections: [
+          {
+            h: "Reading the registration record",
+            p: [
+              "Registered on is the creation date of the current registration, not of the name's first ever use. If a domain lapsed and someone registered it again, the clock restarted, so this date can be far younger than the site that once lived there. Expires on is the end of the period paid for so far, and an automatic renewal moves it forward, sometimes only shortly before or after the old date. Last changed records the latest edit to the registry entry, such as a renewal or a nameserver update.",
+              "Registrant and Registrant country appear only when the registry publishes them, which for most domains it does not. The tool reads the registry's record and does not follow the link onward to the registrar's own RDAP service, where some registrars publish extra fields. Registrar abuse contact is the address for reporting spam, phishing or malware hosted on the domain.",
+              "Nameservers should match the company that hosts your DNS. A mismatch after a move means the change was never made at the registrar or has not been accepted yet. DNSSEC reads Signed when the registry record says the delegation is signed. If you plan to switch DNS hosts while it is signed, turn DNSSEC off at the registrar or move the keys first, or the domain can stop resolving for anyone whose resolver validates signatures.",
+            ],
+          },
+          {
+            h: "What the status codes mean and when to act",
+            p: ["Status values come from EPP, the protocol registrars use to talk to registries (RFC 5731, with the grace period codes added by RFC 3915). RDAP spells them as separate words (RFC 8056), so clientTransferProhibited appears as client transfer prohibited. Codes that start with client are set by the registrar, and codes that start with server are set by the registry. The ones that matter most:"],
+            list: [
+              "client transfer prohibited: the normal lock against unauthorised transfers. Leave it on, and ask your registrar to lift it only while you are moving the domain.",
+              "client hold or server hold: the domain is suspended and does not resolve. Contact the registrar; unpaid fees, unverified contact details and legal disputes are among the reasons a hold is set.",
+              "redemption period: the registration expired and the domain was taken out of the zone. The previous owner can usually still restore it through the registrar, for a fee, before it moves to pending delete.",
+              "pending delete: the domain is about to be deleted and released for anyone to register.",
+              "inactive: no nameservers are attached, so nothing on the domain resolves. Add nameservers at the registrar.",
+              "add period, renew period, auto renew period and transfer period: short grace periods after a new registration, a renewal or a transfer. They need no action.",
+            ],
+          },
+          {
+            h: "WHOIS lookup or domain history check?",
+            p: [
+              "A registration record describes the current registration only. It cannot tell you how long a website has existed, whether the name was dropped and picked up by someone else, or what it used to host. For that, run the Domain History Checker, which compares the Wayback Machine's first capture of the domain with the registration date from this same RDAP record and flags years with no archived copies.",
+              "To watch renewal dates for a portfolio, the Domain Expiry Checker takes up to 20 domains and sorts them by days left. To see what the nameservers actually answer, as opposed to which nameservers the registry lists, use the DNS Record Lookup.",
+            ],
+          },
         ],
         faq: [
-          ["Can I find out who owns a domain?", "Usually not from the public record. Most registrars redact owner details or replace them with a privacy service. The registrar's abuse contact is shown when the registry publishes it."],
-          ["What does clientTransferProhibited mean?", "It is a lock set by the registrar to stop the domain being moved to another registrar without permission. It is normal and a good sign on a domain you own."],
-          ["What is the difference between WHOIS and RDAP?", "They hold the same registration data. RDAP delivers it in a structured format over HTTPS and is what registries for generic extensions now support in place of WHOIS."],
+          ["Can I find out who owns a domain?", "Usually not from the public record. ICANN's Registration Data Policy, in force since 21 August 2025, requires registrars and registries to redact personal data such as the registrant's name, street address and phone number where the law requires it, and allows them to redact it for other reasons as well. Where the email is redacted, the registrar must publish an email address or a web form for reaching the registrant, so start on the registrar's website."],
+          ["Why does it say No record for a domain that works?", "RDAP.org only knows the RDAP services registered with IANA, and some country extensions have none, so the lookup comes back empty even though the domain exists. Check that country's registry website directly. An unregistered name gives the same result."],
+          ["What is the difference between WHOIS and RDAP?", "Both publish registration data. WHOIS is an older text protocol whose output format was never standardised. RDAP returns structured JSON over HTTPS with defined field names, and ICANN calls it the replacement for WHOIS."],
+          ["Why is the expiry date in the past when the site still works?", "The registry may be holding the domain in a grace period after the date, or an automatic renewal has not been recorded yet. If it is your domain, check with the registrar the same day. A result can also be up to an hour old, because lookups are cached for that long."],
+          ["Why do these nameservers differ from the NS records in a DNS lookup?", "This list is the delegation held at the registry, which tells resolvers where to go. The NS records in DNS are published by those nameservers themselves. The two should agree. When they do not, update whichever is out of date, which after a change of DNS host is usually the registrar side."],
         ],
       },
     },
@@ -382,15 +422,57 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against RFC 1034 and RFC 1035 (the DNS), RFC 2181, RFC 2308 (negative caching), RFC 3596 (AAAA), RFC 4035 (DNSSEC validation), RFC 5321 (MX) and RFC 8659 (CAA)",
       guide: {
         about: [
-          "DNS records tell the internet where a domain's website, email and other services live. This tool asks a public resolver for the common record types and lists every answer with its time to live: A and AAAA for the server addresses, CNAME for aliases, MX for mail, TXT for verification and email policies, NS for the nameservers, SOA for the zone details and CAA for which authorities may issue certificates.",
-          "Enter a bare domain or any subdomain such as www or mail. The answer comes over DNS over HTTPS from the resolver you choose, so it reflects what that resolver currently has cached.",
+          "A DNS record lookup shows what a domain publishes in DNS right now: where its website lives, which servers accept its email, which text records prove ownership and which nameservers are in charge. Type a domain or subdomain and this tool asks a public resolver for eight record types, A, AAAA, CNAME, MX, TXT, NS, SOA and CAA, then lists every answer in one table with its type, the name it belongs to, its value and its time to live.",
+          "The questions travel over HTTPS to the resolver you pick: Cloudflare, Google, Quad9, AliDNS or AdGuard DNS. A recursive resolver answers from its cache when it can and asks the domain's own nameservers when it cannot, so the table shows what people using that resolver are being told, which can trail an edit you made a few minutes ago. Each answer is also kept for up to a minute after a lookup, so an instant repeat returns the same result.",
+          "You can paste a full URL: the scheme, path and port are stripped, and a name written in another script is converted to its ASCII form before the query is sent.",
+        ],
+        how: [
+          "Type the name in Domain or subdomain, for example example.com, www.example.com or _dmarc.example.com. The name is queried exactly as typed; the tool does not move up to the parent domain.",
+          "Leave Record type on All common types to fetch all eight at once, or pick a single type when you only care about, say, the MX records.",
+          "Choose a Resolver. Cloudflare is the default; switch when you want to see what another provider has cached.",
+          "Press Look up records. Once a result is on screen, changing Record type or Resolver runs the lookup again by itself.",
+          "Read the counts, then the table. Download the CSV to keep a snapshot of these records before you change anything at your DNS host.",
+        ],
+        sections: [
+          {
+            h: "How to read each record type",
+            p: ["Every row is one answer. The Name column normally repeats what you typed, but when the name is an alias you also get rows for the alias target, because the resolver follows the CNAME and returns the records found at its end. TTL appears in seconds, minutes, hours or days."],
+            list: [
+              "A and AAAA: the IPv4 and IPv6 addresses of the server (RFC 1035 and RFC 3596). Several A rows for one name are normal for load balanced or proxied sites.",
+              "CNAME: this name is an alias for another name. RFC 1034 and RFC 2181 forbid any other data at a name that holds a CNAME, which is why the bare domain, home to the SOA and NS records, cannot be one.",
+              "MX: the mail servers for the name, each with a preference number. RFC 5321 tells sending servers to try the lowest number first and fall back to higher ones.",
+              "TXT: free text. It carries SPF policies, which begin with v=spf1, and the verification strings that services ask you to add to prove you control a domain. A long value stored as several strings is shown joined into one.",
+              "NS: the nameservers holding the authoritative copy of the zone. They should match the nameservers set at your registrar.",
+              "SOA: a single row describing the zone: its primary nameserver, the administrator's mailbox written with a dot in place of the @, a serial number for the zone version, and the refresh, retry, expire and minimum timers. RFC 2308 uses the smaller of the minimum field and the SOA's own TTL as the time resolvers cache a negative answer. It appears only for the name at the top of a zone, usually the bare domain.",
+              "CAA: the certificate authorities allowed to issue certificates for the name. RFC 8659 requires a CA to check it before issuing. When a name has no CAA record the check climbs to its parent domain, so an empty result for www does not mean any authority may issue; look at the bare domain too.",
+            ],
+          },
+          {
+            h: "When the answer is not what you expected",
+            p: [
+              "No such name means the resolver returned NXDOMAIN: nothing at all exists at that name. Check the spelling, then check that the record was created in the zone your domain really uses. If you moved DNS hosts, the NS rows tell you which provider is answering, and edits made at the old provider have no effect.",
+              "No records means the name exists but holds none of the types you asked for. That is expected for a subdomain asked for MX or NS. It can also hide a fault: a resolver that validates DNSSEC refuses to pass on answers whose signatures fail and reports a server failure instead (RFC 4035), which this tool shows as an empty result. If a name you know has records comes back empty from every resolver, check whether DNSSEC was left switched on at the registrar after a move to new nameservers.",
+              "A value that differs from your DNS dashboard usually has one of three causes. The resolver still holds the old answer until the TTL in the table runs down. A proxy service is answering with its own addresses in front of your server. Or your DNS host is publishing an alias at the bare domain as plain A records, a workaround some hosts offer for the CNAME rule above.",
+              "When the resolver fails to answer for some types, a note under the table names them; run the lookup again to fill the gaps. When it does not answer at all, pick another resolver.",
+            ],
+          },
+          {
+            h: "DNS record lookup or DNS propagation checker?",
+            p: [
+              "This tool asks one resolver about many record types, so it answers the question of what a name publishes. The DNS Propagation Checker works the other way round: it asks Cloudflare, Google, Quad9, AliDNS and AdGuard for one record type at the same moment and lines their answers up, with an optional expected value that marks each resolver as matching or not. Reach for it straight after an edit, when what you need to know is whether the new value has reached the big public resolvers.",
+              "Mail records have narrower tools of their own. The MX Lookup names the email provider behind the mail servers, and the SPF, DKIM and DMARC checkers read those TXT records and explain each part, which this table does not attempt.",
+            ],
+          },
         ],
         faq: [
           ["Why are there no NS or MX records on a subdomain?", "Those records normally live on the main domain. A subdomain usually has only an A, AAAA or CNAME record unless it has been delegated or set up to receive mail."],
-          ["What does TTL mean?", "Time to live: how long a resolver may keep the answer before asking again. A short TTL makes changes spread quickly, a long one reduces lookups."],
-          ["Why does the value differ from my DNS dashboard?", "A proxy service such as Cloudflare answers with its own addresses in place of your origin server, and CNAME records at the root are often flattened into A records."],
+          ["What does the TTL column show?", "Time to live is the number of seconds a resolver may keep an answer before asking again (RFC 1035). Because this tool reads from a resolver's cache, the figure is the time remaining on that cached copy, so it counts down between lookups and is often lower than the value set in your zone."],
+          ["Which resolver should I pick?", "For a general check the default is fine. Switch to compare caches after a change, or when one provider times out. If two resolvers disagree, the old answer will disappear from each one once its remaining TTL reaches zero."],
+          ["How do I look up a DMARC or DKIM record?", "Type the full name where the record lives: _dmarc.example.com for DMARC, or selector._domainkey.example.com for DKIM, where selector is the label your mail provider gave you. Set Record type to TXT. The DMARC and DKIM checkers in this toolkit build those names from the domain, the DKIM one trying common selectors if you have none, and explain what the record says."],
+          ["Can I see every record in a zone?", "Not with ordinary queries. Each DNS question names one host and one type, so a lookup only finds what you ask for. Records on other subdomains, or of types outside the eight listed here, will not appear. Your DNS host's dashboard or zone export is the place to see everything."],
         ],
       },
     },
@@ -879,15 +961,58 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the CA/Browser Forum Baseline Requirements (version 2.3.2), RFC 9525 (service identity in TLS), RFC 6066 (server name indication), RFC 8996 (retiring TLS 1.0 and 1.1), RFC 8555 (ACME), RFC 8659 (CAA), the Node.js TLS documentation and Google Search Central's announcement of HTTPS as a ranking signal",
       guide: {
         about: [
-          "An SSL certificate, more precisely a TLS certificate, proves a site's identity and makes HTTPS possible. This tool opens a secure connection to the host on port 443 and reads the certificate the server presents: the issuer, the dates, every host name it covers, the chain up to the root authority, the TLS version and whether HTTP/2 is offered. It then checks the four things that cause browser warnings: an untrusted chain, a name mismatch, an expired date and an outdated protocol.",
-          "The connection is made from our server, so the result shows what a visitor from the public internet receives. Check both the bare domain and the www version, since each needs to be on the certificate. The tool reads the certificate only: it does not scan for weak ciphers or other server vulnerabilities.",
+          "An SSL certificate checker tells you whether the certificate a site presents will be accepted, which names it covers and when it runs out. Type a domain and this tool opens a TLS connection to it on port 443, reads the certificate the server hands over, and reports the issuer, the validity dates, every host name listed on it, the chain of certificates above it, the TLS version, the cipher and whether HTTP/2 was agreed.",
+          "SSL is the old name; the protocol in use today is TLS, though nearly everyone still says SSL certificate. During the handshake the tool sends the host name you typed, using the server name indication extension (RFC 6066), so a server that hosts many sites returns the certificate meant for that name and not some default.",
+          "The connection is made by our server, not your browser, and trust is judged against the root authorities that server software carries, the Mozilla list bundled with Node.js. It negotiates only TLS 1.2 or 1.3, so a server limited to older versions produces a connection error in place of a report. Results are cached for five minutes, so wait that long before checking a certificate you have just installed.",
+        ],
+        how: [
+          "Type the host name into the Domain box, for example example.com or www.example.com. A pasted URL is trimmed to its host, and port 443 is always used.",
+          "Press Check certificate.",
+          "Read the verdict. Valid means the certificate is trusted, matches the name and is in date. Expires soon means fewer than 15 days remain. Problem found names the first failure.",
+          "Work through the Checks list, then compare Certificate details and the Certificate chain with what your certificate provider says you should have.",
+          "Run the check again for the other form of your domain, with or without www, because each name has to be on the certificate in its own right.",
+        ],
+        sections: [
+          {
+            h: "How to read the checks",
+            p: ["The Checks card holds up to six lines. Each one passes, warns, fails or is shown for information on its own. Any failed line turns the verdict to Problem found."],
+            list: [
+              "Chain: the certificate leads up to a root authority our server trusts. When it does not, the line gives the reason, such as an expired certificate, a self-signed one or a missing intermediate.",
+              "Name: the host you typed appears among the names on the certificate. A wildcard such as *.example.com covers exactly one label, so it matches www.example.com but neither example.com itself nor a.b.example.com, as RFC 9525 describes.",
+              "Expiry: the days left. A date in the past fails, and fewer than 15 days is flagged as a warning, which leaves time to find out why automatic renewal has not run.",
+              "Protocol: TLS 1.3 or TLS 1.2 passes. RFC 8996 formally retired TLS 1.0 and 1.1.",
+              "HTTP/2: shown for information. It is agreed during the handshake through ALPN, and a server that offers only HTTP/1.1 is not an error.",
+              "Key size: an RSA key of 2048 bits or more passes, as does an elliptic curve key between 256 and 521 bits.",
+            ],
+          },
+          {
+            h: "Fixing the common certificate errors",
+            list: [
+              "Expired: renew, install the new files, then find out why renewal stopped. ACME clients prove control of the domain before each renewal, and the HTTP challenge in RFC 8555 is fetched on port 80, so a firewall rule that closes port 80 can quietly break renewals.",
+              "Name not covered: the certificate was issued for other names. Reissue it with every host you serve, both the bare domain and www, or point the domain at the server that holds the right certificate.",
+              "Missing intermediate: install the full chain file from your certificate authority, not just the site certificate. A site that opens in your own browser is no proof the chain is complete, because clients differ in how they handle the gap.",
+              "Self-signed or private authority: acceptable on an internal test server, never on a public site. Replace it with a certificate from a publicly trusted authority.",
+              "Not valid yet: the Valid from date lies in the future. Check the server's clock, and the date on the certificate you installed.",
+              "Renewal refused by the authority: look up your CAA records with the DNS Record Lookup. Under RFC 8659 an authority must not issue when the domain's CAA records name only other authorities.",
+            ],
+          },
+          {
+            h: "How long certificates last now",
+            p: [
+              "The CA/Browser Forum's Baseline Requirements, the rules publicly trusted authorities work under, cap a server certificate issued on or after 15 March 2026 at 200 days. The same document schedules further cuts, to 100 days from 15 March 2027 and 47 days from 15 March 2029. A certificate issued before March 2026 under the older, longer limit can still be in date.",
+              "At that pace a renewal date kept in a calendar is easy to miss. Let your host or an ACME client renew automatically, then use this checker to confirm the renewed certificate is the one actually being served. The Lifetime row in Certificate details shows the exact span your authority issued, and the Certificate chain table lists the site certificate first, each issuer above it next, and labels a final self-issued entry as the Root.",
+            ],
+          },
         ],
         faq: [
-          ["Does HTTPS affect rankings?", "Google has said HTTPS is a lightweight ranking signal. The larger effect is practical: browsers warn visitors away from sites with a broken or missing certificate."],
-          ["How long is an SSL certificate valid?", "Publicly trusted certificates have a maximum lifetime set by browser rules, and that maximum is being shortened in stages. Free certificates from Let's Encrypt last 90 days. Automatic renewal is the only reliable approach."],
-          ["What does an incomplete chain mean?", "The server sent its own certificate but not the intermediate certificate that links it to a trusted root. Some browsers repair this silently and others show an error, so install the full chain file from your certificate provider."],
+          ["Does HTTPS affect rankings?", "Google announced in 2014 that it uses HTTPS as a ranking signal and described it as very lightweight. The larger effect is on visitors: a certificate error makes browsers show a security warning before the page."],
+          ["How long is an SSL certificate valid?", "Up to 200 days for a publicly trusted certificate issued since 15 March 2026, under the CA/Browser Forum Baseline Requirements, dropping to 100 days for certificates issued from 15 March 2027. Some authorities issue shorter ones by default. Lifetime in the details table shows the span of the certificate you have."],
+          ["What does an incomplete chain mean?", "The server sent its own certificate but not the intermediate certificate that links it to a trusted root. Our check does not go looking for the missing piece, so it reports the chain as untrusted. Install the full chain file from your certificate provider and run the check again."],
+          ["Why does it still show the old certificate after I renewed?", "The server is still sending it. Reload or restart the web server or proxy so it reads the new files, and make sure any CDN or load balancer in front of it received the new certificate too. Remember that results are cached for five minutes."],
+          ["Does it test for weak ciphers or vulnerabilities?", "No. It reports the single protocol version and cipher our server agreed with yours, not everything your server would accept. Use a dedicated TLS scanner for a full configuration audit, and the Security Headers Checker for HSTS and the other protective response headers."],
         ],
       },
     },
@@ -1000,15 +1125,54 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the WHATWG HTML standard (the generator metadata name) and RFC 9110 (the Server header field)",
       guide: {
         about: [
-          "Most websites leave traces of the software behind them: a generator meta tag, file paths such as /wp-content/, a platform's own asset domain such as cdn.shopify.com or static1.squarespace.com, or a telltale response header. This tool fetches a page and matches those traces against the fingerprints of common platforms, including WordPress, Shopify, Squarespace, Wix, Webflow, Ghost, Drupal, Joomla, HubSpot, Blogger, Weebly, BigCommerce, Magento, PrestaShop and Framer, and frameworks such as Next.js, Gatsby, Nuxt and Astro.",
-          "Every match is listed with the evidence it was based on, so you can judge it yourself. A result of not detected is an honest outcome, not an error: custom built sites, headless setups and sites that strip their markers leave nothing to match, and a site behind a bot check may return a challenge page in place of its real HTML.",
+          "A CMS detector tells you what software a website runs on: a content management system such as WordPress or Drupal, a hosted builder such as Squarespace, Wix or Webflow, a shop platform such as Shopify or BigCommerce, or a framework such as Next.js or Astro. Enter an address and this tool fetches that page from our server, identifying itself with a Chrome browser's user agent, and compares its HTML and response headers with 36 platform and framework fingerprints.",
+          "The clues are the ones platforms leave by default. A generator meta tag, which the HTML standard defines as naming the software used to generate the document. File paths such as /wp-content/ or /_next/static/. Asset hosts such as cdn.shopify.com or static1.squarespace.com. And response headers such as server, x-powered-by or a platform's own custom headers. The tool also notes the CDN or hosting network in front of the site when its headers give it away.",
+          "Detection works on the HTML the server returns, before any JavaScript runs, and on that one page only. Not detected is an honest outcome rather than an error: custom built sites, headless setups and sites that remove the usual markers simply leave nothing to match.",
+        ],
+        how: [
+          "Paste the address into Website address. The home page is usually the best choice, though any public page on the site works.",
+          "Press Detect platform. Redirects are followed, and the page they end on is the one analysed.",
+          "Read the verdict and the tiles: Platform, Type, Technologies found, and Version, which is filled in only for WordPress when its generator tag carries a version number.",
+          "Check the Evidence column in What was detected, and the Raw clues table below it, to judge how firm each match is.",
+          "If a warning says the site may have blocked the check, try another page on the site, or accept that this one cannot be read from outside.",
+        ],
+        sections: [
+          {
+            h: "How to weigh the evidence",
+            p: [
+              "Not every clue is equally strong. A generator tag is written by the software itself, so it is good evidence, though a site that changed platform can leave a stale one behind. Asset paths and platform hosts are strong too, because the page really loads those files. A response header is the weakest clue on its own: RFC 9110 advises servers to keep the Server header free of needless detail, so it may be missing, generic or rewritten by a proxy.",
+              "When several technologies turn up, the verdict names a main platform and lists the rest beside it. A WordPress shop may also show WooCommerce, and a Next.js front end may show the image host of a headless CMS. The main platform is the first match that is not a framework, plugin, static site generator or headless content source; when only those were found, the first of them is used, so a plain Next.js site is reported as Next.js.",
+              "Technologies found also counts the CDN and hosting rows, so it can be higher than the number of platforms. Raw clues repeats the exact generator tags and the server, x-powered-by, powered-by and x-generator headers, which is often the quickest way to see a version number or a hosting company.",
+            ],
+          },
+          {
+            h: "Why detection misses or misleads",
+            list: [
+              "A bot check answered: when the page returns 403, 429 or 503, a warning appears above the verdict, because what was analysed may be a challenge page and not the site.",
+              "Markers added by JavaScript: the tool reads the HTML as delivered and does not run scripts, so traces that only appear after the page renders in a browser are not seen.",
+              "Markers removed: security plugins, custom themes and reverse proxies can strip generator tags and rename paths.",
+              "Headless and static sites: the content system may sit behind an API and leave nothing in the HTML. The framework, or the host that serves the images, is often all that shows.",
+              "Mixed setups: a blog on one platform and a shop on another, under the same domain, give different answers on different pages. Test the page you actually care about.",
+              "Delivery networks: a CDN row tells you who delivers the site, not what builds it. A site behind Cloudflare can run on any platform at all.",
+            ],
+          },
+          {
+            h: "CMS detector or theme detector?",
+            p: [
+              "This tool answers the question of which platform. Once you know, the platform specific detectors go a level deeper. The WordPress Theme and Plugin Detector reads theme and plugin names from the asset paths in the page. The Shopify Theme Detector names a store's theme and its version, and the Squarespace Template Detector reports whether a site runs Squarespace 7.0 or 7.1 and its template ID. The CDN Detector looks only at delivery: the network in front of the site, its cache headers and the hosts serving its scripts, styles and images.",
+              "Before you plan a migration or quote for work on someone else's site, confirm the platform with the owner. A fingerprint is evidence, not proof, and the evidence column exists so you can show your reasoning.",
+            ],
+          },
         ],
         faq: [
-          ["How can I tell what CMS a website uses?", "Look in the page source for a generator meta tag and for platform specific paths or domains in the links to scripts, styles and images. This tool does that search for you across a few dozen platforms."],
+          ["How can I tell what CMS a website uses by hand?", "Open the page source and search for generator, for platform paths such as wp-content, and for asset hosts in script and image addresses. Then look at the response headers in your browser's developer tools. This tool runs those searches against its whole fingerprint list in one go."],
           ["Why does it show a framework and not a CMS?", "Sites built with Next.js, Gatsby or similar often pull content from a headless CMS that leaves no trace in the HTML. The framework is visible. The content system behind it usually is not."],
-          ["Can a site hide its CMS?", "Yes. Security plugins, proxies and custom themes can remove the generator tag and rename paths. Detection by fingerprint then fails, which is why a negative result is never proof."],
+          ["Can a site hide its CMS?", "Yes. Security plugins, proxies and custom themes can remove the generator tag and rename paths. Fingerprint detection then fails, which is why a Not detected result is never proof that a site is custom built."],
+          ["Does it detect the WordPress version?", "Only when the page's generator meta tag includes it, which some sites remove. The Version tile then shows the number; otherwise it reads Not shown. Other platforms' versions are not reported, though a header in Raw clues sometimes reveals one."],
+          ["Why does it list Cloudflare or Fastly as a technology?", "Those rows come from a separate set of CDN fingerprints matched on response headers such as cf-ray. They describe the network delivering the site, not the software that builds it, and they are counted in Technologies found."],
         ],
       },
     },
