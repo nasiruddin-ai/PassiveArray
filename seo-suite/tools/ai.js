@@ -174,7 +174,7 @@
           var done = 0;
           return PA.pool(all, 4, function (u) {
             if (given[u]) return { url: u, title: given[u].title, desc: given[u].desc };
-            return PA.getPage(ctx, u).then(function (pg) { ctx.progress("Read " + (++done) + " pages"); if (pg.status !== 200) return { url: u, error: "status " + pg.status }; return { url: pg.url, title: P.title(pg.doc).replace(/\s+[|\-–]\s+[^|–]{2,40}$/, "") || pg.url, desc: P.meta(pg.doc, "description") || "" }; });
+            return PA.getPage(ctx, u).then(function (pg) { ctx.progress("Read " + (++done) + " pages"); if (pg.status !== 200) return { url: u, error: "status " + pg.status }; return { url: pg.url, title: P.title(pg.doc).replace(/\s+[|\-–]\s+[^|\-–]{2,40}$/, "") || pg.url, desc: P.meta(pg.doc, "description") || "" }; });
           }).then(function (pages) {
             var skipped = [];
             pages.forEach(function (p, i) { if (!p || p.error) skipped.push(all[i] + " (" + (p && p.error || "not read") + ")"); });
@@ -214,7 +214,7 @@
           {
             h: "How the draft is put together",
             p: [
-              "Link text comes from each page's title tag. A trailing segment of 2 to 40 characters that follows a vertical bar, hyphen or en dash with a space on each side is trimmed, on the assumption that it is a brand name, so Oiling a wallet | Northfield becomes Oiling a wallet and Care guide - Northfield becomes Care guide. A hyphen inside a word is left alone, and colons never count as separators, so a title such as Guide: oiling a wallet stays whole. Square brackets are removed so they cannot break the link syntax. The note after the colon is the page's meta description; a page without one gets a bare link. The address used is the one the page finally loaded from, after any redirects.",
+              "Link text comes from each page's title tag. A trailing segment of 2 to 40 characters that follows a vertical bar, hyphen or en dash with a space on each side is trimmed, on the assumption that it is a brand name, so Oiling a wallet | Northfield becomes Oiling a wallet. Only the last segment goes, and it cannot itself hold a bar, hyphen or en dash, so Guide - Part 2 - Northfield becomes Guide - Part 2. A hyphen inside a word is left alone, and colons never count as separators, so a title such as Guide: oiling a wallet stays whole. Square brackets are removed so they cannot break the link syntax. The note after the colon is the page's meta description; a page without one gets a bare link. The address used is the one the page finally loaded from, after any redirects.",
               "Pages at least two folders deep, such as /guides/oiling/, are grouped under a heading made from their first folder, here Guides. The home page and single-level pages such as /about/ or /pricing/ go under Main pages, which always comes first; the other sections follow from largest to smallest. The summary counts the pages listed, the sections and the pages skipped. If a sitemap or list holds more than 40 addresses, only the first 40 are used and a note gives the full count.",
             ],
           },

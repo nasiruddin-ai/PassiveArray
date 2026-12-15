@@ -212,3 +212,62 @@ test("guides no longer describe fixed bugs", () => {
   ["Full-grain", "merge them into one", "short overview"].forEach((s) => assert.ok(!ai.includes(s), s));
   assert.ok(!PA.tools.filter((t) => t.cat === "calc").map(guideText).join(" ").includes("Change decimal commas to dots"));
 });
+
+const fs = require("node:fs");
+const path = require("node:path");
+require("./tools/content.js");
+const src = (p) => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
+
+test("FAQ status is current in the content tool, the web schema generator and its guide", () => {
+  const content = src("seo-suite/tools/content.js"), web = src("creator-tools/public/seo-tools.js"), guide = src("guides-web/schema-markup-generator.js");
+  assert.ok(!content.includes("Google now shows FAQ rich results mainly for well-known government and health sites"));
+  assert.ok(!content.includes("Rarely. Since August 2023 Google shows FAQ rich results"));
+  assert.ok(!web.includes("Google shows FAQ rich results mainly for authoritative government and health sites"));
+  assert.ok(!guide.includes("Since 2023, Google shows FAQ rich results mainly"));
+  [content, web, guide].forEach((s) => assert.ok(!/government and health/.test(s)));
+  const faqGen = tool("faq-generator");
+  const ans = faqGen.guide.faq.filter((f) => f[0] === "Does FAQ schema still give rich results?")[0][1];
+  assert.ok(ans.startsWith("No.") && ans.includes("May 7, 2026") && ans.includes("The markup is still valid and can help machines read the page."), ans);
+  assert.ok(/May 7, 2026/.test(web) && /May 7, 2026/.test(guide));
+  const g = require("../guides-web/schema-markup-generator.js");
+  const why = g.faq.filter((f) => f[0] === "Why are my FAQ rich results not showing?")[0][1];
+  assert.ok(!/passes the Rich Results Test/.test(why) && /May 7, 2026/.test(why), why);
+});
+
+test("Dataset is not reported as an eligible rich result", async () => {
+  const ds = '{"@context":"https://schema.org","@type":"Dataset","name":"D","description":"A dataset.","creator":"C","license":"https://example.com/l"}';
+  const elig = await tool("rich-result-eligibility-checker").run({ url: "", code: ds }, { progress: noop });
+  const r = elig.filter((b) => b && b.table)[0].table.rows[0];
+  assert.equal(r[1], "None");
+  assert.equal(r[2].text, "No rich result");
+  assert.equal(r[3], "Google says Dataset structured data is used by Dataset Search, not Google Search (November 2025).");
+  assert.equal(elig[0].stats.filter((s) => s[0] === "Eligible")[0][1], 0);
+});
+
+test("gsc reads thousands dots in clicks and impressions", () => {
+  const out = tool("search-console-export-analyzer").run({ paste: "Query;Clicks;Impressions;CTR;Position\nwallet;1.234;1.234.567;0,1%;12.345\nbelt;5;20.000;0,1%;9", from: 8, to: 20 });
+  const st = (k) => out[0].stats.filter((s) => s[0] === k)[0][1];
+  assert.equal(st("Clicks"), PA.fmt(1239));
+  assert.equal(st("Impressions"), PA.fmt(1254567));
+  const strike = out.filter((b) => b && b.title && /^Striking distance/.test(b.title))[0].table.rows;
+  assert.deepEqual(strike.map((r) => r[4]), ["12.3", "9.0"]);
+});
+
+test("ctr curve builder refuses a file without a Position column", () => {
+  assert.throws(() => tool("ctr-curve-builder").run({ paste: "Top queries,Clicks,Impressions,CTR\nwallet,10,200,5%", brand: "", min: 0 }), { message: "This file has no Position column, so a click-through curve cannot be built. Export the Queries table from the Performance report with Average position switched on." });
+});
+
+test("gsc column-order fallback with four columns has no position", () => {
+  const out = tool("search-console-export-analyzer").run({ paste: "Suchanfragen;Klicks;Impressionen;CTR\nwallet;10;200;5%", from: 8, to: 20 });
+  assert.ok(out.some((b) => b && b.note && b.note.startsWith("This file has no Position column")));
+  assert.equal(out[0].stats.filter((s) => s[0] === "Average position")[0][1], "n/a");
+});
+
+test("llms generator trims only the last title segment", async () => {
+  const titles = { "https://a.example/a/": "Guide - Part 2 - Northfield", "https://a.example/b/": "Full-grain leather care", "https://a.example/c/": "Oiling a wallet | Northfield", "https://a.example/d/": "Café – Shop" };
+  const ctx = { page: (u) => Promise.resolve({ status: 200, url: u, type: "text/html", doc: htmlDoc("<title>" + titles[u] + "</title>"), headers: {}, chain: [] }), progress: noop };
+  const out = await tool("llms-txt-generator").run({ name: "N", summary: "S", src: Object.keys(titles).join("\n") }, ctx);
+  const code = out.filter((b) => b && b.code)[0].code;
+  ["[Guide - Part 2](", "[Full-grain leather care](", "[Oiling a wallet](", "[Café](https://a.example/d/)"].forEach((s) => assert.ok(code.includes(s), s + "\n" + code));
+  assert.ok(guideText(tool("llms-txt-generator")).includes("Guide - Part 2 - Northfield becomes Guide - Part 2"));
+});

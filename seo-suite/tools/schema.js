@@ -56,7 +56,7 @@
     QAPage: { rich: "Q&A", req: ["mainEntity"], rec: [] },
     ProfilePage: { rich: "Profile page", req: ["mainEntity"], rec: ["dateCreated", "dateModified"] },
     DiscussionForumPosting: { rich: "Discussion forum", req: ["author", "datePublished"], any: [["text", "image", "video"]], rec: ["headline", "url"] },
-    Dataset: { rich: "Dataset", req: ["name", "description"], rec: ["creator", "license"], note: "On November 5, 2025 Google announced it is phasing Dataset structured data out of Google Search results; it says the markup is used by Dataset Search, not Google Search." },
+    Dataset: { rich: null, req: ["name", "description"], rec: ["creator", "license"], note: "Google says Dataset structured data is used by Dataset Search, not Google Search (November 2025)." },
     Movie: { rich: "Movie carousel", req: ["name", "image"], rec: ["dateCreated", "director", "aggregateRating"] },
     WebSite: { rich: "Site name", req: ["name", "url"], rec: ["alternateName"] },
     Person: { rich: null, req: [], rec: ["name", "url", "sameAs"] },
@@ -187,7 +187,7 @@
             p: [
               "Items counts the top-level objects that were found. A block using @graph contributes each object in the graph as its own item, while nested objects, such as an Offer inside a Product or a PostalAddress inside a LocalBusiness, are checked as part of their parent. Errors adds up every failing check plus every syntax problem. Warnings counts warning lines: one per item that lacks recommended properties, however many are missing, plus softer format concerns such as an image address that is not a full URL.",
               "The verdict has four forms. Valid means no errors and no warnings. Valid, with warnings means nothing required is missing but recommended properties could be added. Errors gives the number of failures to fix. No JSON-LD means nothing was found; on a URL check that usually means the markup is added by a script after the page loads, which this check cannot see.",
-              "Each item's heading shows its number, its type and, in brackets, the Google rich result its rules were written for. Read the bracket as the source of the rules, not as a promise that Google will show it. HowTo and FAQPage items get no bracket: Google retired HowTo results in 2023 and, according to its Search Central changelog, stopped showing FAQ rich results on May 7, 2026, so a FAQPage item can pass every check and still produce nothing visible in Google. A note under the item says so.",
+              "Each item's heading shows its number, its type and, in brackets, the Google rich result its rules were written for. Read the bracket as the source of the rules, not as a promise that Google will show it. HowTo, Dataset and FAQPage items get no bracket: Google retired HowTo results in 2023, says Dataset markup is used by Dataset Search rather than Google Search, and, according to its Search Central changelog, stopped showing FAQ rich results on May 7, 2026, so a FAQPage item can pass every check and still produce nothing visible in Google. A note under the item says so.",
               "A type with no rule set gets an information line saying no Google rich result uses it. The tool does not look the type up in the schema.org vocabulary, so a misspelling such as Prodcut or product also lands here. Check spelling and capital letters before deciding the type is simply unsupported.",
             ],
           },

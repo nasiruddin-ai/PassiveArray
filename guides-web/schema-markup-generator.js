@@ -56,7 +56,7 @@ module.exports = {
     {
       h: "Is FAQ schema still worth adding in 2026?",
       p: [
-        "Since 2023, Google shows FAQ rich results mainly for well-known, authoritative government and health websites. Most other sites no longer get the expandable questions under their result, whatever their markup says.",
+        "Google removed FAQ rich results from Google Search on May 7, 2026, after restricting them to a few kinds of site since 2023. No site now gets the expandable questions under its result, whatever its markup says.",
         "FAQ markup is still valid schema.org, and Google still reads it. It does no harm on a page that genuinely lists questions and answers, and other search engines and tools may use it. Just do not add it expecting the dropdowns to appear.",
         "For most sites, the types that matter more are the ones that match what the business is: Local business for a shop or practice, Product for a store page, Article for posts, and Organization or Person to tie a site to its owner. Breadcrumb markup is worth adding to any site with sections. Before you publish, the <a href=\"/serp-snippet-preview/\">SERP snippet preview</a> helps you get the title and description right as well.",
       ],
@@ -66,7 +66,7 @@ module.exports = {
     ["What is schema markup?", "It is code that describes a page's content in the shared schema.org vocabulary, such as a business name, product price or article author, so search engines can read it reliably. This generator writes it in JSON-LD, the format Google recommends."],
     ["Do I need to know code to use this generator?", "No. Fill in the form and copy the output. The only technical step is pasting it into your page, which most site builders allow through a code injection or custom code setting."],
     ["Will schema markup get me rich results?", "It makes a page eligible, not guaranteed. Google decides whether to show a rich result for each page and search. Valid markup that matches the visible content is the requirement, not a promise."],
-    ["Why are my FAQ rich results not showing?", "Since 2023, Google shows FAQ rich results mainly for authoritative government and health sites. If your markup passes the Rich Results Test, it is valid. Google is simply not displaying that feature for most sites."],
+    ["Why are my FAQ rich results not showing?", "Google no longer shows them for any site: the feature was removed from Google Search on May 7, 2026. The markup can still be valid schema.org vocabulary. The Rich Results Test covers features Google still displays, so check FAQ markup with the schema.org validator instead."],
     ["Can I add star ratings to my product schema?", "Only if the page shows real reviews from customers. Enter the true average rating and review count. Invented ratings break Google's guidelines and can lead to the markup being ignored or a manual action."],
     ["How do I test my schema markup?", "Use the Rich Results Test link next to the output. Test the live URL once the page is published, so you check what Google actually sees. The schema.org validator is useful for types Google does not show as rich results."],
     ["Is the schema markup generator free?", "Yes, with no sign-up and no limit. It runs in your browser, so the details you enter stay on your device."],

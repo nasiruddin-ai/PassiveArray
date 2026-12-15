@@ -1462,7 +1462,7 @@
             { title: "HTML", code: list.map(function (f) { return "<h3>" + esc(f.q) + "</h3>\n<p>" + esc(f.a) + "</p>"; }).join("\n\n"), download: "faq.html", mime: "text/html" },
           ];
           if (ai) blocks.push({ title: "FAQPage structured data", code: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(function (f) { return { "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }; }) }, null, 2), download: "faq-schema.json", mime: "application/json" });
-          blocks.push({ note: (ai ? AI_NOTE + " Add the structured data only if the same questions and answers are visible on the page. Google now shows FAQ rich results mainly for well-known government and health sites, so do not expect them." : "Some of these patterns will not suit your topic: delete those and add the questions your customers really ask. Your support inbox, sales calls and the People also ask box in Google are better sources than any template.") });
+          blocks.push({ note: (ai ? AI_NOTE + " Add the structured data only if the same questions and answers are visible on the page. Google removed FAQ rich results from Google Search on May 7, 2026, so do not expect them; the markup is still valid schema.org vocabulary." : "Some of these patterns will not suit your topic: delete those and add the questions your customers really ask. Your support inbox, sales calls and the People also ask box in Google are better sources than any template.") });
           return blocks;
         });
       },
@@ -1473,7 +1473,7 @@
         ],
         faq: [
           ["How many questions should an FAQ have?", "Five to ten well chosen questions is plenty for most pages. Answer the ones that come up repeatedly and leave out filler."],
-          ["Does FAQ schema still give rich results?", "Rarely. Since August 2023 Google shows FAQ rich results mainly for well-known, authoritative government and health websites. The markup is still valid and can help machines read the page."],
+          ["Does FAQ schema still give rich results?", "No. Google removed FAQ rich results from Google Search on May 7, 2026, for every site. The markup is still valid and can help machines read the page."],
           ["Where should the FAQ go on the page?", "Usually near the end, after the main content. If one question is the main reason people visit, answer it at the top instead of hiding it in the FAQ."],
         ],
       },

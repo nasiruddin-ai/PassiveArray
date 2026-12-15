@@ -188,7 +188,7 @@
       var notes = [];
       if (missing.length) notes.push("Required for rich results: " + missing.join(", ") + ".");
       if (type === "Product" && v.rating) notes.push("Only add a rating if real reviews are shown on the page.");
-      if (type === "FAQPage") notes.push("Google shows FAQ rich results mainly for authoritative government and health sites; the markup is still valid.");
+      if (type === "FAQPage") notes.push("Google removed FAQ rich results from Google Search on May 7, 2026; the markup is still valid schema.org vocabulary.");
       missEl.textContent = notes.join(" ");
       missEl.className = "fmsg" + (missing.length ? " bad" : "");
     }

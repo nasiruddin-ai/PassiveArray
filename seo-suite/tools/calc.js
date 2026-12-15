@@ -21,6 +21,8 @@
     var n = parseFloat(s);
     return isNaN(n) ? 0 : n;
   }
+  /* Clicks and impressions are whole numbers, so "20.000" or "1.234.567" is a thousands-grouped integer. */
+  function gscCount(s) { var t = String(s == null ? "" : s).replace(/\s/g, ""); return /^\d{1,3}(\.\d{3})+$/.test(t) ? Number(t.replace(/\./g, "")) : gscNum(t); }
   /* Reads a Search Console queries export into [{ q, clicks, impr, ctr (0..100), pos (null when the file has no Position column) }].
      Falls back to column order when headers are localised, and keeps the first line as data when it has no header. */
   function gsc(v) {
@@ -30,9 +32,9 @@
     var at = function (names) { var k = PA.col(head, names); return k === null ? -1 : low.indexOf(k); };
     var isNum = function (s) { return /^-?[\d.,\s]*\d[\d.,\s]*$/.test(String(s == null ? "" : s).trim()); };
     var iq = at(["top queries", "query", "queries", "keyword"]), ic = at(["clicks"]), ii = at(["impressions"]), ip = at(["position"]), body = all.slice(1);
-    if (ic < 0 || ii < 0) { iq = 0; ic = 1; ii = 2; ip = 4; if (isNum(head[1]) && isNum(head[2])) body = all; }
+    if (ic < 0 || ii < 0) { iq = 0; ic = 1; ii = 2; ip = head.length < 5 ? -1 : 4; if (isNum(head[1]) && isNum(head[2])) body = all; }
     if (iq < 0) iq = 0;
-    var rows = body.map(function (r) { var c = gscNum(r[ic]), i = gscNum(r[ii]); return { q: String(r[iq] || "").trim(), clicks: c, impr: i, ctr: i ? (c / i) * 100 : 0, pos: ip < 0 ? null : gscNum(r[ip]) }; }).filter(function (r) { return r.q && r.impr > 0; });
+    var rows = body.map(function (r) { var c = gscCount(r[ic]), i = gscCount(r[ii]); return { q: String(r[iq] || "").trim(), clicks: c, impr: i, ctr: i ? (c / i) * 100 : 0, pos: ip < 0 ? null : gscNum(r[ip]) }; }).filter(function (r) { return r.q && r.impr > 0; });
     if (!rows.length) throw new Error("No rows with impressions were found. The file needs a query column followed by clicks, impressions, CTR and position.");
     return rows;
   }
@@ -187,8 +189,9 @@
       test: { file: { name: "Queries.csv", text: GSC_SAMPLE }, brand: "northfield, northfeild" },
       privacy: "Runs in your browser. Your export is not uploaded anywhere.",
       run: function (v) {
-        var terms = v.brand.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean), min = num(v.min, 0);
-        var rows = gsc(v).filter(function (r) { return r.impr >= min && !terms.some(function (t) { return r.q.toLowerCase().indexOf(t) > -1; }); });
+        var terms = v.brand.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean), min = num(v.min, 0), read = gsc(v);
+        if (read[0].pos === null) throw new Error("This file has no Position column, so a click-through curve cannot be built. Export the Queries table from the Performance report with Average position switched on.");
+        var rows = read.filter(function (r) { return r.impr >= min && !terms.some(function (t) { return r.q.toLowerCase().indexOf(t) > -1; }); });
         if (!rows.length) throw new Error("No queries left after the filters. Lower the impression threshold.");
         var b = {};
         rows.forEach(function (r) { var p = Math.round(r.pos); if (p < 1 || p > 20) return; b[p] = b[p] || { c: 0, i: 0, n: 0 }; b[p].c += r.clicks; b[p].i += r.impr; b[p].n++; });
