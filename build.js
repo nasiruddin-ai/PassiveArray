@@ -337,7 +337,7 @@ console.log("404.html -> dist/404.html");
 
 // llms.txt: a plain-text site map for AI assistants, built from the same lists as the sitemap.
 const llms = require("./pages/llms-txt.js");
-fs.writeFileSync(path.join(DIST, "llms.txt"), llms.llmsTxt({ site, tools: site.tools, posts, categories: blog.CATEGORIES }));
+fs.writeFileSync(path.join(DIST, "llms.txt"), llms.llmsTxt({ site, tools: site.tools, posts, categories: blog.CATEGORIES, seoTools: seoSuite.TOOLS, seoCategories: seoSuite.CATEGORIES, webTools: site.WEB_TOOLS.filter(([href]) => href !== "seo-tools/") }));
 console.log("llms.txt -> dist/");
 
 // Brand files at the site root: favicons, manifest, link preview image.

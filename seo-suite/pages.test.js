@@ -95,3 +95,33 @@ test("toolAppLd survives quotes, ampersands and angle brackets", () => {
   assert.doesNotThrow(() => JSON.parse(out.replace(/^<script[^>]*>|<\/script>$/g, "")));
   assert.ok(!out.slice(30, -9).includes("<"));
 });
+
+const { llmsTxt } = require("../pages/llms-txt.js");
+const webTools = site.WEB_TOOLS.filter(([href]) => href !== "seo-tools/");
+const llms = () => llmsTxt({ site, tools: site.tools, posts: [], categories: [], seoTools: TOOLS, seoCategories: CATEGORIES, webTools });
+
+test("llms.txt lists every SEO tool and original web tool once with its own URL", () => {
+  const out = llms();
+  for (const t of TOOLS) assert.equal(out.split("(https://passivearray.com/" + t.slug + "/)").length - 1, 1, t.slug);
+  for (const [href] of webTools) assert.equal(out.split("(https://passivearray.com/" + href + ")").length - 1, 1, href);
+  assert.match(out, /^## SEO tools$/m);
+  assert.match(out, /^### Most used$/m);
+  assert.ok(out.includes("(https://passivearray.com/seo-tools/)"));
+});
+
+test("llms.txt states both counts and drops the old single count", () => {
+  const out = llms();
+  assert.ok(out.includes("All " + site.tools.length + " creator tools and " + (TOOLS.length + webTools.length) + " SEO tools are free"));
+  assert.ok(!out.includes("- All " + site.tools.length + " tools are free"));
+});
+
+test("llms.txt tool lines are single lines starting with '- ['", () => {
+  const lines = llms().split("\n").filter((l) => l.includes("](https://passivearray.com/"));
+  assert.ok(lines.every((l) => l.startsWith("- [") || l.startsWith("Categories:")));
+});
+
+test("llms.txt collapses whitespace inside a tool name or lead", () => {
+  const odd = [{ slug: "odd-tool", cat: CATEGORIES[0][0], name: "Odd\n  Tool", lead: "Line one\n\nline  two" }];
+  const out = llmsTxt({ site, tools: site.tools, posts: [], categories: [], seoTools: odd, seoCategories: CATEGORIES, webTools: [] });
+  assert.ok(out.includes("- [Odd Tool](https://passivearray.com/odd-tool/): Line one line two\n"));
+});
