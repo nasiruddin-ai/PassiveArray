@@ -229,15 +229,55 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against RFC 9110 (HTTP Semantics) and Google Search Central documentation on HTTP status codes and redirects",
       guide: {
         about: [
-          "Every request to a web server is answered with a three digit status code. 200 means the page loaded, 301 and 308 are permanent redirects, 302 and 307 are temporary ones, 404 and 410 mean the page is gone, and codes from 500 up mean the server failed. This tool requests each URL you paste and reports the code, what it means, and where any redirect ends.",
-          "Search engines act on these codes. Pages need a 200 to be indexed, a permanent redirect passes signals to the new address, and repeated 5xx errors can slow crawling. The requests come from our server, so the result is what a visitor outside your network gets, not what your logged-in browser shows.",
+          "An HTTP status code checker tells you the three digit code a server sends back when an address is requested. Paste up to 50 URLs and this tool requests each one, then shows the first code the server answered with, what that code means and, when the URL redirects, the address it finally lands on and the code returned there.",
+          "RFC 9110, the standard that defines HTTP, groups the codes by their first digit. 2xx means the request was received, understood and accepted. 3xx means further action is needed to complete it, which in practice is following a redirect. 4xx means the request cannot be fulfilled as sent, and 5xx means the server failed on a request that looked valid.",
+          "The requests come from our server, not from your browser, so you see what an outside visitor or crawler receives, without your cookies, login or cached copies. Redirects are followed one hop at a time, up to 8 of them, and a server that has not replied within 9 seconds is reported as giving no answer.",
+        ],
+        how: [
+          "Paste the addresses into the URLs box, one per line. Duplicates are dropped, an address without http or https is checked as https, and anything after a space or comma on a line is ignored, so rows copied from a spreadsheet work.",
+          "Leave Request as on Default checker, or pick Googlebot smartphone, Bingbot, Chrome desktop or another option to see whether the server answers that visitor differently.",
+          "Press Check status codes. Lists longer than 10 URLs are checked in batches and a counter shows the progress.",
+          "Read the counts in the summary first, then scan the Status by URL table for every row that is not a 2xx.",
+          "Download the CSV if you want a record of the run or need to hand the problem URLs to a developer.",
+        ],
+        sections: [
+          {
+            h: "How to read the status table",
+            p: [
+              "Status is the first response for the exact address you pasted. If that response is a 3xx, Ends at shows where the redirects stop, Final status shows the code at that last address, and Redirects counts the hops in between. A row that reads 301 under Status and 404 under Final status is a redirect pointing at a page that no longer exists, which is worse than either code alone.",
+              "The summary counts each URL by its first status, so a URL that redirects to a working page is counted under 3xx redirect, not 2xx OK. No answer counts URLs that produced no status at all: the domain did not resolve, the server stayed silent past the time limit, the redirects looped, or there were more than 8 of them. The Meaning column of those rows gives the reason in words.",
+              "Time covers the whole request, redirect hops included, measured from our server. It is useful for spotting one URL that is far slower than its neighbours, not as a measure of your page speed.",
+            ],
+          },
+          {
+            h: "What each code means for search, and what to do",
+            p: ["RFC 9110 defines what a code means. Google Search Central documents how Google's crawlers act on it. These are the codes you are most likely to meet in the table:"],
+            list: [
+              "200 OK: the request succeeded. Google's documentation says a 2xx makes the content eligible for processing but does not guarantee indexing, and a 200 on a page that only shows an error message is reported in Search Console as a soft 404.",
+              "301 and 308: the resource has a new permanent address. Google uses these as a strong signal that the redirect target should be processed. Use them for moves you will not undo.",
+              "302, 303 and 307: the resource is temporarily somewhere else. Google treats a 302 as a weak signal, and its redirect documentation says temporary redirects keep the source page in results. If the move is permanent, change the rule to 301 or 308.",
+              "404 and 410: nothing is there. RFC 9110 says a 404 does not indicate whether the absence is temporary or permanent, while a 410 says it is likely permanent. Google's documentation treats all 4xx codes except 429 the same way: the content is ignored and an indexed URL is removed.",
+              "401 and 403: access refused. If a page you want in search answers this way for Googlebot, look at login rules, firewall settings and bot protection. Google also asks site owners not to use these codes to slow its crawling.",
+              "429 and 5xx: the server is overloaded or failing. Google treats 429 as a server error, and both make its crawlers temporarily slow down. Fix the server problem first; Google says it raises the crawl rate again gradually once the server answers 2xx.",
+            ],
+          },
+          {
+            h: "Status code checker or redirect chain checker?",
+            p: [
+              "This tool is made for lists. It shows the start and the end of each URL's journey for up to 50 addresses at once, but not the hops in between. When a row shows two or more redirects, or ends somewhere you did not expect, open that single address in the Redirect Chain Checker, which lists every hop with its own code and time and flags temporary hops, drops from https to http and meta refreshes.",
+              "A status code also cannot tell you what a page says. A page that answers 200 while displaying an error message looks healthy here. To test how a site handles addresses that do not exist, use the Soft 404 Checker.",
+            ],
+          },
         ],
         faq: [
-          ["What is the difference between a 301 and a 302?", "A 301 says the move is permanent, so search engines switch to the new address. A 302 says it is temporary, so the old address may stay indexed. Use 301 or 308 for moves you do not plan to undo."],
-          ["Why does a URL return 403 here but open in my browser?", "Some firewalls block requests that do not come from a normal browser. Try the Chrome option in the Request as menu. If Googlebot is blocked the same way, that is a real crawling problem."],
-          ["Is 404 or 410 better for a deleted page?", "Both remove the page from search results over time. 410 states the removal is deliberate, and Google has said it may act on it slightly faster. The difference is small."],
+          ["What is the difference between a 301 and a 302?", "Under RFC 9110 a 301 means the resource has a new permanent address and a 302 means it is temporarily elsewhere. Google uses a 301 as a strong signal to process the new address and a 302 as a weak one, so after a 302 the old address can stay in results. Use 301 or 308 for moves you do not plan to undo."],
+          ["Why does a URL return 403 here but open in my browser?", "Some firewalls and bot protection services block requests that do not look like a normal browser. Try the Chrome desktop option in the Request as menu. If the Googlebot options are blocked the same way, that is a real crawling problem to raise with your host."],
+          ["Is 404 or 410 better for a deleted page?", "RFC 9110 prefers 410 when the server knows the removal is likely permanent, and 404 when it does not know. Google's documentation treats every 4xx except 429 the same way, so for search either one takes the page out. Choose 410 if you want the response itself to say the removal was deliberate."],
+          ["Does the checker send a HEAD or a GET request?", "It sends a GET, the same kind of request a browser makes, and stops reading as soon as the status and headers arrive. Some servers answer HEAD requests differently from GET, so a GET gives a more faithful result."],
+          ["Can I check more than 50 URLs?", "Not in one run. Split the list into blocks of 50 and download the CSV from each run. If the URLs come from a sitemap, the Sitemap Status Checker reads the sitemap for you and works through it in batches of up to 100."],
         ],
       },
     },
@@ -276,15 +316,54 @@
           throw e;
         });
       },
+      guideUpdated: "December 2026 against Google Search Central documentation on redirects and HTTP status codes, and RFC 9110 (HTTP Semantics)",
       guide: {
         about: [
-          "A redirect chain is what happens when an address redirects to another address that redirects again. This tool requests the URL you enter, follows each hop by hand and lists every address and status code on the way to the final page. It also catches loops, hops that drop from https to http, and a meta refresh on the final page.",
-          "One permanent redirect is normal. Chains build up over years of migrations: http to https, then non-www to www, then an old path to a new one. Each hop costs the visitor time, and Google documents that it follows a limited number of hops before giving up. If you type an address without http or https, the check starts from http so the whole chain is visible.",
+          "A redirect chain checker follows an address through every redirect until it reaches a real page, and shows you each step. Enter one URL and this tool requests it, reads the Location header in the reply, requests that address, and repeats, recording the status code and timing of every hop. It stops when a server replies without redirecting, when an address comes round a second time (a loop), or after 8 redirects.",
+          "Chains usually grow by accident. A site moves to https, a year later drops the www, then renames a section, and each change adds a rule on top of the previous one. Old links then pass through three or four hops before they arrive. Google's documentation says its crawlers follow up to 10 redirect hops by default, but every hop is one more request a visitor has to wait for and one more rule that can break.",
+          "If you type the address without http or https, the check starts from plain http, so the upgrade to https is part of the result. The Request as menu repeats the check as Googlebot, Bingbot or a Chrome browser, which matters when a server sends phones, bots or certain countries to different places.",
+        ],
+        how: [
+          "Type the old or suspect address into the URL field. Leave off http and https to test from the plain http version.",
+          "Choose who to request as. Default checker suits most cases; pick Googlebot smartphone or Chrome mobile if the site sends phones to a separate address.",
+          "Press Check redirects.",
+          "Read the verdict, then the Hops table from top to bottom, then the Checks list for the fix that applies to your chain.",
+          "After changing your redirect rules, run the same address again until the verdict reads Clean and every check passes.",
+        ],
+        sections: [
+          {
+            h: "Reading the hops, the verdict and the checks",
+            p: [
+              "Row 1 of the Hops table is the address you entered. Every row after it is the address the previous row pointed to, with the code it returned and how long that single request took. The last row is where the chain ends. In the summary, Redirects counts the hops and Time spent redirecting adds up only the redirect responses: the delay a visitor sits through before the real page even starts to load.",
+              "The verdict has three states. Clean means no redirect at all, or a single permanent one; the Checks list says separately whether the last address answers 200, so read it even when the verdict is Clean. Needs attention means the address works but the route could be shorter or more permanent: two or more hops, a temporary code, or a meta refresh on the landing page. Broken means no page was ever reached because the chain looped, went past 8 redirects, pointed to an invalid address, or hit a server that stopped answering. The Hops table then shows how far it got before failing.",
+            ],
+          },
+          {
+            h: "Fixing chains, loops and temporary hops",
+            p: ["Each item in the Checks list matches one of these fixes:"],
+            list: [
+              "Two or more hops: edit the first rule so it sends visitors straight to the address in the last row. Keep the intermediate rules, since other links may still use those addresses, but point each of them at that final address too.",
+              "A temporary code on a permanent move: Google's redirect documentation says permanent redirects (301, 308) show the new target in search results while temporary ones (302, 303, 307) keep showing the source page. Change the rule to 301 or 308.",
+              "A hop from https down to http: something is sending visitors off the secure version, usually a hard coded http target in a rule or an old site address setting in the CMS. Correct the target so every hop stays on https.",
+              "A loop: two rules undo each other, for example a trailing slash rule fighting a CMS setting, or a www rule at the CDN fighting the opposite rule on the origin server. The last rows show which addresses bounce; remove or correct one of the two rules.",
+              "The chain ends on a 4xx or 5xx: the redirect leads to a page that is gone or failing. Point it at the closest working page.",
+              "A meta refresh on the landing page: Google reads an instant meta refresh as a permanent redirect and a delayed one as temporary, and recommends a permanent server-side redirect whenever possible. Replace it with a 301 in your server or CDN settings.",
+            ],
+          },
+          {
+            h: "Redirect chain checker vs WWW and HTTPS redirect checker",
+            p: [
+              "This tool traces one address in depth. The WWW and HTTPS Redirect Checker tests the four versions of a homepage (http and https, with and without www) and confirms they all meet at one address. Run that one after a domain or certificate change, and this one for a specific old URL, a campaign link, or any row that showed several redirects in the HTTP Status Code Checker.",
+              "Neither tool runs JavaScript, so a redirect made by a script on the page is not followed. Google's documentation advises using JavaScript redirects only when server-side or meta refresh redirects are not possible, because rendering can fail and the redirect may then never be seen. Once the chain is clean, also update your internal links, canonical tags and sitemap to the final address so your own pages stop depending on the redirect.",
+            ],
+          },
         ],
         faq: [
-          ["How many redirects are too many?", "Aim for one. Google says Googlebot follows up to 10 hops, but every hop slows the page and adds a point of failure, so collapse chains where you can."],
-          ["Do redirects lose link value?", "Google has said that 301, 302 and 308 redirects all pass PageRank. The practical risks are slow pages, broken hops and temporary redirects that keep the old address indexed."],
-          ["What is a redirect loop?", "Two or more addresses that redirect to each other, so no page is ever reached. Browsers show a too many redirects error. The tool reports the hop where the loop closes."],
+          ["How many redirects are too many?", "One is the target for any link you control. Google's crawlers follow up to 10 hops by default and this tool stops at 8, but each extra hop adds a request and a point of failure, so collapse chains instead of working up to a limit."],
+          ["Does a 302 hurt SEO?", "Not when the move really is temporary. Google's documentation says it keeps showing the source page for a temporary redirect and uses a permanent one as a signal to show the target. The trouble starts when a 302 is left in place for a move that is permanent, which can keep the old address in results."],
+          ["What is a redirect loop?", "Two or more addresses that redirect to each other, so no page is ever reached. Browsers show a too many redirects error. This tool stops as soon as an address repeats and names it in the Checks list."],
+          ["Why does the check start from http when I typed a bare domain?", "So that the step from http to https is part of the result, because many chains begin there. To start from the secure version, type the full address including https."],
+          ["Why does my browser go straight to the final page?", "RFC 9110 allows 301 and 308 responses to be cached, so your browser may reuse a stored redirect without asking the server again. This tool asks fresh every time. Servers can also redirect by user agent, country or cookie; compare with the Request as menu."],
         ],
       },
     },
@@ -359,15 +438,60 @@
           });
         });
       },
+      guideUpdated: "December 2026 against Google Search Central documentation on crawlable links and HTTP status codes",
       guide: {
         about: [
-          "A broken link sends visitors and crawlers to an error page. This tool fetches one page, collects the links in its HTML, requests each one and sorts the failures to the top: 404 and 410 pages, server errors, and hosts that do not answer. Links that redirect are listed too, since each one is a candidate for updating to the final address.",
-          "It checks up to 100 unique links per run and reads the HTML the server sends, so links inserted by JavaScript are not tested. Some large sites refuse automated requests. Those are shown as Blocked, not Broken, because the link normally works for a person.",
+          "A broken link checker finds the links on a page that lead to an error instead of a working page. Enter a page address and this tool downloads that page, collects every link in its HTML, requests each linked address and reports what came back. Broken links are sorted to the top of the table, followed by links that were blocked, links that redirect, and links that work.",
+          "It reads links written as anchor elements with an http or https href, which is also the form Google's link documentation says its crawlers can reliably follow. Email, phone and javascript links, and links that only jump to a spot on the same page, are skipped. Links that a script adds after the page loads are not in the downloaded HTML, so they are not tested.",
+          "Each unique address is requested once, even when the page links to it ten times, and the Times on page column tells you how many places you would need to edit. Up to 100 unique links are checked per run, in the order they appear in the HTML.",
+        ],
+        how: [
+          "Enter the page to test in the Page URL field: an article, a resources page, your homepage or any page you can edit.",
+          "Choose Links to check. Internal only covers links to your own domain and its subdomains, External only covers links to other sites, and Internal and external covers both.",
+          "Press Check links and wait while each link is requested.",
+          "Work down the table from the top: fix Broken rows first, then open Blocked rows in your browser, then update Redirect rows.",
+          "Download the CSV if someone else will make the edits, and run the page again after publishing to confirm the list is clean.",
+        ],
+        sections: [
+          {
+            h: "How each link is classified",
+            p: [
+              "Every row gets one of four results. The Status column beside it shows the code of the last response, so a redirecting link that works reads 200 OK and one that ends badly reads its error code. Links are requested with a Chrome desktop user agent to look like an ordinary browser visit, because some sites turn away anything that does not.",
+            ],
+            list: [
+              "Broken: the linked address answered 404, 410, another 4xx or a 5xx server error, or gave no answer at all because the domain does not resolve, the server timed out or its redirects looped. A link that redirects and ends on an error also counts as broken.",
+              "Blocked or restricted: the site answered 401, 403, 429 or 999. These come from login walls, bot protection and rate limits that refuse automated requests. The link often works for a person, so open it yourself before changing anything.",
+              "Redirect: the link works but passes through at least one redirect first. The Redirects to column shows the address it ends on.",
+              "OK: the link answered directly, with no redirect and no error.",
+            ],
+          },
+          {
+            h: "How to fix what it finds",
+            p: [
+              "Find each link in your editor by the text in the Anchor text column. A link made from an image shows [image] followed by that image's alt text. Then pick the fix that matches:",
+            ],
+            list: [
+              "The target moved: link to its new address. Search the other site for the page, or look it up in the Wayback Machine to see what it was and find its replacement.",
+              "The target is gone for good: link to another source that makes the same point, or remove the link and adjust the sentence around it.",
+              "The dead page is on your own site: if other sites still link to it, add a 301 redirect from the old address to the closest live page. If nothing outside links to it, update your internal links and let the old address keep returning 404 or 410.",
+              "Redirect rows: replace the link with the address in Redirects to. That spares every visitor an extra request and protects you if the redirect is dropped in a future rebuild.",
+              "The same failure on every page: when Times on page is high, or a dead link turns up on page after page, it usually lives in a menu, footer or template. Fix it once there.",
+              "After removing an internal link: Google's link documentation says every page you care about should have a link from at least one other page on your site, so make sure the page that link was meant to reach is still linked from somewhere else.",
+            ],
+          },
+          {
+            h: "Broken link checker vs link extractor and status code checker",
+            p: [
+              "The Link Extractor lists the links on a page without requesting them, which is useful as an inventory of where a page points. This tool goes a step further and tests every one of them. If you already have a list of addresses, for example from a crawl export or a spreadsheet, paste it into the HTTP Status Code Checker instead: it takes up to 50 URLs and does not need a page to start from.",
+            ],
+          },
         ],
         faq: [
-          ["Do broken links hurt SEO?", "A few broken links do not cause a penalty. They waste the link value that would have reached a working page and they frustrate visitors, so fixing them is worthwhile housekeeping."],
-          ["How do I fix a broken link?", "Update the link to the page's new address, link to a suitable replacement, or remove it. If the broken page is your own and has links from other sites, add a 301 redirect to the closest live page."],
-          ["Can it check my whole site?", "It checks one page per run. Start with the pages that have the most links: the homepage, hub pages and your most visited articles."],
+          ["Do broken links hurt SEO?", "Google's documentation says it ignores the content of URLs that return a 4xx code, so a link to one leads crawlers and visitors to nothing that can be indexed. A few dead links are not a penalty, but fixing them keeps your internal links leading somewhere useful and saves visitors a dead end."],
+          ["Why is a link marked Blocked when it works for me?", "The site refused an automated request with 401, 403, 429 or 999, which many large sites and social networks do. Open the link in your browser. If it loads, leave it as it is."],
+          ["Can it check my whole site?", "It checks one page per run. Start with the pages that carry the most links, such as the homepage, hub pages and your most visited articles, and with templates whose menus and footers repeat on every page."],
+          ["Why were not all the links on my page checked?", "Only the first 100 unique addresses are tested per run, and the note under the table says when the page has more. Links added by JavaScript, links inside iframes, and email or phone links are outside the check."],
+          ["Should I fix links that only redirect?", "For links you control, yes. Each redirect adds a request before the page loads, and redirects tend to be lost when a site is rebuilt. Change the link to the address shown in Redirects to."],
         ],
       },
     },
@@ -541,15 +665,58 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the sitemaps.org protocol and Google Search Central documentation on building and submitting a sitemap",
       guide: {
         about: [
-          "This tool downloads a sitemap and pulls out every address in it. If you give it a sitemap index it opens the child sitemaps too, up to 20 of them, and merges the results. You get the URLs with their last modified dates, a breakdown by top level folder, a CSV and a plain list you can paste into another tool.",
-          "Use it to get a crawl list for a status check, to see how many pages a competitor publishes in each section, or to compare a sitemap with the pages you expect to be in it. Each file is read up to 1.5 MB, so a very large sitemap is listed in part and the result says so. Compressed .gz sitemaps cannot be opened.",
+          "A sitemap URL extractor reads an XML sitemap and hands you the page addresses inside it as a plain list. Enter the sitemap address and this tool downloads the file, pulls out every loc entry together with its lastmod date, and shows them in a table you can download as CSV, next to a one URL per line list you can copy straight into another tool.",
+          "If the address is a sitemap index, a file whose entries are other sitemaps, the tool opens the child sitemaps it lists, up to 20 of them, and merges their URLs into a single list. Each URL keeps a note of the file it came from. Plain text sitemaps, which the sitemaps.org protocol allows as one URL per line, are read as well.",
+          "There are three limits. Each file is read up to 1.5 MB, only the first 20 children of an index are opened, and gzip compressed .gz files cannot be read, so enter the uncompressed address. Whenever a limit is reached, a Notes block above the results says which one.",
+        ],
+        how: [
+          "Enter the sitemap address in the Sitemap URL field. If you enter only a domain, the tool tries /sitemap.xml on it; if the sitemap lives at another address, locate it first with the Sitemap Finder.",
+          "Optionally type part of an address into Only URLs containing, such as /blog/ or /products/, to keep just the matching URLs. Upper and lower case are treated alike.",
+          "Press Extract URLs.",
+          "Check the summary figures and any Notes, then look at URLs by section to see how the pages divide across the site.",
+          "Copy the plain list, or download it as a text file or the table as CSV, for whatever you are doing next.",
+        ],
+        sections: [
+          {
+            h: "What the summary figures tell you",
+            p: ["The figures above the list and the URLs by section chart each answer a different question about the file:"],
+            list: [
+              "URLs: unique addresses left after duplicates are taken out and your filter is applied.",
+              "Sitemaps read: how many files were opened. For an index, compare it with the number of child sitemaps the Notes say the index lists.",
+              "With lastmod and Newest lastmod: how many entries carry a last modified date, and the latest of those dates. A newest date months old on a site you update every week suggests the dates are not being maintained.",
+              "Duplicates removed: addresses listed more than once, often because they sit in two child sitemaps. They do no harm to this list, but they show that the sitemap generator repeats pages.",
+              "URLs by section: addresses grouped by their first folder, so /blog/post-name/ counts under /blog/ while a page one level deep, such as /about/, is grouped as top level. It shows at a glance how many products, articles or category pages a site lists.",
+            ],
+          },
+          {
+            h: "Checking the list against the sitemap rules",
+            p: ["The extractor shows what the file contains. While the list is in front of you, it is worth checking it against the sitemaps.org protocol and Google's sitemap documentation:"],
+            list: [
+              "Full addresses only. Google asks for fully qualified, absolute URLs, and the protocol says listed URLs must use the same protocol and host as the sitemap itself.",
+              "Only pages you want found. Google's documentation says to include the URLs you want to see in its results, which means the preferred version of each page, not redirecting addresses, parameter variants or duplicates.",
+              "Honest dates. The protocol says lastmod is the date the page was last modified, not the date the sitemap was generated, in W3C Datetime format such as 2026-12-15. Google says it uses the value when it is consistently and verifiably accurate.",
+              "Size. A single sitemap is limited to 50,000 URLs or 50 MB uncompressed, so larger sites split their pages across several files and list them in an index.",
+              "No priority or changefreq to worry about. Google's documentation says it ignores both values, which is why the extractor does not show them.",
+            ],
+          },
+          {
+            h: "Common uses for the extracted list",
+            p: [
+              "Site owners use the list as a crawl list after a migration, to confirm every old address now redirects, or to compare the pages the CMS publishes in its sitemap with the pages they expect to exist. A page you expected but cannot find is worth a look: either the CMS leaves it out on purpose, for example because it is set to noindex, or a setting is excluding it by mistake.",
+              "SEOs run it on competitors: filter by /blog/ to count published articles, sort the CSV by Last modified in a spreadsheet to see which pages changed recently, and use URLs by section to see where a site puts its effort. Google calls a submitted sitemap merely a hint, so an address in someone's sitemap is not proof that it is indexed.",
+              "The extractor does not request the listed pages. To find out whether each one actually loads, paste the plain list into the HTTP Status Code Checker, or give the same sitemap address to the Sitemap Status Checker, which requests the URLs in batches and flags redirects, errors and noindex headers.",
+            ],
+          },
         ],
         faq: [
-          ["Can I enter a domain in place of a sitemap URL?", "Yes. If the address has no file name, the tool tries /sitemap.xml on that site. Use the sitemap finder first if the sitemap lives somewhere else."],
-          ["What is lastmod used for?", "It tells crawlers when a page last changed in a meaningful way. Google has said it uses lastmod when the values prove consistently accurate, so do not set every page to today's date."],
+          ["Can I enter a domain in place of a sitemap URL?", "Yes. If the address has no path, the tool tries /sitemap.xml on that site. Use the Sitemap Finder first if the sitemap lives somewhere else."],
+          ["What is lastmod used for?", "It records when the page last changed. Google's documentation says it uses lastmod when the value is consistently and verifiably accurate, so a sitemap that stamps every page with today's date gives it nothing useful."],
           ["Why are there fewer URLs than I expected?", "The sitemap may be split across more than 20 child files, a file may exceed the 1.5 MB read limit, or the site may simply not list every page. The notes above the table say which applies."],
+          ["Why can it not read my .gz sitemap?", "The sitemaps.org protocol allows gzip compression, but this tool reads uncompressed text only. Check whether your CMS also publishes an uncompressed version, often at the same address without .gz, and enter that."],
+          ["How is this different from the Sitemap Finder?", "The Sitemap Finder searches for a site's sitemaps by reading robots.txt and testing common paths, and reports what each one holds. This tool starts from a sitemap address you already have and lists every URL inside it."],
         ],
       },
     },

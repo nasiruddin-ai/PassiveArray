@@ -125,3 +125,31 @@ test("llms.txt collapses whitespace inside a tool name or lead", () => {
   const out = llmsTxt({ site, tools: site.tools, posts: [], categories: [], seoTools: odd, seoCategories: CATEGORIES, webTools: [] });
   assert.ok(out.includes("- [Odd Tool](https://passivearray.com/odd-tool/): Line one line two\n"));
 });
+
+const DEEP = [
+  "http-status-code-checker", "redirect-chain-checker", "broken-link-checker", "sitemap-url-extractor", "on-page-seo-checker",
+];
+const guideText = (t) => { const g = t.guide || {}; return [].concat(g.about || [], g.how || [], ...(g.sections || []).map((s) => [s.h].concat(s.p || [], s.list || [])), ...(g.faq || []).map((f) => f)).join(" "); };
+const shingles = (s) => { const w = s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean), out = new Set(); for (let i = 0; i + 5 <= w.length; i++) out.add(w.slice(i, i + 5).join(" ")); return out; };
+
+test("priority tools have full guides", () => {
+  for (const slug of DEEP) {
+    const t = TOOLS.find((x) => x.slug === slug);
+    const g = t.guide;
+    assert.ok(guideText(t).split(/\s+/).length >= 600, slug + " under 600 words");
+    assert.ok(g.how && g.how.length >= 3 && g.how.length <= 6, slug + " how");
+    assert.ok(g.sections && g.sections.length >= 2 && g.sections.length <= 3, slug + " sections");
+    assert.equal(g.faq.length, 5, slug + " faq");
+    assert.match(t.guideUpdated || "", /^December 2026 against /, slug + " guideUpdated");
+    assert.ok(!/[—<>]/.test(guideText(t)), slug + " has an em dash or markup");
+    assert.ok(render(t).includes('class="author-box"'), slug + " author box");
+  }
+});
+
+test("priority guides do not repeat each other", () => {
+  const sh = DEEP.map((s) => shingles(guideText(TOOLS.find((x) => x.slug === s))));
+  for (let i = 0; i < sh.length; i++) for (let j = i + 1; j < sh.length; j++) {
+    let n = 0; for (const x of sh[i]) if (sh[j].has(x)) n++;
+    assert.ok(n / (sh[i].size + sh[j].size - n) < 0.08, DEEP[i] + " vs " + DEEP[j]);
+  }
+});
