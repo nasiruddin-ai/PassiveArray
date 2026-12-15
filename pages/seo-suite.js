@@ -94,11 +94,21 @@ function fieldHtml(f) {
   return `<div${cls}>${label}<input type="${type}" id="${id}" name="${f.id}" value="${esc(val)}"${ph}${f.type === "url" ? ' inputmode="url"' : ""}${extra}></div>`;
 }
 
+function exampleOf(t) {
+  if (!t.button || typeof t.mount === "function") return null;
+  const s = Array.isArray(t.test) ? t.test[0] : t.test;
+  if (!s || typeof s !== "object") return null;
+  const keys = Object.keys(s);
+  if (!keys.length) return null;
+  const byId = Object.fromEntries((t.fields || []).map((f) => [f.id, f]));
+  return keys.every((k) => byId[k] && byId[k].type !== "file") ? s : null;
+}
+
 function formHtml(t) {
   const inner = typeof t.mount === "function"
     ? `<div data-suite-custom></div><span class="fmsg" data-msg></span>`
     : `<div class="sg-fields">${(t.fields || []).map(fieldHtml).join("")}</div>
-      <div class="su-run">${t.button ? `<button type="submit" class="btn" data-run>${esc(t.button)}</button>` : ""}<span class="fmsg" data-msg role="status"></span></div>`;
+      <div class="su-run">${t.button ? `<button type="submit" class="btn" data-run>${esc(t.button)}</button>` : ""}${exampleOf(t) ? `<button type="button" class="btn ghost" data-example>Try an example</button>` : ""}<span class="fmsg" data-msg role="status"></span></div>`;
   return `<form class="card inputcard seo-form su-form" data-suite="${t.slug}" novalidate>
       ${inner}
     </form>
@@ -232,4 +242,4 @@ function buildInto(dist) {
   return TOOLS.map((t) => "/" + t.slug + "/");
 }
 
-module.exports = { buildInto, TOOLS, CATEGORIES, relatedFor, page };
+module.exports = { buildInto, TOOLS, CATEGORIES, relatedFor, page, exampleOf };

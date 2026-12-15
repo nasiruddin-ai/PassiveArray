@@ -42,3 +42,35 @@ test("SEO tool pages drop the gradient 'Free, no sign-up' card", () => {
   const html = render(TOOLS.find((x) => x.slug === "redirect-chain-checker"));
   assert.ok(!html.includes("ga-cta"));
 });
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { JSDOM } = require("jsdom");
+
+test("example button appears exactly when exampleOf returns a sample", () => {
+  for (const t of TOOLS) {
+    const has = render(t).includes("data-example");
+    assert.equal(has, suite.exampleOf(t) !== null, t.slug);
+    if (!t.button || typeof t.mount === "function") assert.equal(has, false, t.slug);
+  }
+});
+
+test("exampleOf: first sample of an array; null when a sample uses a file field", () => {
+  const arr = TOOLS.find((t) => Array.isArray(t.test) && t.button && !t.mount);
+  if (arr) assert.equal(suite.exampleOf({ ...arr, test: arr.test }), suite.exampleOf({ ...arr, test: arr.test[0] }));
+  const fileTool = TOOLS.find((t) => t.slug === "search-console-export-analyzer");
+  assert.equal(suite.exampleOf(fileTool), null);
+});
+
+test("clicking Try an example fills the form from the sample and runs the tool", async () => {
+  const t = TOOLS.find((x) => x.slug === "redirect-map-builder");
+  const dom = new JSDOM(render(t).replace(/<script[^>]*src=[^>]*><\/script>/g, ""), { runScripts: "outside-only", url: "https://passivearray.com/redirect-map-builder/" });
+  const w = dom.window;
+  w.fetch = () => Promise.resolve({ json: () => Promise.resolve({}) });
+  for (const f of ["kit.js", "tools/technical.js", "engine.js"]) w.eval(fs.readFileSync(path.join(__dirname, f), "utf8"));
+  w.document.querySelector("[data-example]").click();
+  assert.equal(w.document.querySelector('[name="old"]').value, t.test.old);
+  assert.equal(w.document.querySelector('[name="neu"]').value, t.test.neu);
+  await new Promise((r) => setTimeout(r, 50));
+  assert.ok(w.document.querySelector("[data-suite-out]").children.length > 0, "tool ran and rendered");
+});
