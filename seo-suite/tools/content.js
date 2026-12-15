@@ -63,15 +63,52 @@
           { note: "Longest words: " + longest.join(", ") + ". Common words such as \"the\" and \"and\" are left out of the most used list. A paragraph is any block of text separated by a line break." },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Central documentation on creating helpful, reliable, people-first content",
       guide: {
         about: [
-          "This word counter gives the totals writers are asked for most: words, characters with and without spaces, sentences and paragraphs. It updates as you type and also shows unique words, average sentence length, and an estimate of reading and speaking time.",
-          "Everything is counted in your browser, so the text is not uploaded. A word is a run of letters or digits, and hyphenated words and contractions such as \"well-known\" and \"don't\" count as one word each. Other tools may differ by a word or two because they treat hyphens and numbers differently.",
+          "A word counter tells you how long a piece of writing is. Paste or type into the box and this tool counts words, characters with and without spaces, sentences and paragraphs, and the totals update as you type, with no button to press.",
+          "A second row adds unique words, average words per sentence, average word length, and estimates of reading time at 230 words a minute and speaking time at 130 words a minute. Under that, a bar chart ranks up to 12 of your most used words, leaving out everyday words like the, and or of, words of one or two letters, and plain numbers. A closing note names the five longest words in the text.",
+          "Counting happens in your browser, so drafts, client copy and anything under embargo never leave your device.",
+        ],
+        how: [
+          "Paste your text into the Your text box or type straight into it. The box opens with sample text so you can see the results; select it all and delete it first.",
+          "Read the first row for the totals most briefs ask for: Words, Characters, Characters without spaces, Sentences and Paragraphs.",
+          "Use the second row for pace and rhythm. A high Words per sentence figure suggests some sentences need splitting, and the reading and speaking times tell you whether a script fits its slot.",
+          "Scan Most used words for terms you have leaned on too often, or for a key term you meant to use and did not.",
+          "Edit in the box, watch the counts change, then copy the text back to your editor once it is the length you need.",
+        ],
+        sections: [
+          {
+            h: "How this tool counts words, sentences and paragraphs",
+            p: [
+              "A word is an unbroken run of letters or digits. Hyphenated words and contractions count once, so well-known and don't are one word each. Numbers count as words too, but a decimal such as 3.5 splits at the point and counts as two, and a web address such as example.com/page counts as three. Words in any alphabet are counted, because the tool matches Unicode letters rather than only A to Z.",
+              "Characters are counted by Unicode code point, so spaces, line breaks and punctuation all add to the total. Characters without spaces drops every kind of white space, tabs and line breaks included. Most letters and symbols are a single code point, but some emoji, such as flags, are built from several and add more than one each.",
+              "A new sentence starts after a full stop, question mark, exclamation mark or ellipsis when the next word begins with a capital letter, a digit, a quotation mark or a bracket. An abbreviation such as e.g. followed by a lower-case word therefore does not split a sentence, while Dr. followed by a name does, so the sentence count can run slightly high in text full of titles.",
+              "A paragraph is any line that contains text. Blank lines are ignored, but a single line break starts a new paragraph, so text pasted from a PDF with a break at the end of every line shows far more paragraphs than it really has. Join those lines first if the paragraph count matters.",
+            ],
+          },
+          {
+            h: "Word count targets and SEO",
+            p: [
+              "No number of words earns a page a better position in search. Google's guidance on creating helpful content lists writing to a particular word count, because you have heard Google prefers one, among its warning signs, and says plainly that it has no preferred word count. Write until the reader's question is answered, then stop.",
+              "Word limits still matter in plenty of places: essays and coursework, journal abstracts, grant applications, press releases, ad copy and form fields. Check which count a brief means, since some limits are set in characters, with or without spaces, which is why both figures are shown here.",
+              "On your own site, treat the count as a check rather than a goal. A page much shorter than others covering the same topic may be missing something readers need; one much longer may be padded. To compare live pages across a site, the thin content checker counts the main-content words on up to 30 URLs and flags those under a threshold you choose.",
+            ],
+          },
+          {
+            h: "Word counter vs character counter and reading time calculator",
+            p: [
+              "Use this tool when you want the overall shape of a text: how long it is, how it divides into sentences and paragraphs, and which words dominate. The character counter suits short text that has to fit a limit, since it compares your count with limits for title tags, meta descriptions, ads, social posts and SMS.",
+              "The reading time calculator is the one to use when 230 and 130 words a minute do not suit your audience. It lets you set both speeds yourself and shows the same text timed at slower and faster paces, from careful reading to fast speech.",
+            ],
+          },
         ],
         faq: [
-          ["Do spaces count as characters?", "It depends on who is asking. Both figures are shown: the full count includes spaces and line breaks, and the second figure leaves all white space out."],
-          ["How is reading time worked out?", "It divides the word count by 230 words a minute, a common average for silent reading of plain English. Speaking time uses 130 words a minute. Both are estimates."],
-          ["Is there a best word count for SEO?", "No. Search engines do not reward a number of words. The right length is whatever answers the question fully without padding."],
+          ["Do spaces count as characters?", "It depends on who is asking. Both figures are shown: Characters includes spaces and line breaks, and Characters without spaces leaves all white space out."],
+          ["How is reading time worked out?", "The word count is divided by 230 words a minute, a common average for silent reading of plain English. Speaking time uses 130 words a minute. Both are estimates, and the reading time calculator lets you change the speeds."],
+          ["Is there a best word count for SEO?", "No. Google's Search Central guidance on helpful content says Google does not have a preferred word count. The right length is whatever answers the question fully without padding."],
+          ["Why is my count different from my word processor?", "Every program decides for itself what a word is, and the differences usually come from hyphens, slashes, numbers, web addresses and symbols. This tool counts hyphenated words and contractions as one and splits at any other character that is not a letter or digit. When a limit is strict, check with the program the person setting it will use."],
+          ["Why are some words missing from Most used words?", "The list skips common words such as the, and, of and is, words shorter than three letters, and numbers on their own. It shows at most 12 words and counts them in lower case, so Search and search are treated as the same word."],
         ],
       },
     },
