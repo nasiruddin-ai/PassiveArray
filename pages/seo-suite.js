@@ -70,11 +70,13 @@ const CSS = `<style>
 .su-hub-search{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;padding:12px 14px;margin-top:8px}
 .su-hub h2{font-size:1.2rem;margin:0 0 4px}
 .su-hub .su-cat{margin-top:16px}
-.su-hub .su-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
-.su-hub .su-grid a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);background:var(--bg)}
-.su-hub .su-grid a:hover{border-color:var(--teal)}
-.su-hub .su-grid b{display:block;font-size:.95rem}
-.su-hub .su-grid span{display:block;font-size:.82rem;color:var(--muted);margin-top:3px}
+.su-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.su-hub .su-grid{margin-top:14px}
+.su-related{margin-top:16px}
+.su-grid a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);background:var(--bg)}
+.su-grid a:hover{border-color:var(--teal)}
+.su-grid b{display:block;font-size:.95rem}
+.su-grid span{display:block;font-size:.82rem;color:var(--muted);margin-top:3px}
 </style>`;
 
 function fieldHtml(f) {
@@ -117,12 +119,23 @@ function guideOf(t) {
   if (g.about && g.about.length) secs.push({ h: "How the " + t.name.replace(/^Free /, "") + " works", p: g.about.map(esc) });
   if (g.how && g.how.length) secs.push({ h: "How to use it", list: g.how.map(esc), ordered: true });
   (g.sections || []).forEach((s) => secs.push({ h: s.h, p: (s.p || []).map(esc), list: s.list ? s.list.map(esc) : undefined }));
-  return { guide: secs, faq: (g.faq || []).map(([q, a]) => [q, esc(a)]) };
+  return { guide: secs, faq: (g.faq || []).map(([q, a]) => [q, esc(a)]), guideUpdated: t.guideUpdated, cta: false };
+}
+
+function relatedFor(t, n = 8) {
+  const list = TOOLS.filter((o) => o.cat === t.cat);
+  const i = list.indexOf(t), len = list.length, out = [];
+  for (let k = 1; k < len && out.length < n; k++) {
+    for (const idx of [i + k, i - k]) {
+      const o = list[((idx % len) + len) % len];
+      if (o !== t && !out.includes(o) && out.length < n) out.push(o);
+    }
+  }
+  return out;
 }
 
 function page(t, catLabel) {
-  const mates = TOOLS.filter((o) => o.cat === t.cat && o.slug !== t.slug);
-  const link = (o) => `<a href="../${o.slug}/">${esc(o.name)}</a>`;
+  const lc = catLabel.toLowerCase();
   const g = guideOf(t);
   const title = t.seoTitle || (/^free /i.test(t.name) ? t.name : "Free " + t.name);
   const body = `${legacyCss()}${CSS}
@@ -133,11 +146,10 @@ function page(t, catLabel) {
       <p class="intro">${esc(t.lead)}</p>
       <p class="note su-kind">${esc(t.privacy || KIND[t.kind] || KIND.C)}</p>
     </div>
-    <div class="siblings">${mates.slice(0, 5).map(link).join("")}<a href="../seo-tools/">All SEO tools</a></div>
   </div>
   ${formHtml(t)}
   ${g.guide.length || g.faq.length ? site.guideHtml(g) : ""}
-  <section class="card related-posts"><h2>More ${esc(catLabel.toLowerCase())} tools</h2><div class="rp-list">${mates.slice(0, 14).map(link).join("")}<a href="../seo-tools/">All ${TOOLS.length} free SEO tools</a></div></section>`;
+  <section class="card su-related"><h2>Related ${esc(lc)} tools</h2><div class="su-grid">${relatedFor(t).map((o) => `<a href="../${o.slug}/"><b>${esc(o.name)}</b><span>${esc(o.lead)}</span></a>`).join("")}</div><p class="note"><a href="../seo-tools/#${t.cat}">All ${esc(lc)} tools</a> · <a href="../seo-tools/">All ${TOOLS.length} free SEO tools</a></p></section>`;
   const url = SITE + "/" + t.slug + "/";
   const pageLd = site.webPageLd(t.name, url, t.lead);
   const v = (f) => `../creator-tools/suite/${f.replace(/^tools\//, "")}?v=${hash(f)}`;
@@ -220,4 +232,4 @@ function buildInto(dist) {
   return TOOLS.map((t) => "/" + t.slug + "/");
 }
 
-module.exports = { buildInto, TOOLS, CATEGORIES };
+module.exports = { buildInto, TOOLS, CATEGORIES, relatedFor, page };

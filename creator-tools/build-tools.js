@@ -408,7 +408,7 @@ function guideHtml(t) {
   const related = mates.length ? `<div class="ga-box"><h3>Related tools</h3>${mates.map((o) => `<a href="/creator-tools/${o.slug}/">${esc(anchorName(o))}</a>`).join("")}</div>` : "";
   const aside = `<aside class="guide-aside" aria-label="On this page">
     <div class="ga-box"><h3>On this page</h3><nav class="ga-toc">${toc}</nav></div>
-    <div class="ga-box ga-cta"><b>Free, no sign-up</b><span>Everything in this guide is built into the tool above.</span><a class="btn" href="#top">Use the tool</a></div>
+    ${t.cta === false ? "" : `<div class="ga-box ga-cta"><b>Free, no sign-up</b><span>Everything in this guide is built into the tool above.</span><a class="btn" href="#top">Use the tool</a></div>`}
     ${related}
     ${t.platform === "YouTube" ? `<div class="ga-box ga-cta"><b>Want this done for you?</b><span>Keyword research, titles, tags and channel structure by the founder.</span><a class="btn ghost" href="/youtube-seo-service/">YouTube SEO service</a></div>` : ""}
   </aside>`;
