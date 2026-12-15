@@ -127,7 +127,6 @@
     else g.drawImage(img, 0, 0, c.width, c.height);
     return c;
   }
-  function blobOf(canvas, mime, q) { return new Promise(function (res, rej) { canvas.toBlob(function (b) { if (b) res(b); else rej(new Error("The browser could not encode that image.")); }, mime, q); }); }
   var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
   var baseName = function (n) { return String(n || "image").replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[^\w.-]+/g, "-") || "image"; };
   var dl = function (blob, name, label) { return '<a class="btn" download="' + esc(name) + '" href="' + esc(URL.createObjectURL(blob)) + '">' + esc(label || "Download") + "</a>"; };
@@ -144,11 +143,11 @@
       var f = files[i++];
       return loadImg(f.text).then(function (img) {
         var o = pick(f, img), k = o.maxW && img.naturalWidth > o.maxW ? o.maxW / img.naturalWidth : 1, c = render(img, img.naturalWidth * k, img.naturalHeight * k, { bg: o.mime === "image/jpeg" ? "#ffffff" : null });
-        return blobOf(c, o.mime, o.q).then(function (b) {
+        return PA.blobOf(c, o.mime, o.q).then(function (b) {
           var name = baseName(f.name) + (o.suffix || "") + "." + EXT[o.mime], kept = b.size < f.size || o.always;
           before += f.size; after += kept ? b.size : f.size;
           rows.push([f.name, c.width + " x " + c.height, kb(f.size), kb(b.size), f.size ? (b.size < f.size ? "-" + Math.round((1 - b.size / f.size) * 100) + "%" : "+" + Math.round((b.size / f.size - 1) * 100) + "%") : "", kept ? { html: dl(b, name, "Download") } : "Already smaller; keep the original"]);
-        });
+        }, function (e) { rows.push([f.name, "", kb(f.size), "", "", e.message]); });
       }, function (e) { rows.push([f.name, "", kb(f.size), "", "", e.message]); }).then(next);
     };
     return next().then(function () {
@@ -178,7 +177,7 @@
           var field = cwvBlocks(fromPsiField(d.field), "this page", "From the Chrome UX Report.") || cwvBlocks(fromPsiField(d.originField), "whole site", "From the Chrome UX Report. This page has too few visits for its own data, so the figures cover the whole site.");
           var out = [
             { stats: [["Performance", s.performance === null || s.performance === undefined ? "n/a" : s.performance], ["SEO", s.seo === undefined || s.seo === null ? "n/a" : s.seo], ["Accessibility", s.accessibility === undefined || s.accessibility === null ? "n/a" : s.accessibility], ["Best practices", s["best-practices"] === undefined || s["best-practices"] === null ? "n/a" : s["best-practices"]]] },
-            { verdict: [grade(s.performance), s.performance >= 90 ? "Fast" : s.performance >= 50 ? "Needs work" : "Slow", "Lighthouse performance score of " + s.performance + " out of 100 on " + d.strategy + " for " + d.url + "."] },
+            { verdict: s.performance === null || s.performance === undefined ? ["warn", "No score", "Lighthouse did not return a performance score for " + d.url + " on " + d.strategy + ". The other results below may still help; run the test again."] : [grade(s.performance), s.performance >= 90 ? "Fast" : s.performance >= 50 ? "Needs work" : "Slow", "Lighthouse performance score of " + s.performance + " out of 100 on " + d.strategy + " for " + d.url + "."] },
             { title: "Lab measurements (" + d.strategy + ")", table: { head: ["Metric", "Value", "Rating"], rows: lab } },
             { title: "Biggest opportunities", empty: "Lighthouse found no significant savings.", csv: "pagespeed-opportunities.csv", table: { head: ["Fix", "Estimated time saved", "Estimated bytes saved"], rows: opps.slice(0, 12).map(function (x) { return [x.title, x.savingsMs ? Math.round(x.savingsMs) + " ms" : "", x.savingsBytes ? kb(x.savingsBytes) : ""]; }) } },
           ];
@@ -258,13 +257,13 @@
         ctx.progress("Running Lighthouse on " + list.length + " pages. This takes up to a minute.");
         return PA.pool(list, 3, function (u) { return ctx.up("psi", { url: u, strategy: v.strategy || "mobile" }).then(function (d) { ctx.progress("Tested " + (++done) + " of " + list.length); if (!d || d.ok === false) return { url: u, error: (d && d.error) || "No answer" }; return d; }, function (e) { ctx.progress("Tested " + (++done) + " of " + list.length); return { url: u, error: e.message }; }); }).then(function (res) {
           var ok = res.filter(function (r) { return !r.error; }), val = function (r, k) { var a = (r.audits || {})[k]; return a ? a.displayValue || "" : ""; };
-          var rows = res.map(function (r) { if (r.error) return [{ href: r.url }, { badge: "bad", text: "Failed" }, r.error.slice(0, 120), "", "", "", ""]; var p = r.scores.performance; return [{ href: r.url }, { badge: grade(p), text: String(p) }, val(r, "largest-contentful-paint"), val(r, "total-blocking-time"), val(r, "cumulative-layout-shift"), val(r, "first-contentful-paint"), r.scores.seo === null || r.scores.seo === undefined ? "" : r.scores.seo]; });
+          var rows = res.map(function (r) { if (r.error) return [{ href: r.url }, { badge: "bad", text: "Failed" }, r.error.slice(0, 120), "", "", "", ""]; var p = r.scores.performance; return [{ href: r.url }, { badge: grade(p), text: p === null || p === undefined ? "n/a" : String(p) }, val(r, "largest-contentful-paint"), val(r, "total-blocking-time"), val(r, "cumulative-layout-shift"), val(r, "first-contentful-paint"), r.scores.seo === null || r.scores.seo === undefined ? "" : r.scores.seo]; });
           var scores = ok.map(function (r) { return r.scores.performance; }).filter(function (x) { return typeof x === "number"; });
           return [
             { stats: [["Pages tested", ok.length + " of " + list.length], ["Average score", scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : "n/a"], ["Lowest", scores.length ? Math.min.apply(null, scores) : "n/a"], ["Highest", scores.length ? Math.max.apply(null, scores) : "n/a"]] },
             over ? { note: "Only the first five URLs were tested." } : null,
             { title: "Results (" + (v.strategy || "mobile") + ")", csv: "bulk-pagespeed.csv", table: { head: ["Page", "Performance", "LCP", "TBT", "CLS", "FCP", "SEO score"], rows: rows } },
-            ok.length > 1 ? { title: "Performance score", bars: ok.map(function (r) { return [new URL(r.url).pathname || "/", r.scores.performance || 0, String(r.scores.performance)]; }) } : null,
+            ok.length > 1 ? { title: "Performance score", bars: ok.map(function (r) { return [new URL(r.url).pathname || "/", r.scores.performance || 0, r.scores.performance === null || r.scores.performance === undefined ? "n/a" : String(r.scores.performance)]; }) } : null,
             { note: "Test one page of each template (home, category, product, article) rather than many pages of the same kind; pages built from the same template usually share the same problems." },
           ];
         });
@@ -766,7 +765,7 @@
     },
     {
       slug: "webp-converter", name: "WebP Converter", kind: "C", button: "Convert to WebP",
-      lead: "Convert JPG and PNG images to WebP in your browser, with transparency kept. No upload and no limits.",
+      lead: "Convert JPG and PNG images to WebP in your browser, up to 20 at a time, with transparency kept. Nothing is uploaded.",
       fields: [IMG_FIELD(true), { id: "q", label: "Quality", hint: "1 to 100", type: "number", value: "82", half: true, min: 1 }, { id: "maxw", label: "Maximum width in pixels", hint: "optional", type: "number", value: "", half: true, min: 1 }],
       run: function (v) {
         var q = PA.clamp(num(v.q, 82), 1, 100) / 100, maxW = num(v.maxw, 0);
@@ -778,7 +777,7 @@
           "A WebP converter turns JPG and PNG images into WebP, the image format Google released for the web with both lossy and lossless compression. Google's WebP pages describe it as giving smaller files than comparable JPEG and PNG images. This tool converts up to 20 images per run inside your browser, uploads nothing, and offers a WebP download for each file, provided your browser is able to encode WebP.",
           "Transparency can survive. Google's documentation says lossy WebP also supports transparency, and the converter adds no background, so in a browser that encodes WebP a see-through PNG becomes a see-through WebP rather than gaining a white box behind it.",
           "Google's WebP FAQ lists support in Chrome, Edge, Firefox, Opera and Safari from version 14, so for most sites the WebP file can replace the original outright. If you still want a safety net for older browsers, the results include a picture element you can copy that serves WebP with a JPG fallback.",
-          "Showing WebP and creating it are different abilities. To make WebP files here you need a browser that can encode them: Chrome, Edge and Firefox can, but Safari on a Mac and every browser on iPhone and iPad cannot. Open this page in Chrome, Edge or Firefox to convert.",
+          "Showing WebP and creating it are different abilities. To make WebP files here you need a browser that can encode them: Chrome, Edge and Firefox can, but Safari on a Mac and every browser on iPhone and iPad cannot. Open this page in Chrome, Edge or Firefox to convert. In a browser that cannot create WebP, the tool says so for each file instead of saving a file with the wrong format.",
         ],
         how: [
           "Select your JPG or PNG files in the Images field. WebP files and other image types your browser can open are accepted too, and the first 20 are converted.",
@@ -835,7 +834,7 @@
           if (!w) w = Math.round(h * sw / sh); if (!h) h = Math.round(w * sh / sw);
           if (w > 8000 || h > 8000) throw new Error("Keep each side to 8,000 pixels or fewer.");
           var bg = /^#[0-9a-f]{3,8}$/i.test(v.bg.trim()) ? v.bg.trim() : "#ffffff", c = render(img, w, h, { fit: v.fit, bg: v.fmt === "image/jpeg" || v.fit === "contain" ? bg : null });
-          return blobOf(c, v.fmt, v.fmt === "image/png" ? undefined : PA.clamp(num(v.q, 85), 1, 100) / 100).then(function (b) {
+          return PA.blobOf(c, v.fmt, v.fmt === "image/png" ? undefined : PA.clamp(num(v.q, 85), 1, 100) / 100).then(function (b) {
             var name = baseName(f.name) + "-" + w + "x" + h + "." + EXT[v.fmt];
             return [
               { stats: [["Original", sw + " x " + sh, kb(f.size)], ["Resized", w + " x " + h, kb(b.size)], ["Change", f.size ? (b.size < f.size ? "-" : "+") + Math.abs(Math.round((1 - b.size / f.size) * 100)) + "%" : ""]] },
@@ -914,7 +913,7 @@
             if (s === 180) { g.fillStyle = theme; g.fillRect(0, 0, s, s); }
             var p = v.pad || s === 180 ? Math.round(s * (v.pad ? 0.1 : 0.06)) : 0, k = Math.min((s - 2 * p) / img.naturalWidth, (s - 2 * p) / img.naturalHeight), dw = img.naturalWidth * k, dh = img.naturalHeight * k;
             g.drawImage(img, (s - dw) / 2, (s - dh) / 2, dw, dh);
-            return blobOf(c, "image/png").then(function (b) { return b.arrayBuffer().then(function (ab) { made.push({ size: s, name: sizes[i][1], blob: b, bytes: new Uint8Array(ab) }); return one(i + 1); }); });
+            return PA.blobOf(c, "image/png").then(function (b) { return b.arrayBuffer().then(function (ab) { made.push({ size: s, name: sizes[i][1], blob: b, bytes: new Uint8Array(ab) }); return one(i + 1); }); });
           };
           return one(0).then(function () {
             var icoBlob = new Blob([ico(made.filter(function (m) { return m.size <= 48; }))], { type: "image/x-icon" }), checks = [];

@@ -362,6 +362,17 @@
     return ctx;
   };
 
+  /* blobOf(canvas, mime, quality) -> Promise<Blob>. Rejects when the browser cannot encode, or encodes a different type than asked. */
+  PA.blobOf = function (canvas, mime, q) {
+    return new Promise(function (res, rej) {
+      canvas.toBlob(function (b) {
+        if (!b) return rej(new Error("The browser could not encode that image."));
+        if (b.type && b.type !== mime) return rej(new Error("This browser cannot create " + ({ "image/webp": "WebP", "image/jpeg": "JPG", "image/png": "PNG" }[mime] || mime) + " files. Chrome, Edge and Firefox can."));
+        res(b);
+      }, mime, q);
+    });
+  };
+
   if (typeof module === "object" && module.exports) module.exports = PA;
   g.PA = PA;
 })(typeof globalThis !== "undefined" ? globalThis : this);

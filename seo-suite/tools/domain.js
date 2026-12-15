@@ -422,7 +422,7 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against RFC 1034 and RFC 1035 (the DNS), RFC 2181, RFC 2308 (negative caching), RFC 3596 (AAAA), RFC 4035 (DNSSEC validation), RFC 5321 (MX) and RFC 8659 (CAA)",
+      guideUpdated: "December 2026 against RFC 1034 and RFC 1035 (the DNS), RFC 2181, RFC 2308 (negative caching), RFC 3596 (AAAA), RFC 4035 (DNSSEC validation), RFC 5321 (MX), RFC 7208 (SPF) and RFC 8659 (CAA)",
       guide: {
         about: [
           "A DNS record lookup shows what a domain publishes in DNS right now: where its website lives, which servers accept its email, which text records prove ownership and which nameservers are in charge. Type a domain or subdomain and this tool asks a public resolver for eight record types, A, AAAA, CNAME, MX, TXT, NS, SOA and CAA, then lists every answer in one table with its type, the name it belongs to, its value and its time to live.",
@@ -961,7 +961,7 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against the CA/Browser Forum Baseline Requirements (version 2.3.2), RFC 9525 (service identity in TLS), RFC 6066 (server name indication), RFC 8996 (retiring TLS 1.0 and 1.1), RFC 8555 (ACME), RFC 8659 (CAA), the Node.js TLS documentation and Google Search Central's announcement of HTTPS as a ranking signal",
+      guideUpdated: "December 2026 against the CA/Browser Forum Baseline Requirements (version 2.3.2), RFC 9525 (service identity in TLS), RFC 6066 (server name indication), RFC 7301 (ALPN), RFC 8996 (retiring TLS 1.0 and 1.1), RFC 8555 (ACME), RFC 8659 (CAA), the Node.js TLS documentation and Google Search Central's announcement of HTTPS as a ranking signal",
       guide: {
         about: [
           "An SSL certificate checker tells you whether the certificate a site presents will be accepted, which names it covers and when it runs out. Type a domain and this tool opens a TLS connection to it on port 443, reads the certificate the server hands over, and reports the issuer, the validity dates, every host name listed on it, the chain of certificates above it, the TLS version, the cipher and whether HTTP/2 was agreed.",
@@ -990,12 +990,13 @@
           },
           {
             h: "Fixing the common certificate errors",
+            p: ["Match the message in the checks to one of these causes:"],
             list: [
-              "Expired: renew, install the new files, then find out why renewal stopped. ACME clients prove control of the domain before each renewal, and the HTTP challenge in RFC 8555 is fetched on port 80, so a firewall rule that closes port 80 can quietly break renewals.",
+              "Expired: renew, install the new files, then find out why renewal stopped. ACME clients usually prove control again when renewing, and the HTTP challenge in RFC 8555 is fetched on port 80, so a firewall rule that closes port 80 can quietly break renewals.",
               "Name not covered: the certificate was issued for other names. Reissue it with every host you serve, both the bare domain and www, or point the domain at the server that holds the right certificate.",
-              "Missing intermediate: install the full chain file from your certificate authority, not just the site certificate. A site that opens in your own browser is no proof the chain is complete, because clients differ in how they handle the gap.",
+              "Missing intermediate: install the full chain file from your certificate authority, not just the site certificate. A site that opens in your own browser is no proof the chain is complete, because some clients fetch a missing intermediate on their own. Our check does not, so it reports the chain as untrusted.",
               "Self-signed or private authority: acceptable on an internal test server, never on a public site. Replace it with a certificate from a publicly trusted authority.",
-              "Not valid yet: the Valid from date lies in the future. Check the server's clock, and the date on the certificate you installed.",
+              "Not valid yet: the Valid from date lies in the future. Check the date on the certificate you installed. If you generated it yourself, check the clock of the machine that made it.",
               "Renewal refused by the authority: look up your CAA records with the DNS Record Lookup. Under RFC 8659 an authority must not issue when the domain's CAA records name only other authorities.",
             ],
           },
@@ -1150,6 +1151,7 @@
           },
           {
             h: "Why detection misses or misleads",
+            p: ["A result can be wrong in either direction. These are the usual reasons:"],
             list: [
               "A bot check answered: when the page returns 403, 429 or 503, a warning appears above the verdict, because what was analysed may be a challenge page and not the site.",
               "Markers added by JavaScript: the tool reads the HTML as delivered and does not run scripts, so traces that only appear after the page renders in a browser are not seen.",
