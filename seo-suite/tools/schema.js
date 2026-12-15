@@ -29,7 +29,7 @@
     return [{ title: "Checks", checks: c }, { title: "JSON-LD", code: script(ld), download: file + ".html" }, { note: (note ? note + " " : "") + "Paste the code into the page's HTML, in the head or the body. The markup must describe content that visitors can see on that page." }];
   }
   function gen(o) {
-    return { slug: o.slug, name: o.name, kind: "C", lead: o.lead, fields: o.fields, guide: o.guide, run: function (v) { var c = []; var ld = clean(o.build(v, c)); return result(ld, c, o.slug.replace(/-generator$/, ""), o.note); } };
+    return { slug: o.slug, name: o.name, kind: "C", lead: o.lead, fields: o.fields, guide: o.guide, guideUpdated: o.guideUpdated, run: function (v) { var c = []; var ld = clean(o.build(v, c)); return result(ld, c, o.slug.replace(/-generator$/, ""), o.note); } };
   }
   var F = function (id, label, value, extra) { var f = { id: id, label: label, type: "text", value: value || "", half: true }; if (extra) Object.keys(extra).forEach(function (k) { f[k] = extra[k]; }); return f; };
   var address = function (v) { return { "@type": "PostalAddress", streetAddress: v.street, addressLocality: v.city, addressRegion: v.region, postalCode: v.postal, addressCountry: v.country }; };
@@ -167,15 +167,60 @@
           return out;
         });
       },
+      guideUpdated: "December 2026 against Google Search Central documentation on structured data (the introduction, the general guidelines and the testing tools page), the Search Central documentation changelog and the schema.org vocabulary",
       guide: {
         about: [
-          "Structured data is code that describes a page to search engines in a fixed vocabulary: this is a product, this is its price, this is the rating. Most sites write it as JSON-LD inside a script tag. Search engines ignore a block with a syntax error, and Google will not show a rich result when a property it requires is missing. This validator reads the JSON-LD from a page or from code you paste and checks both.",
-          "For each item it reports the type, the required properties that are present or missing, the recommended ones worth adding, and format problems such as a price with a currency symbol or a date that is not in ISO form.",
+          "A schema validator reads structured data and tells you whether it is well formed and complete. Enter a page URL, or paste JSON-LD into the second box, and press Validate. Pasted code takes priority: whenever that box holds anything, the URL is ignored. You get four counts (items, errors, warnings and JSON-LD blocks), a one line verdict, and a list of checks for every item found.",
+          "The checks run in two layers. Syntax comes first: a block that is not valid JSON is reported with the parser's own message, and pasted code whose top-level object has no @context is flagged. Then each item is matched by its @type to a rule set written from Google's structured data documentation. There are rules for 24 types, among them Product, Article, Event, Recipe, LocalBusiness, BreadcrumbList, VideoObject, JobPosting and FAQPage, and common subtypes such as BlogPosting, NewsArticle or Restaurant are checked against the rules of their parent type.",
+          "Google's introduction to structured data says you must include all the required properties for an object to be eligible for enhanced display in Search, and its general guidelines add that Google does not guarantee your structured data will show up even when the page is marked up correctly. A clean result here therefore means the markup is complete by those rules. It does not mean a rich result will appear.",
+        ],
+        how: [
+          "Type the address into Page URL, or paste one or more script blocks, or bare JSON, into Or paste JSON-LD. Several script blocks can be pasted together; each is parsed on its own and numbered.",
+          "Press Validate. For a URL, the page is fetched by our server and only the HTML it sends back is read, so markup injected later by JavaScript or a tag manager is not seen.",
+          "Check the counts and the verdict, then work down the numbered items. Fix every failing line before you spend time on warnings.",
+          "Paste the corrected markup into the box and validate again until the Errors count reaches zero.",
+          "When the live page is clean here, confirm it in Google's Rich Results Test, which is what the note under the results recommends for important pages.",
+        ],
+        sections: [
+          {
+            h: "How to read the validation results",
+            p: [
+              "Items counts the top-level objects that were found. A block using @graph contributes each object in the graph as its own item, while nested objects, such as an Offer inside a Product or a PostalAddress inside a LocalBusiness, are checked as part of their parent. Errors adds up every failing check plus every syntax problem. Warnings counts warning lines: one per item that lacks recommended properties, however many are missing, plus softer format concerns such as an image address that is not a full URL.",
+              "The verdict has four forms. Valid means no errors and no warnings. Valid, with warnings means nothing required is missing but recommended properties could be added. Errors gives the number of failures to fix. No JSON-LD means nothing was found; on a URL check that usually means the markup is added by a script after the page loads, which this check cannot see.",
+              "Each item's heading shows its number, its type and, in brackets, the Google rich result its rules were written for. Read the bracket as the source of the rules, not as a feature Google is showing today. Google retired HowTo results in 2023 and, according to its Search Central changelog, stopped showing FAQ rich results on May 7, 2026, so a FAQPage item can pass every check and still produce nothing visible in Google.",
+              "A type with no rule set gets an information line saying no Google rich result uses it. The tool does not look the type up in the schema.org vocabulary, so a misspelling such as Prodcut or product also lands here. Check spelling and capital letters before deciding the type is simply unsupported.",
+            ],
+          },
+          {
+            h: "Common errors and how to fix them",
+            p: ["These are the messages you are most likely to see, with the fix for each. Property names are matched exactly, capital letters included, so dateModified and datemodified are different properties."],
+            list: [
+              "Block is not valid JSON: look for a trailing comma after the last property, a missing comma between two properties, curly quotes pasted from a word processor, or a double quote inside a text value that is not escaped with a backslash.",
+              "Block has no @context: add \"@context\": \"https://schema.org\" as the first property of the top-level object.",
+              "Required property is missing, or Needs at least one of: add the property with a real value taken from the page. A Product, for example, needs at least one of offers, review or aggregateRating.",
+              "offers.price is not a number: write the amount alone, such as 49.00, with no currency symbol in front.",
+              "offers has a price but no priceCurrency, or priceCurrency should be a three-letter code: add priceCurrency with an ISO code in capitals such as USD, EUR or GBP.",
+              "A date is not an ISO 8601 date: use 2026-03-01, or 2026-03-01T19:00+00:00 when the time matters.",
+              "A url, image or logo is not a full URL: use the complete address beginning with https, not a path such as /images/logo.png.",
+              "aggregateRating needs ratingCount or reviewCount: add the number of ratings or reviews the average is based on.",
+              "Breadcrumb has no item URL: every breadcrumb except the last one needs the address of the page it names.",
+            ],
+          },
+          {
+            h: "This validator, the Rich Results Test and the schema.org validator",
+            p: [
+              "This tool is quick, works on code you have not published yet, and explains each problem in plain words. It reads JSON-LD only, applies Google's required and recommended properties for the 24 types it knows, and does not render JavaScript. It also does not check that every property name exists in schema.org, so a misspelled recommended property simply shows as missing.",
+              "Google's own testing tools page describes the Rich Results Test as the official Google tool for seeing which Google rich results your structured data can generate, and Google recommends starting with it. It is the final word on Google eligibility for features Google still shows.",
+              "The same page describes the Schema Markup Validator at validator.schema.org as checking all schema.org based structured data embedded in web pages, without Google feature specific warnings. Use it for vocabulary questions and for types Google has no feature for. Google's introduction also says to rely on Search Central documentation as definitive for Google Search behaviour, since schema.org lists properties that Google does not need.",
+            ],
+          },
         ],
         faq: [
-          ["What is the difference between required and recommended properties?", "Without a required property the item cannot produce that rich result. Recommended properties are optional; they add detail and can unlock extra features."],
-          ["My markup is valid. Why is there no rich result?", "Valid markup makes a page eligible only. Google also weighs page quality, whether the markup matches the visible content, and its own display limits."],
-          ["Does this check microdata or RDFa?", "It validates JSON-LD, the format Google recommends. Use the converter in this toolkit to turn microdata into JSON-LD first."],
+          ["What is the difference between required and recommended properties?", "Google says all required properties must be present for an item to be eligible for an enhanced result. Recommended properties can help, but Google advises supplying fewer complete and accurate recommended properties rather than filling every field with incomplete or inaccurate data."],
+          ["My markup is valid. Why is there no rich result?", "Google states that it does not guarantee structured data will show up even when it is correct. The feature may also have been retired, as FAQ and HowTo results have been. Check that the markup describes content visible on the page and that the page is not blocked by robots.txt or noindex, which Google's guidelines both ask for."],
+          ["Does this check microdata or RDFa?", "No, it validates JSON-LD only. Google supports all three formats and recommends JSON-LD. To see microdata and RDFa on a page, use the Schema Markup Extractor; to move microdata to JSON-LD, use the Microdata to JSON-LD Converter, then validate the result here."],
+          ["Why does the validator find no JSON-LD when my plugin adds schema?", "On a URL check only the HTML sent by the server is read. If a plugin, theme script or tag manager inserts the markup after the page loads, it is not in that HTML. Copy the rendered script from your browser's developer tools, paste it into the second box and validate it there."],
+          ["Can I validate a page's whole @graph at once?", "Yes. Every object in an @graph array is pulled out and checked as its own numbered item, whether the graph comes from a URL or from pasted code, so one Validate covers the Organization, WebSite, WebPage and BreadcrumbList that many site builders put in a single block."],
         ],
       },
     },
@@ -280,15 +325,51 @@
         if (pairs.length < 2) c.push(["info", "Only one question. A FAQ normally has at least two."]);
         return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pairs.map(function (p) { return { "@type": "Question", name: p.q, acceptedAnswer: { "@type": "Answer", text: p.a } }; }) };
       },
+      guideUpdated: "December 2026 against the Google Search Central documentation changelog (FAQ rich result deprecation, May and June 2026), the Search Central blog post on HowTo and FAQ changes (August 2023), Google's structured data general guidelines and Q&A page documentation, and the schema.org FAQPage and QAPage definitions",
       guide: {
         about: [
-          "FAQPage markup tells search engines that a page contains a list of questions with their answers. This generator turns plain question and answer pairs into valid JSON-LD. Type each question on one line and its answer underneath, leave a blank line, and repeat.",
-          "Be realistic about the benefit. Since 2023 Google has shown the expandable FAQ listing only for well-known government and health websites. For everyone else the markup no longer changes how the result looks, though it remains a clean way to label question and answer content.",
+          "An FAQ schema generator turns a list of questions and answers into FAQPage structured data: a JSON-LD script that labels each question and its answer using the schema.org vocabulary. Type a question on one line, put its answer on the line below, leave a blank line, and start the next pair. The markup is rebuilt under the box as you type, with a Copy button and a download.",
+          "Know what it will not do in Google before you add it. In August 2023 Google limited FAQ rich results to well-known, authoritative government and health websites. Its Search Central changelog then announced that the feature would no longer appear in Google Search starting May 7, 2026, and in June 2026 Google removed the FAQ rich result documentation, stating that the feature is no longer shown in Google Search results. No site, government or otherwise, now gets the expandable list of questions under its Google listing.",
+          "FAQPage itself is still a valid schema.org type, defined there as a web page presenting one or more frequently asked questions. When Google cut back FAQ results in 2023, its announcement said there was no need to proactively remove the markup, and that structured data which is not used does not cause problems for Search, though it has no visible effect. The case for adding it today is modest: it gives software that reads schema.org markup an unambiguous copy of your questions and answers, at almost no cost.",
+        ],
+        how: [
+          "Replace the sample in the Questions and answers box with your own pairs: the question on its first line, the answer on the line or lines after it, then one blank line before the next question.",
+          "Keep blank lines out of the middle of an answer. A blank line always starts a new pair, so a two paragraph answer would be cut in half and its second paragraph read as a new question. Lines inside one block after the question are joined into a single answer, separated by spaces.",
+          "Read the Checks list. It names any question that has no answer and points out when there is only one question; when every question has an answer it reports that all required properties are present.",
+          "Copy the JSON-LD with the Copy button, or download it as faq-schema.html, and paste the script into the page's HTML, in the head or the body.",
+          "Once the page is live, run its address through the Schema Markup Validator in this toolkit, which reads the JSON-LD your server sends and fails any question that lacks a name or answer text.",
+        ],
+        sections: [
+          {
+            h: "What changed for FAQ rich results, and what is left",
+            p: [
+              "The change happened in two steps. The first, announced on the Search Central blog in August 2023, kept the FAQ result only for well-known, authoritative government and health sites and stopped showing it regularly for everyone else. The second, recorded in the Search Central changelog in May 2026, removed it for all sites from May 7, 2026; a June 2026 entry says the documentation was taken down because the feature is no longer shown.",
+              "Older advice, including notes in some SEO tools, still says FAQ results appear for government and health sites. That describes the 2023 rule, which the 2026 removal replaced. If a client or colleague asks why their FAQ dropdowns disappeared from Google, this is the reason, and no change to the markup will bring them back.",
+              "What remains is the vocabulary. FAQPage, Question and Answer are defined by schema.org, not by Google, and they keep working as a label. Treat the markup as tidy housekeeping for a page that genuinely is a list of questions, not as a route to more clicks.",
+            ],
+          },
+          {
+            h: "Writing questions and answers that hold up",
+            p: [
+              "Google's general structured data guidelines say not to mark up content that is not visible to readers of the page, and that structured data must be a true representation of the page content. Those rules apply to every type, so copy each question and answer from the page word for word, or write them here first and publish the same text on the page.",
+              "Write the answer so it stands on its own. Put the direct answer in the first sentence, then the detail, and avoid replies such as see above or click here that only make sense next to the rest of the page. When you later edit the visible FAQ, regenerate the markup so the two never drift apart.",
+              "Match the type to the page. Google's Q&A page documentation says QAPage is for a page focused on a single question where users can submit answers, such as a forum thread, and lists an FAQ page written by the site itself as a case where QAPage must not be used. A support page with several questions answered by you is an FAQPage; a community thread with one question and many replies is a QAPage.",
+            ],
+          },
+          {
+            h: "Generator, validator or Rich Results Test?",
+            p: [
+              "This generator writes markup and checks only what it builds: that each question has an answer and that there is more than one question. To test markup that is already on a page, or code written by a plugin, use the Schema Markup Validator in this toolkit, which reads every JSON-LD block, reports syntax errors and checks each FAQ question for a name and answer text.",
+              "Google describes its Rich Results Test as the tool for seeing which Google rich results your structured data can generate. Since Google no longer generates an FAQ result, that test is not the right yardstick for FAQPage markup. The schema.org Schema Markup Validator at validator.schema.org, which Google describes as validating schema.org structured data without Google feature specific warnings, is the better outside check.",
+            ],
+          },
         ],
         faq: [
-          ["Is FAQ schema still worth adding?", "It will not expand your Google listing unless you are an authoritative government or health site. It is harmless to keep and still labels the content clearly for machines."],
-          ["Do the questions need to be visible on the page?", "Yes. Every question and answer in the markup must appear in the page content that visitors can read."],
-          ["Can I use FAQ schema on a forum or product Q&A?", "No. FAQPage is for questions the site itself answers. Pages where users submit answers should use QAPage."],
+          ["Is FAQ schema still worth adding?", "Not for Google's search results: the FAQ rich result has not appeared in Google Search since May 7, 2026, for any site. Add it if you want your questions and answers labelled in a standard vocabulary for other software, and leave it out if your only goal was the expanded listing."],
+          ["Do the questions need to be visible on the page?", "Yes. Google's general structured data guidelines say not to mark up content that readers cannot see and that the markup must truly represent the page. Every question and answer in the JSON-LD should appear on the page in the same words."],
+          ["Can I use FAQ schema on a forum or product Q&A page?", "No. FAQPage is for questions the site itself answers. Google's documentation reserves QAPage for a page built around a single question where users can submit answers, and says an FAQ written by the site must not use QAPage."],
+          ["Should I remove FAQ markup I already have?", "You do not have to. Google's 2023 announcement said there was no need to proactively remove it and that unused structured data does not cause problems for Search. If you keep it, keep it accurate: update the markup whenever the visible questions change."],
+          ["Why does the check say a question has no answer?", "The tool reads the first line of each block as the question and every following line in that block as the answer. A blank line between a question and its answer splits them into two blocks: the question is left with no answer, and the answer is read as a question of its own. Remove that blank line and the check clears."],
         ],
       },
     }),

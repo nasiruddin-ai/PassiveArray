@@ -66,15 +66,51 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against OpenAI's crawler documentation, Anthropic's help article on its crawlers, Perplexity's crawler documentation, Google's crawler documentation and Google-Extended overview, Apple's Applebot documentation, Common Crawl's CCBot page and RFC 9309 (the Robots Exclusion Protocol)",
       guide: {
         about: [
-          "AI companies run crawlers for different jobs. Some collect pages to train models, some build a search index used to answer questions with citations, and some fetch a single page because a user asked about it. Each has its own user-agent token, and a robots.txt file can allow or block each one. This tool fetches a site's robots.txt and tests every documented AI crawler against it for the path you enter.",
-          "The distinction matters. Blocking a training crawler keeps your pages out of future training data. Blocking a search crawler means that assistant cannot cite you. Many sites that intend the first accidentally do the second with a broad rule.",
+          "An AI crawler checker answers one question: does this site's robots.txt let a given AI company's bot fetch a given address? Enter a site or a full page URL and press Check AI crawlers. The tool downloads robots.txt from the root of that host and tests 17 user-agent tokens from 12 operators against the path you entered, then marks each one Allowed or Blocked and names the rule that decided it.",
+          "The big operators now split their bots by job, so the token you block decides which job stops. OpenAI documents GPTBot for making its generative AI foundation models more useful and safe, OAI-SearchBot for surfacing websites in ChatGPT's search features, and ChatGPT-User for certain actions users start in ChatGPT. Anthropic documents ClaudeBot for collecting content that could contribute to training, Claude-SearchBot for improving search result quality, and Claude-User for fetching pages when people ask Claude questions. Perplexity documents PerplexityBot for surfacing and linking websites in its search results, and Perplexity-User for fetches made to answer a user. The Purpose column carries that split for every row.",
+          "Two rows are not crawlers at all. Google says Google-Extended has no separate HTTP user agent string: crawling is done by existing Google user agents and the token is used in a control capacity. Apple says Applebot-Extended does not crawl webpages; it only decides whether content that Applebot collects may be used to train Apple's foundation models.",
+        ],
+        how: [
+          "Type the site into Website or page URL. A bare domain tests the home page path, a single slash. A full address such as https://example.com/blog/post/ tests that path, which matters when your rules differ by folder. Anything after a question mark is left out of the tested path.",
+          "Press Check AI crawlers. The robots.txt file is requested from the root of the host you typed, with redirects followed, so if your site answers on both www and the bare domain, check the one your visitors end up on.",
+          "Read the robots.txt figure in the summary first. Found means the request returned status 200 with a file that is not an HTML page; anything else shows the status code instead.",
+          "Scan the Access column, then read Deciding rule on every Blocked row to find the line in your file that is responsible.",
+          "Edit robots.txt, upload it, and run the check again. Download the CSV if you want a before and after record.",
+        ],
+        sections: [
+          {
+            h: "How the checker decides, and how to read Deciding rule",
+            p: [
+              "For each token, the tool first picks a group in your file. It looks for groups whose User-agent name appears within the token, case ignored, and takes the longest such name; if none match, it uses the first group for the asterisk. Inside that group the longest Allow or Disallow path that matches the tested path wins, and Allow wins a tie. The asterisk and dollar wildcards are understood.",
+              "Deciding rule then reads, for example, Disallow: / (group: gptbot), which means the GPTBot group's block on everything applies. No matching rule in group * means the asterisk group was used but none of its lines covers this path, so the bot is allowed. No rule applies means there is no robots.txt to read, or the file has neither a group for the bot nor an asterisk group.",
+              "Two cases need care. RFC 9309, the Robots Exclusion Protocol, says that when more than one group matches a user agent, their rules must be combined; this checker reads only one group, so if your file names the same bot in two places, merge them into one group. And because a name only has to appear within the token, a group for Applebot also decides Applebot-Extended here. If you mean different things for the two, give each token its own group.",
+              "The no robots.txt verdict says every crawler is allowed, and that is what RFC 9309 says for a file that answers with a 4xx status. A 5xx status is different: the RFC says the crawler must then assume complete disallow. If the summary shows a status in the 500s, read the result as everything blocked and fix the server error.",
+            ],
+          },
+          {
+            h: "What blocking each token does, in the operators' own words",
+            p: ["Blocking a training token and blocking a search token have very different effects, and a broad User-agent: * group with Disallow: / does both at once for every bot without a group of its own. This is what each operator's documentation says about the tokens in the table:"],
+            list: [
+              "GPTBot: disallowing it indicates a site's content should not be used in training OpenAI's generative AI foundation models.",
+              "OAI-SearchBot: OpenAI says sites opted out of it will not be shown in ChatGPT search answers, though they can still appear as navigational links, and recommends allowing it. OpenAI says robots.txt changes can take about 24 hours to reach its search systems.",
+              "ChatGPT-User: OpenAI says it is not used for automatic crawling and, because its actions are started by a user, robots.txt rules may not apply.",
+              "ClaudeBot, Claude-SearchBot and Claude-User: Anthropic says its bots honour robots.txt. Disallowing ClaudeBot excludes the site's future materials from its training data; blocking Claude-SearchBot may reduce the site's visibility in user search results; blocking Claude-User stops Claude fetching your pages for user queries. Rules have to be set on every subdomain.",
+              "PerplexityBot and Perplexity-User: Perplexity says PerplexityBot is not used to crawl content for AI foundation models, and that Perplexity-User generally ignores robots.txt rules because a user asked for the fetch.",
+              "Google-Extended: Google says it controls whether content Google crawls is used to train future generations of its foundation models and for grounding in its generative AI products, aside from Search. It does not affect inclusion in Google Search and is not a ranking signal.",
+              "Applebot-Extended: Apple says pages that disallow it can still be included in search results and remain discoverable through Spotlight, Siri and Safari.",
+              "CCBot: Common Crawl's page tells sites to add a User-agent: CCBot group with Disallow: / to stop it crawling, and warns that some crawlers falsely identify themselves as CCBot.",
+            ],
+          },
         ],
         faq: [
-          ["Does blocking GPTBot remove my site from ChatGPT answers?", "GPTBot is the training crawler. ChatGPT's search results rely on OAI-SearchBot, which is a separate token. Blocking only GPTBot leaves search citations possible."],
-          ["Does robots.txt actually stop AI crawlers?", "It stops crawlers that choose to obey it, which the major operators say theirs do. It is not access control. Fetches made on behalf of a user may be treated differently by some operators."],
-          ["What does Google-Extended control?", "Whether Google may use your content for Gemini model training and grounding. It has no effect on Google Search ranking or inclusion, including AI Overviews, which follow the normal Googlebot rules."],
+          ["Does blocking GPTBot remove my site from ChatGPT answers?", "Not from ChatGPT's search answers. OpenAI documents GPTBot for training and OAI-SearchBot for showing sites in ChatGPT search, so a group that blocks only GPTBot leaves search alone. Block OAI-SearchBot only if you are willing to drop out of those answers."],
+          ["Do AI crawlers obey robots.txt?", "It depends on the bot, and only the operator can say. Anthropic says its bots honour robots.txt; OpenAI says robots.txt rules may not apply to ChatGPT-User; Perplexity says Perplexity-User generally ignores them. RFC 9309 itself says the rules are not a form of access authorization, so this checker shows what your file asks for, not what any bot did. Your server logs show actual visits."],
+          ["What does Google-Extended control?", "Google says it lets publishers manage whether content Google crawls is used to train its future foundation models and for grounding in its generative AI products, aside from Search. It does not affect inclusion or ranking in Google Search. For grounding in AI Overviews and AI Mode, Google points to a separate Search generative AI control in Search Console."],
+          ["Why is a bot I never named shown as blocked?", "Under RFC 9309 a crawler with no group of its own follows the asterisk group, so a User-agent: * group with Disallow: / blocks it too. To let one bot in, give it its own group with Allow: /, since a crawler that finds its own group ignores the asterisk group."],
+          ["Should I block AI crawlers by IP address instead?", "Anthropic advises against it: blocking its IP addresses can stop its bots reading your robots.txt at all, so an opt-out may not work reliably. Use robots.txt groups for the tokens you want to refuse, and keep firewall rules for traffic that ignores them."],
         ],
       },
     },
@@ -157,15 +193,50 @@
           });
         });
       },
+      guideUpdated: "December 2026 against the llms.txt proposal at llmstxt.org and RFC 9309 (the Robots Exclusion Protocol)",
       guide: {
         about: [
-          "llms.txt is a proposed convention: a Markdown file at the root of a site that gives language models a short, curated overview. It has a title, a one line summary in a blockquote, and sections of links with brief descriptions. This generator builds one from a sitemap or a page list, reading each page's title and meta description for the link text.",
-          "Be clear about its status. It is a proposal from the developer community, and no major AI provider has confirmed using it for search or answers. It costs little to publish and some tools do read it, but there is no evidence it changes how often a site is cited.",
+          "An llms.txt generator writes a short Markdown file that introduces a website to language models and points them to the pages worth reading. Give this one a sitemap or a list of addresses and press Generate llms.txt. It reads each page's title and meta description, groups the pages by the first folder in their path, and returns a file you can download and upload as /llms.txt.",
+          "The format comes from a proposal Jeremy Howard published on llmstxt.org in September 2024. The file opens with an H1 heading naming the site or project, which the proposal calls the only required section. A blockquote with a short summary follows, then sections under H2 headings, each holding a list of links written as [name](url) with an optional colon and a note after it. The output here keeps that order: your name as the H1, your sentence as the blockquote, then one H2 per group of pages.",
+          "It is a proposal, not a standard. The proposal itself names no search engine or AI assistant that has committed to reading the file, and we have not found documentation from Google, OpenAI, Anthropic or Perplexity saying they use it to decide what to crawl, cite or rank. Publish one as inexpensive groundwork for tools that do fetch it, and do not expect it to change your traffic.",
+        ],
+        how: [
+          "Fill in Site or project name and One sentence about the site. Both are optional, but without them the heading falls back to your domain and the summary line holds a reminder to write one.",
+          "In Sitemap URL, or pages, paste a single sitemap address or a list of page addresses, one per line. One address that contains the word sitemap or ends in .xml is read as a sitemap. A sitemap index is refused, with up to three of the sitemaps it lists named so you can use one of those instead.",
+          "To set a page's link text yourself, write its line as URL | Title | Description. Pages given this way are not fetched, which is also how to include pages that refuse automated requests.",
+          "Press Generate llms.txt. Up to 40 pages are used and fetched four at a time; a page that cannot be fetched or does not return HTML is left out and counted under Skipped.",
+          "Edit the draft, download llms.txt and upload it to the root of your site so it answers at /llms.txt. Then run the llms.txt Validator on your domain.",
+        ],
+        sections: [
+          {
+            h: "How the draft is put together",
+            p: [
+              "Link text comes from each page's title tag. A trailing segment of 2 to 40 characters after the last vertical bar, hyphen or colon is trimmed, on the assumption that it is a brand name, so Oiling a wallet | Northfield becomes Oiling a wallet. A hyphen inside a word counts too, which turns Full-grain leather care into Full, so read every title in the draft. Square brackets are removed so they cannot break the link syntax. The note after the colon is the page's meta description; a page without one gets a bare link. The address used is the one the page finally loaded from, after any redirects.",
+              "Pages at least two folders deep, such as /guides/oiling/, are grouped under a heading made from their first folder, here Guides. The home page and single-level pages such as /about/ or /pricing/ go under Main pages, which always comes first; the other sections follow from largest to smallest. The summary counts the pages listed, the sections and the pages skipped. If a sitemap or list holds more than 40 addresses, only the first 40 are used and a note gives the full count.",
+            ],
+          },
+          {
+            h: "Edit the draft before you upload it",
+            p: [
+              "Treat the output as a first draft of a reading list, not a finished file. The tool does not look at status codes when it reads pages, so an address that serves a not found page as HTML is listed with that error page's title. Scan the titles and delete any line that reads like an error, then run the llms.txt Validator, which checks the format and whether up to 15 of the linked addresses load.",
+              "Cut the list down to the pages that explain what you do: core product or service pages, documentation, pricing, policies and contact details. Rewrite descriptions that are slogans into a plain statement of what each page contains, rename Main pages if a better heading fits, and reorder the sections so the most useful one comes first. Keep the summary to one specific sentence about who the site is for and what it offers.",
+              "The proposal also suggests offering clean Markdown versions of key pages at the same address with .md added. That is optional and outside what this generator does.",
+            ],
+          },
+          {
+            h: "llms.txt, robots.txt and sitemap.xml",
+            p: [
+              "robots.txt, defined in RFC 9309, tells crawlers which paths they may fetch. llms.txt grants and blocks nothing; llmstxt.org says it can complement robots.txt by providing context for content that is allowed. Do not list pages in llms.txt that your robots.txt disallows, since the two files would then contradict each other.",
+              "A sitemap lists every address you want indexed. The proposal says a sitemap is not a substitute for llms.txt, because sitemaps often leave out readable versions of pages, links to outside resources and a short overview. Keep your sitemap complete and your llms.txt selective.",
+            ],
+          },
         ],
         faq: [
-          ["Do ChatGPT, Gemini or Claude use llms.txt?", "None of the major providers has confirmed that it does. Some developer tools and coding assistants fetch it when pointed at a site's documentation."],
+          ["Do ChatGPT, Gemini or Claude use llms.txt?", "We have not found documentation from OpenAI, Google or Anthropic saying that their assistants or crawlers read llms.txt, and the proposal does not claim it either. Their published crawler controls are robots.txt user-agent tokens. Treat llms.txt as optional groundwork until a provider documents otherwise."],
           ["What is the difference between llms.txt and robots.txt?", "robots.txt tells crawlers what they may fetch. llms.txt is a suggested reading list. It grants and blocks nothing."],
           ["Which pages should be in it?", "The pages that best explain what you offer: key product or service pages, documentation, pricing and policies. Leave out tag pages, pagination and thin content."],
+          ["Where does the file go, and in what format?", "At the root of the site, so it loads at /llms.txt. The proposal also allows files at deeper paths covering the pages beneath them, but this tool writes one for the root. Serve it as plain text or Markdown; the llms.txt Validator warns when it is served as anything else."],
+          ["Why are some of my pages missing from the output?", "A page is left out when it cannot be fetched or does not return HTML, and the count shows under Skipped. Lines that do not start with a valid web address are ignored, and only the first 40 addresses are used. Add missing pages as URL | Title | Description lines and they are included without being fetched."],
         ],
       },
     },
