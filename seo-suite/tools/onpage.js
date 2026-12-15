@@ -498,7 +498,7 @@
           return out;
         });
       },
-      guideUpdated: "December 2026 against Google Search Central documentation on title links, snippets, image SEO, crawlable links and noindex",
+      guideUpdated: "December 2026 against Google Search Central documentation on title links, snippets, image SEO, crawlable links, noindex and canonicalization",
       guide: {
         about: [
           "An on-page SEO checker reviews the parts of a single page that you control directly. This audit downloads the page you enter and runs about twenty checks on it, grouped as Indexing, Title and description, Headings, Content, Images, Links, Mobile, Social and schema, and Speed. Each check is marked as passed, a warning or an error, and every warning or error comes with the change to make.",
@@ -544,7 +544,7 @@
             h: "On-page checker vs indexability checker and page comparison",
             p: [
               "This audit covers many page basics in one pass but checks each lightly. When the Indexing group shows a problem, the Indexability Checker goes deeper on that one question and also reads robots.txt for the crawler you choose. That matters because Google's noindex documentation says the page must not be blocked by robots.txt for a noindex to work, and this audit does not read robots.txt.",
-              "When the audit passes but the page still ranks below a competitor, the SEO Page Comparison Tool puts your page beside theirs and lists the terms and sections they cover that you do not. The audit tells you whether the basics are in place; the comparison helps you find what the content is missing.",
+              "When the audit passes but the page still ranks below a competitor, the SEO Page Comparison Tool puts your page beside theirs and lists the terms they use that you do not, along with their section headings. The audit tells you whether the basics are in place; the comparison helps you find what the content is missing.",
             ],
           },
         ],
@@ -552,8 +552,8 @@
           ["What is on-page SEO?", "Everything on the page itself that helps it rank: the title, headings, content, internal links, images and the technical tags that control indexing. It is the part of SEO you fully control."],
           ["Does a score of 100 mean the page will rank?", "No. It means the page has no basic on-page faults. Rankings also depend on how well the content answers the search, the site's authority and the competition."],
           ["Does this audit the whole site?", "It checks one page per run. Audit your most important templates, for example the homepage, a category page and an article, since faults usually repeat across a template."],
-          ["Why does the audit find almost no content on my page?", "It reads the HTML your server sends and does not run JavaScript. If a JavaScript framework builds the page in the browser, the downloaded HTML may hold little more than an empty container. The Raw HTML Content Checker shows exactly what is in that initial HTML."],
-          ["Why is my canonical marked as a warning?", "Either the page has no canonical tag, or the tag points to a different address. With no tag, search engines choose the canonical themselves. A canonical pointing elsewhere is right on a duplicate page, but on a page you want to rank it asks search engines to index the other address instead."],
+          ["Why does the audit find almost no content on my page?", "It reads the HTML your server sends and does not run JavaScript. If a JavaScript framework builds the page in the browser, the downloaded HTML may hold little more than an empty container. The Text-Only Page Viewer shows that initial HTML as plain text, and the Raw HTML Content Checker tests whether your key phrases are in it."],
+          ["Why is my canonical marked as a warning?", "Either the page has no canonical tag, or the tag points to a different address. With no tag, Google chooses the canonical itself. A canonical pointing elsewhere is right on a duplicate page, but on a page you want to rank it asks search engines to index the other address instead."],
         ],
       },
     },

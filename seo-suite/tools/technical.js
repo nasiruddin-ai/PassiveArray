@@ -321,7 +321,7 @@
         about: [
           "A redirect chain checker follows an address through every redirect until it reaches a real page, and shows you each step. Enter one URL and this tool requests it, reads the Location header in the reply, requests that address, and repeats, recording the status code and timing of every hop. It stops when a server replies without redirecting, when an address comes round a second time (a loop), or after 8 redirects.",
           "Chains usually grow by accident. A site moves to https, a year later drops the www, then renames a section, and each change adds a rule on top of the previous one. Old links then pass through three or four hops before they arrive. Google's documentation says its crawlers follow up to 10 redirect hops by default, but every hop is one more request a visitor has to wait for and one more rule that can break.",
-          "If you type the address without http or https, the check starts from plain http, so the upgrade to https is part of the result. The Request as menu repeats the check as Googlebot, Bingbot or a Chrome browser, which matters when a server sends phones, bots or certain countries to different places.",
+          "If you type the address without http or https, the check starts from plain http, so the upgrade to https is part of the result. The Request as menu repeats the check as Googlebot, Bingbot or a Chrome browser, which matters when a server sends phones or bots to different places.",
         ],
         how: [
           "Type the old or suspect address into the URL field. Leave off http and https to test from the plain http version.",
@@ -335,7 +335,8 @@
             h: "Reading the hops, the verdict and the checks",
             p: [
               "Row 1 of the Hops table is the address you entered. Every row after it is the address the previous row pointed to, with the code it returned and how long that single request took. The last row is where the chain ends. In the summary, Redirects counts the hops and Time spent redirecting adds up only the redirect responses: the delay a visitor sits through before the real page even starts to load.",
-              "The verdict has three states. Clean means no redirect at all, or a single permanent one; the Checks list says separately whether the last address answers 200, so read it even when the verdict is Clean. Needs attention means the address works but the route could be shorter or more permanent: two or more hops, a temporary code, or a meta refresh on the landing page. Broken means no page was ever reached because the chain looped, went past 8 redirects, pointed to an invalid address, or hit a server that stopped answering. The Hops table then shows how far it got before failing.",
+              "The verdict has three states. Clean means no redirect at all, or a single permanent one. Needs attention means the chain reaches an address but the route could be shorter or more permanent: two or more hops, a temporary code, or a meta refresh on the landing page. Broken means no page was ever reached because the chain looped, went past 8 redirects, pointed to an invalid address, or hit a server that stopped answering. The Hops table then shows how far it got before failing.",
+              "Neither Clean nor Needs attention looks at the status of the last address. The Checks list reports separately whether the chain ends on a 200, so read it whatever the verdict says.",
             ],
           },
           {
@@ -363,7 +364,7 @@
           ["Does a 302 hurt SEO?", "Not when the move really is temporary. Google's documentation says it keeps showing the source page for a temporary redirect and uses a permanent one as a signal to show the target. The trouble starts when a 302 is left in place for a move that is permanent, which can keep the old address in results."],
           ["What is a redirect loop?", "Two or more addresses that redirect to each other, so no page is ever reached. Browsers show a too many redirects error. This tool stops as soon as an address repeats and names it in the Checks list."],
           ["Why does the check start from http when I typed a bare domain?", "So that the step from http to https is part of the result, because many chains begin there. To start from the secure version, type the full address including https."],
-          ["Why does my browser go straight to the final page?", "RFC 9110 allows 301 and 308 responses to be cached, so your browser may reuse a stored redirect without asking the server again. This tool asks fresh every time. Servers can also redirect by user agent, country or cookie; compare with the Request as menu."],
+          ["Why does my browser go straight to the final page?", "RFC 9110 allows 301 and 308 responses to be cached, so your browser may reuse a stored redirect without asking the server again. This tool asks fresh every time. Servers can also redirect by user agent, country or cookie. Only the user agent can be changed here, with the Request as menu."],
         ],
       },
     },
@@ -487,7 +488,7 @@
           },
         ],
         faq: [
-          ["Do broken links hurt SEO?", "Google's documentation says it ignores the content of URLs that return a 4xx code, so a link to one leads crawlers and visitors to nothing that can be indexed. A few dead links are not a penalty, but fixing them keeps your internal links leading somewhere useful and saves visitors a dead end."],
+          ["Do broken links hurt SEO?", "Google's documentation says it ignores the content of URLs that return a 4xx code, so a link to one leads crawlers and visitors to nothing that can be indexed. Fixing them keeps your internal links leading somewhere useful and saves visitors a dead end."],
           ["Why is a link marked Blocked when it works for me?", "The site refused an automated request with 401, 403, 429 or 999, which many large sites and social networks do. Open the link in your browser. If it loads, leave it as it is."],
           ["Can it check my whole site?", "It checks one page per run. Start with the pages that carry the most links, such as the homepage, hub pages and your most visited articles, and with templates whose menus and footers repeat on every page."],
           ["Why were not all the links on my page checked?", "Only the first 100 unique addresses are tested per run, and the note under the table says when the page has more. Links added by JavaScript, links inside iframes, and email or phone links are outside the check."],
@@ -670,7 +671,7 @@
         about: [
           "A sitemap URL extractor reads an XML sitemap and hands you the page addresses inside it as a plain list. Enter the sitemap address and this tool downloads the file, pulls out every loc entry together with its lastmod date, and shows them in a table you can download as CSV, next to a one URL per line list you can copy straight into another tool.",
           "If the address is a sitemap index, a file whose entries are other sitemaps, the tool opens the child sitemaps it lists, up to 20 of them, and merges their URLs into a single list. Each URL keeps a note of the file it came from. Plain text sitemaps, which the sitemaps.org protocol allows as one URL per line, are read as well.",
-          "There are three limits. Each file is read up to 1.5 MB, only the first 20 children of an index are opened, and gzip compressed .gz files cannot be read, so enter the uncompressed address. Whenever a limit is reached, a Notes block above the results says which one.",
+          "There are three limits. Each file is read up to 1.5 MB, only the first 20 children of an index are opened, and gzip compressed .gz files cannot be read, so enter the uncompressed address. When a file is cut off at 1.5 MB or an index lists more than 20 children, a Notes block above the results says so. A .gz address stops the run with an error message instead.",
         ],
         how: [
           "Enter the sitemap address in the Sitemap URL field. If you enter only a domain, the tool tries /sitemap.xml on it; if the sitemap lives at another address, locate it first with the Sitemap Finder.",
@@ -685,7 +686,7 @@
             p: ["The figures above the list and the URLs by section chart each answer a different question about the file:"],
             list: [
               "URLs: unique addresses left after duplicates are taken out and your filter is applied.",
-              "Sitemaps read: how many files were opened. For an index, compare it with the number of child sitemaps the Notes say the index lists.",
+              "Sitemaps read: how many files were opened, counting the index itself. For a complete index it is one more than the number of child sitemaps the Notes say the index lists.",
               "With lastmod and Newest lastmod: how many entries carry a last modified date, and the latest of those dates. A newest date months old on a site you update every week suggests the dates are not being maintained.",
               "Duplicates removed: addresses listed more than once, often because they sit in two child sitemaps. They do no harm to this list, but they show that the sitemap generator repeats pages.",
               "URLs by section: addresses grouped by their first folder, so /blog/post-name/ counts under /blog/ while a page one level deep, such as /about/, is grouped as top level. It shows at a glance how many products, articles or category pages a site lists.",
