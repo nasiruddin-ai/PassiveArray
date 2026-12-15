@@ -162,6 +162,7 @@ function page(t, catLabel) {
   <section class="card su-related"><h2>Related ${esc(lc)} tools</h2><div class="su-grid">${relatedFor(t).map((o) => `<a href="../${o.slug}/"><b>${esc(o.name)}</b><span>${esc(o.lead)}</span></a>`).join("")}</div><p class="note"><a href="../seo-tools/#${t.cat}">All ${esc(lc)} tools</a> · <a href="../seo-tools/">All ${TOOLS.length} free SEO tools</a></p></section>`;
   const url = SITE + "/" + t.slug + "/";
   const pageLd = site.webPageLd(t.name, url, t.lead);
+  const appLd = site.toolAppLd({ name: t.name, url, description: t.lead, category: "BusinessApplication" });
   const v = (f) => `../creator-tools/suite/${f.replace(/^tools\//, "")}?v=${hash(f)}`;
   return site.shell({
     title,
@@ -171,7 +172,7 @@ function page(t, catLabel) {
     active: "tools",
     body,
     scripts: `<script src="${v("kit.js")}"></script><script src="${v(catFile(t.cat))}"></script><script src="${v("engine.js")}"></script>`,
-    jsonld: g.faq.length ? [pageLd, site.faqLd(g.faq)] : pageLd,
+    jsonld: g.faq.length ? [pageLd, appLd, site.faqLd(g.faq)] : [pageLd, appLd],
   });
 }
 

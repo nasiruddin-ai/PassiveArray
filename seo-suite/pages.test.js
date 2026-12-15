@@ -74,3 +74,24 @@ test("clicking Try an example fills the form from the sample and runs the tool",
   await new Promise((r) => setTimeout(r, 50));
   assert.ok(w.document.querySelector("[data-suite-out]").children.length > 0, "tool ran and rendered");
 });
+
+const site = require("../creator-tools/build-tools.js");
+const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+
+test("every SEO tool page has a free WebApplication with no rating", () => {
+  for (const t of TOOLS) {
+    const app = ldOf(render(t)).find((x) => x["@type"] === "WebApplication");
+    assert.ok(app, t.slug);
+    assert.equal(app.offers.price, "0");
+    assert.equal(app.applicationCategory, "BusinessApplication");
+    assert.equal(app.url, "https://passivearray.com/" + t.slug + "/");
+    assert.ok(!("aggregateRating" in app));
+  }
+});
+
+test("toolAppLd survives quotes, ampersands and angle brackets", () => {
+  const ld = site.toolAppLd({ name: 'A "B" & <C>', url: "https://x/", description: "d & e", category: "BusinessApplication" });
+  const out = site.ldScripts(ld);
+  assert.doesNotThrow(() => JSON.parse(out.replace(/^<script[^>]*>|<\/script>$/g, "")));
+  assert.ok(!out.slice(30, -9).includes("<"));
+});

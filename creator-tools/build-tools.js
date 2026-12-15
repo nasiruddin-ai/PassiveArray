@@ -375,11 +375,28 @@ function webPageLd(name, url, description) {
   };
 }
 
+function toolAppLd({ name, url, description, category }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    url,
+    description,
+    applicationCategory: category,
+    operatingSystem: "Any (runs in a web browser)",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@type": "Organization", name: BRAND, url: SITE + "/" },
+  };
+}
+
 function jsonLd(t, url) {
   const page = webPageLd(t.name, url, t.short);
-  if (!t.faq || !t.faq.length) return ldScripts(page);
+  const app = toolAppLd({ name: t.name, url, description: t.short, category: "MultimediaApplication" });
+  if (!t.faq || !t.faq.length) return ldScripts([page, app]);
   // The FAQ is also printed on the page (guideHtml), which is what Google requires for FAQPage markup.
-  return ldScripts([page, faqLd(t.faq)]);
+  return ldScripts([page, app, faqLd(t.faq)]);
 }
 
 /* Long-form guide and FAQ under a tool. Sections: { h, p: [html], list: [html], table: { head, rows } }.
@@ -943,7 +960,7 @@ ${scripts}
 </html>`;
 }
 
-module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, ldScripts, stripHtml, trimMeta };
+module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, toolAppLd, ldScripts, stripHtml, trimMeta };
 
 if (require.main === module) {
   const out = path.join(HERE, ".out");
