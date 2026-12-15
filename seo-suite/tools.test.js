@@ -271,3 +271,10 @@ test("llms generator trims only the last title segment", async () => {
   ["[Guide - Part 2](", "[Full-grain leather care](", "[Oiling a wallet](", "[Café](https://a.example/d/)"].forEach((s) => assert.ok(code.includes(s), s + "\n" + code));
   assert.ok(guideText(tool("llms-txt-generator")).includes("Guide - Part 2 - Northfield becomes Guide - Part 2"));
 });
+
+test("redirect chain ending on a 403 is a warning, not Broken", async () => {
+  const v = verdictOf(await redirect([hop("https://a.example/", 403)]));
+  assert.equal(v[0], "warn");
+  assert.equal(v[1], "Blocked or restricted");
+  assert.ok(v[2].includes("403") && v[2].includes("open the address in a browser"), v[2]);
+});

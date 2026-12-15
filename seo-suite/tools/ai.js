@@ -137,7 +137,7 @@
         return [
           { stats: [["Crawlers blocked", n.block], ["Crawlers allowed", n.allow]] },
           { title: "Add to robots.txt", code: out.join("\n").trim() + "\n", download: "robots-ai.txt" },
-          { note: "Add these groups to your existing robots.txt; do not replace your rules for Googlebot and other search engines. A crawler follows only the most specific group that names it, so do not also list these bots in another group." },
+          { note: "Add these groups to your existing robots.txt; do not replace your rules for Googlebot and other search engines. If a bot is named in more than one group, the rules are combined, so keep each bot in one group to make the result easy to read." },
         ];
       },
       guide: {

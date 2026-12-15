@@ -200,7 +200,7 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); run(true); });
   var exampleBtn = form.querySelector("[data-example]");
   if (exampleBtn) exampleBtn.addEventListener("click", function () {
-    var sample = Array.isArray(tool.test) ? tool.test[0] : tool.test;
+    var src = tool.example || tool.test, sample = Array.isArray(src) ? src[0] : src;
     if (!sample || typeof sample !== "object") return;
     Object.keys(sample).forEach(function (id) {
       var el = form.elements[id];

@@ -306,7 +306,7 @@
           var total = chain.reduce(function (a, c) { return a + (c.ms || 0); }, 0);
           return [
             { stats: [["Redirects", hops.length], ["Final status", err ? "None" : last.status], ["Total time", fmt(total) + " ms"], ["Time spent redirecting", fmt(hops.reduce(function (a, c) { return a + (c.ms || 0); }, 0)) + " ms"]] },
-            { verdict: err ? ["bad", "Broken", "The chain never reaches a page."] : last.status >= 400 ? ["bad", "Broken", "The chain ends at a " + last.status + " (" + meaning(last.status) + ") response."] : hops.length > 1 || temp.length || refresh ? ["warn", "Needs attention", "The address works, but the redirects can be cleaner."] : ["ok", "Clean", hops.length ? "A single permanent redirect." : "No redirects."] },
+            { verdict: err ? ["bad", "Broken", "The chain never reaches a page."] : last.status === 401 || last.status === 403 || last.status === 429 ? ["warn", "Blocked or restricted", "The chain ends at a " + last.status + " (" + meaning(last.status) + ") response. The server may refuse automated checks; open the address in a browser to confirm."] : last.status >= 400 ? ["bad", "Broken", "The chain ends at a " + last.status + " (" + meaning(last.status) + ") response."] : hops.length > 1 || temp.length || refresh ? ["warn", "Needs attention", "The address works, but the redirects can be cleaner."] : ["ok", "Clean", hops.length ? "A single permanent redirect." : "No redirects."] },
             { title: "Hops", csv: "redirect-chain.csv", table: { head: ["#", "URL", "Status", "Meaning", "Time"], rows: chain.map(function (c, i) { return [i + 1, link(c.url, 90), badge(c.status), meaning(c.status), fmt(c.ms) + " ms"]; }) } },
             { title: "Checks", checks: checks },
           ];
@@ -335,7 +335,7 @@
             h: "Reading the hops, the verdict and the checks",
             p: [
               "Row 1 of the Hops table is the address you entered. Every row after it is the address the previous row pointed to, with the code it returned and how long that single request took. The last row is where the chain ends. In the summary, Redirects counts the hops and Time spent redirecting adds up only the redirect responses: the delay a visitor sits through before the real page even starts to load.",
-              "The verdict has three states. Clean means no redirect at all, or a single permanent one. Needs attention means the chain reaches an address but the route could be shorter or more permanent: two or more hops, a temporary code, or a meta refresh on the landing page. Broken means no page was ever reached because the chain looped, went past 8 redirects, pointed to an invalid address, or hit a server that stopped answering, and it also covers a chain that ends on a 4xx or 5xx response. The Hops table then shows how far it got before failing.",
+              "The verdict has three states. Clean means no redirect at all, or a single permanent one. Needs attention means the chain reaches an address but the route could be shorter or more permanent: two or more hops, a temporary code, or a meta refresh on the landing page. Broken means no page was ever reached because the chain looped, went past 8 redirects, pointed to an invalid address, or hit a server that stopped answering, and it also covers a chain that ends on a 4xx or 5xx response, except a 401, 403 or 429, which shows as a warning called Blocked or restricted because the server may only be refusing automated checks. The Hops table then shows how far it got before failing.",
             ],
           },
           {
@@ -557,7 +557,7 @@
             if (rbOk) {
               var ra = PA.robotsAllowed(rb.body, u.pathname + u.search, bot);
               add(ra.allowed ? "pass" : "fail", ra.allowed ? "robots.txt allows " + bot + " to crawl this path." : "robots.txt blocks " + bot + " with the rule \"" + ra.rule + "\" (group: " + ra.group + ").", "A blocked page cannot be crawled, so its content and its noindex or canonical tags are never read.");
-            } else if (rb && rb.status >= 500) add("warn", "robots.txt answers " + rb.status + ". Google treats a robots.txt server error as a reason to stop crawling the site until it recovers.", "Make /robots.txt return 200 or 404.");
+            } else if (rb && rb.status >= 500) add("warn", "robots.txt answers " + rb.status + ". Google treats a robots.txt server error as a reason to stop crawling the site until it recovers. RFC 9309 goes further and treats a server error as a full block.", "Make /robots.txt return 200 or 404.");
             else add("pass", "No robots.txt file" + (rb ? " (status " + rb.status + ")" : "") + ", so nothing is blocked.");
             if (pg.doc) {
               var rob = P.robots(pg.doc, pg.headers);

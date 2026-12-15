@@ -36,7 +36,7 @@
       { stats: CWV.slice(0, 3).filter(function (m) { return vals[m[0]] !== undefined; }).map(function (m) { return [m[0], show(m, vals[m[0]]), rate(m, vals[m[0]]).text]; }) },
       { verdict: f.core.n < 3 ? ["warn", "Partial data", "Not all three Core Web Vitals have enough real-user data. " + f.core.good + " of " + f.core.n + " available are good."] : f.core.good === 3 ? ["ok", "Passes", "All three Core Web Vitals are good for real visitors (" + scopeLabel + ")."] : ["bad", "Fails", (3 - f.core.good) + " of 3 Core Web Vitals miss the good threshold (" + scopeLabel + ")."] },
       { title: "Real-user data, 75th percentile, " + scopeLabel, csv: "core-web-vitals.csv", table: { head: ["Metric", "Value", "Rating", "Good is", "Role"], rows: f.rows } },
-      { note: source + " The figures are the 75th percentile over the previous 28 days: three in four visits were at least this fast." },
+      { note: source + " The figures are the 75th percentile over the previous 28 days: three in four visits did at least this well." },
     ];
   }
 

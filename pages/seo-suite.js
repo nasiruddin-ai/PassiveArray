@@ -96,7 +96,8 @@ function fieldHtml(f) {
 
 function exampleOf(t) {
   if (!t.button || typeof t.mount === "function") return null;
-  const s = Array.isArray(t.test) ? t.test[0] : t.test;
+  const src = t.example || t.test;
+  const s = Array.isArray(src) ? src[0] : src;
   if (!s || typeof s !== "object") return null;
   const keys = Object.keys(s);
   if (!keys.length) return null;
@@ -145,7 +146,6 @@ function relatedFor(t, n = 8) {
 }
 
 function page(t, catLabel) {
-  const lc = catLabel.toLowerCase();
   const g = guideOf(t);
   const title = t.seoTitle || (/^free /i.test(t.name) ? t.name : "Free " + t.name);
   const body = `${legacyCss()}${CSS}
@@ -159,7 +159,7 @@ function page(t, catLabel) {
   </div>
   ${formHtml(t)}
   ${g.guide.length || g.faq.length ? site.guideHtml(g) : ""}
-  <section class="card su-related"><h2>Related ${esc(lc)} tools</h2><div class="su-grid">${relatedFor(t).map((o) => `<a href="../${o.slug}/"><b>${esc(o.name)}</b><span>${esc(o.lead)}</span></a>`).join("")}</div><p class="note"><a href="../seo-tools/#${t.cat}">All ${esc(lc)} tools</a> · <a href="../seo-tools/">All ${TOOLS.length} free SEO tools</a></p></section>`;
+  <section class="card su-related"><h2>More tools in ${esc(catLabel)}</h2><div class="su-grid">${relatedFor(t).map((o) => `<a href="../${o.slug}/"><b>${esc(o.name)}</b><span>${esc(o.lead)}</span></a>`).join("")}</div><p class="note"><a href="../seo-tools/#${t.cat}">All tools in ${esc(catLabel)}</a> · <a href="../seo-tools/">All ${TOOLS.length} free SEO tools</a></p></section>`;
   const url = SITE + "/" + t.slug + "/";
   const pageLd = site.webPageLd(t.name, url, t.lead);
   const appLd = site.toolAppLd({ name: t.name, url, description: t.lead, category: "BusinessApplication" });

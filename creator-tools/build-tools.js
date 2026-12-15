@@ -395,7 +395,7 @@ function jsonLd(t, url) {
   const page = webPageLd(t.name, url, t.short);
   const app = toolAppLd({ name: t.name, url, description: t.short, category: "MultimediaApplication" });
   if (!t.faq || !t.faq.length) return ldScripts([page, app]);
-  // The FAQ is also printed on the page (guideHtml), which is what Google requires for FAQPage markup.
+  // The FAQ is also printed on the page (guideHtml). Google no longer shows FAQ rich results (May 2026); the markup stays valid schema.org.
   return ldScripts([page, app, faqLd(t.faq)]);
 }
 

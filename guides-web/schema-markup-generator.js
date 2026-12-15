@@ -57,7 +57,7 @@ module.exports = {
       h: "Is FAQ schema still worth adding in 2026?",
       p: [
         "Google removed FAQ rich results from Google Search on May 7, 2026, after restricting them to a few kinds of site since 2023. No site now gets the expandable questions under its result, whatever its markup says.",
-        "FAQ markup is still valid schema.org, and Google still reads it. It does no harm on a page that genuinely lists questions and answers, and other search engines and tools may use it. Just do not add it expecting the dropdowns to appear.",
+        "FAQ markup is still valid schema.org. It does no harm on a page that genuinely lists questions and answers, and other search engines and tools may use it. Just do not add it expecting the dropdowns to appear.",
         "For most sites, the types that matter more are the ones that match what the business is: Local business for a shop or practice, Product for a store page, Article for posts, and Organization or Person to tie a site to its owner. Breadcrumb markup is worth adding to any site with sections. Before you publish, the <a href=\"/serp-snippet-preview/\">SERP snippet preview</a> helps you get the title and description right as well.",
       ],
     },

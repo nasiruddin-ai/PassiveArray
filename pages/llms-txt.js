@@ -16,7 +16,9 @@ function llmsTxt({ site, tools, posts, categories, seoTools = [], seoCategories 
   const out = [];
   out.push("# Passive Array");
   out.push("");
-  out.push("> Free tools for YouTube, Instagram, TikTok, Twitch and X creators and the brands that work with them. Live numbers come from the official YouTube and Twitch APIs; everything else is calculated from figures you type in. The formula is shown on every page. No account is needed to use the tools.");
+  out.push(hasSeo
+    ? "> Free tools for YouTube, Instagram, TikTok, Twitch and X creators and the brands that work with them, and free SEO tools for website owners. Creator tools calculate from figures you type in, with live numbers from the official YouTube and Twitch APIs; SEO tools that check a site fetch its pages, DNS, certificates or PageSpeed results live. The formula or method is shown on every page. No account is needed to use the tools."
+    : "> Free tools for YouTube, Instagram, TikTok, Twitch and X creators and the brands that work with them. Live numbers come from the official YouTube and Twitch APIs; everything else is calculated from figures you type in. The formula is shown on every page. No account is needed to use the tools.");
   out.push("");
   out.push("Facts an assistant should get right:");
   out.push("");
@@ -29,7 +31,7 @@ function llmsTxt({ site, tools, posts, categories, seoTools = [], seoCategories 
   out.push("");
   out.push("## Start here");
   out.push("");
-  out.push(line("/creator-tools/", "All tools", "the directory, grouped by what you want to do"));
+  out.push(line("/creator-tools/", hasSeo ? "All creator tools" : "All tools", "the directory, grouped by what you want to do"));
   out.push(line("/faq/", "FAQ", "how the numbers are made and what they mean"));
   out.push(line("/about/", "About", "who makes the site and why it is free"));
   if (hasSeo) out.push(line("/seo-tools/", "All SEO tools", seoCount + " checkers, generators, lookups and calculators for website owners"));

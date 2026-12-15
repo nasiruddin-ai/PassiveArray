@@ -79,6 +79,7 @@
       lead: "Upload a Search Console queries export and get your striking-distance keywords, low click-through queries and totals in seconds.",
       fields: GSC_FIELDS.concat([{ id: "from", label: "Striking distance from position", type: "number", value: 8, half: true, min: 1 }, { id: "to", label: "to position", type: "number", value: 20, half: true, min: 1 }]),
       test: { file: { name: "Queries.csv", text: GSC_SAMPLE } },
+      example: { paste: GSC_SAMPLE },
       privacy: "Runs in your browser. Your export is not uploaded anywhere.",
       run: function (v) {
         var rows = gsc(v), from = num(v.from, 8), to = Math.max(from, num(v.to, 20));
@@ -153,6 +154,7 @@
       lead: "Split a Search Console queries export into branded and non-branded clicks and impressions using your own brand terms.",
       fields: GSC_FIELDS.concat([{ id: "brand", label: "Brand terms", hint: "comma separated, include misspellings", type: "text", placeholder: "northfield, northfeild" }]),
       test: { file: { name: "Queries.csv", text: GSC_SAMPLE }, brand: "northfield, northfeild" },
+      example: { paste: GSC_SAMPLE, brand: "northfield, northfeild" },
       privacy: "Runs in your browser. Your export is not uploaded anywhere.",
       run: function (v) {
         var terms = v.brand.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean);
@@ -187,6 +189,7 @@
       lead: "Build your own click-through rate by position curve from a Search Console export, instead of relying on an industry average.",
       fields: GSC_FIELDS.concat([{ id: "brand", label: "Brand terms to exclude", hint: "optional, comma separated", type: "text" }, { id: "min", label: "Ignore queries under this many impressions", type: "number", value: 10, min: 0 }]),
       test: { file: { name: "Queries.csv", text: GSC_SAMPLE }, brand: "northfield, northfeild" },
+      example: { paste: GSC_SAMPLE, brand: "northfield, northfeild" },
       privacy: "Runs in your browser. Your export is not uploaded anywhere.",
       run: function (v) {
         var terms = v.brand.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean), min = num(v.min, 0), read = gsc(v);

@@ -58,7 +58,8 @@ test("example button appears exactly when exampleOf returns a sample", () => {
 test("exampleOf: first sample of an array; null when a sample uses a file field", () => {
   const arr = TOOLS.find((t) => Array.isArray(t.test) && t.button && !t.mount);
   if (arr) assert.equal(suite.exampleOf({ ...arr, test: arr.test }), suite.exampleOf({ ...arr, test: arr.test[0] }));
-  const fileTool = TOOLS.find((t) => t.slug === "search-console-export-analyzer");
+  const fileTool = { ...TOOLS.find((t) => t.slug === "search-console-export-analyzer") };
+  delete fileTool.example;
   assert.equal(suite.exampleOf(fileTool), null);
 });
 
@@ -154,5 +155,28 @@ test("priority guides do not repeat each other", () => {
   for (let i = 0; i < sh.length; i++) for (let j = i + 1; j < sh.length; j++) {
     let n = 0; for (const x of sh[i]) if (sh[j].has(x)) n++;
     assert.ok(n / (sh[i].size + sh[j].size - n) < 0.08, DEEP[i] + " vs " + DEEP[j]);
+  }
+});
+
+test("llms.txt summary covers the SEO tools and scopes the live-data claim", () => {
+  const out = llms();
+  assert.ok(out.includes("free SEO tools for website owners"));
+  assert.ok(out.includes("SEO tools that check a site fetch"));
+  assert.ok(out.includes("[All creator tools]"));
+});
+
+test("tool pages keep the category name as written", () => {
+  const t = TOOLS.find((o) => o.slug === "redirect-chain-checker");
+  const html = render(t);
+  assert.ok(html.includes("<h2>More tools in " + esc(label[t.cat]) + "</h2>"));
+  assert.ok(html.includes("All tools in " + esc(label[t.cat])));
+  assert.ok(!html.includes("Related "));
+});
+
+test("the Search Console tools render a working Try an example button", () => {
+  for (const slug of ["search-console-export-analyzer", "brand-vs-non-brand-traffic-splitter", "ctr-curve-builder"]) {
+    const t = TOOLS.find((o) => o.slug === slug);
+    assert.ok(render(t).includes("data-example"), slug);
+    assert.ok(suite.exampleOf(t).paste, slug + " example fills the paste field");
   }
 });
