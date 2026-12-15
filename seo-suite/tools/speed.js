@@ -312,7 +312,7 @@
         about: [
           "This Core Web Vitals checker tells you whether real visitors find a site, or one page of it, fast and stable enough to pass. It asks Google's Chrome UX Report for the 75th percentile of the three Core Web Vitals: Largest Contentful Paint, which web.dev describes as measuring loading performance, Interaction to Next Paint, which measures interactivity, and Cumulative Layout Shift, which measures visual stability.",
           "Good means an LCP of 2.5 seconds or less, an INP of 200 milliseconds or less and a CLS of 0.1 or less. web.dev advises judging each metric at the 75th percentile of page loads and treating a page as passing only when all three meet that target. The checker also reports First Contentful Paint and Time to First Byte, two supporting metrics that help explain a slow LCP but play no part in the pass or fail.",
-          "No page is loaded or simulated. The figures describe what Chrome users actually experienced over a rolling 28-day window, so re-running the check will not change them; only changes to the site, felt by visitors over the following weeks, will.",
+          "Normally no page is loaded or simulated. The figures describe what Chrome users actually experienced over a rolling 28-day window, so re-running the check the same day will not change them; only changes to the site, felt by visitors over the following weeks, will.",
         ],
         how: [
           "Enter the site or page address in Page URL.",
@@ -713,7 +713,7 @@
         var q = PA.clamp(num(v.q, 80), 1, 100) / 100, maxW = num(v.maxw, 0);
         return batch(v, function (f) { var src = /png/i.test(f.type) ? "image/png" : /webp/i.test(f.type) ? "image/webp" : "image/jpeg", mime = v.fmt === "same" ? src : v.fmt; return { mime: mime, q: mime === "image/png" ? undefined : q, maxW: maxW, suffix: "-min" }; });
       },
-      guideUpdated: "December 2026 against the WHATWG HTML standard (canvas image encoding), the W3C PNG specification and Google's WebP documentation",
+      guideUpdated: "December 2026 against the WHATWG HTML standard (canvas image encoding), the W3C PNG specification, Google's WebP documentation and browser support data for canvas WebP encoding (caniuse and MDN)",
       guide: {
         about: [
           "An image compressor makes picture files smaller so pages download faster. Choose up to 20 JPG, PNG or WebP files and this tool decodes each one, redraws it, and saves a new copy at the quality you set. For every file it reports the size before and after, the change as a percentage, and a download link whenever the new copy is smaller.",
@@ -733,7 +733,7 @@
             p: [
               "The tiles at the top count the files, total their size before and after, and give the overall saving as a percentage. Below them, the Results table has one row per file with its name, the pixel dimensions of the output, the original and new sizes, and the change.",
               "When re-encoding fails to produce a smaller file, the row reads Already smaller; keep the original instead of offering a download, and the After total counts the original size for that file. This is most likely with images that were already well optimised, and with PNG files saved as PNG again.",
-              "A file the browser cannot open shows the error message in place of its new size. Animated GIFs come out as a single still picture, because the HTML standard has a canvas draw the default image of an animation, or its first frame when there is no default.",
+              "A file the browser cannot open shows the error message in the Download column, with After left blank. Animated GIFs come out as a single still picture, because the HTML standard has a canvas draw the default image of an animation, or its first frame when there is no default.",
               "Before you replace the originals, look at the compressed files at the size they will appear on the page. Skies, skin tones, gradients and small text are where compression artefacts show first.",
             ],
           },
@@ -743,6 +743,7 @@
               "Begin at 80 for photographs and lower the number in steps of five until you can see a difference, then go back one step. Large hero and background images usually tolerate a lower setting than product close-ups that shoppers zoom into.",
               "PNG is a lossless format under the W3C PNG specification, so re-saving a PNG as PNG cannot throw detail away and seldom shrinks it much. If the PNG holds a photograph, choose JPG or WebP under Save as. Keep PNG for screenshots, logos and flat graphics with crisp edges, or choose WebP, which Google's documentation says supports transparency in its lossy form as well as its lossless one.",
               "JPG has no transparency, so when a transparent PNG is saved as JPG this tool fills the see-through areas with white. Choose WebP instead when the background has to stay transparent.",
+              "The WebP choice under Save as relies on your browser's own encoder. Chrome, Edge and Firefox can write WebP files; Safari on a Mac and every browser on iPhone and iPad cannot, even though they display WebP, so pick one of the first three when you want WebP output from this page.",
             ],
           },
           {
@@ -771,18 +772,19 @@
         var q = PA.clamp(num(v.q, 82), 1, 100) / 100, maxW = num(v.maxw, 0);
         return batch(v, function () { return { mime: "image/webp", q: q, maxW: maxW, always: true }; }).then(function (b) { if (Array.isArray(b)) b.push({ title: "Use it with a fallback", code: '<picture>\n  <source srcset="image.webp" type="image/webp">\n  <img src="image.jpg" alt="Describe the image" width="800" height="600">\n</picture>' }); return b; });
       },
-      guideUpdated: "December 2026 against Google's WebP documentation and FAQ, the WHATWG HTML standard (picture element and canvas), and web.dev guidance on layout shift",
+      guideUpdated: "December 2026 against Google's WebP documentation and FAQ, the WHATWG HTML standard (picture element and canvas), browser support data for canvas WebP encoding (caniuse and MDN), and web.dev guidance on layout shift",
       guide: {
         about: [
-          "A WebP converter turns JPG and PNG images into WebP, the image format Google released for the web with both lossy and lossless compression. Google's WebP pages describe it as giving smaller files than comparable JPEG and PNG images. This tool converts up to 20 images per run inside your browser, uploads nothing, and gives you a WebP download for every file it can open.",
-          "Transparency survives. Google's documentation says lossy WebP also supports transparency, and the converter adds no background, so a see-through PNG becomes a see-through WebP rather than gaining a white box behind it.",
+          "A WebP converter turns JPG and PNG images into WebP, the image format Google released for the web with both lossy and lossless compression. Google's WebP pages describe it as giving smaller files than comparable JPEG and PNG images. This tool converts up to 20 images per run inside your browser, uploads nothing, and offers a WebP download for each file, provided your browser is able to encode WebP.",
+          "Transparency can survive. Google's documentation says lossy WebP also supports transparency, and the converter adds no background, so in a browser that encodes WebP a see-through PNG becomes a see-through WebP rather than gaining a white box behind it.",
           "Google's WebP FAQ lists support in Chrome, Edge, Firefox, Opera and Safari from version 14, so for most sites the WebP file can replace the original outright. If you still want a safety net for older browsers, the results include a picture element you can copy that serves WebP with a JPG fallback.",
+          "Showing WebP and creating it are different abilities. To make WebP files here you need a browser that can encode them: Chrome, Edge and Firefox can, but Safari on a Mac and every browser on iPhone and iPad cannot. Open this page in Chrome, Edge or Firefox to convert.",
         ],
         how: [
           "Select your JPG or PNG files in the Images field. WebP files and other image types your browser can open are accepted too, and the first 20 are converted.",
           "Set Quality from 1 to 100. The default is 82; lower it for large photos where a smaller file matters more than fine detail.",
           "Optionally fill in Maximum width in pixels to scale wide images down in the same step. Proportions are kept and narrower images are never enlarged.",
-          "Press Convert to WebP and download each file from the Results table. Each new file is named after its original, with a .webp extension.",
+          "In Chrome, Edge or Firefox, press Convert to WebP and download each file from the Results table. Each new file is named after its original, with a .webp extension.",
           "Copy the example under Use it with a fallback if you want to keep the original image as a backup for browsers without WebP.",
         ],
         sections: [
@@ -790,7 +792,7 @@
             h: "How to read the conversion results",
             p: [
               "The tiles show how many files were converted, their combined size before and after, and the total saving. Each row of the Results table gives the output dimensions in pixels, the size of the source and of the WebP, and the change, where a minus sign is a saving and a plus sign means the WebP came out bigger.",
-              "Unlike the image compressor, this converter always offers the WebP for download, even when it is larger, because the point is to get the format. A bigger file is uncommon. Google's WebP FAQ notes that raising the quality of a source that was already lossy can inflate the result, so if a JPG grows, convert it again at a lower Quality or keep the original.",
+              "Unlike the image compressor, this converter offers its output for download even when it is larger than the original, because the point is to change the format. A bigger file is uncommon. Google's WebP FAQ notes that raising the quality of a source that was already lossy can inflate the result, so if a JPG grows, convert it again at a lower Quality or keep the original.",
               "The Quality number trades detail for size, so inspect screenshots, charts and images with small lettering closely, since soft edges show there first. Animated GIFs are not a good fit: drawing to a canvas keeps a single frame, which the HTML standard defines as the animation's default image or its first frame, so the output is a still WebP.",
             ],
           },
@@ -812,8 +814,8 @@
         ],
         faq: [
           ["Is WebP better than JPG?", "For images on web pages, usually. Google's WebP page reports lossy WebP files 25 to 34% smaller than comparable JPEGs at equivalent SSIM quality, and lossless WebP files 26% smaller than PNGs. JPG is still accepted more widely outside browsers, so keep your originals."],
-          ["Does WebP keep transparency?", "Yes. Google's documentation says both lossy and lossless WebP support transparency, and this converter does not paint a background, so transparent parts of a PNG stay transparent."],
-          ["Do all browsers support WebP?", "Google's WebP FAQ lists Chrome, Edge, Firefox, Opera and Safari 14 or later. Visitors on much older browsers are the reason to use the picture element fallback shown with your results."],
+          ["Does WebP keep transparency?", "Yes. Google's documentation says both lossy and lossless WebP support transparency, and this converter does not paint a background, so transparent parts of a PNG stay transparent as long as your browser can encode WebP."],
+          ["Do all browsers support WebP?", "Google's WebP FAQ lists Chrome, Edge, Firefox, Opera and Safari 14 or later. That list is about displaying WebP. Creating it is another matter: this converter needs Chrome, Edge or Firefox, because Safari and the browsers on iPhone and iPad cannot encode WebP. For visitors on much older browsers, use the picture element fallback shown with your results."],
           ["Is there a limit on how many images I can convert?", "Each run converts up to 20 images; for more, convert them in batches. No file size limit is set, but large photos take longer because your own browser decodes and re-encodes them."],
           ["Will converting to WebP improve my PageSpeed score?", "It can when images make up a large share of the page. web.dev's LCP guide lists modern image formats among the ways to shorten resource load time. Run the PageSpeed checker before and after to see whether image items leave its Biggest opportunities list."],
         ],
