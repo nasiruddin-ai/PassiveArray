@@ -1,8 +1,15 @@
 # Passive Array
 
-Free tools for creators and brands. One repository, one Netlify site.
+The source of [passivearray.com](https://passivearray.com/): free creator tools and free SEO tools, with no sign-up.
+One repository; the live site runs on Vercel (Netlify also works, see below).
 
-- **35 creator tools** at `/creator-tools/`: live YouTube and Twitch checks, Instagram, TikTok and X calculators, fake-follower estimators, comparisons and content generators.
+What the site has, as of December 2026:
+
+- **87 free creator tools** at [`/creator-tools/`](https://passivearray.com/creator-tools/): 56 for YouTube, 16 for Instagram, 10 for TikTok, 3 for Twitch and 2 for X. Live YouTube and Twitch channel checks, earnings and sponsorship calculators, engagement rates, fake-follower estimators, comparisons and content generators.
+- **241 free SEO tools** at [`/seo-tools/`](https://passivearray.com/seo-tools/): on-page and technical checkers, schema generators, keyword research, DNS and WHOIS lookups, speed and image tools, and calculators. Most run in the browser.
+- **YouTube keyword research and outlier feeds** at [`/research/`](https://passivearray.com/research/), built from measured data, never estimated search volume.
+- **112 articles** on the [blog](https://passivearray.com/blog/) about creator earnings, monetization, engagement and YouTube SEO.
+- **A Chrome extension** ([Chrome Web Store](https://chromewebstore.google.com/detail/passive-array-youtube-seo/folfdjnhhipokaandmpdaimjcfcgebep)) and an **MCP server** with 13 tools for Claude and other AI assistants ([setup](https://passivearray.com/mcp)).
 - **Brand kit** in `passive-array-brand/`: logo, favicons, social images, brand guide.
 
 ## Deploy on Netlify
