@@ -196,6 +196,7 @@ const today = new Date().toISOString().slice(0, 10);
 // hashed (header, footer, scripts and asset version stamps excluded) and compared with
 // sitemap-dates.json, which is committed so Vercel builds see the same dates.
 // Links and site-wide counts are left out of the hash: related-tool and related-post lists
+// (and whole data-links sections, headings included)
 // and "67 tools" change on every page whenever a tool or post is added, which is not an edit
 // to that page. Vercel cannot write the file, so run a local build and commit
 // sitemap-dates.json with any change that edits page text.
@@ -207,6 +208,8 @@ function contentHash(loc) {
   if (!fs.existsSync(f)) return null;
   let h = fs.readFileSync(f, "utf8");
   h = h.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<header[\s\S]*?<\/header>/gi, " ").replace(/<footer[\s\S]*?<\/footer>/gi, " ").replace(/<div class="pa-(bar|foot)"[\s\S]*?<\/div>/gi, " ");
+  // Topic link sections (pages/related-seo-tools.js) carry data-links: their headings are part of the links.
+  h = h.replace(/<(section|h2|h3)\b[^>]*\bdata-links\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
   h = h.replace(/<a\b[\s\S]*?<\/a>/gi, " ").replace(/<button\b[\s\S]*?<\/button>/gi, " ").replace(/<title>[\s\S]*?<\/title>/gi, " ");
   const text = h.replace(/<[^>]+>/g, "\n").split("\n").map((s) => s.trim())
     .filter((s) => s && !/^\d+$/.test(s))                                  // stat tiles that are only a count

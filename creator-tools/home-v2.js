@@ -72,7 +72,7 @@ const INTENT_ORDER = ["rank", "check", "estimate", "create", "fake", "compare", 
 const PLAT_ORDER = ["YouTube", "Instagram", "TikTok", "Twitch", "X"];
 const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n));
 
-function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root = "" }) {
+function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root = "", seoTools = [] }) {
   const bySlug = (s) => { const t = tools.find((x) => x.slug === s); if (!t) throw new Error("home-v2: tool does not exist: " + s); return t; };
   const postBySlug = (s) => posts.find((p) => p.slug === s);
   const turl = (s) => `${root}creator-tools/${s}/`;
@@ -349,6 +349,8 @@ ${posts.length ? `<section class="sec">
         <div class="chips">${POPULAR.map(bySlug).map((t) => `<a href="${turl(t.slug)}">${esc(t.name)}</a>`).join("")}</div>
         <h3>Other platforms</h3>
         <div class="chips">${otherTools.map((t) => `<a href="${turl(t.slug)}">${esc(t.name)}</a>`).join("")}</div>
+        ${seoTools.length ? `<h3 data-links>Free SEO tools for websites</h3>
+        <div class="chips">${seoTools.map((t) => `<a href="${root}${t.slug}/">${esc(t.name)}</a>`).join("")}<a href="${root}seo-tools/">All SEO tools</a></div>` : ""}
       </div>
     </div>
   </div>

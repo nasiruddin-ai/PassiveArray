@@ -12,6 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const { tools } = require("./tools");
+const seoLinks = require("../pages/related-seo-tools.js"); // topic links into the SEO suite
 // Long-form guides live one per tool in creator-tools/guides/<slug>.js and are merged in here.
 for (const t of tools) {
   const f = path.join(__dirname, "guides", t.slug + ".js");
@@ -633,7 +634,7 @@ function toolPage(template, t) {
     .replace("{{howTitle}}", esc(t.howTitle || "How this number is worked out"))
     .replace("{{how}}", (t.how || []).map((h) => `<li>${esc(h)}</li>`).join(""))
     .replace("{{next}}", nextList)
-    .replace("{{guide}}", guideHtml(t) + relatedArticles(t))
+    .replace("{{guide}}", guideHtml(t) + relatedArticles(t) + seoLinks.listSection("Free SEO tools that go with this one", seoLinks.forCreatorTool(t)))
     .replace("{{tooljson}}", JSON.stringify(clientTool).replace(/</g, "\\u003c"));
 }
 
@@ -863,7 +864,7 @@ ${ldScripts(jsonld)}
 ${header(root, "home", false)}
 
 <main>
-${homeV2.main({ tools, posts, esc, intentOf, INTENTS, isLive, faq: HOME_FAQ, guides: HOME_GUIDES, root })}
+${homeV2.main({ tools, posts, esc, intentOf, INTENTS, isLive, faq: HOME_FAQ, guides: HOME_GUIDES, root, seoTools: seoLinks.HOME })}
 </main>
 ${footer(root)}
 <div class="lp-sticky" data-sticky hidden>
