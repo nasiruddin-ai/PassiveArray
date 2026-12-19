@@ -63,7 +63,10 @@ const VERIFY_TAG = GOOGLE_VERIFICATION ? `<meta name="google-site-verification" 
 const GA4_IDS = (process.env.GA4_ID !== undefined ? process.env.GA4_ID : "G-ZPSB0F8VM4,G-W12Z0YLW71").split(",").map((s) => s.trim()).filter(Boolean);
 const GA4_ID = GA4_IDS[0] || "";
 const GTM_ID = (process.env.GTM_ID || "").trim();
-const ANALYTICS = !!(GA4_ID || GTM_ID);
+// Microsoft Clarity project id (session recordings and heatmaps). Public like
+// the GA id; set CLARITY_ID to override it, or to an empty string to drop Clarity.
+const CLARITY_ID = (process.env.CLARITY_ID !== undefined ? process.env.CLARITY_ID : "zbw63f7u7h").trim();
+const ANALYTICS = !!(GA4_ID || GTM_ID || CLARITY_ID);
 
 // Consent first, always. This runs before any Google script loads and denies
 // every kind of storage, so no cookie is written and no advertising identifier
@@ -87,7 +90,18 @@ addEventListener('load',function(){setTimeout(go,6000);});})();</script>` : "";
 
 const GTM_SCRIPT = GTM_ID ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>` : "";
 
-const ANALYTICS_HEAD = [CONSENT_HEAD, GA4_HEAD, GTM_SCRIPT].filter(Boolean).join("\n");
+// Clarity records how a page is used, which is more than counting, so unlike
+// gtag it is not loaded at all until the visitor accepts. paClarity() runs
+// Microsoft's standard snippet once and tells Clarity consent was given. It is
+// called here for a stored acceptance, and by site.js when Accept is clicked.
+const CLARITY_HEAD = CLARITY_ID ? `<script>
+window.paClarity=function(){if(window.paClarity.on)return;window.paClarity.on=true;
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");
+window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});};
+try{if(localStorage.getItem('pa-consent')==='granted')window.paClarity();}catch(e){}
+</script>` : "";
+
+const ANALYTICS_HEAD = [CONSENT_HEAD, GA4_HEAD, GTM_SCRIPT, CLARITY_HEAD].filter(Boolean).join("\n");
 const GTM_BODY = GTM_ID ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : "";
 
 const HEAD = `${VERIFY_TAG}
@@ -961,7 +975,7 @@ ${scripts}
 </html>`;
 }
 
-module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, toolAppLd, ldScripts, stripHtml, trimMeta };
+module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, CLARITY_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, toolAppLd, ldScripts, stripHtml, trimMeta };
 
 if (require.main === module) {
   const out = path.join(HERE, ".out");

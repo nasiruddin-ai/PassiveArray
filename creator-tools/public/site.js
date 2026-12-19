@@ -826,6 +826,11 @@
         ad_personalization: "denied",
       });
     }
+    /* Clarity only loads once accepted; withdrawing tells it to stop storing. */
+    if (granted && typeof window.paClarity === "function") window.paClarity();
+    if (!granted && typeof window.clarity === "function") {
+      window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+    }
   }
 
   var consentBar = null;
@@ -836,7 +841,9 @@
     consentBar.setAttribute("role", "dialog");
     consentBar.setAttribute("aria-label", "Analytics choice");
     consentBar.innerHTML =
-      '<p>We would like to count which tools get used, with Google Analytics. It is <b>off right now</b>: ' +
+      '<p>We would like to count which tools get used, with Google Analytics' +
+      (window.paClarity ? ', and see where pages confuse people, with Microsoft Clarity' : '') +
+      '. It is <b>off right now</b>: ' +
       'nothing is stored unless you accept. No ads, and nothing is ever sold. ' +
       '<a href="' + ROOT + 'privacy/">How this works</a>.</p>' +
       '<div class="consent-actions">' +
