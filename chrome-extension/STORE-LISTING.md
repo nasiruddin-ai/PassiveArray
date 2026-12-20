@@ -64,7 +64,7 @@ TITLE, DESCRIPTION AND TAG WRITER
 HONEST BY DESIGN
 Numbers come from the public data on the YouTube page and from the official YouTube Data API. The API key stays on our server, so nothing sensitive ships in the extension. Nothing is tracked, nothing is sold.
 
-Works in Chrome, Edge and Brave. Free YouTube tag extractor, monetization checker, engagement rate calculator and 40+ more creator tools at passivearray.com.
+Works in Chrome, Edge and Brave. Made by Passive Array (passivearray.com), a free website with 87 creator tools for YouTube, Instagram, TikTok, Twitch and X and 241 SEO tools for websites, with no sign-up.
 
 **Category:** Productivity → Tools (or "Workflow & Planning" in the new taxonomy)
 **Language:** English
