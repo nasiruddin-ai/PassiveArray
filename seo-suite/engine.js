@@ -198,6 +198,17 @@
   }
 
   form.addEventListener("submit", function (e) { e.preventDefault(); run(true); });
+  var exampleBtn = form.querySelector("[data-example]");
+  if (exampleBtn) exampleBtn.addEventListener("click", function () {
+    var src = tool.example || tool.test, sample = Array.isArray(src) ? src[0] : src;
+    if (!sample || typeof sample !== "object") return;
+    Object.keys(sample).forEach(function (id) {
+      var el = form.elements[id];
+      if (!el) return;
+      if (el.type === "checkbox") el.checked = !!sample[id]; else el.value = String(sample[id]);
+    });
+    run(true);
+  });
   if (!tool.button) {
     var timer;
     var live = function () { clearTimeout(timer); timer = setTimeout(function () { run(false); }, 160); };

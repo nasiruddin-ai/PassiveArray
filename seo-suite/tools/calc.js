@@ -14,15 +14,27 @@
     { id: "file", label: "Queries.csv from a Search Console export", type: "file", accept: ".csv,.tsv,.txt" },
     { id: "paste", label: "Or paste the rows", hint: "query, clicks, impressions, CTR, position", type: "textarea", rows: 5, placeholder: "Top queries,Clicks,Impressions,CTR,Position\nleather wallet,95,9800,0.97%,8.4" },
   ];
-  /* Reads a Search Console queries export into [{ q, clicks, impr, ctr (0..100), pos }]. Falls back to column order when headers are localised. */
+  /* "8,4" -> 8.4, "1.234,5" -> 1234.5, "1,234" -> 1234: a comma followed by one or two final digits is a decimal mark. */
+  function gscNum(s) {
+    s = String(s == null ? "" : s).replace(/[\s%$€£]/g, "");
+    s = /^-?[\d.]*\d,\d{1,2}$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+    var n = parseFloat(s);
+    return isNaN(n) ? 0 : n;
+  }
+  /* Clicks and impressions are whole numbers, so "20.000" or "1.234.567" is a thousands-grouped integer. */
+  function gscCount(s) { var t = String(s == null ? "" : s).replace(/\s/g, ""); return /^\d{1,3}(\.\d{3})+$/.test(t) ? Number(t.replace(/\./g, "")) : gscNum(t); }
+  /* Reads a Search Console queries export into [{ q, clicks, impr, ctr (0..100), pos (null when the file has no Position column) }].
+     Falls back to column order when headers are localised, and keeps the first line as data when it has no header. */
   function gsc(v) {
     var text = (v.file && v.file.text) || v.paste || "";
     if (!text.trim()) throw new Error("Upload Queries.csv from a Search Console performance export, or paste its rows.");
-    var o = PA.csvObjects(text), h = o.head.map(function (x) { return x.toLowerCase(); });
-    var kq = PA.col(o.head, ["top queries", "query", "queries", "keyword"]), kc = PA.col(o.head, ["clicks"]), ki = PA.col(o.head, ["impressions"]), kt = PA.col(o.head, ["ctr"]), kp = PA.col(o.head, ["position"]);
-    if (!kc || !ki) { kq = h[0]; kc = h[1]; ki = h[2]; kt = h[3]; kp = h[4]; }
-    if (!kq) kq = h[0];
-    var rows = o.rows.map(function (r) { var c = num(r[kc]), i = num(r[ki]); return { q: String(r[kq] || "").trim(), clicks: c, impr: i, ctr: i ? (c / i) * 100 : 0, pos: kp ? num(r[kp]) : 0 }; }).filter(function (r) { return r.q && r.impr > 0; });
+    var all = PA.csvParse(text), head = (all[0] || []).map(function (x) { return String(x).trim(); }), low = head.map(function (x) { return x.toLowerCase(); });
+    var at = function (names) { var k = PA.col(head, names); return k === null ? -1 : low.indexOf(k); };
+    var isNum = function (s) { return /^-?[\d.,\s]*\d[\d.,\s]*$/.test(String(s == null ? "" : s).trim()); };
+    var iq = at(["top queries", "query", "queries", "keyword"]), ic = at(["clicks"]), ii = at(["impressions"]), ip = at(["position"]), body = all.slice(1);
+    if (ic < 0 || ii < 0) { iq = 0; ic = 1; ii = 2; ip = head.length < 5 ? -1 : 4; if (isNum(head[1]) && isNum(head[2])) body = all; }
+    if (iq < 0) iq = 0;
+    var rows = body.map(function (r) { var c = gscCount(r[ic]), i = gscCount(r[ii]); return { q: String(r[iq] || "").trim(), clicks: c, impr: i, ctr: i ? (c / i) * 100 : 0, pos: ip < 0 ? null : gscNum(r[ip]) }; }).filter(function (r) { return r.q && r.impr > 0; });
     if (!rows.length) throw new Error("No rows with impressions were found. The file needs a query column followed by clicks, impressions, CTR and position.");
     return rows;
   }
@@ -67,35 +79,73 @@
       lead: "Upload a Search Console queries export and get your striking-distance keywords, low click-through queries and totals in seconds.",
       fields: GSC_FIELDS.concat([{ id: "from", label: "Striking distance from position", type: "number", value: 8, half: true, min: 1 }, { id: "to", label: "to position", type: "number", value: 20, half: true, min: 1 }]),
       test: { file: { name: "Queries.csv", text: GSC_SAMPLE } },
+      example: { paste: GSC_SAMPLE },
       privacy: "Runs in your browser. Your export is not uploaded anywhere.",
       run: function (v) {
         var rows = gsc(v), from = num(v.from, 8), to = Math.max(from, num(v.to, 20));
         var clicks = rows.reduce(function (a, r) { return a + r.clicks; }, 0), impr = rows.reduce(function (a, r) { return a + r.impr; }, 0);
-        var wpos = safe(rows.reduce(function (a, r) { return a + r.pos * r.impr; }, 0), impr);
+        var noPos = rows[0].pos === null, wpos = safe(rows.reduce(function (a, r) { return a + r.pos * r.impr; }, 0), impr);
+        var totals = { stats: [["Queries", fmt(rows.length)], ["Clicks", fmt(clicks)], ["Impressions", fmt(impr)], ["Overall CTR", PA.pct(clicks, impr, 2)], ["Average position", noPos ? "n/a" : wpos.toFixed(1), "weighted by impressions"]] };
+        if (noPos) return [totals, { note: "This file has no Position column, so striking distance and page-one click-through cannot be worked out. Export the Queries table from the Performance report with Average position switched on." }, { note: GSC_NOTE }];
         var strike = rows.filter(function (r) { return r.pos >= from && r.pos <= to; }).sort(function (a, b) { return b.impr - a.impr; });
-        var bands = {};
-        rows.forEach(function (r) { var b = Math.max(1, Math.round(r.pos)); (bands[b] = bands[b] || []).push(r.ctr); });
         var median = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2; };
         var top10 = rows.filter(function (r) { return r.pos <= 10; }), med = top10.length ? median(top10.map(function (r) { return r.ctr; })) : 0;
         var low = top10.filter(function (r) { return r.impr >= 100 && r.ctr < med / 2; }).sort(function (a, b) { return b.impr - a.impr; });
         var row = function (r) { return [r.q, fmt(r.clicks), fmt(r.impr), r.ctr.toFixed(2) + "%", r.pos.toFixed(1)]; };
         var head = ["Query", "Clicks", "Impressions", "CTR", "Position"];
         return [
-          { stats: [["Queries", fmt(rows.length)], ["Clicks", fmt(clicks)], ["Impressions", fmt(impr)], ["Overall CTR", PA.pct(clicks, impr, 2)], ["Average position", wpos.toFixed(1), "weighted by impressions"]] },
+          totals,
           { title: "Striking distance: positions " + from + " to " + to, csv: "striking-distance.csv", table: { head: head, rows: strike.map(row) }, empty: "No queries in that position range.", note: "These already rank just off the top spots. Improving the page that ranks is usually faster than starting a new one." },
           { title: "Low click-through on page one", csv: "low-ctr.csv", table: { head: head, rows: low.map(row) }, empty: "No page-one queries with unusually low click-through.", note: "Page-one queries with at least 100 impressions and a CTR under half your own page-one median (" + med.toFixed(2) + "%). Review the title and description for these." },
           { note: GSC_NOTE },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Console Help (the Performance report, its dimensions and data groupings, exporting report data, and how clicks, impressions and position are counted) and the Search Central blog post on performance data filtering and limits (October 2022)",
       guide: {
         about: [
-          "A Search Console export holds the queries your site appeared for, with clicks, impressions, click-through rate and average position. This tool reads that file in your browser and pulls out the two lists most worth acting on. Striking-distance queries rank just below the top results, by default positions 8 to 20, where a modest improvement can move a page into view. Low click-through queries already rank on page one but earn fewer clicks than your other page-one results.",
-          "The low click-through threshold is relative to your own data: half your page-one median. It is not an industry benchmark, because click-through varies widely with the type of search and what else is on the results page.",
+          "A Search Console export analyzer turns the queries file from Google Search Console into a short list of pages to work on. Upload Queries.csv or paste its rows, press Analyze export, and the tool totals your clicks and impressions, then pulls out two lists: striking-distance queries that rank just below the top spots, and page-one queries that earn far fewer clicks than your other page-one results. The file is read in your browser and is not uploaded anywhere.",
+          "Search Console Help defines the numbers in the file. A click is counted when someone clicks through from Google Search to a page outside Google, and an impression when your site appears in the results. Click-through rate is clicks divided by impressions. Position is the topmost position held by a link to your site, where 1 is the top, averaged across queries.",
+          "The low click-through threshold is relative to your own data: half the median click-through rate of your page-one queries. It is not an industry benchmark, because click-through varies widely with the type of search and with what else appears on the results page, so the only fair comparison is with your own rows.",
+        ],
+        how: [
+          "In Search Console, open the Performance report for web search, set the date range and any filters you want, then use the export button and download the CSV. Search Console Help says an export keeps the filters and grouping you applied and is truncated to 1,000 rows. Unzip the download and keep Queries.csv.",
+          "Choose that file under Queries.csv from a Search Console export, or paste rows into Or paste the rows. Keep the header line if you have it. Rows pasted without one are recognised too: when the second and third cells of the first line are numbers, that line is read as data, with the columns taken in the order query, clicks, impressions, CTR, position. Rows copied from Google Sheets or Excel work, because commas, tabs and semicolons are all recognised as separators.",
+          "Change Striking distance from position and to position if 8 to 20 does not suit your site. Both ends of the range are included.",
+          "Press Analyze export. Read the five figures at the top, then the striking-distance table and the low click-through table.",
+          "Download each table with its CSV button and work through it page by page, starting from the rows with the most impressions.",
+        ],
+        sections: [
+          {
+            h: "How to read the two lists",
+            p: [
+              "Striking distance lists every query whose average position falls inside your range, sorted so the query with the most impressions comes first. These already rank just off the top spots, so improving the page that ranks is usually quicker than writing a new one. Queries.csv has no page column, so to find that page, filter the Search Console report by the query and look at the pages dimension. Then check that the page answers the query directly, covers what people searching it need, and has internal links from related pages.",
+              "Low click-through on page one lists queries at position 10 or better with at least 100 impressions and a click-through rate below half the median for all page-one rows in your file; the median itself is printed in the note under the table. For these, search the query yourself and look at your result as a searcher would: is the title the one you wrote, does the description answer the question, and what else on the page is drawing the clicks? Rewriting the title and meta description is the usual fix.",
+              "Click-through rate is recalculated here from clicks and impressions, so the CTR column in your file is not read. Branded queries often sit at position 1 with very high click-through and pull the median up. To judge non-brand queries on their own, run the file through the Brand vs Non-Brand Traffic Splitter first, download its non-brand list and analyze that file here.",
+              "Both lists are built from the Position column. An export without a Position column gets totals only: the five figures, with Average position shown as n/a, and a note where the two tables would be.",
+            ],
+          },
+          {
+            h: "Why the totals do not match Search Console",
+            p: [
+              "The export holds at most 1,000 rows, which Search Console Help calls representative examples of your data, and it notes that the totals shown in the report still include the rows that were cut. On top of that, a Search Central post from October 2022 explains anonymised queries: queries not issued by more than a few dozen users over a two to three month period are never shown as rows, though they are counted in the chart totals unless you filter by query. Adding up the rows of Queries.csv therefore gives lower clicks and impressions than the chart.",
+              "Search Console Help also says chart totals can differ from table totals because queries are aggregated by property while pages are aggregated by page. And the Average position figure here is weighted by impressions across the rows in your file, so it will not equal the average on the Search Console chart.",
+              "If you need more than 1,000 queries, the same October 2022 post says the Search Console API can return up to 50,000 rows per day per site per search type, and Search Console Help says the most complete list of queries comes from bulk data exports.",
+            ],
+          },
+          {
+            h: "This analyzer or the Search Console interface?",
+            p: [
+              "Search Console is where the data lives. It lets you compare date ranges, filter by query, page, country or device, and see which page ranks for a query. This tool adds no data. It sorts an export into two lists with fixed, visible rules and a page-one median calculated from your own rows, so you can hand a colleague a ready-made CSV of queries to work on instead of a set of filter instructions.",
+              "Use the interface to investigate a single query and the analyzer to triage the whole export. Run it again on a fresh export a few weeks after you change a page, with the same date length, to see whether the queries you worked on have moved out of the striking-distance list.",
+            ],
+          },
         ],
         faq: [
           ["Where do I get the file?", GSC_NOTE],
           ["What is a striking-distance keyword?", "A query where you rank close to the top results but not in them, commonly taken as positions 8 to 20. The range is a convention; adjust it in the two fields."],
-          ["Is average position reliable?", "It is an average across every impression, including different countries, devices and days, so treat it as a guide. A query at 9.6 may have ranked 4 for some searches and 20 for others."],
+          ["Is average position reliable?", "Use it as a guide. Each row's position averages the topmost spot your site held across many searches in the date range, mixing countries, devices and days. A query at 9.6 may have ranked 4 for some searches and 20 for others."],
+          ["Can I use an export with headings in another language or decimal commas?", "Headings the tool does not recognise fall back to column order: query, clicks, impressions, CTR, position. Decimal commas are understood too: a comma followed by one or two final digits is read as the decimal mark, so a position written 8,4 is read as 8.4 and 1.234,5 as 1234.5, while 1,234 is still read as a thousands separator."],
+          ["Why is the low click-through table empty?", "Either no page-one query has 100 impressions or more, or none falls below half your page-one median, which is common on small or very branded sites. If the table is missing altogether rather than empty, the file has no Position column, and the tool shows totals instead of guessing positions."],
         ],
       },
     },
@@ -104,6 +154,7 @@
       lead: "Split a Search Console queries export into branded and non-branded clicks and impressions using your own brand terms.",
       fields: GSC_FIELDS.concat([{ id: "brand", label: "Brand terms", hint: "comma separated, include misspellings", type: "text", placeholder: "northfield, northfeild" }]),
       test: { file: { name: "Queries.csv", text: GSC_SAMPLE }, brand: "northfield, northfeild" },
+      example: { paste: GSC_SAMPLE, brand: "northfield, northfeild" },
       privacy: "Runs in your browser. Your export is not uploaded anywhere.",
       run: function (v) {
         var terms = v.brand.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean);
@@ -112,7 +163,7 @@
         rows.forEach(function (r) { var q = r.q.toLowerCase(), q2 = q.replace(/\s+/g, ""); (terms.some(function (t) { return q.indexOf(t) > -1 || q2.indexOf(t.replace(/\s+/g, "")) > -1; }) ? B : N).push(r); });
         var sum = function (a, k) { return a.reduce(function (s, r) { return s + r[k]; }, 0); };
         var bc = sum(B, "clicks"), nc = sum(N, "clicks"), bi = sum(B, "impr"), ni = sum(N, "impr");
-        var row = function (r) { return [r.q, fmt(r.clicks), fmt(r.impr), r.ctr.toFixed(2) + "%", r.pos.toFixed(1)]; }, head = ["Query", "Clicks", "Impressions", "CTR", "Position"];
+        var row = function (r) { return [r.q, fmt(r.clicks), fmt(r.impr), r.ctr.toFixed(2) + "%", r.pos === null ? "n/a" : r.pos.toFixed(1)]; }, head = ["Query", "Clicks", "Impressions", "CTR", "Position"];
         var byClicks = function (a, b) { return b.clicks - a.clicks; };
         return [
           { stats: [["Brand clicks", fmt(bc), PA.pct(bc, bc + nc) + " of clicks"], ["Non-brand clicks", fmt(nc), PA.pct(nc, bc + nc) + " of clicks"], ["Brand CTR", PA.pct(bc, bi, 2)], ["Non-brand CTR", PA.pct(nc, ni, 2)], ["Brand queries", B.length + " of " + rows.length]] },
@@ -138,10 +189,12 @@
       lead: "Build your own click-through rate by position curve from a Search Console export, instead of relying on an industry average.",
       fields: GSC_FIELDS.concat([{ id: "brand", label: "Brand terms to exclude", hint: "optional, comma separated", type: "text" }, { id: "min", label: "Ignore queries under this many impressions", type: "number", value: 10, min: 0 }]),
       test: { file: { name: "Queries.csv", text: GSC_SAMPLE }, brand: "northfield, northfeild" },
+      example: { paste: GSC_SAMPLE, brand: "northfield, northfeild" },
       privacy: "Runs in your browser. Your export is not uploaded anywhere.",
       run: function (v) {
-        var terms = v.brand.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean), min = num(v.min, 0);
-        var rows = gsc(v).filter(function (r) { return r.impr >= min && !terms.some(function (t) { return r.q.toLowerCase().indexOf(t) > -1; }); });
+        var terms = v.brand.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean), min = num(v.min, 0), read = gsc(v);
+        if (read[0].pos === null) throw new Error("This file has no Position column, so a click-through curve cannot be built. Export the Queries table from the Performance report with Average position switched on.");
+        var rows = read.filter(function (r) { return r.impr >= min && !terms.some(function (t) { return r.q.toLowerCase().indexOf(t) > -1; }); });
         if (!rows.length) throw new Error("No queries left after the filters. Lower the impression threshold.");
         var b = {};
         rows.forEach(function (r) { var p = Math.round(r.pos); if (p < 1 || p > 20) return; b[p] = b[p] || { c: 0, i: 0, n: 0 }; b[p].c += r.clicks; b[p].i += r.impr; b[p].n++; });

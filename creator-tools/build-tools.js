@@ -12,6 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const { tools } = require("./tools");
+const seoLinks = require("../pages/related-seo-tools.js"); // topic links into the SEO suite
 // Long-form guides live one per tool in creator-tools/guides/<slug>.js and are merged in here.
 for (const t of tools) {
   const f = path.join(__dirname, "guides", t.slug + ".js");
@@ -62,7 +63,10 @@ const VERIFY_TAG = GOOGLE_VERIFICATION ? `<meta name="google-site-verification" 
 const GA4_IDS = (process.env.GA4_ID !== undefined ? process.env.GA4_ID : "G-ZPSB0F8VM4,G-W12Z0YLW71").split(",").map((s) => s.trim()).filter(Boolean);
 const GA4_ID = GA4_IDS[0] || "";
 const GTM_ID = (process.env.GTM_ID || "").trim();
-const ANALYTICS = !!(GA4_ID || GTM_ID);
+// Microsoft Clarity project id (session recordings and heatmaps). Public like
+// the GA id; set CLARITY_ID to override it, or to an empty string to drop Clarity.
+const CLARITY_ID = (process.env.CLARITY_ID !== undefined ? process.env.CLARITY_ID : "zbw63f7u7h").trim();
+const ANALYTICS = !!(GA4_ID || GTM_ID || CLARITY_ID);
 
 // Consent first, always. This runs before any Google script loads and denies
 // every kind of storage, so no cookie is written and no advertising identifier
@@ -86,7 +90,18 @@ addEventListener('load',function(){setTimeout(go,6000);});})();</script>` : "";
 
 const GTM_SCRIPT = GTM_ID ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>` : "";
 
-const ANALYTICS_HEAD = [CONSENT_HEAD, GA4_HEAD, GTM_SCRIPT].filter(Boolean).join("\n");
+// Clarity records how a page is used, which is more than counting, so unlike
+// gtag it is not loaded at all until the visitor accepts. paClarity() runs
+// Microsoft's standard snippet once and tells Clarity consent was given. It is
+// called here for a stored acceptance, and by site.js when Accept is clicked.
+const CLARITY_HEAD = CLARITY_ID ? `<script>
+window.paClarity=function(){if(window.paClarity.on)return;window.paClarity.on=true;
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");
+window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});};
+try{if(localStorage.getItem('pa-consent')==='granted')window.paClarity();}catch(e){}
+</script>` : "";
+
+const ANALYTICS_HEAD = [CONSENT_HEAD, GA4_HEAD, GTM_SCRIPT, CLARITY_HEAD].filter(Boolean).join("\n");
 const GTM_BODY = GTM_ID ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : "";
 
 const HEAD = `${VERIFY_TAG}
@@ -375,11 +390,28 @@ function webPageLd(name, url, description) {
   };
 }
 
+function toolAppLd({ name, url, description, category }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    url,
+    description,
+    applicationCategory: category,
+    operatingSystem: "Any (runs in a web browser)",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@type": "Organization", name: BRAND, url: SITE + "/" },
+  };
+}
+
 function jsonLd(t, url) {
   const page = webPageLd(t.name, url, t.short);
-  if (!t.faq || !t.faq.length) return ldScripts(page);
-  // The FAQ is also printed on the page (guideHtml), which is what Google requires for FAQPage markup.
-  return ldScripts([page, faqLd(t.faq)]);
+  const app = toolAppLd({ name: t.name, url, description: t.short, category: "MultimediaApplication" });
+  if (!t.faq || !t.faq.length) return ldScripts([page, app]);
+  // The FAQ is also printed on the page (guideHtml). Google no longer shows FAQ rich results (May 2026); the markup stays valid schema.org.
+  return ldScripts([page, app, faqLd(t.faq)]);
 }
 
 /* Long-form guide and FAQ under a tool. Sections: { h, p: [html], list: [html], table: { head, rows } }.
@@ -408,7 +440,7 @@ function guideHtml(t) {
   const related = mates.length ? `<div class="ga-box"><h3>Related tools</h3>${mates.map((o) => `<a href="/creator-tools/${o.slug}/">${esc(anchorName(o))}</a>`).join("")}</div>` : "";
   const aside = `<aside class="guide-aside" aria-label="On this page">
     <div class="ga-box"><h3>On this page</h3><nav class="ga-toc">${toc}</nav></div>
-    <div class="ga-box ga-cta"><b>Free, no sign-up</b><span>Everything in this guide is built into the tool above.</span><a class="btn" href="#top">Use the tool</a></div>
+    ${t.cta === false ? "" : `<div class="ga-box ga-cta"><b>Free, no sign-up</b><span>Everything in this guide is built into the tool above.</span><a class="btn" href="#top">Use the tool</a></div>`}
     ${related}
     ${t.platform === "YouTube" ? `<div class="ga-box ga-cta"><b>Want this done for you?</b><span>Keyword research, titles, tags and channel structure by the founder.</span><a class="btn ghost" href="/youtube-seo-service/">YouTube SEO service</a></div>` : ""}
   </aside>`;
@@ -616,7 +648,7 @@ function toolPage(template, t) {
     .replace("{{howTitle}}", esc(t.howTitle || "How this number is worked out"))
     .replace("{{how}}", (t.how || []).map((h) => `<li>${esc(h)}</li>`).join(""))
     .replace("{{next}}", nextList)
-    .replace("{{guide}}", guideHtml(t) + relatedArticles(t))
+    .replace("{{guide}}", guideHtml(t) + relatedArticles(t) + seoLinks.listSection("Free SEO tools that go with this one", seoLinks.forCreatorTool(t)))
     .replace("{{tooljson}}", JSON.stringify(clientTool).replace(/</g, "\\u003c"));
 }
 
@@ -846,7 +878,7 @@ ${ldScripts(jsonld)}
 ${header(root, "home", false)}
 
 <main>
-${homeV2.main({ tools, posts, esc, intentOf, INTENTS, isLive, faq: HOME_FAQ, guides: HOME_GUIDES, root })}
+${homeV2.main({ tools, posts, esc, intentOf, INTENTS, isLive, faq: HOME_FAQ, guides: HOME_GUIDES, root, seoTools: seoLinks.HOME })}
 </main>
 ${footer(root)}
 <div class="lp-sticky" data-sticky hidden>
@@ -943,7 +975,7 @@ ${scripts}
 </html>`;
 }
 
-module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, ldScripts, stripHtml, trimMeta };
+module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, CLARITY_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, toolAppLd, ldScripts, stripHtml, trimMeta };
 
 if (require.main === module) {
   const out = path.join(HERE, ".out");

@@ -24,6 +24,7 @@
 const fs = require("fs");
 const path = require("path");
 const site = require("../creator-tools/build-tools.js");
+const seoLinks = require("../pages/related-seo-tools.js");
 
 const POSTS_DIR = path.join(__dirname, "posts");
 const IMAGES_DIR = path.join(__dirname, "images");
@@ -301,6 +302,7 @@ ${p.faq.length ? `<section class="guide-faq" id="faq"><h2>Frequently asked quest
   </article>
   </div>
   ${toolCards(p.tools, root)}
+  ${seoLinks.blogSection(seoLinks.forPost(p))}
   ${related.length ? `<section class="tools-used"><h2>More in ${esc(p.category.label)}</h2><div class="grid c3">${related.map((r) => card(r, root)).join("")}</div></section>` : ""}
   ${signupBand("Get the weekly creator report", "Benchmarks, rate changes and new tools, one email a week.")}
   <nav class="post-nav">

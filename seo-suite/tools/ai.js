@@ -18,7 +18,7 @@
     if (!u) return Promise.reject(new Error(String(raw || "").trim() ? "That does not look like a web address." : "Enter a website address first, for example example.com."));
     return ctx.page(u.origin + "/robots.txt", { accept: "text/plain" }).then(function (pg) {
       var ok = pg.status === 200 && !/<html[\s>]/i.test(pg.body.slice(0, 600));
-      return { origin: u.origin, path: u.pathname || "/", status: pg.status, text: ok ? pg.body : "", found: ok };
+      return { origin: u.origin, path: u.pathname || "/", status: pg.status, text: ok ? pg.body : "", found: ok, error: pg.status >= 500 };
     });
   }
 
@@ -56,25 +56,61 @@
       test: { url: TEST_URL },
       run: function (v, ctx) {
         return robotsFor(ctx, v.url).then(function (r) {
-          var rows = BOTS.map(function (b) { var a = PA.robotsAllowed(r.text, r.path, b[0]); return [b[0], b[1], b[2], a.allowed ? { badge: "ok", text: "Allowed" } : { badge: "bad", text: "Blocked" }, a.rule ? a.rule + " (group: " + a.group + ")" : a.group ? "No matching rule in group " + a.group : "No rule applies"]; });
+          var rows = BOTS.map(function (b) { if (r.error) return [b[0], b[1], b[2], { badge: "bad", text: "Blocked" }, "robots.txt answered " + r.status]; var a = PA.robotsAllowed(r.text, r.path, b[0]); return [b[0], b[1], b[2], a.allowed ? { badge: "ok", text: "Allowed" } : { badge: "bad", text: "Blocked" }, a.rule ? a.rule + " (group: " + a.group + ")" : a.group ? "No matching rule in group " + a.group : "No rule applies"]; });
           var blocked = rows.filter(function (x) { return x[3].text === "Blocked"; }), searchBlocked = blocked.filter(function (x) { return SEARCH_BOTS.indexOf(x[0]) > -1; });
           return [
-            { stats: [["Crawlers checked", rows.length], ["Allowed", rows.length - blocked.length], ["Blocked", blocked.length], ["robots.txt", r.found ? "Found" : "Status " + r.status]] },
-            { verdict: !r.found ? ["ok", "No robots.txt", "There is no readable robots.txt at " + r.origin + "/robots.txt, so every crawler is allowed by default."] : searchBlocked.length ? ["warn", "AI search blocked", "AI search crawlers are blocked (" + searchBlocked.map(function (x) { return x[0]; }).join(", ") + "), so those assistants cannot index this path for answers."] : blocked.length ? ["ok", "Partly blocked", blocked.length + " crawler(s) are blocked. AI search crawlers are allowed."] : ["ok", "All allowed", "No AI crawler is blocked for this path."] },
+            { stats: [["Crawlers checked", rows.length], ["Allowed", rows.length - blocked.length], ["Blocked", blocked.length], ["robots.txt", r.found ? "Found" : r.error ? "Error " + r.status : "Status " + r.status]] },
+            { verdict: r.error ? ["bad", "robots.txt error", "robots.txt at " + r.origin + "/robots.txt answered " + r.status + ". RFC 9309 says a crawler that gets a server error must assume it may fetch nothing, so treat every crawler as blocked until the file returns 200 or 404."] : !r.found ? ["ok", "No robots.txt", "There is no readable robots.txt at " + r.origin + "/robots.txt, so every crawler is allowed by default."] : searchBlocked.length ? ["warn", "AI search blocked", "AI search crawlers are blocked (" + searchBlocked.map(function (x) { return x[0]; }).join(", ") + "), so those assistants cannot index this path for answers."] : blocked.length ? ["ok", "Partly blocked", blocked.length + " crawler(s) are blocked. AI search crawlers are allowed."] : ["ok", "All allowed", "No AI crawler is blocked for this path."] },
             { title: "Path tested: " + r.path, csv: "ai-crawlers.csv", table: { head: ["Crawler", "Operator", "Purpose", "Access", "Deciding rule"], rows: rows } },
             { note: "robots.txt is a voluntary standard: it shows what you asked for, not what a crawler did. Google-Extended and Applebot-Extended are control tokens, not separate crawlers; blocking Google-Extended does not remove a site from Google Search or AI Overviews." },
           ];
         });
       },
+      guideUpdated: "December 2026 against OpenAI's crawler documentation, Anthropic's help article on its crawlers, Perplexity's crawler documentation, Google's crawler documentation and Google-Extended overview, Apple's Applebot documentation, Common Crawl's CCBot page and RFC 9309 (the Robots Exclusion Protocol)",
       guide: {
         about: [
-          "AI companies run crawlers for different jobs. Some collect pages to train models, some build a search index used to answer questions with citations, and some fetch a single page because a user asked about it. Each has its own user-agent token, and a robots.txt file can allow or block each one. This tool fetches a site's robots.txt and tests every documented AI crawler against it for the path you enter.",
-          "The distinction matters. Blocking a training crawler keeps your pages out of future training data. Blocking a search crawler means that assistant cannot cite you. Many sites that intend the first accidentally do the second with a broad rule.",
+          "An AI crawler checker answers one question: does this site's robots.txt let a given AI company's bot fetch a given address? Enter a site or a full page URL and press Check AI crawlers. The tool downloads robots.txt from the root of that host and tests 17 user-agent tokens from 12 operators against the path you entered, then marks each one Allowed or Blocked and names the rule that decided it.",
+          "The big operators now split their bots by job, so the token you block decides which job stops. OpenAI documents GPTBot for making its generative AI foundation models more useful and safe, OAI-SearchBot for surfacing websites in ChatGPT's search features, and ChatGPT-User for certain actions users start in ChatGPT. Anthropic documents ClaudeBot for collecting content that could contribute to training, Claude-SearchBot for improving search result quality, and Claude-User for fetching pages when people ask Claude questions. Perplexity documents PerplexityBot for surfacing and linking websites in its search results, and Perplexity-User for fetches made to answer a user. The Purpose column carries that split for every row.",
+          "Two rows are not crawlers at all. Google says Google-Extended has no separate HTTP user agent string: crawling is done by existing Google user agents and the token is used in a control capacity. Apple says Applebot-Extended does not crawl webpages; it only decides whether content that Applebot collects may be used to train Apple's foundation models.",
+        ],
+        how: [
+          "Type the site into Website or page URL. A bare domain tests the home page path, a single slash. A full address such as https://example.com/blog/post/ tests that path, which matters when your rules differ by folder. Anything after a question mark is left out of the tested path.",
+          "Press Check AI crawlers. The robots.txt file is requested from the root of the host you typed, with redirects followed, so if your site answers on both www and the bare domain, check the one your visitors end up on.",
+          "Read the robots.txt figure in the summary first. Found means the request returned status 200 with a file that is not an HTML page. A server error shows as Error with its code, and any other answer shows as Status with its code.",
+          "Scan the Access column, then read Deciding rule on every Blocked row to find the line in your file that is responsible.",
+          "Edit robots.txt, upload it, and run the check again. Download the CSV if you want a before and after record.",
+        ],
+        sections: [
+          {
+            h: "How the checker decides, and how to read Deciding rule",
+            p: [
+              "For each token, the tool first collects the groups in your file that apply to it. A group applies when one of its User-agent values equals the token, case ignored, once anything from a slash onward is dropped, so GPTBot/1.1 counts as GPTBot. A name that only appears inside the token does not count: a group for Applebot says nothing about Applebot-Extended. If no group names the token, every asterisk group applies instead. The Allow and Disallow lines of all the groups that apply are pooled, the longest path that matches the tested path wins, and Allow wins a tie. The asterisk and dollar wildcards are understood.",
+              "Deciding rule then reads, for example, Disallow: / (group: gptbot), which means a GPTBot group's block on everything applies; when several groups apply, the bracket names the first of them. No matching rule in group * means the asterisk groups were used but none of their lines covers this path, so the bot is allowed. No rule applies means there is no robots.txt to read, or the file has neither a group for the bot nor an asterisk group.",
+              "These rules come from RFC 9309, the Robots Exclusion Protocol. It says crawlers must use case-insensitive matching to find the group for their product token, that the rules of every group matching a user agent must be combined into one group, and that a crawler with no matching group must obey the asterisk group if there is one. So a file that names GPTBot in two places is read here as one GPTBot group, as the RFC asks, and an Applebot-Extended row is decided only by a group that names Applebot-Extended or, failing that, by the asterisk groups.",
+              "The no robots.txt verdict says every crawler is allowed, and that is what RFC 9309 says for a file that answers with a 4xx status. A 5xx status is different: the RFC says the crawler must then assume complete disallow, and the checker follows it. A status in the 500s gives the verdict robots.txt error, marks every row Blocked with the status as its deciding rule, and shows Error and the code in the summary. Fix the server error, then check again.",
+            ],
+          },
+          {
+            h: "What blocking each token does, in the operators' own words",
+            p: ["Blocking a training token and blocking a search token have very different effects, and a broad User-agent: * group with Disallow: / does both at once for every bot without a group of its own. This is what each operator's documentation says about the tokens in the table:"],
+            list: [
+              "GPTBot: disallowing it indicates a site's content should not be used in training OpenAI's generative AI foundation models.",
+              "OAI-SearchBot: OpenAI says sites opted out of it will not be shown in ChatGPT search answers, though they can still appear as navigational links, and recommends allowing it. OpenAI says robots.txt changes can take about 24 hours to reach its search systems.",
+              "ChatGPT-User: OpenAI says it is not used for automatic crawling and, because its actions are started by a user, robots.txt rules may not apply.",
+              "ClaudeBot, Claude-SearchBot and Claude-User: Anthropic says its bots honour robots.txt. Disallowing ClaudeBot excludes the site's future materials from its training data; blocking Claude-SearchBot may reduce the site's visibility in user search results; blocking Claude-User stops Claude fetching your pages for user queries. Rules have to be set on every subdomain.",
+              "PerplexityBot and Perplexity-User: Perplexity says PerplexityBot is not used to crawl content for AI foundation models, and that Perplexity-User generally ignores robots.txt rules because a user asked for the fetch.",
+              "Google-Extended: Google says it controls whether content Google crawls is used to train future generations of its foundation models and for grounding in its generative AI products, aside from Search. It does not affect inclusion in Google Search and is not a ranking signal.",
+              "Applebot-Extended: Apple says it does not crawl webpages, that pages which disallow it can still be included in search results, and that site rules for it are not considered in ranking for Search.",
+              "CCBot: Common Crawl's page tells sites to add a User-agent: CCBot group with Disallow: / to stop it crawling, and warns that some crawlers falsely identify themselves as CCBot.",
+            ],
+          },
         ],
         faq: [
-          ["Does blocking GPTBot remove my site from ChatGPT answers?", "GPTBot is the training crawler. ChatGPT's search results rely on OAI-SearchBot, which is a separate token. Blocking only GPTBot leaves search citations possible."],
-          ["Does robots.txt actually stop AI crawlers?", "It stops crawlers that choose to obey it, which the major operators say theirs do. It is not access control. Fetches made on behalf of a user may be treated differently by some operators."],
-          ["What does Google-Extended control?", "Whether Google may use your content for Gemini model training and grounding. It has no effect on Google Search ranking or inclusion, including AI Overviews, which follow the normal Googlebot rules."],
+          ["Does blocking GPTBot remove my site from ChatGPT answers?", "Not from ChatGPT's search answers. OpenAI documents GPTBot for training and OAI-SearchBot for showing sites in ChatGPT search, so a group that blocks only GPTBot leaves search alone. Block OAI-SearchBot only if you are willing to drop out of those answers."],
+          ["Do AI crawlers obey robots.txt?", "It depends on the bot, and only the operator can say. Anthropic says its bots honour robots.txt; OpenAI says robots.txt rules may not apply to ChatGPT-User; Perplexity says Perplexity-User generally ignores them. RFC 9309 itself says the rules are not a form of access authorization, so this checker shows what your file asks for, not what any bot did. Your server logs show actual visits."],
+          ["What does Google-Extended control?", "Google says it lets publishers manage whether content Google crawls is used to train its future foundation models and for grounding in its generative AI products, aside from Search. It does not affect inclusion or ranking in Google Search. For grounding in AI Overviews and AI Mode, Google points to a separate Search generative AI control in Search Console."],
+          ["Why is a bot I never named shown as blocked?", "Under RFC 9309 a crawler with no group of its own follows the asterisk group, so a User-agent: * group with Disallow: / blocks it too. To let one bot in, give it its own group with Allow: /, since a crawler that finds its own group ignores the asterisk group."],
+          ["Should I block AI crawlers by IP address instead?", "Anthropic advises against it: blocking its IP addresses can stop its bots reading your robots.txt at all, so an opt-out may not work reliably. Use robots.txt groups for the tokens you want to refuse, and keep firewall rules for traffic that ignores them."],
         ],
       },
     },
@@ -101,7 +137,7 @@
         return [
           { stats: [["Crawlers blocked", n.block], ["Crawlers allowed", n.allow]] },
           { title: "Add to robots.txt", code: out.join("\n").trim() + "\n", download: "robots-ai.txt" },
-          { note: "Add these groups to your existing robots.txt; do not replace your rules for Googlebot and other search engines. A crawler follows only the most specific group that names it, so do not also list these bots in another group." },
+          { note: "Add these groups to your existing robots.txt; do not replace your rules for Googlebot and other search engines. If a bot is named in more than one group, the rules are combined, so keep each bot in one group to make the result easy to read." },
         ];
       },
       guide: {
@@ -131,15 +167,17 @@
         var given = {}, urls = [];
         lines.forEach(function (l) { var p = l.split(/\s*\|\s*/), u = PA.url(p[0]); if (!u) return; urls.push(u.toString()); if (p[1]) given[u.toString()] = { title: p[1], desc: p[2] || "" }; });
         if (!urls.length) throw new Error("No valid URLs found. Start each line with a full address.");
-        var capped = 0;
-        var list = urls.length === 1 && /sitemap|\.xml/i.test(urls[0]) ? ctx.page(urls[0]).then(function (pg) { var s = PA.sitemapUrls(pg.body); if (s.isIndex && !s.urls.length) throw new Error("That is a sitemap index. Use one of the sitemaps it lists: " + s.sitemaps.slice(0, 3).join(", ")); if (!s.urls.length) throw new Error("No URLs found in that sitemap."); return s.urls.map(function (x) { return x.loc; }); }) : Promise.resolve(PA.uniq(urls));
+        var capped = 0, fromSitemap = urls.length === 1 && /sitemap|\.xml/i.test(urls[0]);
+        var list = fromSitemap ? ctx.page(urls[0]).then(function (pg) { var s = PA.sitemapUrls(pg.body); if (s.isIndex && !s.urls.length) throw new Error("That is a sitemap index. Use one of the sitemaps it lists: " + s.sitemaps.slice(0, 3).join(", ")); if (!s.urls.length) throw new Error("No URLs found in that sitemap."); return s.urls.map(function (x) { return x.loc; }); }) : Promise.resolve(PA.uniq(urls));
         return list.then(function (all) {
           if (all.length > 40) { capped = all.length; all = all.slice(0, 40); }
           var done = 0;
           return PA.pool(all, 4, function (u) {
             if (given[u]) return { url: u, title: given[u].title, desc: given[u].desc };
-            return PA.getPage(ctx, u).then(function (pg) { ctx.progress("Read " + (++done) + " pages"); return { url: pg.url, title: P.title(pg.doc).replace(/\s*[|\-:]\s*[^|\-:]{2,40}$/, "") || pg.url, desc: P.meta(pg.doc, "description") || "" }; });
+            return PA.getPage(ctx, u).then(function (pg) { ctx.progress("Read " + (++done) + " pages"); if (pg.status !== 200) return { url: u, error: "status " + pg.status }; return { url: pg.url, title: P.title(pg.doc).replace(/\s+[|\-–]\s+[^|\-–]{2,40}$/, "") || pg.url, desc: P.meta(pg.doc, "description") || "" }; });
           }).then(function (pages) {
+            var skipped = [];
+            pages.forEach(function (p, i) { if (!p || p.error) skipped.push(all[i] + " (" + (p && p.error || "not read") + ")"); });
             var ok = pages.filter(function (p) { return p && !p.error; }), origin = new URL(ok.length ? ok[0].url : all[0]).origin, groups = {};
             ok.forEach(function (p) { var seg = new URL(p.url).pathname.split("/").filter(Boolean); var g = seg.length > 1 ? PA.titleCase(seg[0].replace(/[-_]+/g, " ")) : "Main pages"; (groups[g] = groups[g] || []).push(p); });
             var md = ["# " + (v.name.trim() || PA.host(origin)), "", "> " + (v.summary.trim() || "Add a one sentence summary of what this site offers."), ""];
@@ -151,21 +189,57 @@
             return [
               { stats: [["Pages listed", ok.length], ["Sections", Object.keys(groups).length], ["Skipped", pages.length - ok.length]] },
               { title: "llms.txt", code: md.join("\n").trim() + "\n", download: "llms.txt", mime: "text/markdown;charset=utf-8" },
-              { note: "Upload it as " + origin + "/llms.txt. Edit the list down to the pages that best explain your site; it is meant to be a curated guide, not a second sitemap." + (capped ? " The sitemap has " + capped + " URLs; the first 40 were used." : "") },
+              { note: "Upload it as " + origin + "/llms.txt. Edit the list down to the pages that best explain your site; it is meant to be a curated guide, not a second sitemap." + (capped ? (fromSitemap ? " The sitemap has " + capped + " URLs; the first 40 were used." : " You gave " + capped + " addresses; the first 40 were used.") : "") },
+              skipped.length ? { note: "Skipped: " + skipped.slice(0, 10).join("; ") + (skipped.length > 10 ? "; and " + (skipped.length - 10) + " more" : "") + "." } : null,
               { note: "llms.txt is a community proposal. The major AI providers have not confirmed that their systems read it, so treat it as low-cost preparation, not a ranking lever." },
             ];
           });
         });
       },
+      guideUpdated: "December 2026 against the llms.txt proposal at llmstxt.org and RFC 9309 (the Robots Exclusion Protocol)",
       guide: {
         about: [
-          "llms.txt is a proposed convention: a Markdown file at the root of a site that gives language models a short, curated overview. It has a title, a one line summary in a blockquote, and sections of links with brief descriptions. This generator builds one from a sitemap or a page list, reading each page's title and meta description for the link text.",
-          "Be clear about its status. It is a proposal from the developer community, and no major AI provider has confirmed using it for search or answers. It costs little to publish and some tools do read it, but there is no evidence it changes how often a site is cited.",
+          "An llms.txt generator writes a short Markdown file that introduces a website to language models and points them to the pages worth reading. Give this one a sitemap or a list of addresses and press Generate llms.txt. It reads each page's title and meta description, groups the pages by the first folder in their path, and returns a file you can download and upload as /llms.txt.",
+          "The format comes from a proposal Jeremy Howard published on llmstxt.org in September 2024. The file opens with an H1 heading naming the site or project, which the proposal calls the only required section. A blockquote with a short summary follows, then sections under H2 headings, each holding a list of links written as [name](url) with an optional colon and a note after it. The output here keeps that order: your name as the H1, your sentence as the blockquote, then one H2 per group of pages.",
+          "It is a proposal, not a standard. The proposal itself names no search engine or AI assistant that has committed to reading the file, and we have not found documentation from Google, OpenAI, Anthropic or Perplexity saying they use it to decide what to crawl, cite or rank. Publish one as inexpensive groundwork for tools that do fetch it, and do not expect it to change your traffic.",
+        ],
+        how: [
+          "Fill in Site or project name and One sentence about the site. Both are optional, but without them the heading falls back to your domain and the summary line holds a reminder to write one.",
+          "In Sitemap URL, or pages, paste a single sitemap address or a list of page addresses, one per line. One address that contains the word sitemap or .xml is read as a sitemap. A sitemap index is refused, with up to three of the sitemaps it lists named so you can use one of those instead.",
+          "To set a page's link text yourself, write its line as URL | Title | Description. Pages given this way are not fetched, which is also how to include pages that refuse automated requests.",
+          "Press Generate llms.txt. Up to 40 pages are used and fetched four at a time; a page that cannot be fetched, does not return HTML or answers with any status other than 200 is left out and counted under Skipped.",
+          "Edit the draft, download llms.txt and upload it to the root of your site so it answers at /llms.txt. Then run the llms.txt Validator on your domain.",
+        ],
+        sections: [
+          {
+            h: "How the draft is put together",
+            p: [
+              "Link text comes from each page's title tag. A trailing segment of 2 to 40 characters that follows a vertical bar, hyphen or en dash with a space on each side is trimmed, on the assumption that it is a brand name, so Oiling a wallet | Northfield becomes Oiling a wallet. Only the last segment goes, and it cannot itself hold a bar, hyphen or en dash, so Guide - Part 2 - Northfield becomes Guide - Part 2. A hyphen inside a word is left alone, and colons never count as separators, so a title such as Guide: oiling a wallet stays whole. Square brackets are removed so they cannot break the link syntax. The note after the colon is the page's meta description; a page without one gets a bare link. The address used is the one the page finally loaded from, after any redirects.",
+              "Pages at least two folders deep, such as /guides/oiling/, are grouped under a heading made from their first folder, here Guides. The home page and single-level pages such as /about/ or /pricing/ go under Main pages, which always comes first; the other sections follow from largest to smallest. The summary counts the pages listed, the sections and the pages skipped. If a sitemap or list holds more than 40 addresses, only the first 40 are used and a note gives the full count.",
+            ],
+          },
+          {
+            h: "Edit the draft before you upload it",
+            p: [
+              "Treat the output as a first draft of a reading list, not a finished file. A page that answers with any status other than 200, such as a removed page that serves a not found page, is skipped, and a note under the file lists each skipped address with its reason. Scan the titles that remain and delete any line that does not belong, then run the llms.txt Validator, which checks the format and whether up to 15 of the linked addresses load.",
+              "Cut the list down to the pages that explain what you do: core product or service pages, documentation, pricing, policies and contact details. Rewrite descriptions that are slogans into a plain statement of what each page contains, rename Main pages if a better heading fits, and reorder the sections so the most useful one comes first. Keep the summary to one specific sentence about who the site is for and what it offers.",
+              "The proposal also suggests offering clean Markdown versions of key pages at the same address with .md added. That is optional and outside what this generator does.",
+            ],
+          },
+          {
+            h: "llms.txt, robots.txt and sitemap.xml",
+            p: [
+              "robots.txt, defined in RFC 9309, tells crawlers which paths they may fetch. llms.txt grants and blocks nothing; llmstxt.org says it can complement robots.txt by providing context for content that is allowed. Do not list pages in llms.txt that your robots.txt disallows, since the two files would then contradict each other.",
+              "A sitemap lists every address you want indexed. The proposal says a sitemap is not a substitute for llms.txt, because sitemaps often leave out readable versions of pages and links to outside resources, and usually list far more than fits in a language model's context window. Keep your sitemap complete and your llms.txt selective.",
+            ],
+          },
         ],
         faq: [
-          ["Do ChatGPT, Gemini or Claude use llms.txt?", "None of the major providers has confirmed that it does. Some developer tools and coding assistants fetch it when pointed at a site's documentation."],
+          ["Do ChatGPT, Gemini or Claude use llms.txt?", "We have not found documentation from OpenAI, Google or Anthropic saying that their assistants or crawlers read llms.txt, and the proposal does not claim it either. Their published crawler controls are robots.txt user-agent tokens. Treat llms.txt as optional groundwork until a provider documents otherwise."],
           ["What is the difference between llms.txt and robots.txt?", "robots.txt tells crawlers what they may fetch. llms.txt is a suggested reading list. It grants and blocks nothing."],
           ["Which pages should be in it?", "The pages that best explain what you offer: key product or service pages, documentation, pricing and policies. Leave out tag pages, pagination and thin content."],
+          ["Where does the file go, and in what format?", "At the root of the site, so it loads at /llms.txt. The proposal also allows files at deeper paths covering the pages beneath them, but this tool writes one for the root. Serve it as plain text or Markdown; the llms.txt Validator warns when it is served as anything else."],
+          ["Why are some of my pages missing from the output?", "A page is left out when it cannot be fetched, does not return HTML or does not answer with status 200. The count shows under Skipped, and a note names each skipped address and the reason. Lines that do not start with a valid web address are ignored, and only the first 40 addresses are used. Add missing pages as URL | Title | Description lines and they are included without being fetched."],
         ],
       },
     },
@@ -260,7 +334,8 @@
           add("Access", pg.status === 200 ? "pass" : "fail", "Status " + pg.status + ".", "Pages must load with 200 to be used.");
           add("Access", rob.noindex ? "fail" : "pass", rob.noindex ? "The page is noindex." : "The page is indexable.", "Remove noindex.");
           add("Access", /nosnippet|max-snippet:\s*0\b/.test(rob.all) ? "fail" : "pass", /nosnippet|max-snippet:\s*0\b/.test(rob.all) ? "nosnippet or max-snippet:0 is set, which prevents quoting." : "Snippets are allowed.", "Remove nosnippet if you want to be quoted.");
-          add("Access", blocked.length ? "warn" : "pass", blocked.length ? "robots.txt blocks AI search crawlers: " + blocked.join(", ") + "." : "AI search crawlers are not blocked by robots.txt.", "Allow the search crawlers of assistants you want to be cited by.");
+          if (rb && rb.error) add("Access", "fail", "robots.txt answers " + rb.status + ", so crawlers must treat the whole site as blocked.", "Make /robots.txt return 200 or 404.");
+          else add("Access", blocked.length ? "warn" : "pass", blocked.length ? "robots.txt blocks AI search crawlers: " + blocked.join(", ") + "." : "AI search crawlers are not blocked by robots.txt.", "Allow the search crawlers of assistants you want to be cited by.");
           add("Access", words >= 150 ? "pass" : "warn", fmt(words) + " words in the HTML the server sends.", "If the content is loaded by JavaScript, many AI crawlers will not see it. Render it on the server.");
           var author = P.meta(d, "author") || (/"author"\s*:/.test(flat) ? "in structured data" : "") || (d.querySelector('[rel~="author"], [itemprop~="author"], .author, .byline') ? "byline on page" : "");
           add("Trust", author ? "pass" : "warn", author ? "Author identified (" + author + ")." : "No author found in meta tags, structured data or a byline.", "Name the person or organisation responsible for the content.");

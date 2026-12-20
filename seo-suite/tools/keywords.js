@@ -36,7 +36,7 @@
   /* A suggestion tool built from an engine and a function that turns the seed into the queries to send. */
   function sugTool(o) {
     return {
-      slug: o.slug, name: o.name, kind: "A", button: o.button || "Get suggestions", lead: o.lead, guide: o.guide,
+      slug: o.slug, name: o.name, kind: "A", button: o.button || "Get suggestions", lead: o.lead, guide: o.guide, guideUpdated: o.guideUpdated,
       fields: [Object.assign({}, SEED, o.seed || {})].concat(o.fields || [F_GL, F_HL]),
       test: { q: o.testQ || "standing desk" },
       run: function (v, ctx) {
@@ -109,15 +109,54 @@
       slug: "google-autocomplete-keyword-tool", name: "Google Autocomplete Keyword Tool", engine: "google", label: "Google suggestions",
       lead: "Find the searches Google suggests for a seed keyword, by country and language. Free, with no sign-up.",
       qs: function (s) { return [s, s + " ", s + " for", s + " with", s + " vs", "best " + s, "how to " + s, s + " near"]; },
+      guideUpdated: "December 2026 against Google Search Help on how autocomplete predictions work, Google Trends Help on how Trends data is normalised, and Google Ads Help on Keyword Planner",
       guide: {
         about: [
-          "When you type into Google, it offers completions drawn from what people really search for. Those suggestions are the most direct free source of keyword ideas there is. This tool sends your seed keyword and several variations of it to Google's suggestion service and gathers the answers into one list, set to the country and language you choose.",
-          "The list shows wording and popularity order, not numbers. Google suggests a phrase because enough people search for it, so every line is a real query, but only paid tools and Google's own Keyword Planner attach volume estimates.",
+          "Google autocomplete is the list of predictions that drops down as you type in the search box. Google's own help page says those predictions reflect real searches that have been done on Google, which makes them a direct, free view of the words people actually use. This tool takes your seed keyword, sends it and a set of variations to Google's suggestion endpoint, and gathers every prediction into one deduplicated list you can copy or download.",
+          "The variations are fixed. Alongside the seed on its own, the tool asks for the seed followed by for, with, vs and near, and for the seed with best and how to placed in front of it. Your Country and Language choices are sent with every request, and the table records which variation produced each keyword.",
+          "What comes back is wording, not numbers. Google names the language of the query, the location it comes from, trending interest and, for signed-in users, their past searches as the factors behind predictions, and says autocomplete does not simply display the most common queries on a topic. The list tells you how people phrase a subject, and nothing about how many of them search for each phrase.",
+        ],
+        how: [
+          "Type a Seed keyword: usually two or three words that name the topic, such as standing desk.",
+          "Pick a Country and a Language for the market you are writing for.",
+          "Press Get suggestions.",
+          "Read the tiles: how many Suggestions were found, their Average words, and how many are Long-tail phrases of four words or more.",
+          "Copy or download the table as CSV to keep the Found by typing column, or take the Plain list below it, one keyword per line, as a text file.",
+        ],
+        sections: [
+          {
+            h: "How to read the suggestion list",
+            p: [
+              "Each row is one prediction. Words counts its length, and Found by typing shows the variation that produced it, which hints at what the searcher wants: rows from how to tend to be tasks and questions, rows from best and vs come from people weighing options, and rows from near carry local intent.",
+              "Duplicates are merged and the seed itself is dropped, so a keyword that several variations return is listed once, under the first variation that found it. Within each variation, rows keep the order Google sent them in. That order is Google's choice of what to show, and it should not be read as a ranking by search volume.",
+              "Our server asks Google without being signed in to any account, so nobody's personal search history shapes the list. Language and location are separate factors, so changing Country or Language and running the same seed again is a quick way to see how phrasing differs between markets.",
+            ],
+          },
+          {
+            h: "Turning predictions into a content plan",
+            p: ["A raw list of predictions is a starting point. A plan you can write from takes a few passes:"],
+            list: [
+              "Strike out rows that are off topic, brand names you cannot serve and places you do not cover.",
+              "Group what remains by the need behind it. Predictions that differ by a word or two, such as small standing desk and standing desk for small spaces, usually belong on one page.",
+              "Give each group one page, and use the most natural phrasing in the group for its title and main heading.",
+              "Turn how to and question rows into subheadings, each with a direct answer in the first sentence beneath it.",
+              "Check demand before you invest heavily. A prediction shows that people search for a phrase, not that many of them do.",
+            ],
+          },
+          {
+            h: "Autocomplete suggestions are not search volumes",
+            p: [
+              "Nothing on this page, or anywhere on this site, publishes estimated search volumes. Google's help page goes further and says autocomplete should not be compared with Google Trends, the tool Google offers for researching how popular searches are over time. Trends itself scales its data from 0 to 100 relative to all searches, so it gives proportions rather than counts. The Google Trends Comparison Builder in this toolkit sets up a Trends comparison of up to five terms for you.",
+              "Google Ads' Keyword Planner shows estimates of monthly searches for keywords. Third party tools sell estimates of their own. Whichever you use, treat the figure as an estimate and check it against the impressions your pages actually earn in Search Console. Google also removes predictions that break its autocomplete policies, such as violent, hateful or sexually explicit ones, so a sensitive topic can return a short or empty list whatever its real interest.",
+            ],
+          },
         ],
         faq: [
-          ["Where do the suggestions come from?", "From Google's public autocomplete service, the same one that fills the search box. They reflect real searches, adjusted for country and language."],
-          ["Why is there no search volume?", "Google does not publish volumes through autocomplete, and no free source gives reliable ones. Use this list for ideas and wording, then check volumes in Keyword Planner if you need them."],
-          ["How do I find more suggestions?", "Run the alphabet soup tool in this toolkit, which adds each letter of the alphabet after your seed, or make the seed more specific."],
+          ["Where do the suggestions come from?", "From Google's suggestion endpoint at suggestqueries.google.com, which our server queries once for each variation of your seed. Google says its predictions reflect real searches and are shaped by language, location and trending interest."],
+          ["Why is there no search volume?", "Autocomplete carries none, and Google says it does not simply show the most common queries. Use this list for ideas and phrasing. For volume estimates, Google's own source is Keyword Planner in Google Ads."],
+          ["How do I get more keywords from one seed?", "Run the Alphabet Soup Keyword Tool, which adds each letter from a to z after your seed and can also query YouTube, Bing or DuckDuckGo. The Question Keyword Generator puts question words such as how, what, why and can in front of it. A more specific seed opens up a different set of predictions too."],
+          ["Why do I see different predictions in my own browser?", "Google can personalise predictions for signed-in users from their own activity, and your location plays a part. Our server asks without an account and with the country you chose, so the two lists can differ."],
+          ["Why does a seed return no suggestions?", "The phrase may be too long or too rare for Google to hold predictions for it, or it touches a topic where Google's policies remove them. Shorten the seed to its core words and try again. If the tool says the suggestion source did not answer, wait a moment and retry."],
         ],
       },
     }),

@@ -498,16 +498,62 @@
           return out;
         });
       },
+      guideUpdated: "December 2026 against Google Search Central documentation on title links, snippets, image SEO, crawlable links, noindex and canonicalization",
       guide: {
         about: [
-          "This audit fetches one page and runs about twenty checks on it, grouped by what they affect: whether the page can be indexed, its title and description, heading structure, content, images, links, mobile setup, social tags, structured data and response speed. Each check is marked pass, warning or error, and every problem comes with a plain fix.",
-          "The score is a weighted total. Problems that can keep a page out of search entirely, such as a noindex tag, an error status or a missing title, cost far more points than polish items. Use it to decide what to fix first, not as a grade to chase.",
+          "An on-page SEO checker reviews the parts of a single page that you control directly. This audit downloads the page you enter and runs about twenty checks on it, grouped as Indexing, Title and description, Headings, Content, Images, Links, Mobile, Social and schema, and Speed. Each check is marked as passed, a warning or an error, and every warning or error comes with the change to make.",
+          "The score out of 100 is weighted. A check that can keep the page out of search entirely, such as a status other than 200, a noindex directive or a missing title, carries three times the weight of a polish item like a missing lang attribute. A warning earns half its points and an error earns none. Use the score to decide what to fix first, not as a grade to chase.",
+          "The audit reads the HTML the server returns and does not run JavaScript. If your site builds its content in the browser, a low word count or missing headings here may mean that content is absent from the initial HTML, which is worth knowing in itself.",
         ],
-        how: ["Paste the full address of the page you want to check.", "Read the errors first: they are the issues most likely to hold the page back.", "Fix, publish and run it again to confirm."],
+        how: [
+          "Enter the full address of one page in the Page URL field, ideally the exact version you link to and want indexed.",
+          "Press Audit page.",
+          "Read the Score and the verdict (Strong, Needs work or Weak), then the counts of passed checks, warnings and errors.",
+          "Go through the groups, fixing errors before warnings. Each failed line ends with the change to make.",
+          "Publish your changes and audit the page again to confirm the score moved.",
+        ],
+        sections: [
+          {
+            h: "What each group checks",
+            list: [
+              "Indexing: the status code, a noindex in the meta robots tag or the X-Robots-Tag header, the canonical tag, any redirects before the page loads, and whether it is served over https.",
+              "Title and description: whether a title exists, its length in characters and its width in pixels, and the length of the meta description.",
+              "Headings: exactly one H1, and at least one H2 to divide the content into sections.",
+              "Content: the word count of the main content, measured with navigation, header, footer, sidebars and forms stripped out, and a lang attribute on the html element.",
+              "Images: whether every img element has an alt attribute, and whether each one declares width and height.",
+              "Links: at least three internal links, and no links with empty anchor text.",
+              "Mobile: a viewport meta tag that includes width=device-width.",
+              "Social and schema: Open Graph title and image tags, and JSON-LD structured data that parses, with the types it declares.",
+              "Speed: how quickly the server answered and how large the HTML document is.",
+            ],
+          },
+          {
+            h: "Which thresholds come from Google and which are rules of thumb",
+            p: ["Several checks use lines this tool draws, not limits Google publishes. Knowing which is which stops you rewriting good copy to hit an arbitrary number."],
+            list: [
+              "Title length: the audit warns under 30 characters or over 600 pixels. Google's title link documentation says there is no limit on how long a title element can be, but the title shown in results is truncated as needed, typically to fit the device width. It also asks for distinct text in the title of each page and lists H1 headings among the sources it may draw on.",
+              "Meta description length: the audit suggests 70 to 160 characters. Google's snippet documentation says there is no length limit, that the snippet is cut to fit the device, and that Google only sometimes uses the meta description, when it describes the page more accurately than the page text.",
+              "Word count: 300 words is this tool's line for a warning, not a Google figure. A short page that fully answers its query can be fine.",
+              "One H1: a convention this audit applies for a clear page outline. Several H1 headings earn a warning, not an error.",
+              "Alt text: Google's image documentation says it uses alt text along with computer vision and the page content to understand images, and warns against filling alt attributes with keywords. Describe what the image shows.",
+              "Internal links and anchor text: Google's link documentation says every page you care about should have a link from at least one other page on your site, and that for an image used as a link it takes the image's alt attribute as the anchor text.",
+              "Server time and HTML size: 800 ms and about 300 KB are this tool's own lines, measured from our server. For real loading data, run a PageSpeed or Core Web Vitals check.",
+            ],
+          },
+          {
+            h: "On-page checker vs indexability checker and page comparison",
+            p: [
+              "This audit covers many page basics in one pass but checks each lightly. When the Indexing group shows a problem, the Indexability Checker goes deeper on that one question and also reads robots.txt for the crawler you choose. That matters because Google's noindex documentation says the page must not be blocked by robots.txt for a noindex to work, and this audit does not read robots.txt.",
+              "When the audit passes but the page still ranks below a competitor, the SEO Page Comparison Tool puts your page beside theirs and lists the terms they use that you do not, along with their section headings. The audit tells you whether the basics are in place; the comparison helps you find what the content is missing.",
+            ],
+          },
+        ],
         faq: [
           ["What is on-page SEO?", "Everything on the page itself that helps it rank: the title, headings, content, internal links, images and the technical tags that control indexing. It is the part of SEO you fully control."],
           ["Does a score of 100 mean the page will rank?", "No. It means the page has no basic on-page faults. Rankings also depend on how well the content answers the search, the site's authority and the competition."],
           ["Does this audit the whole site?", "It checks one page per run. Audit your most important templates, for example the homepage, a category page and an article, since faults usually repeat across a template."],
+          ["Why does the audit find almost no content on my page?", "It reads the HTML your server sends and does not run JavaScript. If a JavaScript framework builds the page in the browser, the downloaded HTML may hold little more than an empty container. The Text-Only Page Viewer shows that initial HTML as plain text, and the Raw HTML Content Checker tests whether your key phrases are in it."],
+          ["Why is my canonical marked as a warning?", "Either the page has no canonical tag, or the tag points to a different address. With no tag, Google chooses the canonical itself. A canonical pointing elsewhere is right on a duplicate page, but on a page you want to rank it asks search engines to index the other address instead."],
         ],
       },
     },

@@ -67,12 +67,12 @@ const FIRST = ["youtube-monetization-checker", "youtube-keyword-generator", "you
   "youtube-subscriber-count-checker", "youtube-comment-audit", "youtube-sponsorship-price-calculator", "instagram-engagement-rate-calculator", "tiktok-fake-follower-checker", "twitch-channel-comparison"];
 const POPULAR = ["youtube-tag-generator", "youtube-money-calculator", "youtube-monetization-checker", "youtube-keyword-generator", "youtube-title-generator", "youtube-description-generator",
   "youtube-hashtag-generator", "youtube-thumbnail-tester", "youtube-engagement-rate-calculator", "youtube-subscriber-count-checker", "youtube-channel-growth-tracker", "youtube-comment-audit"];
-const MODES = [["monetization", "youtube-monetization-checker", "Check channel"], ["subscribers + views", "youtube-subscriber-count-checker", "Look up stats"], ["channel audit", "youtube-channel-quality-checker", "Audit channel"], ["comment audit", "youtube-comment-audit", "Audit comments"]];
+const MODES = [["Monetization", "youtube-monetization-checker", "Check channel"], ["Subscribers and views", "youtube-subscriber-count-checker", "Look up stats"], ["Channel audit", "youtube-channel-quality-checker", "Audit channel"], ["Comment audit", "youtube-comment-audit", "Audit comments"]];
 const INTENT_ORDER = ["rank", "check", "estimate", "create", "fake", "compare", "find"];
 const PLAT_ORDER = ["YouTube", "Instagram", "TikTok", "Twitch", "X"];
 const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n));
 
-function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root = "" }) {
+function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root = "", seoTools = [] }) {
   const bySlug = (s) => { const t = tools.find((x) => x.slug === s); if (!t) throw new Error("home-v2: tool does not exist: " + s); return t; };
   const postBySlug = (s) => posts.find((p) => p.slug === s);
   const turl = (s) => `${root}creator-tools/${s}/`;
@@ -85,17 +85,17 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
   const maxPlat = Math.max(...plats.map(platCount));
   const maxSubs = Math.max(...BOARD.rows.map((r) => r[2]));
   const ordered = FIRST.map(bySlug).concat(tools.filter((t) => !FIRST.includes(t.slug)));
-  const live = '<span class="live">LIVE</span>';
+  const live = '<span class="live">Live</span>';
 
   const board = BOARD.rows.map(([country, channel, subs], i) => `<li><span class="rk">${String(i + 1).padStart(2, "0")}</span><span class="who"><b>${esc(channel)}</b><span>${esc(country)}</span></span><span class="num">${short(subs)}</span><span class="bar"><i style="width:${Math.round((subs / maxSubs) * 100)}%"></i></span></li>`).join("");
-  const stats = [[tools.length, "Free Creator Tools"], [liveCount, "On Live API Data"], [posts.length, "Guides with sources"], [plats.length, "Platforms covered"], ["100%", "Free to Use"], ["0", "Ads, Ever"]]
+  const stats = [[tools.length, "Free creator tools"], [liveCount, "Read live API data"], [posts.length, "Guides with sources"], [plats.length, "Platforms covered"]]
     .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
-  const jobs = JOBS.map(([tag, title, text, fact, slugs]) => `<div class="box job"><span class="eyebrow">${tag}</span><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="fact">${esc(fact)}</div><ul class="push">${slugs.map(bySlug).map((t) => `<li><a href="${turl(t.slug)}">${esc(t.name)}<span>${isLive(t) ? "LIVE" : ""}</span></a></li>`).join("")}</ul></div>`).join("");
+  const jobs = JOBS.map(([tag, title, text, fact, slugs]) => `<div class="box job"><span class="eyebrow">${tag}</span><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="fact">${esc(fact)}</div><ul class="push">${slugs.map(bySlug).map((t) => `<li><a href="${turl(t.slug)}">${esc(t.name)}${isLive(t) ? live : ""}</a></li>`).join("")}</ul></div>`).join("");
   const signal = SIGNALS.cards.map((c, i) => `<div class="signal" data-hp="signal"${i ? " hidden" : ""}>
         <div class="signal-head"><div><b>${esc(c.title)}</b><small>${esc(c.handle)} &middot; ${c.subs} subscribers &middot; ${esc(c.topic)}</small></div><span class="badge ${c.confidence >= 80 ? "good" : "amber"}">${c.confidence}% confidence</span></div>
         <div class="verdict"><small>Verdict from public signals</small><strong>${esc(c.verdict)}</strong><div class="meter" role="img" aria-label="${c.confidence} percent confidence"><i style="width:${c.confidence}%"></i></div></div>
         <ul class="rows">${c.rows.map(([l, v, ok]) => `<li${ok ? "" : ' class="unknown"'}><span>${esc(l)}</span><span>${esc(v)}</span></li>`).join("")}</ul>
-        <div class="panel-foot"><span>Checked ${SIGNALS.date} from the public API.</span><a class="link" href="${turl("youtube-monetization-checker")}" data-channel="${esc(c.handle)}">Run it live</a></div>
+        <div class="panel-foot"><span>Checked ${SIGNALS.date} from the public API</span><a class="link" href="${turl("youtube-monetization-checker")}" data-channel="${esc(c.handle)}">Run it live</a></div>
       </div>`).join("");
   const facts = FACTS.filter((f) => postBySlug(f[3])).map(([n, label, text, slug, guide]) => `<a href="${root}blog/${slug}/"><b>${n}</b><strong>${esc(label)}</strong><span>${esc(text)}</span><em>Guide: ${esc(guide)}</em></a>`).join("");
   const toolCard = (t, i) => `<a class="tool" href="${turl(t.slug)}" data-hp="tool" data-p="${esc(t.platform)}" data-i="${intentOf(t)}" data-t="${esc((t.name + " " + t.short + " " + t.platform + " " + INTENTS[intentOf(t)].label).toLowerCase())}"${i >= 12 ? " hidden" : ""}><span class="tool-top"><span class="plat ${esc(t.platform)}">${esc(t.platform)}</span>${isLive(t) ? live : ""}</span><h3>${esc(t.name)}</h3><p>${esc(t.short)}</p></a>`;
@@ -112,26 +112,24 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
   <div class="in">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="badge accent">Free vidIQ and TubeBuddy alternative</span>
-        <h1>Free YouTube SEO <em>&amp; Creator Tools</em></h1>
-        <p class="lede">Check if a channel is monetized, research YouTube keywords, generate tags and titles, and estimate channel earnings. Live data from the official YouTube and Twitch APIs, with no sign-up.</p>
+        <h1>Free YouTube SEO &amp; Creator Tools</h1>
+        <p class="lede">Check if a channel is monetized, research YouTube keywords, generate tags and titles, and estimate channel earnings. Live data from the official YouTube and Twitch APIs, every formula shown, no sign-up.</p>
         <form class="checker" action="${turl(MODES[0][1])}" method="get" data-hp="checker">
           <div class="modes" role="group" aria-label="What to check">${MODES.map(([label, slug, cta], i) => `<button type="button" data-hp="mode" data-action="${turl(slug)}" data-cta="${cta}" aria-pressed="${i ? "false" : "true"}">${label}</button>`).join("")}</div>
           <div class="checker-row">
             <label for="hp-handle"><span aria-hidden="true">@</span><input id="hp-handle" name="channel" type="text" autocomplete="off" spellcheck="false" placeholder="mkbhd or a channel link" aria-describedby="hp-note" required></label>
             <button type="submit" class="btn"><span data-hp="cta">Check channel</span><span class="arrow" aria-hidden="true"></span></button>
           </div>
-          <p class="checker-note" id="hp-note">Type a handle or paste a channel link. Free, no sign-up.</p>
+          <p class="checker-note" id="hp-note">Type a handle or paste a channel link</p>
         </form>
         <div class="quick">
-          <a href="${root}youtube-extension/">Free Chrome Extension</a>
-          <a href="${root}app/">Creator Dashboard</a>
-          <a href="${root}youtube-seo-service/">Done-For-You YouTube SEO</a>
+          <a href="${root}youtube-extension/">Free Chrome extension</a>
+          <a href="${root}app/">Creator dashboard</a>
+          <a href="${root}youtube-seo-service/">Done-for-you YouTube SEO</a>
         </div>
-        <div class="trust"><span class="badge">No sign-up</span><span class="badge">Free Chrome extension</span><span class="badge">Works in Claude &amp; ChatGPT</span><span class="badge">Every formula shown</span></div>
       </div>
       <div class="panel board">
-        <div class="panel-head"><h2>Most subscribed YouTube channel, by country</h2><span class="badge good">Live API</span></div>
+        <div class="panel-head"><h2>Most subscribed YouTube channel, by country</h2></div>
         <ol>${board}</ol>
         <div class="panel-foot"><span>Subscribers on ${BOARD.date}. Country is the one on the channel's About page.</span><a class="link" href="${turl("top-youtube-channels-by-country")}">See all 40 countries</a></div>
       </div>
@@ -144,7 +142,7 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
   <div class="in">
     <div class="head">
       <div><span class="eyebrow">What you can do</span><h2>Free YouTube SEO tools for keywords, tags, titles and channel audits</h2></div>
-      <p>Six jobs creators and brands come here for. Each one opens a free tool that shows its formula, and the tools marked LIVE read the official API while you wait.</p>
+      <p>Six jobs creators and brands come here for. Each one opens a free tool that shows its formula, and the tools marked live read the official API while you wait.</p>
     </div>
     <div class="cols-3">${jobs}</div>
   </div>
@@ -163,7 +161,7 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
       </ul>
       <div class="cta-row">
         <a class="btn" href="${turl("youtube-monetization-checker")}">Run a live check</a>
-        <a class="btn ghost" href="${root}youtube-extension/">Install Chrome Extension</a>
+        <a class="btn ghost" href="${root}youtube-extension/">Install the Chrome extension</a>
       </div>
     </div>
     <div class="panel">
@@ -188,7 +186,7 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
       <div class="term-actions"><button type="button" data-hp="replay">Replay</button><button type="button" data-hp="copy" data-url="https://passivearray.com/mcp">Copy server URL</button></div>
     </div>
     <div class="copy">
-      <span class="eyebrow">New &middot; YouTube analytics MCP server</span>
+      <span class="eyebrow">YouTube analytics MCP server</span>
       <h2>Ask Claude or ChatGPT about any YouTube channel</h2>
       <p>Connect Claude, ChatGPT, Cursor or VS Code to Passive Array, then just ask. Your assistant pulls live channel stats, growth history, comment analysis and keyword research while you chat.</p>
       <ul class="checks">
@@ -253,7 +251,7 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
       <a href="${root}app/"><span class="n">04</span><h3>Watch channels over time</h3><p>Save channels to a watchlist and see 7-day and 30-day change. Pro adds a Monday email of who moved and CSV export.</p></a>
     </div>
     <div class="panel" data-hp="outliers" hidden>
-      <div class="panel-head"><h3>From the YouTube outlier feed</h3><span class="badge good" data-hp="out-count"></span></div>
+      <div class="panel-head"><h3>From the YouTube outlier feed</h3><span class="meta" data-hp="out-count"></span></div>
       <div class="tablewrap"><table><thead><tr><th scope="col">Video</th><th scope="col" class="r">Views</th><th scope="col" class="r">Subscribers</th><th scope="col" class="r">x usual</th></tr></thead><tbody data-hp="out-rows"></tbody></table></div>
       <div class="panel-foot"><span data-hp="out-date"></span><a class="link" href="${root}research/outliers/">Open the full outlier feed</a></div>
     </div>
@@ -264,12 +262,12 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
   <div class="in">
     <div class="ext">
       <div>
-        <span class="eyebrow">Free Chrome extension &middot; No sign-up</span>
+        <span class="eyebrow">Free Chrome extension &middot; no sign-up</span>
         <h2>A free YouTube Chrome extension for tags, engagement rate and monetization</h2>
         <p>Stop switching tabs while researching competitors. The extension adds a sidebar to YouTube video, channel and search pages.</p>
         <div class="cta-row">
-          <a class="btn" href="${root}youtube-extension/">Install Free Chrome Extension</a>
-          <a class="btn ghost" href="${turl("youtube-tag-generator")}">Try Tag Generator Online</a>
+          <a class="btn" href="${root}youtube-extension/">Install the free extension</a>
+          <a class="btn ghost" href="${turl("youtube-tag-generator")}">Try the tag generator online</a>
         </div>
       </div>
       <ul>
@@ -284,8 +282,8 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
     </div>
     <div class="cols-2">
       <div class="box plan">
-        <span class="badge accent">Automated tracking</span>
-        <h3>Creator Dashboard &amp; Pro Watchlist</h3>
+        <span class="badge">Automated tracking</span>
+        <h3>Creator dashboard and Pro watchlist</h3>
         <div class="price">$9 <small>a month, or a free tier with 3 channels</small></div>
         <p>Connect your channel, track monetization progress and benchmark against competitors.</p>
         <ul class="checks">
@@ -294,11 +292,11 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
           <li>CSV exports of watchlists, outlier feeds and viral Shorts</li>
           <li>1,000 MCP credits a day for Claude, ChatGPT and Cursor</li>
         </ul>
-        <div class="cta-row push"><a class="btn" href="${root}app/">Open Creator Dashboard</a><a class="btn ghost" href="${root}pricing/">See Pro pricing</a></div>
+        <div class="cta-row push"><a class="btn" href="${root}app/">Open the creator dashboard</a><a class="btn ghost" href="${root}pricing/">See Pro pricing</a></div>
       </div>
       <div class="box plan">
-        <span class="badge">Done-for-you service &middot; By Nasir Uddin</span>
-        <h3>Done-For-You YouTube SEO Service</h3>
+        <span class="badge">Done-for-you service &middot; by Nasir Uddin</span>
+        <h3>Done-for-you YouTube SEO service</h3>
         <div class="price"><small>Founder-led, priced per package</small></div>
         <p>Founder Nasir Uddin audits your channel and optimizes your videos for search and suggested reach.</p>
         <ul class="checks">
@@ -351,6 +349,8 @@ ${posts.length ? `<section class="sec">
         <div class="chips">${POPULAR.map(bySlug).map((t) => `<a href="${turl(t.slug)}">${esc(t.name)}</a>`).join("")}</div>
         <h3>Other platforms</h3>
         <div class="chips">${otherTools.map((t) => `<a href="${turl(t.slug)}">${esc(t.name)}</a>`).join("")}</div>
+        ${seoTools.length ? `<h3 data-links>Free SEO tools for websites</h3>
+        <div class="chips">${seoTools.map((t) => `<a href="${root}${t.slug}/">${esc(t.name)}</a>`).join("")}<a href="${root}seo-tools/">All SEO tools</a></div>` : ""}
       </div>
     </div>
   </div>
@@ -358,8 +358,8 @@ ${posts.length ? `<section class="sec">
 
 <section class="sec">
   <div class="in final">
-    <div><h2>Start growing your YouTube channel today</h2><p>Use all ${tools.length} creator tools free with no sign-up, or work with Nasir Uddin on hands-on YouTube SEO.</p></div>
-    <div class="cta-row"><a class="btn" href="#tools">Try free tools</a><a class="btn ghost" href="${root}youtube-seo-service/">Done-For-You YouTube SEO</a></div>
+    <div><h2>Check any YouTube channel, free and without an account</h2><p>Use all ${tools.length} creator tools free with no sign-up, or work with Nasir Uddin on hands-on YouTube SEO.</p></div>
+    <div class="cta-row"><a class="btn" href="#tools">Try free tools</a><a class="btn ghost" href="${root}youtube-seo-service/">Done-for-you YouTube SEO</a></div>
   </div>
 </section>
 

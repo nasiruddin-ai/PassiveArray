@@ -36,7 +36,7 @@
       { stats: CWV.slice(0, 3).filter(function (m) { return vals[m[0]] !== undefined; }).map(function (m) { return [m[0], show(m, vals[m[0]]), rate(m, vals[m[0]]).text]; }) },
       { verdict: f.core.n < 3 ? ["warn", "Partial data", "Not all three Core Web Vitals have enough real-user data. " + f.core.good + " of " + f.core.n + " available are good."] : f.core.good === 3 ? ["ok", "Passes", "All three Core Web Vitals are good for real visitors (" + scopeLabel + ")."] : ["bad", "Fails", (3 - f.core.good) + " of 3 Core Web Vitals miss the good threshold (" + scopeLabel + ")."] },
       { title: "Real-user data, 75th percentile, " + scopeLabel, csv: "core-web-vitals.csv", table: { head: ["Metric", "Value", "Rating", "Good is", "Role"], rows: f.rows } },
-      { note: source + " The figures are the 75th percentile over the previous 28 days: three in four visits were at least this fast." },
+      { note: source + " The figures are the 75th percentile over the previous 28 days: three in four visits did at least this well." },
     ];
   }
 
@@ -127,7 +127,6 @@
     else g.drawImage(img, 0, 0, c.width, c.height);
     return c;
   }
-  function blobOf(canvas, mime, q) { return new Promise(function (res, rej) { canvas.toBlob(function (b) { if (b) res(b); else rej(new Error("The browser could not encode that image.")); }, mime, q); }); }
   var EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
   var baseName = function (n) { return String(n || "image").replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[^\w.-]+/g, "-") || "image"; };
   var dl = function (blob, name, label) { return '<a class="btn" download="' + esc(name) + '" href="' + esc(URL.createObjectURL(blob)) + '">' + esc(label || "Download") + "</a>"; };
@@ -144,11 +143,11 @@
       var f = files[i++];
       return loadImg(f.text).then(function (img) {
         var o = pick(f, img), k = o.maxW && img.naturalWidth > o.maxW ? o.maxW / img.naturalWidth : 1, c = render(img, img.naturalWidth * k, img.naturalHeight * k, { bg: o.mime === "image/jpeg" ? "#ffffff" : null });
-        return blobOf(c, o.mime, o.q).then(function (b) {
+        return PA.blobOf(c, o.mime, o.q).then(function (b) {
           var name = baseName(f.name) + (o.suffix || "") + "." + EXT[o.mime], kept = b.size < f.size || o.always;
           before += f.size; after += kept ? b.size : f.size;
           rows.push([f.name, c.width + " x " + c.height, kb(f.size), kb(b.size), f.size ? (b.size < f.size ? "-" + Math.round((1 - b.size / f.size) * 100) + "%" : "+" + Math.round((b.size / f.size - 1) * 100) + "%") : "", kept ? { html: dl(b, name, "Download") } : "Already smaller; keep the original"]);
-        });
+        }, function (e) { rows.push([f.name, "", kb(f.size), "", "", e.message]); });
       }, function (e) { rows.push([f.name, "", kb(f.size), "", "", e.message]); }).then(next);
     };
     return next().then(function () {
@@ -178,7 +177,7 @@
           var field = cwvBlocks(fromPsiField(d.field), "this page", "From the Chrome UX Report.") || cwvBlocks(fromPsiField(d.originField), "whole site", "From the Chrome UX Report. This page has too few visits for its own data, so the figures cover the whole site.");
           var out = [
             { stats: [["Performance", s.performance === null || s.performance === undefined ? "n/a" : s.performance], ["SEO", s.seo === undefined || s.seo === null ? "n/a" : s.seo], ["Accessibility", s.accessibility === undefined || s.accessibility === null ? "n/a" : s.accessibility], ["Best practices", s["best-practices"] === undefined || s["best-practices"] === null ? "n/a" : s["best-practices"]]] },
-            { verdict: [grade(s.performance), s.performance >= 90 ? "Fast" : s.performance >= 50 ? "Needs work" : "Slow", "Lighthouse performance score of " + s.performance + " out of 100 on " + d.strategy + " for " + d.url + "."] },
+            { verdict: s.performance === null || s.performance === undefined ? ["warn", "No score", "Lighthouse did not return a performance score for " + d.url + " on " + d.strategy + ". The other results below may still help; run the test again."] : [grade(s.performance), s.performance >= 90 ? "Fast" : s.performance >= 50 ? "Needs work" : "Slow", "Lighthouse performance score of " + s.performance + " out of 100 on " + d.strategy + " for " + d.url + "."] },
             { title: "Lab measurements (" + d.strategy + ")", table: { head: ["Metric", "Value", "Rating"], rows: lab } },
             { title: "Biggest opportunities", empty: "Lighthouse found no significant savings.", csv: "pagespeed-opportunities.csv", table: { head: ["Fix", "Estimated time saved", "Estimated bytes saved"], rows: opps.slice(0, 12).map(function (x) { return [x.title, x.savingsMs ? Math.round(x.savingsMs) + " ms" : "", x.savingsBytes ? kb(x.savingsBytes) : ""]; }) } },
           ];
@@ -188,15 +187,60 @@
           return out;
         });
       },
+      guideUpdated: "December 2026 against the Lighthouse documentation on developer.chrome.com, the PageSpeed Insights documentation, web.dev guidance on optimising LCP and CLS, and Google Search Central documentation on page experience",
       guide: {
         about: [
-          "This tool runs Google's Lighthouse on a page through the PageSpeed Insights service and reports the four scores: performance, SEO, accessibility and best practices. Under the scores are the lab measurements that make up the performance score and a list of the fixes Lighthouse estimates would save the most time.",
-          "Read the score as a diagnostic. It comes from a single simulated page load on a throttled connection. What Google uses in ranking is real-user Core Web Vitals data, shown at the bottom when a page has enough traffic to be included.",
+          "A PageSpeed checker tells you how quickly a page loads under test conditions and what is holding it back. Enter a URL and this tool asks Google PageSpeed Insights to run Lighthouse on it, then shows four category scores out of 100 (Performance, SEO, Accessibility and Best practices), the lab measurements behind the performance score, and the fixes Lighthouse estimates would save the most time or data.",
+          "Every result comes from one simulated load. Google's PageSpeed Insights documentation says the mobile run emulates a mid-tier phone on a mobile network and the desktop run emulates a desktop computer on a wired connection. A run takes 10 to 40 seconds while Lighthouse loads the page.",
+          "When Google has enough real-user data, the tool also adds what actual Chrome visitors experienced, for this page or, when the page alone has too few visits, for the whole site. Lab and field figures answer different questions, and the sections below explain when to trust each one.",
+        ],
+        how: [
+          "Type the page address into Page URL. You can leave out https://, which the tool adds for you.",
+          "Choose Mobile or Desktop under Device. Mobile is selected by default; test it first, then Desktop if you need both.",
+          "Press Test page speed and keep the tab open until the scores appear.",
+          "Read the verdict and the Lab measurements table, then work down Biggest opportunities from the top. That table can be downloaded or copied as CSV for whoever will make the changes.",
+          "After a fix goes live, test again two or three times and compare the typical score rather than a single run.",
+        ],
+        sections: [
+          {
+            h: "How to read the PageSpeed result",
+            p: [
+              "The four tiles at the top are Lighthouse category scores. Lighthouse's scoring documentation puts them in three bands: 90 to 100 is good, 50 to 89 needs improvement and 0 to 49 is poor. The verdict line applies the same bands to Performance and calls them Fast, Needs work and Slow.",
+              "The performance score is not a timing in itself. Lighthouse calculates it from five lab metrics, First Contentful Paint, Speed Index, Largest Contentful Paint, Total Blocking Time and Cumulative Layout Shift, and the last three carry most of the weight. The Lab measurements table lists those metrics with Lighthouse's rating for each, plus Server response time, which Lighthouse reports as a separate audit that does not feed the score.",
+              "Biggest opportunities lists up to 12 audits that did not pass and for which Lighthouse estimates a saving, sorted by time saved and then by bytes. The savings are estimates for the simulated load, so use the order as a to-do list rather than a promise of how many seconds you will gain.",
+              "The last part, What real visitors experienced, gives a verdict on real-user data (Passes, Fails or Partial data) and a table of each metric at the 75th percentile over the previous 28 days, labelled this page or whole site. If neither the page nor the site has enough Chrome traffic, a short note appears there instead.",
+            ],
+          },
+          {
+            h: "Common problems Lighthouse flags and how to fix them",
+            p: [
+              "Audit names change between Lighthouse versions, so match each row in Biggest opportunities to the nearest item here. Most slow pages share a handful of causes.",
+            ],
+            list: [
+              "Render-blocking CSS or JavaScript: inline the small amount of CSS the first screen needs, load the rest later, and add defer or async to scripts that are not needed for the first paint.",
+              "Heavy images: serve each image close to the size it is displayed at, compress it, and use a modern format such as WebP. The image compressor and WebP converter here do both without uploading anything.",
+              "A slow Largest Contentful Paint: web.dev's LCP guide says the LCP resource should be discoverable from the HTML source, that the LCP image should never be lazy-loaded, and that fetchpriority=high is worth adding to it.",
+              "Unused JavaScript and CSS: remove plugins and libraries the page does not use, split bundles by template, and load widgets only on the pages that show them.",
+              "A long Total Blocking Time: break long scripts into smaller tasks and hold back tag managers, chat widgets and similar third-party code until the main content is usable.",
+              "Layout shift: web.dev's CLS guide says to include width and height on images and videos, or reserve their space with CSS aspect-ratio, and to reserve room for ads, embeds and banners that arrive late.",
+              "Slow server response: cache the HTML at the server or a CDN so it is not built from scratch on every request.",
+            ],
+          },
+          {
+            h: "PageSpeed score vs Core Web Vitals",
+            p: [
+              "Both appear in PageSpeed Insights, so they are easy to mix up. The Lighthouse score is lab data: one load, one emulated device and fixed network conditions. The field section shows Core Web Vitals from the Chrome UX Report, which the PageSpeed Insights documentation calls a historical report of how the URL has performed. The same documentation warns that the two sets of values may differ.",
+              "The lab is still where you debug, because a test can be repeated and shows the cause. It has blind spots, though. Lighthouse loads the page without tapping or clicking anything, so its table has no Interaction to Next Paint figure; Total Blocking Time, the time the main thread was blocked from responding to input during load, is the closest thing it offers. web.dev also notes that lab tools may not show the full Cumulative Layout Shift, because in the field CLS covers the whole life of the page.",
+              "Google's page experience documentation says Core Web Vitals are used by its ranking systems; it says nothing about the Lighthouse score. To see the real-user figures for a whole site or one page, on phones or desktop, use the Core Web Vitals checker.",
+            ],
+          },
         ],
         faq: [
-          ["What is a good PageSpeed score?", "90 or above is rated good, 50 to 89 needs improvement, and below 50 is poor. Mobile scores are almost always lower than desktop because the test simulates a slower device and network."],
-          ["Does the PageSpeed score affect rankings?", "Not directly. Google's page experience signals use Core Web Vitals from real users. The Lighthouse score helps you find what to fix."],
-          ["Why does my score change every time?", "Each run loads the page afresh, and server response, network conditions and third-party scripts vary. Differences of a few points are normal."],
+          ["What is a good PageSpeed score?", "Lighthouse rates 90 to 100 as good, 50 to 89 as needs improvement and 0 to 49 as poor. Mobile results are often lower than Desktop for the same page because the mobile run emulates a mid-tier phone on a mobile network."],
+          ["Does the PageSpeed score affect Google rankings?", "Not as such. Google's documentation says Core Web Vitals, measured from real users, are used by its ranking systems, and that it still shows the most relevant content even when page experience is poor. Treat the Lighthouse score as the tool that helps you improve those real-user numbers."],
+          ["Why does my score change every time I run it?", "Each run loads the page afresh. Lighthouse's documentation says most of the variation is not caused by Lighthouse but by changing conditions such as ads, A/B tests and network routing. Run the test a few times and go by the typical result."],
+          ["What does Daily limit reached mean?", "The tests go through Google PageSpeed Insights, which caps how many it accepts from this site each day. When the cap is hit, try again tomorrow, or run the same test yourself at pagespeed.web.dev."],
+          ["Why is there no real-user section for my page?", "Real-user figures come from the Chrome UX Report, which only includes pages and sites that are publicly discoverable and popular enough. When the page has too little data the tool shows the whole site instead; when the site has too little as well, you get a note in place of the section."],
         ],
       },
     },
@@ -213,13 +257,13 @@
         ctx.progress("Running Lighthouse on " + list.length + " pages. This takes up to a minute.");
         return PA.pool(list, 3, function (u) { return ctx.up("psi", { url: u, strategy: v.strategy || "mobile" }).then(function (d) { ctx.progress("Tested " + (++done) + " of " + list.length); if (!d || d.ok === false) return { url: u, error: (d && d.error) || "No answer" }; return d; }, function (e) { ctx.progress("Tested " + (++done) + " of " + list.length); return { url: u, error: e.message }; }); }).then(function (res) {
           var ok = res.filter(function (r) { return !r.error; }), val = function (r, k) { var a = (r.audits || {})[k]; return a ? a.displayValue || "" : ""; };
-          var rows = res.map(function (r) { if (r.error) return [{ href: r.url }, { badge: "bad", text: "Failed" }, r.error.slice(0, 120), "", "", "", ""]; var p = r.scores.performance; return [{ href: r.url }, { badge: grade(p), text: String(p) }, val(r, "largest-contentful-paint"), val(r, "total-blocking-time"), val(r, "cumulative-layout-shift"), val(r, "first-contentful-paint"), r.scores.seo === null || r.scores.seo === undefined ? "" : r.scores.seo]; });
+          var rows = res.map(function (r) { if (r.error) return [{ href: r.url }, { badge: "bad", text: "Failed" }, r.error.slice(0, 120), "", "", "", ""]; var p = r.scores.performance; return [{ href: r.url }, { badge: grade(p), text: p === null || p === undefined ? "n/a" : String(p) }, val(r, "largest-contentful-paint"), val(r, "total-blocking-time"), val(r, "cumulative-layout-shift"), val(r, "first-contentful-paint"), r.scores.seo === null || r.scores.seo === undefined ? "" : r.scores.seo]; });
           var scores = ok.map(function (r) { return r.scores.performance; }).filter(function (x) { return typeof x === "number"; });
           return [
             { stats: [["Pages tested", ok.length + " of " + list.length], ["Average score", scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : "n/a"], ["Lowest", scores.length ? Math.min.apply(null, scores) : "n/a"], ["Highest", scores.length ? Math.max.apply(null, scores) : "n/a"]] },
             over ? { note: "Only the first five URLs were tested." } : null,
             { title: "Results (" + (v.strategy || "mobile") + ")", csv: "bulk-pagespeed.csv", table: { head: ["Page", "Performance", "LCP", "TBT", "CLS", "FCP", "SEO score"], rows: rows } },
-            ok.length > 1 ? { title: "Performance score", bars: ok.map(function (r) { return [new URL(r.url).pathname || "/", r.scores.performance || 0, String(r.scores.performance)]; }) } : null,
+            ok.length > 1 ? { title: "Performance score", bars: ok.map(function (r) { return [new URL(r.url).pathname || "/", r.scores.performance || 0, r.scores.performance === null || r.scores.performance === undefined ? "n/a" : String(r.scores.performance)]; }) } : null,
             { note: "Test one page of each template (home, category, product, article) rather than many pages of the same kind; pages built from the same template usually share the same problems." },
           ];
         });
@@ -262,15 +306,57 @@
           return b;
         });
       },
+      guideUpdated: "December 2026 against web.dev's Core Web Vitals and optimisation guides, the Chrome UX Report documentation, the PageSpeed Insights documentation and Google Search Central documentation on page experience",
       guide: {
         about: [
-          "Core Web Vitals are Google's three measures of how a page feels to use. Largest Contentful Paint times how soon the main content appears, Interaction to Next Paint times how quickly the page responds to taps and clicks, and Cumulative Layout Shift scores how much the layout jumps about. Google collects them from real Chrome users and uses them as part of its page experience signals.",
-          "This checker reads that real-user data from the Chrome UX Report for a whole site or a single page. A site passes when the 75th percentile of each metric is in the good range: 2.5 seconds for LCP, 200 milliseconds for INP and 0.1 for CLS.",
+          "This Core Web Vitals checker tells you whether real visitors find a site, or one page of it, fast and stable enough to pass. It asks Google's Chrome UX Report for the 75th percentile of the three Core Web Vitals: Largest Contentful Paint, which web.dev describes as measuring loading performance, Interaction to Next Paint, which measures interactivity, and Cumulative Layout Shift, which measures visual stability.",
+          "Good means an LCP of 2.5 seconds or less, an INP of 200 milliseconds or less and a CLS of 0.1 or less. web.dev advises judging each metric at the 75th percentile of page loads and treating a page as passing only when all three meet that target. The checker also reports First Contentful Paint and Time to First Byte, two supporting metrics that help explain a slow LCP but play no part in the pass or fail.",
+          "Normally no page is loaded or simulated. The figures describe what Chrome users actually experienced over a rolling 28-day window, so re-running the check the same day will not change them; only changes to the site, felt by visitors over the following weeks, will.",
+        ],
+        how: [
+          "Enter the site or page address in Page URL.",
+          "Under Check, keep Whole site to see the origin, meaning every page on that exact protocol and host name, or pick This page only for the URL you typed. https://www.example.com and https://example.com are separate origins.",
+          "Under Device, choose Phones, Desktop or All devices. Phones is the default.",
+          "Press Check Core Web Vitals and read the tiles, the verdict and the table.",
+          "If the answer is No data, try Whole site instead of one page, or run the PageSpeed checker for lab measurements.",
+        ],
+        sections: [
+          {
+            h: "How to read the Core Web Vitals result",
+            p: [
+              "Each tile shows one Core Web Vital with a rating of Good, Needs improvement or Poor. The bands follow web.dev and the PageSpeed Insights documentation: LCP turns poor above 4 seconds, INP above 500 milliseconds and CLS above 0.25, with needs improvement in between.",
+              "The verdict has three outcomes. Passes means all three metrics are good. Fails says how many of the three miss the good threshold. Partial data means the Chrome UX Report lacked enough data for at least one metric, so the tool will not call a pass. PageSpeed Insights handles that case differently: its documentation says a page with too little INP data can pass on LCP and CLS alone, so the two can disagree on a site with few interactions.",
+              "The table gives every available metric with its 75th percentile value, rating, good threshold and role, Core Web Vital or Supporting, and can be saved as CSV. When the figures come straight from the Chrome UX Report API, a note under it gives the collection period, the dates the 28 days run between.",
+              "The 75th percentile means three in four visits did at least this well. A poor LCP at that point does not mean everyone waits that long; it means at least a quarter of visits did.",
+            ],
+          },
+          {
+            h: "Fixing a failing metric",
+            p: [
+              "Each metric has its own causes. These are the first things web.dev's optimisation guides point to for each one.",
+            ],
+            list: [
+              "LCP: make sure the main image or heading is in the HTML the server sends rather than added later by JavaScript, never lazy-load the LCP image, consider fetchpriority=high on it, and shorten the time to first byte. Smaller images in a modern format also cut the download.",
+              "INP: find the scripts that run when people tap, click or type, break long tasks into smaller ones so the browser can respond between them, and keep the DOM lean, since web.dev notes that large DOMs make each rendering update more expensive.",
+              "CLS: put width and height attributes on images and videos, or reserve their space with CSS aspect-ratio, hold space for ads, embeds and banners that load late, and animate with transform instead of properties that push other elements around.",
+              "TTFB, when that supporting metric is poor: cache the HTML at the server or a CDN and cut out redirects before the final page.",
+            ],
+          },
+          {
+            h: "Core Web Vitals checker vs PageSpeed checker",
+            p: [
+              "Use this tool to learn whether real visitors are getting a good experience, and the PageSpeed checker to find out why they are not. PageSpeed runs Lighthouse once on an emulated device and gives a lab score with a list of fixes; this checker runs no test and reports field data only. The PageSpeed Insights documentation explains that lab and field values may differ because the lab data comes from one device and a fixed set of network conditions.",
+              "That difference explains most puzzling results. A page can score well in Lighthouse yet fail here, for example when visitors use slower phones than the emulated one, or when layout shifts happen after load, which web.dev says lab tools may not capture. Lighthouse also does not tap or click anything during its test, so INP only appears in field data.",
+              "Each figure covers the 28 days up to its collection date, so a fix shows up gradually and its full effect takes about four weeks to appear; the Core Web Vitals history tool charts the change week by week. If this site cannot reach the Chrome UX Report API, the checker falls back to the field data PageSpeed Insights returns. That takes longer, because PageSpeed Insights runs a full test, All devices is then reported as phones, and no collection period note is shown.",
+            ],
+          },
         ],
         faq: [
-          ["What are the Core Web Vitals thresholds?", "Good is LCP of 2.5 seconds or less, INP of 200 milliseconds or less and CLS of 0.1 or less, each measured at the 75th percentile of visits."],
-          ["Why is there no data for my site?", "The Chrome UX Report includes only pages and sites with enough visits from Chrome users who share usage statistics. New and low-traffic sites are not in it."],
-          ["How much do Core Web Vitals affect rankings?", "They are one signal among many, and Google says relevance comes first. They matter most as a tie-breaker and for keeping visitors on the page."],
+          ["What are the Core Web Vitals thresholds?", "Good is an LCP of 2.5 seconds or less, an INP of 200 milliseconds or less and a CLS of 0.1 or less, each taken at the 75th percentile. Poor starts above 4 seconds, 500 milliseconds and 0.25 respectively."],
+          ["Why is there no data for my site?", "The Chrome UX Report only includes pages and origins that are publicly discoverable and popular enough, and it only collects from Chrome users who have usage statistics reporting on and browsing history synced without a sync passphrase. Chrome on iOS does not contribute. New and low-traffic sites often have no record, and a single page has less data than its whole site."],
+          ["How much do Core Web Vitals affect rankings?", "Google's page experience documentation says Core Web Vitals are used by its ranking systems, but also that there is no single page experience signal, that Google still shows the most relevant content when the experience is sub-par, and that good scores do not guarantee a top position."],
+          ["What happened to First Input Delay?", "Interaction to Next Paint succeeded it. web.dev explains that FID only measured the input delay of the first interaction, while INP covers click, tap and keyboard interactions throughout the visit, up to the next frame being painted."],
+          ["Should I check the whole site or one page?", "Start with Whole site. Origins are more likely to have enough data, and the result reflects all templates together. Switch to This page only for an important landing page, provided it gets enough traffic to have its own record."],
         ],
       },
     },
@@ -626,35 +712,111 @@
         var q = PA.clamp(num(v.q, 80), 1, 100) / 100, maxW = num(v.maxw, 0);
         return batch(v, function (f) { var src = /png/i.test(f.type) ? "image/png" : /webp/i.test(f.type) ? "image/webp" : "image/jpeg", mime = v.fmt === "same" ? src : v.fmt; return { mime: mime, q: mime === "image/png" ? undefined : q, maxW: maxW, suffix: "-min" }; });
       },
+      guideUpdated: "December 2026 against the WHATWG HTML standard (canvas image encoding), the W3C PNG specification, Google's WebP documentation and browser support data for canvas WebP encoding (caniuse and MDN)",
       guide: {
         about: [
-          "Oversized images are the most common reason pages load slowly. This compressor re-encodes JPG, PNG and WebP files at the quality you choose, inside your browser, and shows the saving for each file. Because nothing is uploaded, it is safe for client work and unpublished material, and it handles up to 20 files at a time.",
-          "Quality around 80 is usually indistinguishable from the original for photographs at a fraction of the size. PNG is lossless, so the quality setting does not shrink it; for a photo saved as PNG, choose JPG or WebP as the output and the saving is large.",
+          "An image compressor makes picture files smaller so pages download faster. Choose up to 20 JPG, PNG or WebP files and this tool decodes each one, redraws it, and saves a new copy at the quality you set. For every file it reports the size before and after, the change as a percentage, and a download link whenever the new copy is smaller.",
+          "All of this runs on your own device, using the image encoder built into your browser. No file is sent to a server, which makes the tool suitable for client work, product photos before a launch and anything else that is not public yet.",
+          "For JPG and WebP the compression is lossy: the encoder discards detail it expects you will not notice, and the Quality number controls how much goes. The HTML standard applies a quality value only to image formats that support variable quality, so the setting has no effect when the output is PNG.",
+        ],
+        how: [
+          "Click the Images field and select one or more files. Up to 20 are processed per run; any beyond the first 20 are skipped.",
+          "Set Quality between 1 and 100. It starts at 80, and the hint beside it suggests 75 to 85 for most photos.",
+          "Pick an output under Save as: Same format, JPG or WebP. Same format keeps PNG as PNG and WebP as WebP, and saves every other type as JPG.",
+          "If the originals are wider than they will ever be displayed, enter a Maximum width in pixels. Wider images are scaled down with their proportions kept; narrower ones keep their size.",
+          "Press Compress images, review the Results table, and use the Download link in each row. New files are named after the originals with -min added.",
+        ],
+        sections: [
+          {
+            h: "How to read the compression results",
+            p: [
+              "The tiles at the top count the files, total their size before and after, and give the overall saving as a percentage. Below them, the Results table has one row per file with its name, the pixel dimensions of the output, the original and new sizes, and the change.",
+              "When re-encoding fails to produce a smaller file, the row reads Already smaller; keep the original instead of offering a download, and the After total counts the original size for that file. This is most likely with images that were already well optimised, and with PNG files saved as PNG again.",
+              "A file the browser cannot open shows the error message in the Download column, with After left blank. Animated GIFs come out as a single still picture, because the HTML standard has a canvas draw the default image of an animation, or its first frame when there is no default.",
+              "Before you replace the originals, look at the compressed files at the size they will appear on the page. Skies, skin tones, gradients and small text are where compression artefacts show first.",
+            ],
+          },
+          {
+            h: "Choosing the quality and output format",
+            p: [
+              "Begin at 80 for photographs and lower the number in steps of five until you can see a difference, then go back one step. Large hero and background images usually tolerate a lower setting than product close-ups that shoppers zoom into.",
+              "PNG is a lossless format under the W3C PNG specification, so re-saving a PNG as PNG cannot throw detail away and seldom shrinks it much. If the PNG holds a photograph, choose JPG or WebP under Save as. Keep PNG for screenshots, logos and flat graphics with crisp edges, or choose WebP, which Google's documentation says supports transparency in its lossy form as well as its lossless one.",
+              "JPG has no transparency, so when a transparent PNG is saved as JPG this tool fills the see-through areas with white. Choose WebP instead when the background has to stay transparent.",
+              "The WebP choice under Save as relies on your browser's own encoder. Chrome, Edge and Firefox can write WebP files; Safari on a Mac and every browser on iPhone and iPad cannot, even though they display WebP, so pick one of the first three when you want WebP output from this page.",
+            ],
+          },
+          {
+            h: "Image compressor vs WebP converter",
+            p: [
+              "Both tools share the same in-browser engine but make different promises. The compressor exists to make a file smaller, so it only offers a download when the new copy beats the original, and it can keep the original format. The WebP converter exists to give you WebP, so it always hands over the WebP file, even in the rare case it is larger, and adds example HTML for serving it with a fallback.",
+              "Reach for the compressor when a destination insists on JPG or PNG, such as an upload form that refuses WebP, or when you simply want a lighter version of the same file type. Reach for the converter when you control the page markup and want one modern format throughout. For exact dimensions or a crop to a new shape, run the image resizer first and compress its output.",
+              "Shrinking images pays off most for large pictures near the top of a page, which can be the page's Largest Contentful Paint element. Run the PageSpeed checker afterwards to see whether image items have dropped off its list of opportunities.",
+            ],
+          },
         ],
         faq: [
-          ["What quality setting should I use?", "75 to 85 for photographs. Go lower for large background images where detail matters less, and check the result by eye."],
-          ["Why did my PNG not get smaller?", "PNG compression is lossless, so re-saving changes little. Convert photographic PNGs to WebP or JPG. Keep PNG only where you need sharp edges or transparency, or use WebP, which supports both."],
-          ["Are my images uploaded?", "No. The work is done by your browser on your device. The files never leave it."],
+          ["What quality setting should I use?", "Start at the default of 80 for photographs and compare by eye. Go lower for big background images where fine detail matters less, and higher for images containing text or fine patterns."],
+          ["Why did my PNG not get smaller?", "PNG compression is lossless and the quality setting does not apply to it, so re-saving often changes little. Save photographic PNGs as JPG or WebP for a real saving. If the new file is not smaller, the tool tells you to keep the original."],
+          ["Are my images uploaded?", "No. Your browser reads and encodes the files on your device, and each download link points to a copy held in the browser's memory."],
+          ["Does compressing remove EXIF data such as location?", "The new file is built from the decoded pixels only. The tool does not copy camera details, GPS coordinates or other metadata from the original into it, so keep the original if you need that information."],
+          ["How many images can I compress at once?", "Up to 20 per run. For more, select the next batch and press Compress images again. The tool sets no limit on file size, but very large images take longer because the browser has to decode every pixel."],
         ],
       },
     },
     {
       slug: "webp-converter", name: "WebP Converter", kind: "C", button: "Convert to WebP",
-      lead: "Convert JPG and PNG images to WebP in your browser, with transparency kept. No upload and no limits.",
+      lead: "Convert JPG and PNG images to WebP in your browser, up to 20 at a time, with transparency kept. Nothing is uploaded.",
       fields: [IMG_FIELD(true), { id: "q", label: "Quality", hint: "1 to 100", type: "number", value: "82", half: true, min: 1 }, { id: "maxw", label: "Maximum width in pixels", hint: "optional", type: "number", value: "", half: true, min: 1 }],
       run: function (v) {
         var q = PA.clamp(num(v.q, 82), 1, 100) / 100, maxW = num(v.maxw, 0);
         return batch(v, function () { return { mime: "image/webp", q: q, maxW: maxW, always: true }; }).then(function (b) { if (Array.isArray(b)) b.push({ title: "Use it with a fallback", code: '<picture>\n  <source srcset="image.webp" type="image/webp">\n  <img src="image.jpg" alt="Describe the image" width="800" height="600">\n</picture>' }); return b; });
       },
+      guideUpdated: "December 2026 against Google's WebP documentation and FAQ, the WHATWG HTML standard (picture element and canvas), browser support data for canvas WebP encoding (caniuse and MDN), and web.dev guidance on layout shift",
       guide: {
         about: [
-          "WebP is an image format from Google that produces smaller files than JPG and PNG at similar quality, and supports transparency. Every current browser displays it. Converting a site's photographs to WebP is one of the simplest ways to cut page weight. This tool converts images in your browser, several at a time, without uploading them.",
-          "For most sites you can now use WebP directly. If you need to support very old browsers, the picture element lets you offer WebP with a JPG fallback; the code is shown with your results.",
+          "A WebP converter turns JPG and PNG images into WebP, the image format Google released for the web with both lossy and lossless compression. Google's WebP pages describe it as giving smaller files than comparable JPEG and PNG images. This tool converts up to 20 images per run inside your browser, uploads nothing, and offers a WebP download for each file, provided your browser is able to encode WebP.",
+          "Transparency can survive. Google's documentation says lossy WebP also supports transparency, and the converter adds no background, so in a browser that encodes WebP a see-through PNG becomes a see-through WebP rather than gaining a white box behind it.",
+          "Google's WebP FAQ lists support in Chrome, Edge, Firefox, Opera and Safari from version 14, so for most sites the WebP file can replace the original outright. If you still want a safety net for older browsers, the results include a picture element you can copy that serves WebP with a JPG fallback.",
+          "Showing WebP and creating it are different abilities. To make WebP files here you need a browser that can encode them: Chrome, Edge and Firefox can, but Safari on a Mac and every browser on iPhone and iPad cannot. Open this page in Chrome, Edge or Firefox to convert. In a browser that cannot create WebP, the tool says so for each file instead of saving a file with the wrong format.",
+        ],
+        how: [
+          "Select your JPG or PNG files in the Images field. WebP files and other image types your browser can open are accepted too, and the first 20 are converted.",
+          "Set Quality from 1 to 100. The default is 82; lower it for large photos where a smaller file matters more than fine detail.",
+          "Optionally fill in Maximum width in pixels to scale wide images down in the same step. Proportions are kept and narrower images are never enlarged.",
+          "In Chrome, Edge or Firefox, press Convert to WebP and download each file from the Results table. Each new file is named after its original, with a .webp extension.",
+          "Copy the example under Use it with a fallback if you want to keep the original image as a backup for browsers without WebP.",
+        ],
+        sections: [
+          {
+            h: "How to read the conversion results",
+            p: [
+              "The tiles show how many files were converted, their combined size before and after, and the total saving. Each row of the Results table gives the output dimensions in pixels, the size of the source and of the WebP, and the change, where a minus sign is a saving and a plus sign means the WebP came out bigger.",
+              "Unlike the image compressor, this converter offers its output for download even when it is larger than the original, because the point is to change the format. A bigger file is uncommon. Google's WebP FAQ notes that raising the quality of a source that was already lossy can inflate the result, so if a JPG grows, convert it again at a lower Quality or keep the original.",
+              "The Quality number trades detail for size, so inspect screenshots, charts and images with small lettering closely, since soft edges show there first. Animated GIFs are not a good fit: drawing to a canvas keeps a single frame, which the HTML standard defines as the animation's default image or its first frame, so the output is a still WebP.",
+            ],
+          },
+          {
+            h: "Putting WebP images on your site",
+            p: [
+              "Upload the WebP files next to or in place of the originals and update the image addresses in your pages. Confirm that your CMS or host accepts WebP uploads before deleting anything.",
+              "To keep a fallback, use the picture element shown under Use it with a fallback. Under the HTML standard, the browser takes the WebP source when it supports that type and otherwise loads the JPG in the img element. Keep the alt text, width and height on the img element; web.dev's layout shift guidance recommends width and height on every image so the browser can reserve its space.",
+              "Images set as CSS backgrounds are not covered by the picture element. For those, point the url() in the stylesheet at the WebP file.",
+            ],
+          },
+          {
+            h: "WebP converter vs image compressor",
+            p: [
+              "Choose this converter when the aim is a single modern format across the site and you control the markup. Choose the image compressor when a destination only takes JPG or PNG, or when you just want a lighter copy of the same file type; it keeps its download hidden whenever the result is not smaller.",
+              "Neither tool crops or sets exact dimensions. Do that first with the image resizer, then convert, so each WebP is encoded at the size it will actually be shown.",
+            ],
+          },
         ],
         faq: [
-          ["Is WebP better than JPG?", "For the web, generally yes: files are noticeably smaller at the same visual quality. JPG remains more widely accepted outside browsers, for example in email and some upload forms."],
-          ["Does WebP keep transparency?", "Yes. Transparent PNGs convert to WebP with the transparency intact, usually at a much smaller size."],
-          ["What about AVIF?", "AVIF compresses further still and is supported by current browsers, but browsers cannot yet encode it themselves, so this tool produces WebP. WebP is a safe and substantial improvement."],
+          ["Is WebP better than JPG?", "For images on web pages, usually. Google's WebP page reports lossy WebP files 25 to 34% smaller than comparable JPEGs at equivalent SSIM quality, and lossless WebP files 26% smaller than PNGs. JPG is still accepted more widely outside browsers, so keep your originals."],
+          ["Does WebP keep transparency?", "Yes. Google's documentation says both lossy and lossless WebP support transparency, and this converter does not paint a background, so transparent parts of a PNG stay transparent as long as your browser can encode WebP."],
+          ["Do all browsers support WebP?", "Google's WebP FAQ lists Chrome, Edge, Firefox, Opera and Safari 14 or later. That list is about displaying WebP. Creating it is another matter: this converter needs Chrome, Edge or Firefox, because Safari and the browsers on iPhone and iPad cannot encode WebP. For visitors on much older browsers, use the picture element fallback shown with your results."],
+          ["Is there a limit on how many images I can convert?", "Each run converts up to 20 images; for more, convert them in batches. No file size limit is set, but large photos take longer because your own browser decodes and re-encodes them."],
+          ["Will converting to WebP improve my PageSpeed score?", "It can when images make up a large share of the page. web.dev's LCP guide lists modern image formats among the ways to shorten resource load time. Run the PageSpeed checker before and after to see whether image items leave its Biggest opportunities list."],
         ],
       },
     },
@@ -672,7 +834,7 @@
           if (!w) w = Math.round(h * sw / sh); if (!h) h = Math.round(w * sh / sw);
           if (w > 8000 || h > 8000) throw new Error("Keep each side to 8,000 pixels or fewer.");
           var bg = /^#[0-9a-f]{3,8}$/i.test(v.bg.trim()) ? v.bg.trim() : "#ffffff", c = render(img, w, h, { fit: v.fit, bg: v.fmt === "image/jpeg" || v.fit === "contain" ? bg : null });
-          return blobOf(c, v.fmt, v.fmt === "image/png" ? undefined : PA.clamp(num(v.q, 85), 1, 100) / 100).then(function (b) {
+          return PA.blobOf(c, v.fmt, v.fmt === "image/png" ? undefined : PA.clamp(num(v.q, 85), 1, 100) / 100).then(function (b) {
             var name = baseName(f.name) + "-" + w + "x" + h + "." + EXT[v.fmt];
             return [
               { stats: [["Original", sw + " x " + sh, kb(f.size)], ["Resized", w + " x " + h, kb(b.size)], ["Change", f.size ? (b.size < f.size ? "-" : "+") + Math.abs(Math.round((1 - b.size / f.size) * 100)) + "%" : ""]] },
@@ -751,7 +913,7 @@
             if (s === 180) { g.fillStyle = theme; g.fillRect(0, 0, s, s); }
             var p = v.pad || s === 180 ? Math.round(s * (v.pad ? 0.1 : 0.06)) : 0, k = Math.min((s - 2 * p) / img.naturalWidth, (s - 2 * p) / img.naturalHeight), dw = img.naturalWidth * k, dh = img.naturalHeight * k;
             g.drawImage(img, (s - dw) / 2, (s - dh) / 2, dw, dh);
-            return blobOf(c, "image/png").then(function (b) { return b.arrayBuffer().then(function (ab) { made.push({ size: s, name: sizes[i][1], blob: b, bytes: new Uint8Array(ab) }); return one(i + 1); }); });
+            return PA.blobOf(c, "image/png").then(function (b) { return b.arrayBuffer().then(function (ab) { made.push({ size: s, name: sizes[i][1], blob: b, bytes: new Uint8Array(ab) }); return one(i + 1); }); });
           };
           return one(0).then(function () {
             var icoBlob = new Blob([ico(made.filter(function (m) { return m.size <= 48; }))], { type: "image/x-icon" }), checks = [];

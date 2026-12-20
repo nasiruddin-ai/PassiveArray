@@ -7,6 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const site = require("../creator-tools/build-tools.js");
+const seoLinks = require("./related-seo-tools.js");
 const { esc, SITE } = site;
 
 const TOOLS = {
@@ -470,6 +471,7 @@ function page(slug) {
   </div>
   ${t.body}
   ${g ? site.guideHtml(g) : ""}
+  ${seoLinks.listSection("Tools that go with this one", seoLinks.forClassic(slug))}
   <section class="card related-posts"><h2>More free SEO tools</h2><div class="rp-list">${others.join("")}<a href="../domain-age-checker/">Domain Age Checker</a><a href="../research/">YouTube Keyword Research</a></div></section>`;
   const pageLd = site.webPageLd(t.name, SITE + "/" + slug + "/", (g && g.seoDescription) || t.lead);
   return site.shell({

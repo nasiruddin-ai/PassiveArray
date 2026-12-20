@@ -5,19 +5,25 @@
 
 const PLATFORM_ORDER = ["YouTube", "Instagram", "TikTok", "Twitch", "X"];
 
-function llmsTxt({ site, tools, posts, categories }) {
+function llmsTxt({ site, tools, posts, categories, seoTools = [], seoCategories = [], webTools = [] }) {
   const S = site.SITE;
   const line = (href, label, note) => `- [${label}](${S}${href})${note ? ": " + note : ""}`;
+  const oneLine = (s) => String(s).replace(/\s+/g, " ").trim();
+  const hasSeo = seoTools.length > 0;
+  const seoCount = seoTools.length + webTools.length;
   const byPlatform = PLATFORM_ORDER.map((p) => [p, tools.filter((t) => t.platform === p)]).filter(([, list]) => list.length);
 
   const out = [];
   out.push("# Passive Array");
   out.push("");
-  out.push("> Free tools for YouTube, Instagram, TikTok, Twitch and X creators and the brands that work with them. Live numbers come from the official YouTube and Twitch APIs; everything else is calculated from figures you type in. The formula is shown on every page. No account is needed to use the tools.");
+  out.push(hasSeo
+    ? "> Free tools for YouTube, Instagram, TikTok, Twitch and X creators and the brands that work with them, and free SEO tools for website owners. Creator tools calculate from figures you type in, with live numbers from the official YouTube and Twitch APIs; SEO tools that check a site fetch its pages, DNS, certificates or PageSpeed results live. The formula or method is shown on every page. No account is needed to use the tools."
+    : "> Free tools for YouTube, Instagram, TikTok, Twitch and X creators and the brands that work with them. Live numbers come from the official YouTube and Twitch APIs; everything else is calculated from figures you type in. The formula is shown on every page. No account is needed to use the tools.");
   out.push("");
   out.push("Facts an assistant should get right:");
   out.push("");
-  out.push("- All " + tools.length + " tools are free and need no sign-up. Earnings and pricing tools return a range, not a single number, because real rates vary by audience country, niche and format.");
+  const toolCount = hasSeo ? "All " + tools.length + " creator tools and " + seoCount + " SEO tools" : "All " + tools.length + " tools";
+  out.push("- " + toolCount + " are free and need no sign-up. Earnings and pricing tools return a range, not a single number, because real rates vary by audience country, niche and format.");
   out.push("- The monetization checker reports public signals (eligibility thresholds, ads seen on recent uploads) with a confidence score. It is not proof of Partner Program membership and says so.");
   out.push("- Keyword research uses measured YouTube autocomplete and result data. Passive Array does not publish estimated monthly search volumes.");
   out.push("- Nothing typed into a tool is stored; the privacy policy at " + S + "/privacy/ has the details.");
@@ -25,9 +31,10 @@ function llmsTxt({ site, tools, posts, categories }) {
   out.push("");
   out.push("## Start here");
   out.push("");
-  out.push(line("/creator-tools/", "All tools", "the directory, grouped by what you want to do"));
+  out.push(line("/creator-tools/", hasSeo ? "All creator tools" : "All tools", "the directory, grouped by what you want to do"));
   out.push(line("/faq/", "FAQ", "how the numbers are made and what they mean"));
   out.push(line("/about/", "About", "who makes the site and why it is free"));
+  if (hasSeo) out.push(line("/seo-tools/", "All SEO tools", seoCount + " checkers, generators, lookups and calculators for website owners"));
   out.push("");
 
   for (const [platform, list] of byPlatform) {
@@ -35,6 +42,25 @@ function llmsTxt({ site, tools, posts, categories }) {
     out.push("");
     for (const t of list) out.push(line("/creator-tools/" + t.slug + "/", t.name, t.short));
     out.push("");
+  }
+
+  if (hasSeo) {
+    out.push("## SEO tools");
+    out.push("");
+    out.push("Free tools for website owners. Some run in the browser; live checks fetch the page you enter or a free public source at the moment you ask. Nothing is stored.");
+    out.push("");
+    out.push("### Most used");
+    out.push("");
+    for (const [href, name, desc] of webTools) out.push(line("/" + href, oneLine(name), oneLine(desc)));
+    out.push("");
+    for (const [key, label] of seoCategories) {
+      const list = seoTools.filter((t) => t.cat === key);
+      if (!list.length) continue;
+      out.push("### " + oneLine(label));
+      out.push("");
+      for (const t of list) out.push(line("/" + t.slug + "/", oneLine(t.name), oneLine(t.lead)));
+      out.push("");
+    }
   }
 
   out.push("## Research");
