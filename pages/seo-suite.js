@@ -171,7 +171,8 @@ function page(t, catLabel) {
     path: "/" + t.slug + "/",
     active: "tools",
     body,
-    scripts: `<script src="${v("kit.js")}"></script><script src="${v(catFile(t.cat))}"></script><script src="${v("engine.js")}"></script>`,
+    // defer keeps their order and runs them after parsing, so they never hold up first paint.
+    scripts: `<script defer src="${v("kit.js")}"></script><script defer src="${v(catFile(t.cat))}"></script><script defer src="${v("engine.js")}"></script>`,
     jsonld: g.faq.length ? [pageLd, appLd, site.faqLd(g.faq)] : [pageLd, appLd],
   });
 }

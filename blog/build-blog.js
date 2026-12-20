@@ -219,7 +219,21 @@ function cover(slug, alt) {
   const webp = path.join(IMAGES_DIR, slug, "cover.webp");
   if (!fs.existsSync(webp) || !fs.existsSync(path.join(IMAGES_DIR, slug, "cover.jpg"))) throw new Error(slug + " has image: but no cover.webp and cover.jpg in blog/images/" + slug + "/");
   const [w, h] = imageSize(webp);
-  return { alt, w, h };
+  // cover-720.webp (made by scripts/blog-images) lets phones and card grids skip the 1200px file.
+  return { alt, w, h, small: fs.existsSync(path.join(IMAGES_DIR, slug, "cover-720.webp")) };
+}
+
+// Displayed widths, from shared.css: cards are 1 column to 640px, 2 to 1000px, then about 400px;
+// the blog feature image is full width to 760px; the post hero is full width to 1000px, then about 880px.
+const COVER_SIZES = {
+  card: "(max-width: 640px) calc(100vw - 32px), (max-width: 1000px) calc(50vw - 32px), 400px",
+  feature: "(max-width: 760px) calc(100vw - 32px), 660px",
+  hero: "(max-width: 1000px) calc(100vw - 32px), 880px",
+};
+function coverImg(p, alt, kind, attrs) {
+  const src = `/blog/${p.slug}/cover.webp`;
+  const set = p.image.small ? ` srcset="/blog/${p.slug}/cover-720.webp 720w, ${src} ${p.image.w}w" sizes="${COVER_SIZES[kind]}"` : "";
+  return `<img src="${src}"${set} alt="${esc(alt)}" width="${p.image.w}" height="${p.image.h}" ${attrs}>`;
 }
 
 function loadPosts(today = "2099-12-31") {
@@ -249,7 +263,7 @@ function loadPosts(today = "2099-12-31") {
 function card(p, root, eager) {
   // The cover is decorative here (the title follows it), so its alt is empty.
   const img = p.image
-    ? `<span class="pc-img"><img src="/blog/${p.slug}/cover.webp" alt="" width="${p.image.w}" height="${p.image.h}" ${eager ? 'decoding="async"' : 'loading="lazy" decoding="async"'}></span>`
+    ? `<span class="pc-img">${coverImg(p, "", "card", eager ? 'decoding="async"' : 'loading="lazy" decoding="async"')}</span>`
     : `<span class="pc-img pc-noimg"><span>${esc(p.category.label)}</span></span>`;
   return `<a class="card post pc" href="${root}blog/${p.slug}/" data-text="${esc((p.title + " " + p.description + " " + p.category.label).toLowerCase())}">${img}<span class="pc-body"><span class="tagline"><span class="plat" style="color:var(--deep)">${esc(p.category.label.toUpperCase())}</span><span class="muted" style="font-size:.78rem">${p.minutes} min read</span></span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><span class="pdate">${site.fmtDate(p.date)}</span></span></a>`;
 }
@@ -290,7 +304,7 @@ function postPage(p, prev, next, related) {
     <div class="post-meta"><b>${esc(p.category.label.toUpperCase())}</b><span>${site.fmtDate(p.date)}</span><span>${p.minutes} min read</span>${p.updated !== p.date ? `<span>Updated ${site.fmtDate(p.updated)}</span>` : ""}<span>By <a href="${root}founder/">Nasir Uddin</a></span></div>
   </div>
   <div class="post-layout">
-  ${p.image ? `<figure class="post-hero"><img src="/blog/${p.slug}/cover.webp" alt="${esc(p.image.alt)}" width="${p.image.w}" height="${p.image.h}" fetchpriority="high" decoding="async"></figure>` : '<span class="post-hero"></span>'}
+  ${p.image ? `<figure class="post-hero">${coverImg(p, p.image.alt, "hero", 'fetchpriority="high" decoding="async"')}</figure>` : '<span class="post-hero"></span>'}
   <aside class="post-side">
     ${toc.length > 1 ? `<nav class="post-toc" aria-label="On this page"><span class="post-toc-k">On this page</span>${toc.map(([id, text]) => `<a href="#${id}">${esc(text)}</a>`).join("")}</nav>` : ""}
     ${tool ? `<a class="post-tool" href="${root}creator-tools/${tool.slug}/"><span class="post-tool-k">Free tool for this article</span><b>${esc(tool.name)}</b><span class="post-tool-d">${esc(tool.short)}</span><span class="btn mint">Open the tool</span></a>` : ""}
@@ -401,7 +415,7 @@ function indexPage(posts, counts) {
   <div data-blog>
   <h2 class="sr">Latest articles</h2>
   <a class="blog-feature" data-feature href="${root}blog/${lead.slug}/">
-    ${lead.image ? `<span class="bf-img"><img src="/blog/${lead.slug}/cover.webp" alt="" width="${lead.image.w}" height="${lead.image.h}" fetchpriority="high" decoding="async"></span>` : ""}
+    ${lead.image ? `<span class="bf-img">${coverImg(lead, "", "feature", 'fetchpriority="high" decoding="async"')}</span>` : ""}
     <span class="bf-body"><span class="bf-k">Latest · ${esc(lead.category.label)}</span><span class="bf-title">${esc(lead.title)}</span><span class="bf-d">${esc(lead.description)}</span><span class="bf-meta">${site.fmtDate(lead.date)} · ${site.esc(lead.minutes)} min read</span><span class="btn mint">Read the article</span></span>
   </a>
   <div class="grid c3 blog-grid" data-blog-grid>${shownCards}</div>
