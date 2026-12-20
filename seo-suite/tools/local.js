@@ -408,26 +408,76 @@
         if (!q) throw new Error("Type an address or place name.");
         return ctx.up("nominatim", { q: q }).then(function (d) {
           if (!d.results || !d.results.length) return [{ verdict: ["warn", "Not found", "OpenStreetMap has no match for \"" + q + "\". Try a simpler form: street, town and country."] }];
-          var r = d.results[0], lat = +r.lat.toFixed(6), lon = +r.lon.toFixed(6);
+          /* Keep six decimals as written: Google's LocalBusiness geo needs at least five, and Number() would drop trailing zeros. */
+          var r = d.results[0], lat = r.lat.toFixed(6), lon = r.lon.toFixed(6);
           return [
             { stats: [["Latitude", lat], ["Longitude", lon], ["Country", r.countryCode || r.country || "Unknown"]] },
             { title: "Best match", text: r.name },
-            { title: "Matches", csv: "coordinates.csv", table: { head: ["Place", "Latitude", "Longitude", "Type", "Map"], rows: d.results.map(function (x) { return [x.name, +x.lat.toFixed(6), +x.lon.toFixed(6), x.type, { href: "https://www.openstreetmap.org/?mlat=" + x.lat + "&mlon=" + x.lon + "#map=17/" + x.lat + "/" + x.lon, text: "View" }]; }) } },
-            { title: "Schema markup for the best match", code: JSON.stringify({ geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lon } }, null, 2).replace(/^\{\n|\n\}$/g, "").replace(/^  /gm, "") },
+            { title: "Matches", csv: "coordinates.csv", table: { head: ["Place", "Latitude", "Longitude", "Type", "Map"], rows: d.results.map(function (x) { return [x.name, x.lat.toFixed(6), x.lon.toFixed(6), x.type, { href: "https://www.openstreetmap.org/?mlat=" + x.lat + "&mlon=" + x.lon + "#map=17/" + x.lat + "/" + x.lon, text: "View" }]; }) } },
+            { title: "Schema markup for the best match", code: '"geo": {\n  "@type": "GeoCoordinates",\n  "latitude": ' + lat + ',\n  "longitude": ' + lon + '\n}' },
             { title: "Decimal pair", code: lat + ", " + lon },
             { note: "Geocoding by OpenStreetMap Nominatim. Data © OpenStreetMap contributors. Check the pin on the map: a match can land on the street or postcode centre instead of the building." },
           ];
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central's LocalBusiness structured data documentation and the Nominatim usage policy",
+      guideSources: [
+        { name: "Google Search Central: LocalBusiness structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" },
+        { name: "OpenStreetMap Foundation: Nominatim usage policy", url: "https://operations.osmfoundation.org/policies/nominatim/" },
+      ],
       guide: {
         about: [
           "Latitude and longitude pin a location exactly, and several SEO tasks need them: the geo property in LocalBusiness markup, geo meta tags, and store locator data. This tool looks up an address or place name in OpenStreetMap and returns the coordinates in decimal degrees, ready to paste.",
           "Always check the result on the map. Free geocoders sometimes resolve an address to the middle of the street or postcode. For a shopfront, a few metres can matter, and you can read the exact position by right-clicking the building in any map application.",
         ],
+        how: [
+          "Type an address or place name. A full postal address works best, and landmarks and business names often work too. The test address, 10 Downing Street, London, returns 51.503488, -0.127696.",
+          "Press Find coordinates. The best match comes first, and up to five matches are listed with their type and a link to view each one on OpenStreetMap.",
+          "Open the View link for the best match and check that the pin sits on the building, not in the middle of the street or the postcode area.",
+          "Copy the schema snippet into your LocalBusiness markup, or copy the decimal pair for a map embed, a spreadsheet or a store locator.",
+        ],
+        sections: [
+          {
+            h: "What precision does LocalBusiness markup need?",
+            p: [
+              "Google's [LocalBusiness structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/local-business) lists geo as GeoCoordinates, with geo.latitude and geo.longitude as numbers, and for each one says the precision must be at least 5 decimal places. The tool always writes six. A degree of latitude is about 111 kilometres, so the fifth decimal place is worth about 1.1 metres and the sixth about 11 centimetres, which is finer than any geocoder's pin.",
+              "The six places are kept exactly as written, trailing zeros included. The Eiffel Tower geocodes to 48.858260, 2.294501. Converted to an ordinary number the latitude would lose its last zero and read 48.85826, which still has five places, but a coordinate ending in two zeros would drop to four and miss Google's rule. JSON allows trailing zeros in a number, so the snippet keeps them.",
+            ],
+            table: {
+              head: ["Decimal places", "Example latitude", "Roughly how precise"],
+              rows: [
+                ["2", "51.50", "1.1 km"],
+                ["3", "51.503", "110 m"],
+                ["4", "51.5035", "11 m"],
+                ["5", "51.50349", "1.1 m"],
+                ["6", "51.503488", "11 cm"],
+              ],
+            },
+            after: ["These distances are for latitude. A degree of longitude narrows towards the poles, so at London's latitude each place of longitude is about 60 percent as wide."],
+          },
+          {
+            h: "Why does the pin land in the wrong place?",
+            p: [
+              "Geocoding matches text against a database, and OpenStreetMap's coverage of house numbers varies from country to country and town to town. When there is no exact number it falls back to the street, the postcode area or the town, and returns the centre of that shape. The Type column shows what kind of feature matched, so a road or a whole town in that column means the pin is only approximate.",
+              "For a shopfront, correct the position by hand. Open the View link, find the building, and read its coordinates from the map, or right click the entrance in any map application. Use the entrance or the middle of the building, and use the same pair everywhere the business appears: the website markup, the business profile and directory listings.",
+              "Latitude comes first and is negative south of the equator; longitude is negative west of Greenwich. Swapping them is the most common mistake: 51.503488, -0.127696 is in Westminster, while -0.127696, 51.503488 is in the Indian Ocean.",
+            ],
+          },
+          {
+            h: "How does the tool use OpenStreetMap?",
+            p: [
+              "Lookups go to Nominatim, OpenStreetMap's geocoder, from this site's server. The [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) sets an absolute maximum of 1 request per second, asks for a User-Agent that identifies the application, asks for attribution to be clearly displayed, and says bulk geocoding of larger amounts of data is not encouraged and results must be cached. The tool sends an identifying User-Agent, shows the OpenStreetMap credit with every result, and caches each answer for an hour.",
+              "That makes it the right tool for looking up a handful of locations, not for geocoding a spreadsheet of thousands of addresses. For bulk work use a commercial geocoding service or run your own Nominatim server, and keep the OpenStreetMap credit wherever you publish its data.",
+            ],
+          },
+        ],
         faq: [
-          ["How many decimal places do I need?", "Five decimal places is accurate to about a metre, which is plenty for a business location. Six is the usual maximum."],
+          ["How many decimal places do I need?", "Google's LocalBusiness markup needs at least five, which is about a metre. The tool gives six, about 11 centimetres, and keeps them even when the last digits are zeros."],
           ["Which comes first, latitude or longitude?", "Latitude, the north-south value, is written first. Negative latitude is south of the equator and negative longitude is west of Greenwich."],
           ["Why is my address not found?", "OpenStreetMap coverage of house numbers varies. Try the street and town alone, or a nearby landmark, then fine-tune on the map."],
+          ["Can I paste the schema snippet straight into my markup?", "Yes, inside the object that describes your business, next to properties such as name, address and telephone in a LocalBusiness block. The snippet is a single geo property, not a complete JSON-LD script, so it needs a comma before or after it."],
+          ["Do I need to credit OpenStreetMap?", "The Nominatim usage policy asks for clear attribution, which is why every result carries the OpenStreetMap credit. Coordinates for your own business in your own markup need nothing extra; if you publish maps or data built from OpenStreetMap, credit its contributors."],
         ],
       },
     },

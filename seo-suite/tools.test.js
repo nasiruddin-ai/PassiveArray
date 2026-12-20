@@ -334,3 +334,49 @@ test("HTML contents ids stay clean slugs, numbered from 2 when repeated", () => 
   const toc = out.filter((b) => b && b.code)[0].code;
   assert.ok(toc.includes('href="#setup"') && toc.includes('href="#setup-2"'), toc);
 });
+
+test("Subdomain finder counts each certificate once, not each precertificate and certificate pair", async () => {
+  const { UP } = require("../lib/api-seo.js");
+  const rows = [
+    { issuer_ca_id: 1, serial_number: "aa", name_value: "www.example.com", not_before: "2026-10-01T00:00:00" },
+    { issuer_ca_id: 1, serial_number: "aa", name_value: "www.example.com", not_before: "2026-10-01T00:00:00" },
+    { issuer_ca_id: 2, serial_number: "bb", name_value: "shop.example.com\n*.example.com", not_before: "2026-11-02T00:00:00" },
+  ];
+  const real = global.fetch;
+  global.fetch = async () => new Response(JSON.stringify(rows), { status: 200 });
+  try {
+    const d = await UP.crtsh({ domain: "example.com" });
+    assert.equal(d.certificates, 2);
+    assert.deepEqual(d.names.map((n) => n.name), ["example.com", "shop.example.com", "www.example.com"]);
+  } finally { global.fetch = real; }
+});
+
+test("Coordinates keep six decimal places, as Google's LocalBusiness geo needs at least five", async () => {
+  require("./tools/local.js");
+  const ctx = { up: () => Promise.resolve({ results: [{ name: "Somewhere", lat: 51.5001, lon: -0.12, type: "house", countryCode: "GB" }] }) };
+  const out = await tool("coordinates-finder").run({ q: "Somewhere" }, ctx);
+  const codes = out.filter((b) => b && b.code).map((b) => b.code);
+  const geo = codes.find((c) => /GeoCoordinates/.test(c));
+  assert.ok(geo.includes("51.500100") && geo.includes("-0.120000"), geo);
+  assert.equal(JSON.parse("{" + geo + "}").geo.latitude, 51.5001);
+  assert.ok(codes.includes("51.500100, -0.120000"), codes.join(" | "));
+});
+
+test("Passive voice checker looks past not yet and knows prefixed irregular participles", () => {
+  require("./tools/content.js");
+  const rows = (text) => tool("passive-voice-checker").run({ text }).find((b) => b && b.table).table.rows.map((r) => r[0]);
+  assert.deepEqual(rows("The results are not yet published."), ["are not yet published"]);
+  assert.deepEqual(rows("The page is being rebuilt."), ["is being rebuilt"]);
+  assert.deepEqual(rows("The old guide was rewritten last week."), ["was rewritten"]);
+  assert.deepEqual(rows("She was tired after the launch."), []);
+  assert.deepEqual(rows("The cause is unknown and she is outspoken."), []);
+});
+
+test("FAQ generator does not report an answer length for template prompts", async () => {
+  require("./tools/content.js");
+  const out = await tool("faq-generator").run({ topic: "solar panel installation", audience: "homeowners" }, { ai: () => Promise.resolve(null) });
+  const stats = Object.fromEntries(out.find((b) => b && b.stats).stats);
+  assert.equal(stats["Source"], "Template");
+  assert.equal(stats["Average answer"], "Not written yet");
+  assert.ok(!out.some((b) => b && b.title === "FAQPage structured data"), "no schema for placeholder answers");
+});
