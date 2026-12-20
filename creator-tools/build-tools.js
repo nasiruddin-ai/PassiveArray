@@ -377,8 +377,9 @@ function ldScripts(jsonld) {
   return items.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("\n");
 }
 
-function webPageLd(name, url, description) {
-  return {
+// extra (optional): { dateModified, sources: [{ name, url }] }. Sources become schema.org `citation`.
+function webPageLd(name, url, description, extra = {}) {
+  const ld = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name,
@@ -388,6 +389,27 @@ function webPageLd(name, url, description) {
     isPartOf: { "@type": "WebSite", name: BRAND, url: SITE + "/" },
     publisher: { "@type": "Organization", name: BRAND, url: SITE + "/" },
   };
+  if (extra.dateModified) ld.dateModified = extra.dateModified;
+  if (extra.sources && extra.sources.length) ld.citation = extra.sources.map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url }));
+  return ld;
+}
+
+/* When a tool guide's rules and figures were last checked, as an ISO 8601 date for dateModified.
+   `checkedOn` ("2026-12-20") wins when a tool sets it. Otherwise the month and year that open
+   `guideUpdated` ("October 2026", "December 2026 against ...") give "2026-10": ISO 8601 at month
+   precision, because the day was never recorded and must not be invented. Null when neither is set,
+   so a page with no checked date gets no dateModified rather than a made-up one. */
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function checkedIso(t) {
+  if (t.checkedOn && /^\d{4}-\d{2}-\d{2}$/.test(t.checkedOn)) return t.checkedOn;
+  const m = /^\s*([a-z]+)\s+(\d{4})\b/i.exec(t.guideUpdated || "");
+  const mi = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1;
+  return mi >= 0 ? `${m[2]}-${String(mi + 1).padStart(2, "0")}` : null;
+}
+
+// Guide sources a tool cites: [{ name, url }], http(s) links only.
+function guideSourcesOf(t) {
+  return (t.guideSources || []).filter((s) => s && s.name && /^https?:\/\//.test(s.url || ""));
 }
 
 function toolAppLd({ name, url, description, category }) {
@@ -407,7 +429,7 @@ function toolAppLd({ name, url, description, category }) {
 }
 
 function jsonLd(t, url) {
-  const page = webPageLd(t.name, url, t.short);
+  const page = webPageLd(t.name, url, t.short, { dateModified: checkedIso(t), sources: guideSourcesOf(t) });
   const app = toolAppLd({ name: t.name, url, description: t.short, category: "MultimediaApplication" });
   if (!t.faq || !t.faq.length) return ldScripts([page, app]);
   // The FAQ is also printed on the page (guideHtml). Google no longer shows FAQ rich results (May 2026); the markup stays valid schema.org.
@@ -444,7 +466,7 @@ function guideHtml(t) {
     ${related}
     ${t.platform === "YouTube" ? `<div class="ga-box ga-cta"><b>Want this done for you?</b><span>Keyword research, titles, tags and channel structure by the founder.</span><a class="btn ghost" href="/youtube-seo-service/">YouTube SEO service</a></div>` : ""}
   </aside>`;
-  const note = t.guideUpdated ? authorBox("Guide by", t.guideUpdated) : "";
+  const note = t.guideUpdated ? authorBox("Guide by", t.guideUpdated, guideSourcesOf(t)) : "";
   return `<article class="card guide"><div class="guide-main">${secs.map(sec).join("")}${faq}${note}</div>${aside}</article>`;
 }
 
@@ -458,8 +480,11 @@ const AUTHOR = {
   bio: "Nasir has worked in SEO since 2022, for e-commerce stores, affiliate sites and design agencies. He builds Passive Array's free tools to show their working, and checks the rules and figures on each page against the platforms' own help pages.",
   linkedin: "https://www.linkedin.com/in/seoconsultantnasir/",
 };
-function authorBox(label, checked) {
+// sources (optional): [{ name, url }] shown as links under the checked date, so the primary
+// sources a guide was checked against can be followed, not just named.
+function authorBox(label, checked, sources = []) {
   const a = AUTHOR;
+  const src = sources.length ? `<p class="author-sources">Sources: ${sources.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a>`).join(" · ")}</p>` : "";
   return `<aside class="author-box" aria-label="About the author">
   <a class="author-photo" href="/founder/"><img src="${a.photo}" alt="${esc(a.name)}" width="72" height="72" loading="lazy" decoding="async"></a>
   <div class="author-body">
@@ -467,7 +492,7 @@ function authorBox(label, checked) {
     <div class="author-name"><a href="/founder/">${esc(a.name)}</a></div>
     <div class="author-role">${a.role}</div>
     <p>${esc(a.bio)}</p>
-    <div class="author-meta"><span>Rules and figures checked ${esc(checked)}</span><a href="/founder/">About Nasir</a><a href="${a.linkedin}" rel="noopener" target="_blank">LinkedIn</a></div>
+    <div class="author-meta"><span>Rules and figures checked ${esc(checked)}</span><a href="/founder/">About Nasir</a><a href="${a.linkedin}" rel="noopener" target="_blank">LinkedIn</a></div>${src ? "\n    " + src : ""}
   </div>
 </aside>`;
 }
@@ -781,9 +806,23 @@ const HOME_GUIDES = [
 ];
 
 const homeV2 = require("./home-v2.js");
+/* The brand's identity for AI search and Knowledge Graph matching: one description, used the same way
+   in the Organization schema as on the Chrome Web Store, Glama and llms.txt, and links to profiles the
+   brand itself owns (not the founder's personal ones, which belong to his Person on /founder/). */
+const ORG_DESCRIPTION = (creatorCount, seoCount) =>
+  `Passive Array is a free website with ${creatorCount} creator tools for YouTube, Instagram, TikTok, Twitch and X and ${seoCount} SEO tools for websites, with no sign-up. Every page shows its formula or method.`;
+const ORG_SAME_AS = [
+  "https://chromewebstore.google.com/detail/passive-array-youtube-seo/folfdjnhhipokaandmpdaimjcfcgebep",
+  "https://github.com/nasiruddin-ai/PassiveArray",
+  "https://glama.ai/mcp/connectors/com.passivearray/mcp",
+];
+// Same count as the /seo-tools/ hub: suite tools plus the original web tools (minus the hub itself).
+const seoToolTotal = () => seoLinks.SUITE_COUNT + WEB_TOOLS.filter(([href]) => href !== "seo-tools/").length;
+
 function homePage(posts = []) {
   const root = "";
   const liveCount = tools.filter(isLive).length;
+  const seoTotal = seoToolTotal();
   const PLAT_ICON = {
     YouTube: `<span class="pbadge yt" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M9.5 8.5v7l6-3.5z"/></svg></span>`,
     Instagram: `<span class="pbadge ig" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r="1" fill="#fff" stroke="none"/></svg></span>`,
@@ -848,9 +887,12 @@ function homePage(posts = []) {
     { "@context": "https://schema.org", "@type": "WebSite", name: BRAND, url: SITE + "/", description: TAGLINE,
       potentialAction: { "@type": "SearchAction", target: SITE + "/creator-tools/youtube-subscriber-count-checker/?channel={search_term_string}", "query-input": "required name=search_term_string" } },
     { "@context": "https://schema.org", "@type": "Organization", name: BRAND, url: SITE + "/", logo: SITE + "/icon-512.png",
+      description: ORG_DESCRIPTION(tools.length, seoTotal),
+      foundingDate: "2026",
       founder: { "@type": "Person", name: "Nasir Uddin", url: SITE + "/founder/" },
-      sameAs: ["https://www.linkedin.com/in/seoconsultantnasir/", "https://github.com/nasiruddin-ai"] },
-    webPageLd(`${tools.length} Free YouTube SEO & Creator Tools`, SITE + "/", `${tools.length} free tools for YouTube, Instagram, TikTok and Twitch creators. No account required.`),
+      // The brand's own profiles. The founder's personal LinkedIn and GitHub sit on his Person (/founder/).
+      sameAs: ORG_SAME_AS },
+    webPageLd(`${tools.length} Free YouTube SEO & Creator Tools`, SITE + "/", `${tools.length} free creator tools for YouTube, Instagram, TikTok, Twitch and X, and ${seoTotal} free SEO tools for websites. No account required.`),
     faqLd(HOME_FAQ),
   ];
 
@@ -878,7 +920,7 @@ ${ldScripts(jsonld)}
 ${header(root, "home", false)}
 
 <main>
-${homeV2.main({ tools, posts, esc, intentOf, INTENTS, isLive, faq: HOME_FAQ, guides: HOME_GUIDES, root, seoTools: seoLinks.HOME })}
+${homeV2.main({ tools, posts, esc, intentOf, INTENTS, isLive, faq: HOME_FAQ, guides: HOME_GUIDES, root, seoTools: seoLinks.HOME, seoTotal })}
 </main>
 ${footer(root)}
 <div class="lp-sticky" data-sticky hidden>
@@ -975,7 +1017,7 @@ ${scripts}
 </html>`;
 }
 
-module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, CLARITY_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, toolAppLd, ldScripts, stripHtml, trimMeta };
+module.exports = { authorBox, AUTHOR, ANALYTICS_HEAD, GTM_BODY, GTM_ID, GA4_ID, CLARITY_ID, ANALYTICS, buildInto, homePage, tools, SITE, BRAND, TAGLINE, WEB_TOOLS, header, footer, shell, postCard, fmtDate, esc, ICON, VERIFY_TAG, intentOf, INTENTS, guideHtml, faqLd, webPageLd, toolAppLd, ldScripts, stripHtml, trimMeta, checkedIso, guideSourcesOf, ORG_DESCRIPTION, ORG_SAME_AS, seoToolTotal };
 
 if (require.main === module) {
   const out = path.join(HERE, ".out");

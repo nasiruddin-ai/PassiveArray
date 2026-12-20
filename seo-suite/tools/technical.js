@@ -230,6 +230,11 @@
         });
       },
       guideUpdated: "December 2026 against RFC 9110 (HTTP Semantics) and Google Search Central documentation on HTTP status codes and redirects",
+      guideSources: [
+        { name: "RFC 9110: HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110" },
+        { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
+        { name: "Google Search Central: Redirects and Google Search", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" },
+      ],
       guide: {
         about: [
           "An HTTP status code checker tells you the three digit code a server sends back when an address is requested. Paste up to 50 URLs and this tool requests each one, then shows the first code the server answered with, what that code means and, when the URL redirects, the address it finally lands on and the code returned there.",
@@ -317,6 +322,11 @@
         });
       },
       guideUpdated: "December 2026 against Google Search Central documentation on redirects and HTTP status codes, and RFC 9110 (HTTP Semantics)",
+      guideSources: [
+        { name: "Google Search Central: Redirects and Google Search", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" },
+        { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
+        { name: "RFC 9110: HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110" },
+      ],
       guide: {
         about: [
           "A redirect chain checker follows an address through every redirect until it reaches a real page, and shows you each step. Enter one URL and this tool requests it, reads the Location header in the reply, requests that address, and repeats, recording the status code and timing of every hop. It stops when a server replies without redirecting, when an address comes round a second time (a loop), or after 8 redirects.",
@@ -439,6 +449,10 @@
         });
       },
       guideUpdated: "December 2026 against Google Search Central documentation on crawlable links and HTTP status codes",
+      guideSources: [
+        { name: "Google Search Central: Link best practices", url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable" },
+        { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
+      ],
       guide: {
         about: [
           "A broken link checker finds the links on a page that lead to an error instead of a working page. Enter a page address and this tool downloads that page, collects every link in its HTML, requests each linked address and reports what came back. Broken links are sorted to the top of the table, followed by links that were blocked, links that redirect, and links that work.",
@@ -666,6 +680,10 @@
         });
       },
       guideUpdated: "December 2026 against the sitemaps.org protocol and Google Search Central documentation on building and submitting a sitemap",
+      guideSources: [
+        { name: "sitemaps.org protocol", url: "https://www.sitemaps.org/protocol.html" },
+        { name: "Google Search Central: Build and submit a sitemap", url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" },
+      ],
       guide: {
         about: [
           "A sitemap URL extractor reads an XML sitemap and hands you the page addresses inside it as a plain list. Enter the sitemap address and this tool downloads the file, pulls out every loc entry together with its lastmod date, and shows them in a table you can download as CSV, next to a one URL per line list you can copy straight into another tool.",

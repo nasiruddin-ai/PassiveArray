@@ -36,7 +36,7 @@
   /* A suggestion tool built from an engine and a function that turns the seed into the queries to send. */
   function sugTool(o) {
     return {
-      slug: o.slug, name: o.name, kind: "A", button: o.button || "Get suggestions", lead: o.lead, guide: o.guide, guideUpdated: o.guideUpdated,
+      slug: o.slug, name: o.name, kind: "A", button: o.button || "Get suggestions", lead: o.lead, guide: o.guide, guideUpdated: o.guideUpdated, guideSources: o.guideSources, checkedOn: o.checkedOn,
       fields: [Object.assign({}, SEED, o.seed || {})].concat(o.fields || [F_GL, F_HL]),
       test: { q: o.testQ || "standing desk" },
       run: function (v, ctx) {
