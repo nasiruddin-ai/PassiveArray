@@ -380,3 +380,78 @@ test("FAQ generator does not report an answer length for template prompts", asyn
   assert.equal(stats["Average answer"], "Not written yet");
   assert.ok(!out.some((b) => b && b.title === "FAQPage structured data"), "no schema for placeholder answers");
 });
+
+test("RDAP tells an unregistered domain from an extension with no RDAP service", async () => {
+  const { UP } = require("../lib/api-seo.js");
+  const real = global.fetch;
+  const reply = (status, body) => { global.fetch = async () => new Response(body, { status, headers: { "Content-Type": "application/rdap+json" } }); };
+  try {
+    reply(404, "");
+    assert.deepEqual(await UP.rdap({ domain: "this-domain-should-not-exist-9x7q.com" }), { ok: true, domain: "this-domain-should-not-exist-9x7q.com", found: false, noService: false });
+    reply(404, JSON.stringify({ errorCode: 404, title: "No RDAP service is available for this resource" }));
+    const de = await UP.rdap({ domain: "nic.de" });
+    assert.equal(de.found, false);
+    assert.equal(de.noService, true);
+    reply(503, "");
+    await assert.rejects(UP.rdap({ domain: "example.com" }), /answered 503/);
+  } finally { global.fetch = real; }
+});
+
+test("Domain expiry checker labels unregistered names and missing RDAP services separately", async () => {
+  const replies = { "free-name.com": { ok: true, found: false, noService: false }, "nic.de": { ok: true, found: false, noService: true } };
+  const ctx = { up: (a, p) => Promise.resolve(replies[p.domain]), progress: () => {} };
+  const out = await tool("domain-expiry-checker").run({ domains: "free-name.com\nnic.de" }, ctx);
+  const rows = Object.fromEntries(out.find((b) => b && b.table).table.rows.map((r) => [r[0], r[1].text]));
+  assert.equal(rows["free-name.com"], "Not registered");
+  assert.equal(rows["nic.de"], "No RDAP service");
+});
+
+test("Markdown links and images keep balanced parentheses in the address", () => {
+  require("./tools/content.js");
+  const html = (src) => tool("markdown-to-html-converter").run({ dir: "md", src }, {}).find((b) => b && b.code).code;
+  assert.equal(html("See [Python](https://en.wikipedia.org/wiki/Python_(programming_language)) now."), '<p>See <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Python</a> now.</p>');
+  assert.equal(html("![chart](https://example.com/a_(1).png)"), '<p><img src="https://example.com/a_(1).png" alt="chart"></p>');
+  assert.equal(html("[a](https://example.com/x) and (aside)"), '<p><a href="https://example.com/x">a</a> and (aside)</p>');
+  assert.equal(html("[click](javascript:alert(1))"), '<p><a href="#">click</a></p>');
+  assert.equal(html("[n](https://example.com/a_(b_(c)))"), '<p><a href="https://example.com/a_(b_(c))">n</a></p>');
+  assert.equal(html("[n](https://example.com/a_(b_(c_(d))))"), '<p><a href="https://example.com/a_(b_(c_(d)))">n</a></p>');
+});
+
+test("Percentage change shows no multiple when a value is negative", () => {
+  require("./tools/calc.js");
+  const stats = (v) => Object.fromEntries([].concat(tool("percentage-change-calculator").run(v)).find((b) => b && b.stats).stats.map((s) => [s[0], s[1]]));
+  const neg = stats({ old: -200, now: 100, periods: 1 });
+  assert.equal(neg["Change"], "+150.00%");
+  assert.ok(!("Multiple" in neg), JSON.stringify(neg));
+  assert.equal(stats({ old: 8200, now: 9750, periods: 12 })["Multiple"], "1.19x");
+});
+
+test("URL parser does not turn mailto and other scheme:value text into a login address", () => {
+  assert.equal(PA.url("mailto:a@b.co"), null);
+  assert.equal(PA.url("tel:+441234567890"), null);
+  assert.equal(String(PA.url("example.com:8080/x")), "https://example.com:8080/x");
+  assert.equal(String(PA.url("https://user@example.com/")), "https://user@example.com/");
+  assert.equal(String(PA.url("example.com")), "https://example.com/");
+});
+
+test("Bulk URL opener resumes from the first tab the pop-up blocker stopped", () => {
+  const { JSDOM } = require("jsdom");
+  const w = new JSDOM('<div id="r"></div>').window, opened = [];
+  let allow = 1;
+  w.open = (u) => { if (opened.length >= allow) return null; opened.push(u); return {}; };
+  const root = w.document.getElementById("r");
+  let msg = "";
+  tool("bulk-url-opener").mount(root, {}, { msg: (m) => { msg = m; } });
+  const area = root.querySelector("#buo-urls"), btn = root.querySelector("button.btn");
+  area.value = ["https://example.com/a", "https://example.com/b", "https://example.com/c", "https://example.com/d", "https://example.com/e"].join("\n");
+  root.querySelector("#buo-size").value = "3";
+  area.dispatchEvent(new w.Event("input"));
+  btn.click();
+  assert.deepEqual(opened, ["https://example.com/a"]);
+  assert.match(root.querySelector("p.note").textContent, /^Opened 1 of 5 URLs\./);
+  assert.match(msg, /blocked 2 of 3/);
+  assert.equal(btn.textContent, "Open next 3");
+  allow = 99;
+  btn.click();
+  assert.deepEqual(opened, ["https://example.com/a", "https://example.com/b", "https://example.com/c", "https://example.com/d"]);
+});

@@ -637,22 +637,70 @@
                   { verdict: keep.length ? ["ok", plural(keep.length, "sitemap") + " found", "Listed below with what each one contains."] : ["warn", "No sitemap found", "Nothing in robots.txt and nothing at the " + COMMON_SITEMAPS.length + " usual paths. The site may have no sitemap, or keep it at a custom address."] },
                   { title: "Sitemaps", csv: "sitemaps.csv", empty: "No sitemap found.", table: { head: ["Sitemap", "Found via", "Type", "Contains"], rows: keep.map(function (o) { return [{ href: o.r.finalUrl, text: o.r.finalUrl }, o.r.declared ? "robots.txt" : "Common path", o.x.error ? "Could not be read" : o.x.kind, o.x.error ? "" : o.x.count]; }) } },
                   { title: "Checks", checks: checks },
-                  { note: "Paths tested on " + base + ": " + COMMON_SITEMAPS.join(", ") },
+                  { note: (found.length > 6 ? "The first 6 sitemaps were opened to count their entries; the rest are listed as Not opened. " : "") + "Paths tested on " + base + ": " + COMMON_SITEMAPS.join(", ") },
                 ];
               });
             });
           });
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the Sitemaps protocol, RFC 9309 (Robots Exclusion Protocol) and Google Search Central's guide to building and submitting a sitemap",
+      guideSources: [
+        { name: "sitemaps.org: Sitemaps XML format", url: "https://www.sitemaps.org/protocol.html" },
+        { name: "RFC 9309: Robots Exclusion Protocol", url: "https://www.rfc-editor.org/rfc/rfc9309.html" },
+        { name: "Google Search Central: Build and submit a sitemap", url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" },
+      ],
       guide: {
         about: [
           "An XML sitemap lists the pages a site wants crawled. There is no fixed address for it, so finding one means looking where sites usually put it. This tool reads the Sitemap lines in robots.txt, which is the standard way to declare one, and then tests a list of common paths such as /sitemap.xml, /sitemap_index.xml and /wp-sitemap.xml.",
           "For each sitemap that loads it reports whether it is a sitemap index or a list of URLs, and how many entries it holds. It is useful for checking your own setup and for studying how a competitor's site is organised. A sitemap at an unusual address that is only submitted in Search Console cannot be found from outside.",
         ],
+        how: [
+          "Type a website: a domain such as example.com or any address on the site. The tool follows redirects from the home page to find the real origin first.",
+          "Press Find sitemaps. It reads robots.txt, then checks 14 common sitemap paths in one go.",
+          "Read the table: each sitemap that loads is listed with how it was found, whether it is a sitemap index or a list of URLs, and how many entries it holds.",
+          "Check the list under Checks. A sitemap declared in robots.txt that does not load is marked as a failure, and one found only at a common path is flagged so you can declare it.",
+        ],
+        sections: [
+          {
+            h: "How does the tool find a sitemap?",
+            p: [
+              "First it reads robots.txt. The [Sitemaps protocol](https://www.sitemaps.org/protocol.html) says you can specify the location of the sitemap using a robots.txt file by adding a line with the full URL, such as Sitemap: https://www.example.com/sitemap.xml, and that the line is independent of any user agent group. The robots.txt standard, [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), leaves room for it: crawlers may interpret other records that are not part of the robots.txt protocol, and it names Sitemaps as the example.",
+              "Then it tests 14 common paths, such as /sitemap.xml, /sitemap_index.xml and /wp-sitemap.xml, all at once. A path counts only if it answers 200 with an XML, plain text or compressed file type, so an HTML error page served with status 200 is not mistaken for a sitemap. Each sitemap found is opened to tell an index from a URL list and to count its entries; the first six are opened, and any beyond that are listed as Not opened.",
+              "Two real results from December 2026:",
+            ],
+            table: {
+              head: ["Site", "Found", "What robots.txt declares"],
+              rows: [
+                ["passivearray.com", "1 sitemap index holding 3 sitemaps", "The same index, at /sitemap.xml"],
+                ["wordpress.org", "9 sitemaps: 5 indexes, 1 news sitemap with 1 URL, and 3 not opened", "All 9, one per section of the site"],
+              ],
+            },
+            after: ["wordpress.org keeps a separate sitemap for each section, such as /plugins/, /themes/ and /news/, and lists every one in robots.txt, so nothing depends on guessing paths."],
+          },
+          {
+            h: "Does every site need a sitemap, and where should it live?",
+            p: [
+              "A sitemap helps search engines find pages, but it is only a suggestion. Google's [guide to building and submitting a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says submitting a sitemap is merely a hint: it doesn't guarantee that Google will download the sitemap or use it for crawling URLs on the site. Small sites whose pages are all reachable through internal links are usually crawled well without one; large sites, new sites with few links and sites with deep or orphaned pages gain the most.",
+              "Location matters more than the file name. The Sitemaps protocol says the location of a sitemap file determines the set of URLs that can be included in it, so a sitemap at /catalog/sitemap.xml can only list URLs that start with /catalog/. Keeping it at the root avoids that limit, and declaring it in robots.txt means every crawler that reads robots.txt can find it, not only the search engines where you submitted it.",
+            ],
+          },
+          {
+            h: "What should you check inside a sitemap?",
+            p: [
+              "Size comes first. A single sitemap can hold no more than 50,000 URLs and must be no larger than 50MB uncompressed, per both the protocol and Google; a larger site splits its URLs across several sitemaps and lists them in a sitemap index, which is what both example sites above do.",
+              "Then accuracy. List only canonical URLs that return 200 and that you want indexed, not redirects, error pages or pages marked noindex. Google says it ignores the priority and changefreq values, and uses the lastmod value only if it is consistently and verifiably accurate, so set lastmod to the date the page content really changed, or leave it out.",
+              "Finally, keep robots.txt and the sitemap in step. A Sitemap line that points to a missing file wastes a crawler's request and hides the sitemap you meant to share; this tool reports that as a failure.",
+            ],
+          },
+        ],
         faq: [
           ["Where should a sitemap be located?", "Anywhere on the site, though the root is the convention. What matters is that robots.txt declares it or it is submitted in Search Console and Bing Webmaster Tools."],
           ["What is a sitemap index?", "A sitemap that lists other sitemaps. Large sites use one because a single sitemap is limited to 50,000 URLs and 50 MB uncompressed."],
           ["Does every site need a sitemap?", "Small sites with good internal linking are crawled fine without one. A sitemap helps most on large sites, new sites with few links and sites with pages that are hard to reach."],
+          ["Why does the tool find no sitemap when I know one exists?", "It is probably at an unusual address and only submitted in Search Console, which cannot be seen from outside. Add a Sitemap line to robots.txt with its full URL and run the tool again."],
+          ["Can a sitemap list URLs on another domain?", "Only with proof that you control both. The Sitemaps protocol allows it when the other host's robots.txt declares the sitemap, which is how one sitemap host can serve several sites."],
         ],
       },
     },
@@ -2068,12 +2116,13 @@
         size.addEventListener("input", refresh);
         resetBtn.addEventListener("click", function () { next = 0; refresh(); ui.msg(""); status.textContent = "Ready to start from the first URL."; });
         openBtn.addEventListener("click", function () {
-          var list = refresh(), batch = list.urls.slice(next, next + batchSize(size.value)), blocked = 0;
-          batch.forEach(function (u) { var w = win.open(u, "_blank"); if (w) { try { w.opener = null; } catch (e) { /* cross-origin */ } } else blocked++; });
-          next += batch.length;
+          var list = refresh(), batch = list.urls.slice(next, next + batchSize(size.value)), blocked = 0, firstBlocked = -1;
+          batch.forEach(function (u, i) { var w = win.open(u, "_blank"); if (w) { try { w.opener = null; } catch (e) { /* cross-origin */ } } else { blocked++; if (firstBlocked < 0) firstBlocked = i; } });
+          /* Resume from the first tab the pop-up blocker stopped, so allowing pop-ups and pressing again opens the rest. */
+          next += firstBlocked < 0 ? batch.length : firstBlocked;
           refresh();
           status.textContent = "Opened " + next + " of " + list.urls.length + " URLs." + (list.bad.length ? " " + list.bad.length + " line(s) are not URLs and were skipped." : "");
-          ui.msg(blocked ? "Your browser blocked " + blocked + " of " + batch.length + " tabs. Allow pop-ups for this site in the address bar, press Start over and try again." : "", blocked ? "bad" : "");
+          ui.msg(blocked ? "Your browser blocked " + blocked + " of " + batch.length + " tabs. Allow pop-ups for this site in the address bar, then press the button again to open the rest." : "", blocked ? "bad" : "");
         });
         refresh();
       },
@@ -2087,14 +2136,67 @@
       guide: {
         about: [
           "Checking a batch of pages by hand means opening each one, and pasting addresses one at a time is tedious. This tool takes a list of URLs and opens them in new tabs, a batch per click. Addresses without http or https get https added, duplicates are opened once, and lines that are not URLs are skipped.",
-          "Browsers only allow a page to open several tabs when you have permitted pop-ups for it. The first time, usually just one tab opens and an icon in the address bar offers to allow pop-ups for this site. Allow it, press Start over and try again. Batches are capped at 50 tabs per click, since each tab uses memory.",
+          "Browsers only allow a page to open several tabs when you have permitted pop-ups for it. The first time, usually just one tab opens and an icon in the address bar offers to allow pop-ups for this site. Allow it and press the button again; the tool carries on from the first tab that was blocked. Batches are capped at 50 tabs per click, since each tab uses memory.",
+        ],
+        how: [
+          "Paste the URLs, one per line. Anything after the first space or comma on a line is ignored, so a list with notes after each address works.",
+          "Set Tabs per click. Ten is the default and 50 the maximum.",
+          "Press Open. The first time, your browser will probably open one tab and block the rest; allow pop-ups for this site, then press the button again.",
+          "Keep pressing Open next until the button says All opened, or press Start over to begin again from the first URL.",
+        ],
+        sections: [
+          {
+            h: "How does the opener read your list?",
+            p: [
+              "It takes the first word of each line and turns it into a full web address, adding https:// when the scheme is missing. Addresses are compared after that clean up, so example.com/pricing/ and https://example.com/pricing/ count as one and open once. Lines that are not web addresses are skipped and counted: plain words, email and phone links, and local names without a dot such as localhost.",
+              "For this 12 line list the opener found 8 addresses to open:",
+            ],
+            table: {
+              head: ["Line", "What happens"],
+              rows: [
+                ["example.com/pricing/", "Opened as https://example.com/pricing/"],
+                ["https://example.com/pricing/", "Skipped as a duplicate of the line above"],
+                ["https://example.com/blog/ (check title)", "Opened; the note after the space is ignored"],
+                ["blog.example.com/post-1", "Opened as https://blog.example.com/post-1"],
+                ["not a url", "Skipped and counted as not a URL"],
+                ["mailto:hello@example.com", "Skipped and counted as not a URL"],
+                ["An empty line", "Ignored"],
+                ["https://example.com/contact/ and four example.org pages", "Opened"],
+              ],
+            },
+            after: ["With Tabs per click set to 3, the button reads Open 3 of 8 URLs, then Open next 3, then Open next 2, then All opened, and the status line notes that 2 lines were skipped."],
+          },
+          {
+            h: "Why does the browser block most of the tabs?",
+            p: [
+              "Browsers limit how many windows one click can open. MDN's [window.open reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/open) says modern browsers have strict popup blocker policies: popup windows must be opened in direct response to user input, and a separate user gesture event is required for each call. One press of the button is one gesture, so until you allow pop-ups the browser usually lets the first tab through and blocks the rest.",
+              "Chrome's help page on [blocking and allowing pop-ups](https://support.google.com/chrome/answer/95472) says Chrome blocks pop-ups by default, and that when one is blocked the address bar is marked Pop-up blocked. Click that mark and choose to always allow pop-ups from this site, or add the site under Privacy and security, Site settings, Pop-ups and redirects.",
+              "The tool can tell when this happens, because MDN notes that the call returns null if the browser fails to open the new browsing context, for example because a popup blocker stopped it. It counts the blocked tabs, says so, and keeps its place at the first blocked address, so once pop-ups are allowed the next press opens exactly the tabs that were missed.",
+            ],
+          },
+          {
+            h: "Is it safe to open many tabs at once?",
+            p: [
+              "Each new tab is cut off from this page as soon as it opens: the tool clears the tab's link back to the page that opened it, the same protection MDN describes for the noopener feature, under which the new window will not have access to the originating window. A page you open cannot redirect or script the tab you opened it from.",
+              "Memory is the practical limit. Every tab loads a full page with its scripts and images, so a batch of 50 heavy pages can slow a laptop. Ten to twenty per click is comfortable for most people, and the list stays in place between clicks.",
+              "Only open lists you trust. The tool opens addresses exactly as given, so a list from an unknown source can open pages you would not choose to visit. The list itself never leaves your browser.",
+            ],
+          },
         ],
         faq: [
-          ["Why did only one tab open?", "Your browser's pop-up blocker stopped the others. Click the blocked pop-up icon in the address bar, choose to always allow pop-ups from this site, then press Start over."],
+          ["Why did only one tab open?", "Your browser's pop-up blocker stopped the others. Click the blocked pop-up icon in the address bar, choose to always allow pop-ups from this site, then press the button again: the tool continues from the first tab that was blocked."],
           ["How many URLs can I open at once?", "Up to 50 per click. Ten to twenty is comfortable on most computers. For longer lists, keep pressing the button to open the next batch."],
           ["Are my URLs sent anywhere?", "No. The list stays in your browser, and each address is opened directly by your browser, the same as clicking a link."],
+          ["Can I paste URLs from a spreadsheet?", "Yes. Copy a column and paste it, and each cell becomes a line. Text after a space, tab or comma on the same line is ignored, so a second column of notes does no harm."],
+          ["Why were some lines skipped?", "They are not web addresses the tool can open: plain words, email and phone links, or local names without a dot such as localhost. The status line says how many were skipped."],
         ],
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against MDN's window.open reference, Google Chrome Help on pop-ups and this tool's own code",
+      guideSources: [
+        { name: "MDN Web Docs: Window.open()", url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/open" },
+        { name: "Google Chrome Help: Block or allow pop-ups in Chrome", url: "https://support.google.com/chrome/answer/95472" },
+      ],
       privacy: "Your URLs stay in your browser. Nothing is sent to our server.",
     },
   ]);

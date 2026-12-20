@@ -136,6 +136,7 @@ const DEEP = [
   "text-summarizer", "grammar-checker", "amazon-keyword-tool", "image-resizer", "favicon-generator",
   "case-converter", "table-of-contents-generator", "headline-analyzer", "html-to-text-converter", "lorem-ipsum-generator",
   "subdomain-finder", "coordinates-finder", "passive-voice-checker", "faq-generator", "link-extractor",
+  "domain-expiry-checker", "markdown-to-html-converter", "sitemap-finder", "percentage-change-calculator", "bulk-url-opener",
 ];
 const guideText = (t) => { const g = t.guide || {}; return [].concat(g.about || [], g.how || [], ...(g.sections || []).map((s) => [s.h].concat(s.p || [], s.list || [])), ...(g.faq || []).map((f) => f)).join(" "); };
 const shingles = (s) => { const w = s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean), out = new Set(); for (let i = 0; i + 5 <= w.length; i++) out.add(w.slice(i, i + 5).join(" ")); return out; };
