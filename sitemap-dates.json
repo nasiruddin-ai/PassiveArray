@@ -636,12 +636,12 @@
   "date": "2026-12-15"
  },
  "/case-converter/": {
-  "hash": "11b3679901bbe8bd",
-  "date": "2026-12-15"
+  "hash": "fde9279b941fedbc",
+  "date": "2026-12-20"
  },
  "/headline-analyzer/": {
-  "hash": "e7d932ffccc76cf1",
-  "date": "2026-12-15"
+  "hash": "375710568814b380",
+  "date": "2026-12-20"
  },
  "/featured-snippet-checker/": {
   "hash": "7caae44462680784",
@@ -664,8 +664,8 @@
   "date": "2026-12-15"
  },
  "/table-of-contents-generator/": {
-  "hash": "aafe1b5a0fb26bf7",
-  "date": "2026-12-15"
+  "hash": "f1032b10efbf8d68",
+  "date": "2026-12-20"
  },
  "/text-summarizer/": {
   "hash": "587e8e3e6ba2a156",
@@ -680,16 +680,16 @@
   "date": "2026-12-15"
  },
  "/html-to-text-converter/": {
-  "hash": "3e943aa539741ef0",
-  "date": "2026-12-15"
+  "hash": "e6f9da47205454f8",
+  "date": "2026-12-20"
  },
  "/markdown-to-html-converter/": {
   "hash": "48044ac9ade5ff8d",
   "date": "2026-12-15"
  },
  "/lorem-ipsum-generator/": {
-  "hash": "3b627c249eceb9a9",
-  "date": "2026-12-15"
+  "hash": "d975066a8bb23e48",
+  "date": "2026-12-20"
  },
  "/eeat-checklist/": {
   "hash": "53aa6d28959d426a",
