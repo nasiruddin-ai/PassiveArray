@@ -182,15 +182,66 @@
       lead: "Find the product searches Amazon suggests for a keyword, for listings, ads and product research.",
       qs: function (s) { return [s, s + " ", s + " for", s + " with", s + " set", s + " small", s + " large", s + " a", s + " b", s + " c", s + " s", s + " m", s + " p", s + " w"]; },
       note: "Results are from Amazon.com in the United States.",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Amazon's Sell on Amazon SEO guide and the Amazon Ads keyword targeting guide",
+      guideSources: [
+        { name: "Sell on Amazon: Amazon SEO, 7 ways to improve your product's search rankings", url: "https://sell.amazon.com/blog/amazon-seo" },
+        { name: "Amazon Ads: What is keyword targeting?", url: "https://advertising.amazon.com/library/guides/keyword-targeting" },
+      ],
       guide: {
         about: [
-          "Shoppers on Amazon search differently from people on Google: the phrases are shorter, product-led and close to a purchase. Amazon's search box suggests completions based on what its customers type, which makes it the best free source of keywords for product titles, bullet points, backend search terms and Sponsored Products campaigns.",
-          "This tool gathers Amazon's suggestions for your product keyword and several extensions of it. Use the list to see which features, sizes, materials and uses buyers mention.",
+          "Shoppers on Amazon search differently from people on Google: the phrases are short, product led and close to a purchase. Amazon's search box suggests completions as shoppers type, so those suggestions show the words buyers actually use for a product.",
+          "This tool sends your product keyword to Amazon's suggestion service 14 times: on its own, with a trailing space, with for, with, set, small and large added, and followed by the letters a, b, c, s, m, p and w. Each request returns up to 11 suggestions. Duplicates and your seed are removed, and the rest are listed with their word count and the query that found them.",
+          "Results come from Amazon.com in the United States. They show what shoppers type, not how many of them type it, because the suggestion service returns phrases without search volumes.",
+        ],
+        how: [
+          "Type a Product keyword of one to three words, such as desk lamp.",
+          "Press Get suggestions.",
+          "Read the stats row: how many suggestions came back, their average length, and how many are long tail phrases of four words or more.",
+          "Scan the Found by typing column. Suggestions found through for describe buyers and uses, and those found through with describe features.",
+          "Download the CSV, or copy the plain list into your listing notes or campaign plan.",
+        ],
+        sections: [
+          {
+            h: "What does Amazon suggest for desk lamp?",
+            p: [
+              "Run on 20 December 2026, the tool's test keyword desk lamp returned 112 unique suggestions, averaging 3.9 words, with 67 of them four words or longer. Grouped by the query that found them, they answer the questions a listing has to answer.",
+            ],
+            table: {
+              head: ["Query", "Example suggestions", "What it tells you"],
+              rows: [
+                ["desk lamp for", "desk lamp for kids, desk lamp for nail tech, desk lamp for home office, desk lamp for dorm, desk lamp for reading", "Who buys it and where it goes"],
+                ["desk lamp with", "desk lamp with wireless charger, desk lamp with magnifying glass, desk lamp with swing arm, desk lamp with remote", "Features shoppers look for"],
+                ["desk lamp set", "desk lamp set of 2, desk lamp set of 3, desk lamp set of 2 gold", "Pack sizes and finishes"],
+                ["desk lamp", "led desk lamp, rechargeable desk lamp, desk lamp with clamp", "The main product types"],
+              ],
+            },
+            after: [
+              "Suggestions shift with seasons and stock, so the same keyword returns a slightly different list next month. Rerun the tool before a listing refresh rather than reusing an old export.",
+            ],
+          },
+          {
+            h: "How to use Amazon suggestions in a product listing",
+            p: [
+              "Amazon's own [guide to Amazon SEO](https://sell.amazon.com/blog/amazon-seo) puts the product title character limit at 200 and recommends no more than 60, and names the product type, brand name and descriptive details such as colour or size as the things a title should highlight. Choose the one or two suggestions that best describe your product for the title, and keep the rest for the bullet points and description.",
+              "Only use a suggestion that is true of your product. A lamp without a clamp gains nothing from desk lamp with clamp in its copy, and shoppers who searched for that feature leave without buying.",
+              "Phrases found through for often make the best bullet point openers, because they name the buyer: one line saying a lamp suits a home office, a dorm and late night reading speaks to three audiences at once.",
+            ],
+          },
+          {
+            h: "Using the list for Sponsored Products campaigns",
+            p: [
+              "In Amazon's [keyword targeting guide](https://advertising.amazon.com/library/guides/keyword-targeting), broad match shows ads for searches related to your keyword in any order, including variations, synonyms and related terms, while negative keywords stop ads appearing for specific search terms. The suggestion list helps with both. Specific long tail phrases make good manual keywords, and suggestions for things you do not sell, such as nail desk lamp for an office lamp, belong in your negative list.",
+              "The same guide suggests letting a campaign run for a couple of weeks, then using the search term report to learn which keywords perform best. Treat this list as the starting set and the search term report as the judge.",
+            ],
+          },
         ],
         faq: [
-          ["How do I use these keywords in a listing?", "Put the most important phrase near the start of the title, work others into the bullet points naturally, and use the rest as backend search terms. Do not repeat words; Amazon needs each only once."],
+          ["How do I use these keywords in a listing?", "Put the most important phrase in the title, which Amazon caps at 200 characters and recommends keeping to about 60, then work others into the bullet points and description where they are true of the product."],
+          ["Do the suggestions show search volume?", "No. Amazon's suggestion service returns phrases, not counts. For real figures, run a Sponsored Products campaign and read its search term report."],
           ["Are these keywords useful outside Amazon?", "Yes. They show buying language for any e-commerce page, and they work as ideas for Google Shopping and product page copy."],
           ["Which Amazon marketplace is used?", "Amazon.com in the United States. Wording differs between marketplaces, so adapt spellings and terms for other countries."],
+          ["Why do I get only a few suggestions?", "Very specific or new product terms have few completions. Try a shorter, more common seed, such as lamp instead of a long product name, then combine the results with your own terms."],
         ],
       },
     }),

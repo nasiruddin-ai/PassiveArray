@@ -668,8 +668,8 @@
   "date": "2026-12-15"
  },
  "/text-summarizer/": {
-  "hash": "da8036e5838f6dec",
-  "date": "2026-12-15"
+  "hash": "587e8e3e6ba2a156",
+  "date": "2026-12-20"
  },
  "/stop-word-remover/": {
   "hash": "199652cf2c85f663",
@@ -696,8 +696,8 @@
   "date": "2026-12-15"
  },
  "/grammar-checker/": {
-  "hash": "30d9efe33733c570",
-  "date": "2026-12-15"
+  "hash": "56ce33724e391701",
+  "date": "2026-12-20"
  },
  "/blog-title-generator/": {
   "hash": "0533fe0a713b10be",
@@ -812,8 +812,8 @@
   "date": "2026-12-15"
  },
  "/amazon-keyword-tool/": {
-  "hash": "7ea74e43b7df1dee",
-  "date": "2026-12-15"
+  "hash": "56f325452158ce79",
+  "date": "2026-12-20"
  },
  "/duckduckgo-keyword-suggestions/": {
   "hash": "cc380dac9343a22c",
@@ -1224,16 +1224,16 @@
   "date": "2026-12-15"
  },
  "/image-resizer/": {
-  "hash": "27633fc75203c5ff",
-  "date": "2026-12-15"
+  "hash": "e285cd68e5daa61d",
+  "date": "2026-12-20"
  },
  "/svg-optimizer/": {
   "hash": "1e440702929cb5cb",
   "date": "2026-12-15"
  },
  "/favicon-generator/": {
-  "hash": "0a906e0774bf91d6",
-  "date": "2026-12-15"
+  "hash": "d0f10566e324821f",
+  "date": "2026-12-20"
  },
  "/srcset-generator/": {
   "hash": "f80213cdcee5c445",
