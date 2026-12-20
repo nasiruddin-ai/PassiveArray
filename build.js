@@ -132,6 +132,12 @@ if (fs.existsSync(extStore)) {
 }
 console.log("youtube-extension/pages.js -> dist/youtube-extension/ (landing + privacy + webp screenshots)");
 
+// The SEO extension's privacy policy, linked from its Chrome Web Store listing.
+const seoExtPrivacy = require("./pages/seo-extension-privacy.js");
+fs.mkdirSync(path.join(DIST, "seo-extension", "privacy"), { recursive: true });
+fs.writeFileSync(path.join(DIST, "seo-extension", "privacy", "index.html"), seoExtPrivacy.privacyPage());
+console.log("pages/seo-extension-privacy.js -> dist" + seoExtPrivacy.PATH);
+
 // Blog: blog/posts/*.md -> dist/blog/ plus one page per category
 const built = blog.buildInto(path.join(DIST, "blog"), posts);
 console.log("blog/posts/ -> dist/blog/ (" + built.posts + " articles, " + built.categories + " category pages + index)");
@@ -178,6 +184,7 @@ const coreUrls = [
   ["/research/shorts/"],
   ["/youtube-extension/"],
   ["/youtube-extension/privacy/"],
+  ["/seo-extension/privacy/"],
   ["/mcp", mcpPage.UPDATED],
   ...pagePaths.indexable.map((p) => [p]),
 ];

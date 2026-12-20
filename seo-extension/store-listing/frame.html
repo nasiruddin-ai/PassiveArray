@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store image frame</title>
+<!-- One Chrome Web Store image. make-store-assets.js opens this at 1280 x 800 (or 440 x 280 for the
+     promo tile) with ?shot=N and saves a screenshot. The panel on the right is the real panel code,
+     run by ../design/panel-preview.html on its sample page. -->
+<style>
+  @font-face { font-family: "Geist"; src: url("../vendor/fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { font-family: "Geist", system-ui, sans-serif; color: #17191C; background: #F3F4F5; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  body.dark { background: #0E0F11; color: #ECEDEE; }
+
+  .shot { display: grid; grid-template-columns: minmax(0, 1fr) 480px; height: 800px; }
+  .copy { padding: 72px 72px 0 80px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; }
+  .brand img { width: 32px; height: 32px; }
+  h1 { margin-top: 168px; font-size: 52px; line-height: 60px; font-weight: 500; letter-spacing: -0.02em; max-width: 600px; }
+  p { margin-top: 24px; font-size: 21px; line-height: 32px; color: #5B6068; max-width: 560px; }
+  .dark p { color: #9BA0A8; }
+  .panel { border-left: 1px solid rgba(23, 25, 28, 0.10); background: #fff; box-shadow: -12px 0 40px rgba(23, 25, 28, 0.06); }
+  .dark .panel { border-left-color: rgba(236, 237, 238, 0.10); background: #151618; box-shadow: none; }
+  /* The panel at 120%, so it reads at store size: 400 x 667 CSS pixels drawn as 480 x 800. */
+  iframe { display: block; width: 400px; height: 667px; border: 0; zoom: 1.2; }
+
+  .promo { width: 440px; height: 280px; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .promo img { width: 56px; height: 56px; }
+  .promo b { margin-top: 20px; font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.01em; }
+  .promo span { margin-top: 8px; font-size: 17px; line-height: 24px; color: #5B6068; }
+</style>
+</head>
+<body>
+<script>
+  // shot 1 to 5 are the screenshots; "promo" is the 440 x 280 tile.
+  var SHOTS = {
+    1: { tab: "page", theme: "light", h: "A full SEO audit of the page you are on",
+         p: "Page checks, meta tags and indexing, and real-user speed, read straight from the open tab." },
+    2: { tab: "headings", theme: "light", h: "See the heading outline and what breaks it",
+         p: "Counts for H1 to H6, skipped levels in red, and Show on page to outline every heading. Copy it or download a CSV." },
+    3: { tab: "links", theme: "dark", h: "Every link, with its rel tags",
+         p: "Filter internal and external links, spot nofollow and sponsored ones, and export the list." },
+    4: { tab: "images", theme: "light", h: "Find images with no alt text or no size",
+         p: "Each image with its alt text, real size and shown size. Highlight the ones missing alt on the page." },
+    5: { tab: "social", theme: "light", h: "Preview the share card before you post",
+         p: "Open Graph and X tags, what is missing, and how the link will look on Facebook, LinkedIn and X." },
+  };
+  var q = new URLSearchParams(location.search), id = q.get("shot") || "1";
+  if (id === "promo") {
+    document.write('<div class="promo"><img src="../icons/mark.svg" alt=""><b>Passive Array SEO</b><span>Free on-page SEO audit for any page</span></div>');
+  } else {
+    var s = SHOTS[id];
+    if (s.theme === "dark") document.body.className = "dark";
+    document.write('<div class="shot"><div class="copy"><div class="brand"><img src="../icons/mark.svg" alt="">Passive Array SEO</div>' +
+      "<h1>" + s.h + "</h1><p>" + s.p + '</p></div>' +
+      '<div class="panel"><iframe scrolling="no" src="../design/panel-preview.html?bare=1&state=full&tab=' + s.tab + "&theme=" + s.theme + '"></iframe></div></div>');
+  }
+</script>
+</body>
+</html>

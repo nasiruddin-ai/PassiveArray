@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Passive Array SEO, v4 side panel: full page audit (design mockup, not packed)</title>
+<base href="../">
+<link rel="stylesheet" href="panel.css">
+<style>
+/* Board */
+html,body{height:auto;background:#d9dbdf}
+body{display:block;min-width:0;padding:40px 48px 48px;color:#171717}
+.board-h{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.board-h h1{font-size:20px;line-height:28px;font-weight:500}
+.board-h p{font-size:13px;color:#525252}
+.grid{display:grid;grid-template-columns:repeat(4,360px);gap:32px;align-items:start;margin-bottom:40px}
+.cap{font-size:13px;line-height:20px;color:#525252;margin-bottom:8px;display:flex;gap:8px}
+.cap b{font-weight:500;color:#171717}
+.frame{width:360px;background:var(--bg);color:var(--t1);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.08)}
+.view{padding:12px 12px 0}
+.dark{color-scheme:dark;
+  --bg:#111214; --card:#1a1b1e; --raised:#232428; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
+  --t1:#ededed; --t2:#a1a1a6; --t3:#8b8b91; --on-t1:#111214;
+  --accent:#5cc2b2; --on-accent:#0f1f1c; --neg:#f07167; --neg-bg:rgba(240,113,103,.12); --on-neg:#1a1b1e; --pos:#4cc38a; --warn:#e2a336;
+  --band:rgba(76,195,138,.32); --track:#2c2d31; --seg-n:#2c2d31; --shadow:none}
+
+/* NEW in v4 ------------------------------------------------------------ */
+/* site card: domain and its age only */
+.site .dn{flex:1}
+.age{flex:none;text-align:right;padding-left:12px;border-left:1px solid var(--line)}
+.age small{display:block;font-size:12px;line-height:16px;color:var(--t3)}
+.age b{display:block;font-size:15px;line-height:22px;font-weight:500}
+/* Tabs, option B: icon over label, all seven visible; the theme button moves to the footer */
+.itabs{display:flex;background:var(--card);border-bottom:1px solid var(--line);padding:0 4px}
+.itabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;height:52px;padding-top:9px;color:var(--t3);font-size:11px;line-height:14px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.itabs button .ic{width:18px;height:18px}
+.itabs button.on{color:var(--t1);border-color:var(--accent)}
+.itabs button.on .ic{color:var(--accent)}
+.pf .left{display:flex;align-items:center;gap:8px}
+.pf .tbtn{width:28px;height:28px}
+
+/* counts */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{background:var(--raised);border-radius:10px;padding:8px 10px;min-width:0}
+.tile small{display:block;font-size:12px;line-height:16px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b{display:block;font-size:18px;line-height:26px;font-weight:500}
+.tile.neg b{color:var(--neg)}
+a.tile{color:var(--t1)} a.tile:hover{text-decoration:none;background:var(--line)}
+a.tile em{display:block;font-style:normal;font-size:11px;line-height:16px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.tile em.neg{color:var(--neg)}
+
+/* filter */
+.filt{display:flex;gap:2px;padding:3px;background:var(--raised);border-radius:10px;margin-top:12px}
+.filt button{flex:1;height:28px;border-radius:8px;font-size:12px;color:var(--t2);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.filt button span{color:var(--t3)}
+.filt button.on{background:var(--card);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.dark .filt button.on{box-shadow:0 0 0 1px var(--line2)}
+
+/* actions */
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn.sm{height:28px;margin-top:0;padding:0 10px;font-size:12px;gap:6px}
+.btn.sm .ic{width:14px;height:14px;color:var(--t3)}
+.btn.sm.on{background:var(--raised)}
+.more{display:block;text-align:center;margin-top:4px;height:36px;line-height:36px;border-top:1px solid var(--line);font-size:12px;font-weight:500}
+
+/* key and value rows (tags) */
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr) auto;column-gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.sh + .kv,.kvs > .kv:first-child{border-top:0;padding-top:0}
+.kv .k{font-size:12px;line-height:20px;color:var(--t3)}
+.kv .v{font-size:12px;line-height:20px;overflow-wrap:anywhere;color:var(--t1)}
+.kv .v.dim{color:var(--t3)}
+.kv.miss .v{color:var(--neg)}
+.kv .x{display:flex;align-items:center;height:20px}
+.kv .x .ic{width:14px;height:14px}
+.kv .x.okc{color:var(--pos)}
+.kv .x.neg{color:var(--neg)}
+.tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;background:var(--raised);font-size:11px;color:var(--t2);white-space:nowrap}
+.tag.pos{color:var(--pos)}
+.tag.warn{color:var(--warn)}
+.tag.neg{color:var(--neg);background:var(--neg-bg)}
+
+/* headings tree */
+.lv-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.lv-sum div{background:var(--raised);border-radius:8px;padding:6px 0;text-align:center}
+.lv-sum small{display:block;font-size:11px;line-height:14px;color:var(--t3)}
+.lv-sum b{display:block;font-size:15px;line-height:22px;font-weight:500}
+.lv-sum div.zero b{color:var(--t3);font-weight:400}
+.htree{margin-top:4px}
+.h{display:flex;align-items:center;gap:8px;min-height:34px;border-top:1px solid var(--line);min-width:0}
+.htree .h:first-child{border-top:0}
+.h .lv{flex:none;display:inline-grid;place-items:center;width:24px;height:18px;border-radius:4px;background:var(--raised);font-family:"Geist Mono",monospace;font-size:10px;color:var(--t2)}
+.h .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h.l1 .t{font-weight:500}
+.h.l1 .lv{background:var(--accent);color:var(--on-accent)}
+.h.l2{padding-left:12px}.h.l3{padding-left:24px}.h.l4{padding-left:36px}
+.h.l3 .t,.h.l4 .t{color:var(--t2)}
+.h.bad{background:var(--neg-bg);border-radius:8px;margin:2px -8px;padding-right:8px;border-top:0}
+.h.bad.l4{padding-left:44px}
+.h.bad .lv{background:var(--neg);color:var(--on-neg)}
+.h.bad + .h{border-top:0}
+.issue{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12px;line-height:16px;color:var(--neg)}
+.issue .ic{width:14px;height:14px;margin-top:1px}
+
+/* link rows */
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.list > .lrow:first-child{border-top:0}
+.lrow .a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .a.img{color:var(--t2)}
+.lrow .u{grid-column:1;font-family:"Geist Mono",monospace;font-size:11px;line-height:16px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .tg{grid-column:2;grid-row:1 / 3;display:flex;gap:4px;align-items:center}
+.lrow .tg .ic{width:14px;height:14px;color:var(--t3)}
+
+/* image rows */
+.irow{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.list > .irow:first-child{border-top:0}
+.thumb{width:48px;height:48px;border-radius:8px;background:var(--raised) center/cover no-repeat;border:1px solid var(--line)}
+.irow .fn{font-size:12px;line-height:16px;font-family:"Geist Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.irow .alt{font-size:12px;line-height:16px;color:var(--t2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.irow .alt.miss{color:var(--neg)}
+.irow .alt.dec{color:var(--t3)}
+.irow .dm{font-size:11px;line-height:16px;color:var(--t3);margin-top:2px;display:flex;gap:6px;align-items:center}
+.irow.bad{background:var(--neg-bg);border-radius:10px;margin:4px -8px;padding:8px;border-top:0}
+.irow.bad + .irow{border-top:0}
+
+/* schema blocks */
+.sb{border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.sb:first-of-type{margin-top:0}
+.sb .sbh{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px}
+.sb .sbh b{font-weight:500}
+.sb .sbh .meta{margin-left:auto}
+.sb .sbh .ic{color:var(--t3)}
+.json{margin:0 12px 12px;padding:10px 12px;border-radius:8px;background:var(--raised);font:11px/18px "Geist Mono",monospace;color:var(--t2);white-space:pre-wrap;overflow-wrap:anywhere}
+.json i{font-style:normal;color:var(--t1)}
+.json s{text-decoration:none;color:var(--accent)}
+
+/* social */
+.share{border:1px solid var(--line2);border-radius:12px;overflow:hidden;margin-top:12px;background:var(--card)}
+.share .im{aspect-ratio:1.91/1;background:#EEF4F3 url(testing/shoe.svg) center/cover no-repeat}
+.share .bd{padding:10px 12px 12px;background:var(--raised)}
+.share .bd small{display:block;font-size:11px;line-height:16px;color:var(--t3)}
+.share .bd b{display:block;font-weight:500;line-height:18px;margin-top:2px}
+.share .bd p{font-size:12px;line-height:16px;color:var(--t2);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini{display:inline-block;width:32px;height:20px;border-radius:4px;background:#EEF4F3 url(testing/shoe.svg) center/cover;vertical-align:middle;margin-right:6px;border:1px solid var(--line)}
+
+/* quick links */
+.qlist a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:8px;align-items:center;min-height:44px;border-top:1px solid var(--line);color:var(--t1)}
+.qlist a:first-child{border-top:0}
+.qlist a:hover{text-decoration:none;color:var(--accent)}
+.qlist .ri{color:var(--t3);display:flex}
+.qlist small{display:block;font-family:"Geist Mono",monospace;font-size:11px;line-height:14px;color:var(--t3)}
+.qlist .go{color:var(--t3)}
+.qlist .go .ic{width:14px;height:14px}
+
+/* navigation options */
+.opts{display:grid;grid-template-columns:repeat(3,360px);gap:32px;align-items:start}
+.opts .frame{border-radius:12px}
+.otabs{display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;background:var(--card);border-bottom:1px solid var(--line);position:relative}
+.otabs .tabset{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.otabs .tabset button{flex:none}
+.morebtn{display:flex;align-items:center;gap:4px}
+.menu{position:absolute;right:48px;top:44px;width:160px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:1}
+.menu div{height:32px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:6px;color:var(--t2)}
+.menu div:first-child{background:var(--raised);color:var(--t1)}
+.optbody{height:120px;padding:12px}
+.optbody .sk{animation:none;margin-top:0}
+.pick{font-size:13px;line-height:20px;color:#525252;margin-top:12px}
+.pick b{color:#171717;font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="board-h"><h1>Side panel v4: the full page audit</h1><p>Seven tabs. Everything is read from the open page, except domain age and speed. Sample page: stridelab.co/guides/flat-feet-running-shoes</p></div>
+
+<div class="grid">
+
+<!-- 1 OVERVIEW -->
+<div><div class="cap"><b>1 · Page</b>what you see first</div>
+<div class="frame">
+  <nav class="itabs" data-tabs="overview"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="site"><div class="fav"><img src="icons/icon-48.png" alt=""></div><div class="dn"><b>stridelab.co</b></div><div class="age"><small>Domain age</small><b>11 yrs</b></div></div>
+    </section>
+    <section class="sec">
+      <div class="sh"><h3>Page checks</h3><span class="meta neg">2 to fix</span></div>
+      <div class="meter"><i class="p"></i><i class="f"></i><i class="p"></i><i class="p"></i><i class="f"></i><i class="p"></i><i></i></div>
+      <div class="mlegend"><span class="lp">4 pass</span><span class="lf">2 to fix</span><span>1 for info</span></div>
+      <div class="rows">
+        <div class="row tall"><span class="ri" data-i="title"></span><span class="l">Title</span><div class="vw"><span class="v">52 characters</span><div class="rng"><span class="tr"></span><span class="bd" style="left:33.3%;width:33.3%"></span><span class="tk" style="left:57.8%"></span></div><div class="rng-l mono"><span>0</span><span>target 30-60</span><span>90</span></div></div><span class="ok" data-i="check"></span></div>
+        <div class="row fixrow"><span class="ri" data-i="desc"></span><span class="l">Description</span><div class="vw"><span class="v">Missing</span></div><a class="fix">Fix<i data-i="out"></i></a></div>
+        <div class="row"><span class="ri" data-i="head"></span><span class="l">H1</span><div class="vw"><span class="v">1 heading</span></div><span class="ok" data-i="check"></span></div>
+        <div class="row"><span class="ri" data-i="eye"></span><span class="l">Indexable</span><div class="vw"><span class="v">Yes · canonical is this page</span></div><span class="ok" data-i="check"></span></div>
+        <div class="row fixrow"><span class="ri" data-i="img"></span><span class="l">Images</span><div class="vw"><span class="v">4 of 18 missing alt</span></div><a class="fix">Fix<i data-i="out"></i></a></div>
+        <div class="row"><span class="ri" data-i="braces"></span><span class="l">Schema</span><div class="vw"><span class="v">Article, BreadcrumbList, FAQPage</span></div><span class="ok" data-i="check"></span></div>
+        <div class="row"><span class="ri" data-i="hash"></span><span class="l">Words</span><div class="vw"><span class="v">2,310</span></div><span class="end"></span></div>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sh"><h3>On this page</h3><span class="meta">Open a tab for the list</span></div>
+      <div class="tiles">
+        <a class="tile"><small>Headings</small><b>12</b><em class="neg">1 skipped level</em></a>
+        <a class="tile"><small>Links</small><b>142</b><em>96 in · 46 out</em></a>
+        <a class="tile"><small>Images</small><b>18</b><em class="neg">4 missing alt</em></a>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sh"><h3>Meta and indexing</h3><a class="meta" style="color:var(--accent)">Copy all</a></div>
+      <div class="kvs">
+        <div class="kv"><span class="k">Canonical</span><span class="v">/guides/flat-feet-running-shoes</span><span class="x"><span class="tag pos">This page</span></span></div>
+        <div class="kv"><span class="k">Meta robots</span><span class="v">index, follow</span><span class="x okc" data-i="check"></span></div>
+        <div class="kv"><span class="k">X-Robots-Tag</span><span class="v dim">Not sent</span><span class="x"></span></div>
+        <div class="kv"><span class="k">Language</span><span class="v">en-US</span><span class="x"></span></div>
+        <div class="kv"><span class="k">Viewport</span><span class="v">width=device-width, initial-scale=1</span><span class="x okc" data-i="check"></span></div>
+        <div class="kv"><span class="k">Author</span><span class="v">Maya Okafor</span><span class="x"></span></div>
+        <div class="kv"><span class="k">Publisher</span><span class="v">StrideLab</span><span class="x"></span></div>
+        <div class="kv"><span class="k">Updated</span><span class="v">2 Dec 2026</span><span class="x"></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="sun"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+<!-- 2 HEADINGS -->
+<div><div class="cap"><b>2 · Headings</b>the outline, problems in red</div>
+<div class="frame">
+  <nav class="itabs" data-tabs="headings"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="lv-sum"><div><small>H1</small><b>1</b></div><div><small>H2</small><b>4</b></div><div><small>H3</small><b>6</b></div><div><small>H4</small><b>1</b></div><div class="zero"><small>H5</small><b>0</b></div><div class="zero"><small>H6</small><b>0</b></div></div>
+      <p class="issue"><i data-i="alert"></i>One H4 comes straight after an H2, skipping H3.</p>
+      <div class="acts"><a class="btn sm on"><i data-i="eye"></i>Show on page</a><a class="btn sm"><i data-i="copy"></i>Copy</a><a class="btn sm"><i data-i="download"></i>CSV</a></div>
+    </section>
+    <section class="sec">
+      <div class="htree">
+        <div class="h l1"><span class="lv">H1</span><span class="t">Best Running Shoes for Flat Feet in 2026</span></div>
+        <div class="h l2"><span class="lv">H2</span><span class="t">How we tested</span></div>
+        <div class="h l2"><span class="lv">H2</span><span class="t">Our top picks</span></div>
+        <div class="h l3"><span class="lv">H3</span><span class="t">Brooks Adrenaline GTS 24</span></div>
+        <div class="h l3"><span class="lv">H3</span><span class="t">ASICS Gel-Kayano 31</span></div>
+        <div class="h l3"><span class="lv">H3</span><span class="t">Saucony Guide 18</span></div>
+        <div class="h l3"><span class="lv">H3</span><span class="t">Hoka Arahi 7</span></div>
+        <div class="h l2"><span class="lv">H2</span><span class="t">What flat feet need from a shoe</span></div>
+        <div class="h l4 bad"><span class="lv">H4</span><span class="t">Arch support vs stability</span></div>
+        <div class="h l2"><span class="lv">H2</span><span class="t">Frequently asked questions</span></div>
+        <div class="h l3"><span class="lv">H3</span><span class="t">Can flat feet run in neutral shoes?</span></div>
+        <div class="h l3"><span class="lv">H3</span><span class="t">How often should I replace running shoes?</span></div>
+      </div>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="sun"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+<!-- 3 LINKS -->
+<div><div class="cap"><b>3 · Links</b>every link, filter and export</div>
+<div class="frame" data-links>
+  <nav class="itabs" data-tabs="links"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="tiles"><div class="tile"><small>Total</small><b>142</b></div><div class="tile"><small>Unique URLs</small><b>118</b></div><div class="tile"><small>Nofollow</small><b>7</b></div></div>
+      <div class="filt"><button class="on">All <span>142</span></button><button>Internal <span>96</span></button><button>External <span>46</span></button></div>
+      <div class="acts"><a class="btn sm"><i data-i="eye"></i>Show nofollow</a><a class="btn sm"><i data-i="copy"></i>Copy</a><a class="btn sm"><i data-i="download"></i>CSV</a></div>
+    </section>
+    <section class="sec">
+      <div class="list">
+        <div class="lrow"><span class="a">How we test running shoes</span><span class="u">/how-we-test</span><span class="tg"></span></div>
+        <div class="lrow"><span class="a">Brooks Adrenaline GTS 24</span><span class="u">/reviews/brooks-adrenaline-gts-24</span><span class="tg"></span></div>
+        <div class="lrow"><span class="a">Check price</span><span class="u">amazon.com/dp/B0D1K7Q2XZ?tag=stridelab-20</span><span class="tg"><span class="tag warn">sponsored</span><i data-i="out"></i></span></div>
+        <div class="lrow"><span class="a">ASICS Gel-Kayano 31</span><span class="u">/reviews/asics-gel-kayano-31</span><span class="tg"></span></div>
+        <div class="lrow"><span class="a img">Image: Hoka Arahi 7 side view</span><span class="u">/reviews/hoka-arahi-7</span><span class="tg"><span class="tag">image</span></span></div>
+        <div class="lrow"><span class="a">American Podiatric Medical Association</span><span class="u">apma.org/patients-and-the-public</span><span class="tg"><i data-i="out"></i></span></div>
+        <div class="lrow"><span class="a">Check price</span><span class="u">rei.com/product/236178/saucony-guide-18</span><span class="tg"><span class="tag warn">nofollow</span><i data-i="out"></i></span></div>
+        <div class="lrow"><span class="a">Running shoe size guide</span><span class="u">/guides/running-shoe-size</span><span class="tg"></span></div>
+      </div>
+      <a class="more">Show 134 more</a>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="sun"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+<!-- 4 IMAGES -->
+<div><div class="cap"><b>4 · Images</b>alt text and sizes</div>
+<div class="frame">
+  <nav class="itabs" data-tabs="images"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="tiles"><div class="tile"><small>Images</small><b>18</b></div><div class="tile neg"><small>Missing alt</small><b>4</b></div><div class="tile"><small>No size set</small><b>2</b></div></div>
+      <div class="filt"><button class="on">All <span>18</span></button><button>Missing alt <span>4</span></button><button>No size <span>2</span></button></div>
+      <div class="acts"><a class="btn sm"><i data-i="eye"></i>Show on page</a><a class="btn sm"><i data-i="download"></i>CSV</a></div>
+    </section>
+    <section class="sec">
+      <div class="list">
+        <div class="irow"><span class="thumb" style="background-image:url(testing/shoe.svg)"></span><div style="min-width:0"><div class="fn">brooks-adrenaline-gts-24.webp</div><div class="alt">Brooks Adrenaline GTS 24, side view</div><div class="dm">1200 × 800 · shown 640 × 427</div></div></div>
+        <div class="irow bad"><span class="thumb" style="background-image:url(testing/shoe.svg);filter:hue-rotate(140deg)"></span><div style="min-width:0"><div class="fn">asics-kayano-31-top.jpg</div><div class="alt miss">No alt attribute</div><div class="dm">1600 × 1067 · shown 640 × 427</div></div></div>
+        <div class="irow"><span class="thumb" style="background-image:url(testing/shoe.svg);filter:hue-rotate(260deg)"></span><div style="min-width:0"><div class="fn">saucony-guide-18.webp</div><div class="alt">Saucony Guide 18 on a road</div><div class="dm">1200 × 800 · shown 640 × 427</div></div></div>
+        <div class="irow"><span class="thumb" style="background:var(--raised)"></span><div style="min-width:0"><div class="fn">divider-wave.svg</div><div class="alt dec">Empty alt, treated as decoration</div><div class="dm">No width or height set <span class="tag warn">layout shift</span></div></div></div>
+        <div class="irow bad"><span class="thumb" style="background-image:url(testing/shoe.svg);filter:grayscale(1)"></span><div style="min-width:0"><div class="fn">hoka-arahi-7-sole.jpg</div><div class="alt miss">No alt attribute</div><div class="dm">1400 × 933 · shown 320 × 213</div></div></div>
+      </div>
+      <a class="more">Show 13 more</a>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="sun"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+</div>
+
+<div class="grid">
+
+<!-- 5 SCHEMA -->
+<div><div class="cap"><b>5 · Schema</b>structured data and hreflang</div>
+<div class="frame">
+  <nav class="itabs" data-tabs="schema"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="sh"><h3>Structured data</h3><span class="meta">3 types · JSON-LD</span></div>
+      <div class="sb"><div class="sbh"><i data-i="chevd"></i><b>Article</b><span class="meta">7 fields</span></div>
+<div class="json">{
+  <i>"@type"</i>: <s>"Article"</s>,
+  <i>"headline"</i>: <s>"Best Running Shoes for Flat Feet in 2026"</s>,
+  <i>"author"</i>: { <i>"@type"</i>: <s>"Person"</s>, <i>"name"</i>: <s>"Maya Okafor"</s> },
+  <i>"datePublished"</i>: <s>"2026-03-14"</s>,
+  <i>"dateModified"</i>: <s>"2026-12-02"</s>,
+  <i>"image"</i>: <s>"https://stridelab.co/img/flat-feet-hero.webp"</s>,
+  <i>"publisher"</i>: { <i>"@type"</i>: <s>"Organization"</s>, <i>"name"</i>: <s>"StrideLab"</s> }
+}</div></div>
+      <div class="sb"><div class="sbh"><i data-i="chevr"></i><b>BreadcrumbList</b><span class="meta">3 items</span></div></div>
+      <div class="sb"><div class="sbh"><i data-i="chevr"></i><b>FAQPage</b><span class="meta">4 questions</span></div></div>
+      <div class="acts"><a class="btn sm"><i data-i="out"></i>Rich Results</a><a class="btn sm"><i data-i="out"></i>Validator</a><a class="btn sm"><i data-i="copy"></i>Copy</a></div>
+    </section>
+    <section class="sec">
+      <div class="sh"><h3>Hreflang</h3><span class="meta">3 versions</span></div>
+      <div class="kvs">
+        <div class="kv"><span class="k mono">en-us</span><span class="v">/guides/flat-feet-running-shoes</span><span class="x"><span class="tag pos">This page</span></span></div>
+        <div class="kv"><span class="k mono">en-gb</span><span class="v">/uk/guides/flat-feet-running-shoes</span><span class="x"></span></div>
+        <div class="kv"><span class="k mono">x-default</span><span class="v">/guides/flat-feet-running-shoes</span><span class="x"></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="sun"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+<!-- 6 SOCIAL -->
+<div><div class="cap"><b>6 · Social</b>how a shared link looks</div>
+<div class="frame">
+  <nav class="itabs" data-tabs="social"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="sh"><h3>Share preview</h3><span class="meta">Built from the tags below</span></div>
+      <div class="filt" style="margin-top:0"><button class="on">Facebook, LinkedIn</button><button>X</button></div>
+      <div class="share"><div class="im"></div><div class="bd"><small>stridelab.co</small><b>Best Running Shoes for Flat Feet in 2026</b><p>We ran 400 miles in 14 stability shoes. These five kept flat-footed runners comfortable past mile 10.</p></div></div>
+    </section>
+    <section class="sec">
+      <div class="sh"><h3>Open Graph</h3><span class="meta">5 of 6</span></div>
+      <div class="kvs">
+        <div class="kv"><span class="k mono">og:title</span><span class="v">Best Running Shoes for Flat Feet in 2026</span><span class="x"></span></div>
+        <div class="kv"><span class="k mono">og:description</span><span class="v">We ran 400 miles in 14 stability shoes. These five kept flat-footed runners comfortable past mile 10.</span><span class="x"></span></div>
+        <div class="kv"><span class="k mono">og:image</span><span class="v"><span class="mini"></span>1200 × 630</span><span class="x okc" data-i="check"></span></div>
+        <div class="kv"><span class="k mono">og:url</span><span class="v">/guides/flat-feet-running-shoes</span><span class="x"></span></div>
+        <div class="kv"><span class="k mono">og:type</span><span class="v">article</span><span class="x"></span></div>
+        <div class="kv miss"><span class="k mono">og:site_name</span><span class="v">Missing</span><span class="x neg" data-i="alert"></span></div>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sh"><h3>X card</h3><span class="meta">Falls back to Open Graph</span></div>
+      <div class="kvs">
+        <div class="kv"><span class="k mono">twitter:card</span><span class="v">summary_large_image</span><span class="x okc" data-i="check"></span></div>
+        <div class="kv"><span class="k mono">twitter:site</span><span class="v">@stridelab</span><span class="x"></span></div>
+        <div class="kv"><span class="k mono">twitter:title</span><span class="v dim">Not set, uses og:title</span><span class="x"></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="sun"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+<!-- 7 TOOLS -->
+<div><div class="cap"><b>7 · Tools</b>quick links, then your tools</div>
+<div class="frame">
+  <nav class="itabs" data-tabs="tools"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="sh"><h3>Quick links for this site</h3></div>
+      <div class="qlist">
+        <a><span class="ri" data-i="file"></span><span>robots.txt<small>stridelab.co/robots.txt</small></span><span class="go" data-i="out"></span></a>
+        <a><span class="ri" data-i="sitemap"></span><span>Sitemap<small>stridelab.co/sitemap.xml</small></span><span class="go" data-i="out"></span></a>
+        <a><span class="ri" data-i="gauge"></span><span>PageSpeed Insights<small>pagespeed.web.dev</small></span><span class="go" data-i="out"></span></a>
+        <a><span class="ri" data-i="braces"></span><span>Rich Results Test<small>search.google.com</small></span><span class="go" data-i="out"></span></a>
+        <a><span class="ri" data-i="search"></span><span>Pages Google has indexed<small>site:stridelab.co</small></span><span class="go" data-i="out"></span></a>
+        <a><span class="ri" data-i="clock"></span><span>Wayback Machine<small>web.archive.org</small></span><span class="go" data-i="out"></span></a>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sh"><h3>Passive Array tools</h3><span class="meta">118 free tools</span></div>
+      <label class="search"><i data-i="search"></i><input placeholder="Search 118 tools"></label>
+      <div class="chips"><a class="chip"><i data-i="braces"></i>Schema</a><a class="chip"><i data-i="link"></i>Broken links</a><a class="chip"><i data-i="head"></i>Headings</a><a class="chip"><i data-i="redirect"></i>Redirects</a></div>
+    </section>
+    <section class="sec">
+      <p class="strong">Keyword and backlink data</p>
+      <p class="note" style="margin-top:4px">Search volume, CPC and backlink lists are coming later. They aren't part of the free extension today.</p>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="sun"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+<!-- 3 in dark -->
+<div><div class="cap"><b>Links, dark theme</b>every tab follows the theme</div>
+<div class="frame dark">
+  <nav class="itabs" data-tabs="links"></nav>
+  <div class="view">
+    <section class="sec">
+      <div class="tiles"><div class="tile"><small>Total</small><b>142</b></div><div class="tile"><small>Unique URLs</small><b>118</b></div><div class="tile"><small>Nofollow</small><b>7</b></div></div>
+      <div class="filt"><button>All <span>142</span></button><button>Internal <span>96</span></button><button class="on">External <span>46</span></button></div>
+      <div class="acts"><a class="btn sm on"><i data-i="eye"></i>Show nofollow</a><a class="btn sm"><i data-i="copy"></i>Copy</a><a class="btn sm"><i data-i="download"></i>CSV</a></div>
+    </section>
+    <section class="sec">
+      <div class="list">
+        <div class="lrow"><span class="a">Check price</span><span class="u">amazon.com/dp/B0D1K7Q2XZ?tag=stridelab-20</span><span class="tg"><span class="tag warn">sponsored</span><i data-i="out"></i></span></div>
+        <div class="lrow"><span class="a">American Podiatric Medical Association</span><span class="u">apma.org/patients-and-the-public</span><span class="tg"><i data-i="out"></i></span></div>
+        <div class="lrow"><span class="a">Check price</span><span class="u">rei.com/product/236178/saucony-guide-18</span><span class="tg"><span class="tag warn">nofollow</span><i data-i="out"></i></span></div>
+        <div class="lrow"><span class="a">Brooks running shoe finder</span><span class="u">brooksrunning.com/en_us/shoefinder</span><span class="tg"><i data-i="out"></i></span></div>
+        <div class="lrow"><span class="a">Runner's World flat feet guide</span><span class="u">runnersworld.com/gear/a20865766/flat-feet</span><span class="tg"><i data-i="out"></i></span></div>
+      </div>
+      <a class="more">Show 41 more</a>
+    </section>
+  </div>
+  <div class="pf"><span class="left"><button class="tbtn" data-i="moon"></button>Free · no account needed</span><a>All SEO tools<i data-i="out"></i></a></div>
+</div></div>
+
+</div>
+
+<div class="board-h" style="margin-bottom:16px"><h1>Pick the tab row</h1><p>Seven tabs don't fit in the narrow panel as plain words. The frames above use B.</p></div>
+<div class="opts">
+  <div><div class="cap"><b>A · Words that scroll</b></div>
+    <div class="frame"><div class="otabs"><div class="tabset"><button class="on">Page</button><button>Headings</button><button>Links</button><button>Images</button><button>Schema</button><button>Social</button><button>Tools</button></div><button class="tbtn" data-i="sun"></button></div><div class="optbody"><div class="sk" style="width:100%;height:84px;border-radius:12px"></div></div></div>
+    <p class="pick">Closest to today. <b>Social and Tools are off the edge</b> until you scroll the row sideways.</p></div>
+  <div><div class="cap"><b>B · Icons with words, all seven visible</b></div>
+    <div class="frame"><nav class="itabs" data-tabs="overview"></nav><div class="optbody"><div class="sk" style="width:100%;height:84px;border-radius:12px"></div></div></div>
+    <p class="pick"><b>My pick.</b> Every tab is one click and the icons match the checks. The theme button moves to the footer.</p></div>
+  <div><div class="cap"><b>C · Four words and More</b></div>
+    <div class="frame"><div class="otabs"><div class="tabset" style="-webkit-mask-image:none"><button class="on">Page</button><button>Headings</button><button>Links</button><button class="morebtn">More<i data-i="chevd"></i></button></div><button class="tbtn" data-i="sun"></button>
+      <div class="menu"><div><i data-i="img"></i>Images</div><div><i data-i="braces"></i>Schema</div><div><i data-i="share"></i>Social</div><div><i data-i="tools"></i>Tools</div></div></div><div class="optbody" style="height:184px"><div class="sk" style="width:100%;height:84px;border-radius:12px"></div></div></div>
+    <p class="pick">Big plain words, but <b>Images, Schema, Social and Tools hide in a menu</b>.</p></div>
+</div>
+
+<script>
+var P = {
+  check:'<path d="M20 6 9 17l-5-5"/>', out:'<path d="M7 17 17 7M7 7h10v10"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  title:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>', desc:'<path d="M3 6h18M3 12h18M3 18h12"/>', head:'<path d="M6 4v16M18 4v16M6 12h12"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  braces:'<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
+  hash:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  redirect:'<path d="M4 7h12l-4-4M20 17H8l4 4"/>',
+  overview:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  tools:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/>',
+  download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+  chevd:'<path d="m6 9 6 6 6-6"/>', chevr:'<path d="m9 6 6 6-6 6"/>',
+  file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
+  sitemap:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>',
+  gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+function svg(n){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (P[n]||"") + "</svg>"; }
+var TABS = [["overview","Page","overview"],["headings","Headings","head"],["links","Links","link"],["images","Images","img"],["schema","Schema","braces"],["social","Social","share"],["tools","Tools","tools"]];
+document.querySelectorAll("[data-tabs]").forEach(function (n) {
+  n.innerHTML = TABS.map(function (t) { return '<button' + (t[0] === n.dataset.tabs ? ' class="on"' : "") + ">" + svg(t[2]) + t[1] + "</button>"; }).join("");
+});
+document.querySelectorAll("[data-i]").forEach(function (n) { n.insertAdjacentHTML("afterbegin", svg(n.dataset.i)); });
+</script>
+</body>
+</html>
