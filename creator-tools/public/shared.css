@@ -1235,6 +1235,7 @@ table.cmp tbody th[scope="row"] { font-weight: 500; text-align: left; text-trans
 .author-box p { margin: 10px 0 0; font-size: .93rem; line-height: 1.6; }
 .author-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .85rem; color: var(--muted); }
 .author-meta a { font-weight: 600; }
+.author-box .author-sources { margin: 8px 0 0; font-size: .85rem; color: var(--muted); line-height: 1.6; }
 @media (max-width: 520px) { .author-box { flex-direction: column; gap: 12px; padding: 18px; } }
 
 /* home: announcement bar, trust line, MCP block, phone sticky bar */

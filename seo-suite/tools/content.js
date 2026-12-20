@@ -64,6 +64,9 @@
         ];
       },
       guideUpdated: "December 2026 against Google Search Central documentation on creating helpful, reliable, people-first content",
+      guideSources: [
+        { name: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
+      ],
       guide: {
         about: [
           "A word counter tells you how long a piece of writing is. Paste or type into the box and this tool counts words, characters with and without spaces, sentences and paragraphs, and the totals update as you type, with no button to press.",

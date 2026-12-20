@@ -197,6 +197,10 @@
         });
       },
       guideUpdated: "December 2026 against the llms.txt proposal at llmstxt.org and RFC 9309 (the Robots Exclusion Protocol)",
+      guideSources: [
+        { name: "The llms.txt proposal (llmstxt.org)", url: "https://llmstxt.org/" },
+        { name: "RFC 9309: Robots Exclusion Protocol", url: "https://www.rfc-editor.org/rfc/rfc9309" },
+      ],
       guide: {
         about: [
           "An llms.txt generator writes a short Markdown file that introduces a website to language models and points them to the pages worth reading. Give this one a sitemap or a list of addresses and press Generate llms.txt. It reads each page's title and meta description, groups the pages by the first folder in their path, and returns a file you can download and upload as /llms.txt.",

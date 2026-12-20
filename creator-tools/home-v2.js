@@ -72,7 +72,7 @@ const INTENT_ORDER = ["rank", "check", "estimate", "create", "fake", "compare", 
 const PLAT_ORDER = ["YouTube", "Instagram", "TikTok", "Twitch", "X"];
 const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n));
 
-function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root = "", seoTools = [] }) {
+function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root = "", seoTools = [], seoTotal = 0 }) {
   const bySlug = (s) => { const t = tools.find((x) => x.slug === s); if (!t) throw new Error("home-v2: tool does not exist: " + s); return t; };
   const postBySlug = (s) => posts.find((p) => p.slug === s);
   const turl = (s) => `${root}creator-tools/${s}/`;
@@ -112,8 +112,8 @@ function main({ tools, posts, esc, intentOf, INTENTS, isLive, faq, guides, root 
   <div class="in">
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1>Free YouTube SEO &amp; Creator Tools</h1>
-        <p class="lede">Check if a channel is monetized, research YouTube keywords, generate tags and titles, and estimate channel earnings. Live data from the official YouTube and Twitch APIs, every formula shown, no sign-up.</p>
+        <h1>Free YouTube SEO, Creator &amp; Website SEO Tools</h1>
+        <p class="lede">Check if a channel is monetized, research YouTube keywords, generate tags and titles, and estimate channel earnings. Live data from the official YouTube and Twitch APIs, every formula shown, no sign-up.${seoTotal ? ` Plus <a href="${root}seo-tools/">${seoTotal} free SEO tools</a> for websites.` : ""}</p>
         <form class="checker" action="${turl(MODES[0][1])}" method="get" data-hp="checker">
           <div class="modes" role="group" aria-label="What to check">${MODES.map(([label, slug, cta], i) => `<button type="button" data-hp="mode" data-action="${turl(slug)}" data-cta="${cta}" aria-pressed="${i ? "false" : "true"}">${label}</button>`).join("")}</div>
           <div class="checker-row">

@@ -130,7 +130,7 @@ function guideOf(t) {
   if (g.about && g.about.length) secs.push({ h: "How the " + t.name.replace(/^Free /, "") + " works", p: g.about.map(esc) });
   if (g.how && g.how.length) secs.push({ h: "How to use it", list: g.how.map(esc), ordered: true });
   (g.sections || []).forEach((s) => secs.push({ h: s.h, p: (s.p || []).map(esc), list: s.list ? s.list.map(esc) : undefined }));
-  return { guide: secs, faq: (g.faq || []).map(([q, a]) => [q, esc(a)]), guideUpdated: t.guideUpdated, cta: false };
+  return { guide: secs, faq: (g.faq || []).map(([q, a]) => [q, esc(a)]), guideUpdated: t.guideUpdated, guideSources: t.guideSources, cta: false };
 }
 
 function relatedFor(t, n = 8) {
@@ -161,7 +161,7 @@ function page(t, catLabel) {
   ${g.guide.length || g.faq.length ? site.guideHtml(g) : ""}
   <section class="card su-related"><h2>More tools in ${esc(catLabel)}</h2><div class="su-grid">${relatedFor(t).map((o) => `<a href="../${o.slug}/"><b>${esc(o.name)}</b><span>${esc(o.lead)}</span></a>`).join("")}</div><p class="note"><a href="../seo-tools/#${t.cat}">All tools in ${esc(catLabel)}</a> · <a href="../seo-tools/">All ${TOOLS.length} free SEO tools</a></p></section>`;
   const url = SITE + "/" + t.slug + "/";
-  const pageLd = site.webPageLd(t.name, url, t.lead);
+  const pageLd = site.webPageLd(t.name, url, t.lead, { dateModified: site.checkedIso(t), sources: site.guideSourcesOf(t) });
   const appLd = site.toolAppLd({ name: t.name, url, description: t.lead, category: "BusinessApplication" });
   const v = (f) => `../creator-tools/suite/${f.replace(/^tools\//, "")}?v=${hash(f)}`;
   return site.shell({
