@@ -278,15 +278,66 @@
           ];
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central's link best practices and its guide to qualifying outbound links",
+      guideSources: [
+        { name: "Google Search Central: SEO link best practices", url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable" },
+        { name: "Google Search Central: Qualify outbound links", url: "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" },
+      ],
       guide: {
         about: [
           "This tool fetches a page and lists every link in its HTML: the full address, the anchor text, whether it stays on the same site, and any rel attributes such as nofollow. Filter to internal or external links, remove duplicates, and download the result as a CSV or a plain list of URLs.",
           "It is useful for auditing where a page sends its visitors and its link value, for collecting URLs to feed into a status checker, and for studying how a competitor links between its pages.",
         ],
+        how: [
+          "Enter the full address of a page, including https://. The tool fetches its HTML from this site's server and follows any redirects.",
+          "Choose what to Show: all links, internal only or external only. Leave Remove duplicate URLs ticked for a list of distinct addresses, or untick it to see every link, including repeats in menus and footers.",
+          "Read the stats row, then the table of URL, anchor text, type and rel value.",
+          "Download the CSV, or copy the plain URL list into a status code or broken link checker.",
+        ],
+        sections: [
+          {
+            h: "What does the extractor count as a link?",
+            p: [
+              "It reads every a element with an href attribute, which is what Google crawls. Google's [link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) say that generally, Google can only crawl a link if it is an a HTML element with an href attribute, and that most links in other formats won't be parsed and extracted by its crawlers. Buttons and other elements that act as links through JavaScript are not listed, because they are not links in the HTML.",
+              "Relative addresses are resolved against the page address, and only http and https links are kept. Links that start with a hash are left out, and so are javascript, mailto, tel, sms and data links. A link is internal when it points to the same registrable domain, so links between www.example.com and blog.example.com count as internal. When a link wraps an image and has no text, its anchor text is shown as [image] followed by the image's alt text.",
+              "On the passivearray.com home page in December 2026, the extractor found:",
+            ],
+            table: {
+              head: ["Measure", "passivearray.com home page"],
+              rows: [
+                ["Links on the page", "202"],
+                ["Distinct URLs, with duplicates removed", "110"],
+                ["Internal", "202"],
+                ["External", "0"],
+                ["Marked nofollow", "9 links to 4 distinct URLs"],
+              ],
+            },
+            after: ["The nofollow links all lead to pages for signed in users: the dashboard, log in, sign up and account pages."],
+          },
+          {
+            h: "How should you read anchor text?",
+            p: [
+              "Anchor text is the visible text of a link, and Google's guidance says it tells people and Google something about the page you're linking to. The same page asks for anchor text that is descriptive, reasonably concise, and relevant to the page that it's on and to the page it links to. Sort the CSV by anchor text to find links labelled click here or read more, bare URLs, and labels that say nothing about where they go.",
+              "The extractor shows the text exactly as it stands in the HTML, which can expose markup problems the eye skips over. On the passivearray.com home page a banner link with a New badge reads NewComment Audit, because the badge and the link text sit in neighbouring elements with no space between them. The browser draws them apart, but the text in the HTML runs them together.",
+              "Google also says it can use an image's alt text as anchor text when a link wraps an image. A row that shows [image] with nothing after it is a link with no text at all for readers or search engines to go on.",
+            ],
+          },
+          {
+            h: "What do the rel values mean?",
+            p: [
+              "The Rel column shows each link's rel attribute as written. Google's [guide to qualifying outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) recommends sponsored for paid and affiliate links and ugc for user generated content such as comments and forum posts, and says to use nofollow when other values don't apply and you'd rather Google not associate your site with, or crawl the linked page from, your site.",
+              "The same guide says that for links within your own site you should use the robots.txt disallow rule instead. Nofollow on internal links, like the account links above, is therefore not the documented way to keep those pages from being crawled: robots.txt is, and noindex on the pages themselves is the way to keep them out of the index.",
+              "The Nofollow figure in the stats counts links whose rel includes nofollow. It ignores a page wide nofollow set in the robots meta tag; the nofollow link checker reports that, along with separate counts of sponsored and ugc links.",
+            ],
+          },
+        ],
         faq: [
           ["What counts as an internal link?", "A link to the same registrable domain, including its subdomains. A link from blog.example.com to www.example.com is counted as internal."],
           ["Why are some links missing?", "Links added by JavaScript after the page loads are not in the HTML the server sends, so they are not listed. Email, phone and in-page anchor links are left out on purpose."],
           ["Is there a limit on links?", "No. Very large pages are read up to 1.5 MB of HTML, which covers thousands of links."],
+          ["Why do the stats show more links than the table?", "The stats count every link on the page, repeats included. With Remove duplicate URLs ticked the table lists each address once, which turned the 202 links on the passivearray.com home page into 110 rows. Untick the option to see every link."],
+          ["Does the tool open the links it finds?", "No. It reads one page and lists its links without visiting them. To check that they work, paste the plain URL list into a status code or broken link checker."],
         ],
       },
     },

@@ -26,7 +26,10 @@
   var BE = setOf("am is are was were be been being isn't aren't wasn't weren't");
   var IRREG = setOf("arisen awoken beaten become begun bent bet bitten blown bought bound bred broken brought built burnt caught chosen cut dealt done drawn driven drunk dug eaten fallen fed felt found forbidden forgiven forgotten fought frozen given gone gotten grown heard held hidden hit hung hurt kept known laid led left lent lit lost made meant met mistaken overcome overtaken paid proven put read ridden risen run rung said sent set sewn shaken shed shot shown shut slept sold sought spent split spoken spread stolen struck stuck sung sunk swept sworn swum taken taught thought thrown told torn understood undertaken withdrawn withheld woken won worn written seen born borne built bought brought");
   var NOT_PART = setOf("need indeed hundred red bed speed feed seed breed bleed weed greed exceed proceed succeed shed sacred naked wicked rugged tired excited interested bored worried pleased delighted scared married ashamed aged talented gifted beloved");
-  var FILLER = setOf("not never also always often usually already just still really very quite rarely sometimes now then even only ever being been");
+  var FILLER = setOf("not never also always often usually already just still really very quite rarely sometimes now then even only ever yet being been");
+  /* Irregular participles with a prefix, such as rebuilt, rewritten, misled and overpaid. Un- and out- are left out
+     because they mostly make adjectives: unknown, unwritten, outspoken. */
+  function irregular(c) { var m = /^(re|mis|over|under)(.+)$/.exec(c); return !!(IRREG[c] || (m && IRREG[m[2]])); }
   function passiveIn(sentence) {
     var w = PA.words(sentence), hits = [];
     for (var i = 0; i < w.length; i++) {
@@ -37,7 +40,7 @@
       while (j < w.length && skipped < 2 && (FILLER[lc(w[j])] || /ly$/.test(lc(w[j])))) { j++; skipped++; }
       if (j >= w.length) continue;
       var c = lc(w[j]);
-      if (IRREG[c] || (/ed$/.test(c) && c.length > 3 && !NOT_PART[c])) { hits.push(w.slice(i, j + 1).join(" ")); i = j; }
+      if (irregular(c) || (/ed$/.test(c) && c.length > 3 && !NOT_PART[c])) { hits.push(w.slice(i, j + 1).join(" ")); i = j; }
     }
     return hits;
   }
@@ -287,15 +290,67 @@
           { note: "This check is rule based: it looks for a form of \"to be\" followed by a past participle. It will miss some passives, such as those formed with \"get\", and will flag some adjectives, such as \"the shop is closed\". Treat each flag as a prompt to look, not a mistake." },
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the Google developer documentation style guide's page on active voice and this tool's own detection rules",
+      guideSources: [
+        { name: "Google developer documentation style guide: Active voice", url: "https://developers.google.com/style/voice" },
+      ],
       guide: {
         about: [
           "In a passive sentence the thing acted on comes first and the actor is pushed to the end or left out: \"the report was written by the team\" instead of \"the team wrote the report\". This checker finds likely passive constructions, lists the sentences that contain them, and reports the share of sentences affected.",
           "It works by rule, not by understanding grammar. It looks for a form of \"to be\" (is, are, was, were, been, being) followed by a past participle, either a word ending in -ed or one from a list of irregular participles such as written, made and given. That catches most passives but not all, and it sometimes flags a description that is not passive.",
         ],
+        how: [
+          "Paste your text. The sample is a short passage about writing web content with four passive sentences in it.",
+          "Read the stats: sentences, how many contain a passive construction, their share, and the number of passive phrases.",
+          "Work through Sentences flagged. For each one decide whether the passive is a choice or an accident, and rewrite only the accidents.",
+          "Paste the revised text back in to check the share again, and download the flagged sentences as a CSV if someone else is editing with you.",
+        ],
+        sections: [
+          {
+            h: "How does the checker spot passive voice?",
+            p: [
+              "It reads each sentence word by word. When it meets a form of to be, including am, is, are, was, were, be, been, being and contractions such as it's and they're, it skips up to two small words such as not, yet, often or any word ending in ly, then tests the next word. The phrase counts as passive if that word is an irregular past participle from a built in list, such as written, given or made, or one of those with re, mis, over or under in front, such as rewritten or misled. A word of four letters or more ending in ed also counts, unless it is on a list of common adjectives and look alikes such as tired, bored, need and hundred.",
+              "On the built in sample, 4 of 11 sentences are flagged, a share of 36.4 percent. Each can be made active:",
+            ],
+            table: {
+              head: ["Phrase found", "Sentence", "Active rewrite"],
+              rows: [
+                ["be given", "The answer should be given in the first paragraph, because most readers scan before they commit.", "Give the answer in the first paragraph, because most readers scan before they commit."],
+                ["are often skipped", "Long introductions are often skipped.", "Readers often skip long introductions."],
+                ["were invented", "Headings were invented to break a topic into parts, so use them to label each section honestly.", "Headings exist to break a topic into parts, so use them to label each section honestly."],
+                ["was written", "A page that was written carefully will still be useful a year from now.", "A carefully written page will still be useful a year from now."],
+              ],
+            },
+            after: ["The last rewrite keeps written as an adjective in front of the noun, which is not passive and is not flagged."],
+          },
+          {
+            h: "When is passive voice the right choice?",
+            p: [
+              "Style guides prefer the active voice but do not ban the passive. The [Google developer documentation style guide](https://developers.google.com/style/voice) asks writers to prioritize active voice so that it is clear who is performing the action, and says passive voice can be acceptable when emphasizing the object, de-emphasizing the subject, or when the actor is irrelevant.",
+              "That covers sentences such as the bridge was built in 1890, where nobody needs the builder's name, and messages such as the file was not saved, where the reader cares about the file. It does not cover sentences that hide who is responsible. Mistakes were made leaves the reader asking by whom, which is the confusion the Google guide warns about when it says passive voice can make it difficult to understand who is responsible for an action.",
+              "The 10 percent figure in the verdict is a convention used by readability tools, not a search engine rule. Use it as a prompt to reread, not as a limit to hit: a legal notice or a lab method may need more passives, and a sales page usually needs far fewer.",
+            ],
+          },
+          {
+            h: "What does a rule based check get wrong?",
+            p: [
+              "A participle after to be is often an adjective that describes a state rather than an action done to someone, so some flags are false. Common adjectives such as tired, excited and married are on an exclusion list, but no list can be complete. Some real passives are missed as well: those built with get, those with more than two words between the verb and the participle, and those whose irregular participle is not on the list. These test sentences show both kinds of error:",
+            ],
+            list: [
+              "Flagged and passive: mistakes were made; it is said that links matter; the report was written by Sam and was then sent to the client, which counts as two phrases.",
+              "Flagged but not passive: the shop is closed on Sundays; I am used to long reports.",
+              "Correctly ignored: she was tired after the launch; the team has finished the audit; the cause is unknown.",
+              "Missed: the post got shared a thousand times.",
+            ],
+          },
+        ],
         faq: [
           ["Is passive voice wrong?", "No. It is the right choice when the actor is unknown or unimportant, as in \"the bridge was built in 1890\". Overuse makes text vague and wordy, which is why style guides suggest keeping it low."],
-          ["How much passive voice is too much?", "A common guideline is no more than 10% of sentences. It is a convention from readability tools, not a search engine rule."],
-          ["Why was a sentence flagged that is not passive?", "Words ending in -ed are often adjectives. \"She was tired\" matches the pattern but describes a state. A rule based check cannot tell these apart reliably."],
+          ["How much passive voice is too much?", "A common guideline is no more than 10 percent of sentences. It comes from readability tools, not from search engines, so treat it as a reason to reread rather than a hard limit."],
+          ["Why was a sentence flagged that is not passive?", "A word ending in ed after is or was is often an adjective. The shop is closed matches the pattern but describes a state, not an action. A rule based check cannot always tell these apart, so judge each flag yourself."],
+          ["Does passive voice affect SEO?", "Treat it as a readability question. The advice on passive voice comes from writing style guides, such as Google's developer documentation style guide, which favour the active voice for clarity. Clearer sentences help readers, and that is the reason to fix them."],
+          ["Does it work for languages other than English?", "No. The rules and word lists are English only, so text in other languages gives meaningless results."],
         ],
       },
     },
@@ -1878,7 +1933,7 @@
             ["How do I get started with " + t + "?", "Give the first step a reader can take today and link to the page where they can take it."],
           ].map(function (f) { return { q: f[0], a: "[Write 2 to 3 sentences. " + f[1] + "]" }; });
           var blocks = [
-            { stats: [["Questions", list.length], ["Average answer", Math.round(list.reduce(function (a, f) { return a + PA.words(f.a).length; }, 0) / list.length) + " words"], ["Source", ai ? "AI" : "Template"]] },
+            { stats: [["Questions", list.length], ["Average answer", ai ? Math.round(list.reduce(function (a, f) { return a + PA.words(f.a).length; }, 0) / list.length) + " words" : "Not written yet"], ["Source", ai ? "AI" : "Template"]] },
             ai ? null : { verdict: ["warn", "Template questions", "The AI writer is not available right now. These are common question patterns filled in with your topic, and each answer is a writing prompt in square brackets for you to replace."] },
             { title: "Questions and answers", csv: "faq.csv", table: { head: ["Question", ai ? "Answer" : "What to write"], rows: list.map(function (f) { return [f.q, f.a]; }) } },
             { title: "HTML", code: list.map(function (f) { return "<h3>" + esc(f.q) + "</h3>\n<p>" + esc(f.a) + "</p>"; }).join("\n\n"), download: "faq.html", mime: "text/html" },
@@ -1888,15 +1943,68 @@
           return blocks;
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central's documentation updates and its general structured data guidelines",
+      guideSources: [
+        { name: "Google Search Central: Latest documentation updates (FAQ rich result, May and June 2026)", url: "https://developers.google.com/search/updates" },
+        { name: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies" },
+      ],
       guide: {
         about: [
           "A good FAQ section answers the questions people have just before they decide, in the words they would use to search. Enter your page topic and audience and this tool returns eight questions with answers, as a table, as HTML headings and paragraphs ready to paste, and, for AI written answers, as FAQPage structured data.",
           "When the AI writer is available it writes both questions and answers, and is told to say what a fact depends on instead of inventing figures. When it is not, the tool fills common question patterns with your topic and gives a writing prompt for each answer, labelled as a template. Either way you must check the answers: prices, timings and policies have to be yours and have to be true.",
         ],
+        how: [
+          "Enter the page topic, such as solar panel installation, and optionally the audience, such as homeowners.",
+          "Press Generate FAQ. The stats row says whether the questions came from the AI writer or from the built in template.",
+          "Edit every answer: replace each template prompt in square brackets with two or three sentences of your own, or check each AI answer against your real prices, timings and policies.",
+          "Delete questions that do not fit, add the ones your customers really ask, then paste the HTML into the page.",
+          "Add the FAQPage structured data only for answers you have checked, and only if the same questions and answers are visible on the page.",
+        ],
+        sections: [
+          {
+            h: "Where should FAQ questions come from?",
+            p: [
+              "A template or an AI can only guess at common question shapes. The questions worth answering are the ones real people ask, and the best sources are your own: the support inbox, sales calls, live chat logs, reviews and what customers ask in person. The People also ask box in Google results and the autocomplete suggestions for your topic show how people phrase those questions when they search.",
+              "Use the generator as a checklist of question types you may have missed: what it is, how it works, cost, time, whether it is worth it, benefits, risks and how to start. Keep only the questions a reader of that page would really have. For the topic solar panel installation and the audience homeowners, the template returns these eight:",
+            ],
+            table: {
+              head: ["Question", "What the template asks you to write"],
+              rows: [
+                ["What is solar panel installation?", "Define it in one plain sentence, then say what it is used for."],
+                ["How does solar panel installation work?", "Describe the process in two or three steps, in the order they happen."],
+                ["How much does solar panel installation cost?", "Give your real price or range and what changes it, or what the cost depends on."],
+                ["How long does solar panel installation take?", "Give a typical time frame and what makes it shorter or longer."],
+                ["Is solar panel installation worth it for homeowners?", "Give a direct yes, no or it depends, then the conditions that decide it."],
+                ["What are the benefits of solar panel installation?", "Name the two or three benefits that matter most for homeowners, with an example."],
+                ["What are the downsides or risks of solar panel installation?", "Be honest about limits and who it does not suit."],
+                ["How do I get started with solar panel installation?", "Give the first step a reader can take today and link to where they can take it."],
+              ],
+            },
+          },
+          {
+            h: "Does FAQ schema still produce rich results?",
+            p: [
+              "No. Google's [documentation updates page](https://developers.google.com/search/updates) recorded in May 2026 that the FAQ rich result would no longer appear in Google Search starting May 7, 2026. A June 2026 entry says the documentation for the feature was removed because it is no longer shown in Google Search results.",
+              "FAQPage is still valid schema.org vocabulary, and it still describes a page's questions and answers to any system that reads structured data. If you add it, follow Google's [general structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), which say: \"Don't mark up content that is not visible to readers of the page.\" The questions and answers in the markup should match the ones on the page.",
+              "That is why the tool offers structured data only for AI written answers and never for template prompts. Markup full of placeholder text would describe content that no reader can see.",
+            ],
+          },
+          {
+            h: "What makes a good FAQ answer?",
+            p: [
+              "Start with the answer itself: yes, no, a number or a short definition, then give the one or two facts that support it. Two or three sentences is enough for most questions. If an answer needs more, it probably deserves its own section of the page rather than a place in the FAQ.",
+              "Never invent figures. Prices, timescales, guarantees and policies must be yours and must be current. Where the honest answer is that it depends, say what it depends on, as the template prompt for cost suggests, and link to the page where the reader can get a real quote or check the details.",
+              "Keep the FAQ near the end of the page, after the main content, unless one question is the main reason people arrive. In that case answer it near the top, in the body of the page, and leave the follow up questions for the FAQ.",
+            ],
+          },
+        ],
         faq: [
           ["How many questions should an FAQ have?", "Five to ten well chosen questions is plenty for most pages. Answer the ones that come up repeatedly and leave out filler."],
-          ["Does FAQ schema still give rich results?", "No. Google removed FAQ rich results from Google Search on May 7, 2026, for every site. The markup is still valid and can help machines read the page."],
+          ["Does FAQ schema still give rich results?", "No. Google stopped showing FAQ rich results in Google Search from May 7, 2026, for every site. The markup is still valid and can help machines read the page."],
           ["Where should the FAQ go on the page?", "Usually near the end, after the main content. If one question is the main reason people visit, answer it at the top instead of hiding it in the FAQ."],
+          ["Why did I get template questions instead of AI answers?", "The AI writer is used only when it is available. When it is not, the tool fills eight common question patterns with your topic and gives a writing prompt in square brackets for each answer, and the stats row shows Template as the source."],
+          ["Can I publish the AI answers as they are?", "No. Read every answer and check each fact against your own business. The AI is told to say what a fact depends on instead of inventing figures, but it does not know your prices, service area or policies."],
         ],
       },
     },

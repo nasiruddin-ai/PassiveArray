@@ -1026,15 +1026,67 @@
           ];
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against RFC 6962 (Certificate Transparency), the Chrome Certificate Transparency policy, live crt.sh results and Google Search Central's noindex documentation",
+      guideSources: [
+        { name: "RFC 6962: Certificate Transparency", url: "https://www.rfc-editor.org/rfc/rfc6962.html" },
+        { name: "Chrome Certificate Transparency Policy", url: "https://googlechrome.github.io/CertificateTransparency/ct_policy.html" },
+        { name: "crt.sh certificate search", url: "https://crt.sh/" },
+        { name: "Google Search Central: Block search indexing with noindex", url: "https://developers.google.com/search/docs/crawling-indexing/block-indexing" },
+      ],
       guide: {
         about: [
           "Every publicly trusted HTTPS certificate is recorded in certificate transparency logs, and each record names the host it was issued for. Searching those logs for a domain reveals the subdomains that have had certificates: staging sites, old campaign pages, help centres, shops and forgotten test servers. This tool runs that search through crt.sh and lists each name with the date of its most recent certificate.",
           "It is a passive lookup: nothing is sent to the domain itself. It is not a complete inventory. Subdomains covered only by a wildcard certificate, internal names and hosts without HTTPS never appear, and an old name may no longer exist. The source is a free public service that is often slow or briefly offline, in which case the tool asks you to try again.",
         ],
+        how: [
+          "Type a domain. Any address on the site works, because the tool reduces it to the registrable domain: blog.example.co.uk is searched as example.co.uk.",
+          "Press Find subdomains and allow up to 25 seconds. crt.sh is a free service, and domains with thousands of certificates take longest.",
+          "Read the stats, then the table, which lists the newest certificates first. Each name links to its HTTPS address so you can open it.",
+          "Download the CSV or the plain list, then check each name that matters: does it still load, and should it appear in search results?",
+        ],
+        sections: [
+          {
+            h: "Where do the subdomain names come from?",
+            p: [
+              "Certificate transparency is a public record of TLS certificates. [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) describes it as a protocol for publicly logging the existence of TLS certificates as they are issued or observed, in a manner that allows anyone to audit certificate authority activity. Browsers enforce it, so the record covers nearly every public site: the [Chrome Certificate Transparency policy](https://googlechrome.github.io/CertificateTransparency/ct_policy.html) says that in CT enforcing versions of Chrome, all publicly trusted TLS certificates are required to be CT compliant to validate.",
+              "Each log entry lists the host names its certificate covers. The tool asks [crt.sh](https://crt.sh/), a free search engine over those logs, for every certificate that names the domain or any name under it, then keeps the distinct host names and the issue date of the newest certificate for each. A wildcard entry such as *.example.com says nothing about individual hosts, so it is folded into the domain itself and not listed.",
+              "crt.sh shows many certificates twice: once as a precertificate, the copy logged just before issue, and once as the final certificate. The tool counts each certificate once, by its issuer and serial number. This is what a search for python.org returned in December 2026:",
+            ],
+            table: {
+              head: ["Measure", "python.org"],
+              rows: [
+                ["Log rows returned by crt.sh", "4,022"],
+                ["Distinct certificates", "2,583"],
+                ["Certificates listed twice, as precertificate and final", "1,439"],
+                ["Subdomains found", "73"],
+                ["Subdomains with a certificate issued since 1 January 2025", "51"],
+              ],
+            },
+          },
+          {
+            h: "What can a subdomain list tell you for SEO?",
+            p: [
+              "Every subdomain is a separate host that search engines can crawl and index on its own, so a forgotten one can duplicate the main site or show visitors something stale. Typical finds are staging and development copies, old campaign microsites, a help centre or shop on a hosted platform, and test servers. Open each name that matters and ask two questions: should it still exist, and should it be in search results?",
+              "A staging copy that anyone can reach is the classic problem, because it repeats the live pages. Google's [noindex documentation](https://developers.google.com/search/docs/crawling-indexing/block-indexing) explains that noindex is a rule set with a meta tag or an HTTP response header to prevent indexing, and that the page must not be blocked by robots.txt, or the crawler never sees the rule. For a staging site, password protection is often simpler, because it keeps out people as well as crawlers.",
+              "For competitor research the same list shows how another business splits its web presence across a blog, shop, documentation, app and regional sites. Reading public logs is fine; scanning or probing hosts you do not own is a different matter.",
+            ],
+          },
+          {
+            h: "Why is a subdomain missing or out of date?",
+            p: [
+              "The list holds names that once had their own publicly trusted certificate. Three kinds of host never appear: names covered only by a wildcard certificate, names served without HTTPS or with a private certificate, and internal names that never needed a public one.",
+              "Old names stay in the logs for good, because RFC 6962 logs are append only. A listed name may no longer resolve, or may now point somewhere else, so read the date column as the last time a certificate was issued for the name, not as proof that the host is live. Open the link or run a DNS lookup to check.",
+              "crt.sh is a free community service that is often slow or briefly offline. When it fails, the tool says so instead of reporting zero subdomains; wait a minute and search again. Results are cached for 30 minutes, so a repeat search soon after returns the same list.",
+            ],
+          },
+        ],
         faq: [
-          ["Why would I look for subdomains for SEO?", "To find sections of a site that compete with the main pages or should not be indexed, such as staging or development copies, and to map a competitor's blog, shop, help and app subdomains."],
+          ["Why would I look for subdomains for SEO?", "To find hosts that duplicate or compete with the main site, such as staging copies and old microsites, and decide which to remove, redirect or keep out of search results. It is also a quick way to map how a competitor splits its site."],
           ["Is it legal to look up subdomains this way?", "The logs are public by design, so anyone can read them, and this tool only reads the logs. What you do with a discovered host is subject to the usual rules: do not probe systems you have no permission to test."],
-          ["Why is a subdomain I know about missing?", "It is probably covered by a wildcard certificate, which is logged as a single entry for all subdomains, or it has never been served over HTTPS with a public certificate."],
+          ["Why is a subdomain I know about missing?", "It is probably covered by a wildcard certificate, which names *.example.com instead of each host, or it has never had its own publicly trusted certificate. Neither leaves a name in the logs, so no log search can find it."],
+          ["Does the tool contact the domain?", "No. It only searches the public certificate logs through crt.sh, so the site's owner sees no request from this tool. Opening a link from the results is an ordinary visit."],
+          ["Why is Certificates on record lower than the count on crt.sh?", "crt.sh lists many certificates twice, once as a precertificate and once as the final certificate, and the tool counts each certificate once by its issuer and serial number. For python.org that turned 4,022 log rows into 2,583 certificates."],
         ],
       },
     },
