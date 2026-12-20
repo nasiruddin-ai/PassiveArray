@@ -92,3 +92,19 @@ test("homepage Organization names the brand's own profiles, a description and fo
   assert.match(html, /<h1>Free YouTube SEO, Creator &amp; Website SEO Tools<\/h1>/);
   assert.match(html, new RegExp(`<a href="seo-tools/">${seo} free SEO tools</a> for websites`));
 });
+
+test("the Chrome Web Store description states the site's current tool counts", () => {
+  // The store text is pasted by hand into the developer console; this keeps the copy in the repo honest.
+  const listing = fs.readFileSync(path.join(__dirname, "..", "chrome-extension", "STORE-LISTING.md"), "utf8");
+  assert.ok(listing.includes(`${site.tools.length} creator tools`), `STORE-LISTING.md should say "${site.tools.length} creator tools"`);
+  assert.ok(listing.includes(`${site.seoToolTotal()} SEO tools`), `STORE-LISTING.md should say "${site.seoToolTotal()} SEO tools"`);
+  assert.equal(/\d+\+ (more )?(creator )?tools/.test(listing), false, 'no vague "40+ tools" counts');
+});
+
+test("server.json fits the MCP Registry schema limits and names the brand", () => {
+  const server = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "server.json"), "utf8"));
+  assert.ok(server.description.length <= 100, "registry maxLength is 100, got " + server.description.length);
+  assert.ok(server.title.length <= 100);
+  assert.match(server.version, /^\d+\.\d+\.\d+$/);
+  assert.match(server.description, /^Passive Array: /, "the name travels with its category, since 'passive array' is also a radar term");
+});

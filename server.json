@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.passivearray/mcp",
   "title": "Passive Array",
-  "description": "Live YouTube and Twitch data: channel stats, growth history, monetization, comments and keywords",
-  "version": "1.0.1",
+  "description": "Passive Array: live YouTube and Twitch channel stats, growth, monetization, comments and keywords",
+  "version": "1.0.2",
   "websiteUrl": "https://passivearray.com/mcp",
   "repository": {
     "url": "https://github.com/nasiruddin-ai/passivearray",
