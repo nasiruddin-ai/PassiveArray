@@ -481,7 +481,7 @@ function page(slug) {
     path: "/" + slug + "/",
     active: "tools",
     body,
-    scripts: `<script src="../creator-tools/seo-tools.js"></script>`,
+    scripts: `<script defer src="../creator-tools/seo-tools.js"></script>`,
     jsonld: g && g.faq && g.faq.length ? [pageLd, site.faqLd(g.faq)] : pageLd,
   });
 }

@@ -1,5 +1,5 @@
 // Renders blog covers and figures from posts.js into blog/images/<slug>/.
-//   cover.webp (page hero) + cover.jpg (share preview), 1200x630
+//   cover.webp (page hero) + cover.jpg (share preview), 1200x630, and cover-720.webp (cards, phones)
 //   <figure>.webp, 1200 wide, for ![alt](file.webp "caption") lines in the post
 // Tool screenshots are captured first with shots.js into scripts/blog-images/shots/.
 //   NODE_PATH=<dir with puppeteer-core> node scripts/blog-images/make.js [slug ...]
@@ -41,6 +41,9 @@ const fileUrl = (p) => "file:///" + p.replace(/\\/g, "/");
     const el = await render({ kind: "cover", ...c, visual: v }, 1200, 630);
     await el.screenshot({ path: path.join(dir, "cover.webp"), type: "webp", quality: 82 });
     await el.screenshot({ path: path.join(dir, "cover.jpg"), type: "jpeg", quality: 84 });
+    // A 720px copy for card grids and phones; the blog build adds it as a srcset candidate.
+    const box = await el.boundingBox();
+    await page.screenshot({ path: path.join(dir, "cover-720.webp"), type: "webp", quality: 80, clip: { ...box, scale: 720 / 1200 } });
 
     for (const f of cfg.figures || []) {
       const file = path.join(dir, f.file);
