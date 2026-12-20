@@ -124,13 +124,25 @@ function legacyCss() {
   return seoToolsCss;
 }
 
+// Guide text is escaped, then a Markdown-style [text](https://...) link becomes an anchor.
+// Only http(s) URLs match, so nothing else in a guide string can become markup.
+function rich(str) {
+  return esc(str).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"<>]+)\)/g, (m, text, url) => `<a href="${url}" rel="noopener">${text}</a>`);
+}
+
 function guideOf(t) {
   const g = t.guide || {};
   const secs = [];
-  if (g.about && g.about.length) secs.push({ h: "How the " + t.name.replace(/^Free /, "") + " works", p: g.about.map(esc) });
-  if (g.how && g.how.length) secs.push({ h: "How to use it", list: g.how.map(esc), ordered: true });
-  (g.sections || []).forEach((s) => secs.push({ h: s.h, p: (s.p || []).map(esc), list: s.list ? s.list.map(esc) : undefined }));
-  return { guide: secs, faq: (g.faq || []).map(([q, a]) => [q, esc(a)]), guideUpdated: t.guideUpdated, guideSources: t.guideSources, cta: false };
+  if (g.about && g.about.length) secs.push({ h: "How the " + t.name.replace(/^Free /, "") + " works", p: g.about.map(rich) });
+  if (g.how && g.how.length) secs.push({ h: "How to use it", list: g.how.map(rich), ordered: true });
+  (g.sections || []).forEach((s) => secs.push({
+    h: s.h,
+    p: (s.p || []).map(rich),
+    list: s.list ? s.list.map(rich) : undefined,
+    table: s.table ? { head: s.table.head, rows: s.table.rows.map((r) => r.map(rich)) } : undefined,
+    after: s.after ? s.after.map(rich) : undefined,
+  }));
+  return { guide: secs, faq: (g.faq || []).map(([q, a]) => [q, rich(a)]), guideUpdated: t.guideUpdated, guideSources: t.guideSources, cta: false };
 }
 
 function relatedFor(t, n = 8) {
@@ -243,4 +255,4 @@ function buildInto(dist) {
   return TOOLS.map((t) => "/" + t.slug + "/");
 }
 
-module.exports = { buildInto, TOOLS, CATEGORIES, relatedFor, page, exampleOf };
+module.exports = { buildInto, TOOLS, CATEGORIES, relatedFor, page, exampleOf, rich, guideOf };

@@ -130,18 +130,75 @@
         return [
           { stats: [["Characters", fmt(n)], ["Without spaces", fmt(chars(t.replace(/\s/g, "")))], ["Words", fmt(PA.words(t).length)], ["Lines", fmt(t.split(/\r?\n/).length)], ["Size in UTF-8", PA.bytes(utf8Bytes(t))]] },
           { title: "Common limits", table: { head: ["Where", "Limit", "Left", "Fits", "Kind of limit"], rows: LIMITS.map(function (l) { var left = l[1] - n; return [l[0], fmt(l[1]), fmt(left), { badge: left >= 0 ? "ok" : "bad", text: left >= 0 ? "Fits" : "Over by " + fmt(-left) }, l[2]]; }) } },
-          { note: "Each emoji or accented letter is counted as one character. Some platforms count differently: X counts every link as 23 characters and most emoji as 2, and an SMS with emoji or non-Latin letters holds 70 characters, not 160. Limits change, so check the platform when a few characters matter." },
+          { note: "Most letters and emoji count as one character here, but flags and joined emoji, such as a family, count as several. Some platforms count differently: X counts every link as 23 characters and every emoji as 2, and an SMS with emoji or non-Latin letters holds 70 characters, not 160. Limits change, so check the platform when a few characters matter." },
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central, Google Ads Help, YouTube Help, the X developer documentation and Twilio's SMS documentation",
+      guideSources: [
+        { name: "Google Search Central: Influencing title links in Google Search", url: "https://developers.google.com/search/docs/appearance/title-link" },
+        { name: "Google Search Central: How to write meta descriptions", url: "https://developers.google.com/search/docs/appearance/snippet" },
+        { name: "Google Ads Help: About text ads", url: "https://support.google.com/google-ads/answer/1704389?hl=en" },
+        { name: "YouTube Help: Edit video settings", url: "https://support.google.com/youtube/answer/57404?hl=en" },
+        { name: "X Developer Platform: Counting characters", url: "https://docs.x.com/resources/fundamentals/counting-characters" },
+        { name: "Twilio: How long can a message be?", url: "https://www.twilio.com/docs/glossary/what-sms-character-limit" },
+      ],
       guide: {
         about: [
-          "Paste or type text and this tool counts its characters as you go, with and without spaces, plus words, lines and size in bytes. Underneath, a table compares your count with the limits you are most likely to care about: search snippets, Google Ads, social posts and SMS.",
-          "Two kinds of limit are mixed in that table and they are labelled. Hard limits are enforced by the platform, which will refuse or cut longer text. Guides, such as 60 characters for a title tag, are conventions: Google cuts titles by pixel width, so the real cut-off varies with the letters used.",
+          "A character counter measures text in letters, digits, spaces and symbols rather than words, which is how most length limits are set. Paste or type into the box and this tool shows the total with and without spaces, plus words, lines and the size of the text in UTF-8 bytes, all updating as you type.",
+          "Under the totals, a table checks your count against 11 limits: a title tag, a meta description, a Google Ads headline and description, an X post, a single SMS, a Pinterest pin description, a YouTube title and description, an Instagram caption and a LinkedIn post. Each row says how many characters you have left, or how many to cut.",
+          "Counting happens in your browser, so nothing you type is sent anywhere.",
+        ],
+        how: [
+          "Paste your text into the Your text box. It opens with a 137 character sample sentence so you can see the table working; clear it first.",
+          "Read Characters for the figure almost every limit uses. Use Without spaces only when a brief asks for that number.",
+          "Find your platform in the Common limits table. Fits means you are within the limit, and Over by tells you how many characters to remove.",
+          "Check the last column before you cut. A hard limit is enforced by the platform, while a guide is a convention that text can run slightly past.",
+          "Edit in the box until the row you care about says Fits, then copy the text back to wherever it is going.",
+        ],
+        sections: [
+          {
+            h: "Which character limits are hard and which are only guides?",
+            p: [
+              "Google Ads and YouTube state their limits outright. [Google Ads Help](https://support.google.com/google-ads/answer/1704389?hl=en) allows 30 characters for each headline, 90 for each description and 15 for each display path, and counts every character in a double width language such as Korean, Japanese or Chinese as two. [YouTube Help](https://support.google.com/youtube/answer/57404?hl=en) caps a video title at 100 characters and a description at 5,000.",
+              "Title tags and meta descriptions work differently. Google's page on [title links](https://developers.google.com/search/docs/appearance/title-link) says there is no limit on how long a title element can be, and its page on [meta descriptions](https://developers.google.com/search/docs/appearance/snippet) says the same of descriptions: both are cut in search results as needed, typically to fit the width of the device. The 60 and 160 in this tool are working guides for what usually shows in full. A 64 character title is not an error; it only risks losing its last few words on a narrow screen.",
+            ],
+            table: {
+              head: ["Where", "Limit used here", "Kind", "Source"],
+              rows: [
+                ["Title tag", "60", "Guide", "Google truncates to fit the device width"],
+                ["Meta description", "160", "Guide", "Google truncates to fit the device width"],
+                ["Google Ads headline", "30", "Hard", "Google Ads Help"],
+                ["Google Ads description", "90", "Hard", "Google Ads Help"],
+                ["X post", "280, weighted", "Hard", "X developer documentation"],
+                ["Single SMS", "160, or 70 with emoji", "Longer text is split", "Twilio, after GSM 03.38"],
+                ["YouTube title", "100", "Hard", "YouTube Help"],
+                ["YouTube description", "5,000", "Hard", "YouTube Help"],
+              ],
+            },
+          },
+          {
+            h: "Why does X or my phone count differently from this tool?",
+            p: [
+              "This tool counts Unicode code points, the same way for every row. Most letters, digits and common emoji are one code point, so they count as one. A national flag is two code points, a family emoji built from four people and three invisible joiners is seven, and an accented letter typed as a plain letter plus a separate accent mark is two. Apps that count what you see rather than what is stored show lower numbers for these.",
+              "X has its own weighted count, set out in its [developer documentation](https://docs.x.com/resources/fundamentals/counting-characters). Latin letters and punctuation weigh 1, every emoji weighs 2 however it is built, and every link counts as 23 because X shortens it. Take the post New guide on title tags, then a pointing emoji, then the 53 character address of this page. This tool counts 79 characters. X counts 27 for the words and emoji plus 23 for the link, 50 in all, leaving 230 of its 280.",
+              "SMS is limited by encoding. According to [Twilio](https://www.twilio.com/docs/glossary/what-sms-character-limit), a message written only in the GSM-7 alphabet holds 160 characters, but a single character outside it, such as an emoji, switches the whole message to UCS-2, which holds 70. Longer messages travel in parts of 153 or 67 characters. A 100 character appointment reminder goes as one text; add a smiley and it goes as two.",
+            ],
+          },
+          {
+            h: "What does Size in UTF-8 mean?",
+            p: [
+              "Size in UTF-8 is the number of bytes the text takes when it is saved or sent in UTF-8, the encoding used by most of the web. Plain English letters, digits and punctuation take 1 byte each, accented Latin letters such as é take 2, most Chinese, Japanese and Korean characters take 3, and emoji take 4. A 50 character line of English is 50 bytes; a 50 character line of Japanese is about 150.",
+              "Bytes matter where a system reserves a fixed amount of space rather than a fixed number of characters, as some database columns, push notification services and older APIs do. If a field rejects text that looks short enough, compare its limit with the byte figure instead of the character count.",
+            ],
+          },
         ],
         faq: [
-          ["Is a space a character?", "Yes. Spaces, line breaks and punctuation all count on nearly every platform. The count without spaces is shown separately for the cases where a brief asks for it."],
-          ["Why does X show a different count from this tool?", "X weights characters. Links always count as 23, and emoji and many non-Latin characters count as 2. This tool counts each visible character once."],
-          ["How many characters is a meta description?", "There is no fixed rule. About 155 to 160 characters usually fits on desktop and about 120 on mobile, and Google often writes its own snippet anyway."],
+          ["Is a space a character?", "Yes. Spaces, line breaks and punctuation count on nearly every platform. The Without spaces figure leaves all white space out, for the occasional brief that asks for it."],
+          ["How many characters can a Google Ads headline have?", "30 characters for each headline and 90 for each description, according to Google Ads Help. Characters in Korean, Japanese and Chinese count as two there, which this tool does not do, so halve your allowance in those languages."],
+          ["Why does X show a different count from this tool?", "X weights characters. Every link counts as 23 and every emoji as 2, while this tool counts each code point once. A post with a long link can be well over 280 here and still fit on X."],
+          ["How many characters is a meta description?", "Google sets no limit and cuts snippets to fit the screen. Around 150 to 160 characters usually shows in full on a desktop result and fewer on a phone, so put the words that matter first."],
+          ["Are emoji counted as one character?", "Most are, here. Flags count as 2 because each is built from two letter symbols, and joined emoji such as a family count every part plus the joiners between them. X counts any emoji as 2, and one emoji in an SMS cuts the single message limit from 160 to 70."],
         ],
       },
     },

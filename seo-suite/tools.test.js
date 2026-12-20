@@ -278,3 +278,34 @@ test("redirect chain ending on a 403 is a warning, not Broken", async () => {
   assert.equal(v[1], "Blocked or restricted");
   assert.ok(v[2].includes("403") && v[2].includes("open the address in a browser"), v[2]);
 });
+
+test("MX lookup accepts a mail server that only has an IPv6 address", async () => {
+  const ans = (name, type, data) => ({ status: 0, answers: data ? [{ name, type, data, ttl: 300 }] : [] });
+  const ctx = { progress: noop, dns: (name, type) => Promise.resolve(
+    type === "MX" ? ans(name, "MX", "10 mx6.example.net.") :
+    type === "AAAA" ? ans(name, "AAAA", "2001:db8::25") : ans(name, "A")) };
+  const out = await tool("mx-lookup").run({ domain: "example.com" }, ctx);
+  const table = out.filter((b) => b && b.table)[0].table;
+  assert.equal(table.rows[0][2], "2001:db8::25");
+  const checks = out.filter((b) => b && b.checks)[0].checks;
+  assert.equal(checks[0][0], "pass", JSON.stringify(checks[0]));
+});
+
+test("QR code generator encodes non-Latin text as UTF-8", async () => {
+  require("./tools/local.js");
+  const qrcode = require("qrcode-generator");
+  global.qrcode = qrcode;
+  try {
+    const out = await tool("qr-code-generator").run({ text: "日本 café 🙂", size: "512", ec: "M", fg: "#000000", bg: "#ffffff" }, { lib: () => Promise.resolve(), progress: noop });
+    const svg = out.filter((b) => b && b.code)[0].code;
+    // Reference: the UTF-8 bytes fed one per character through the plain byte encoder.
+    const saved = qrcode.stringToBytes;
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs["default"];
+    const q = qrcode(0, "M");
+    q.addData(String.fromCharCode.apply(null, Array.from(Buffer.from("日本 café 🙂", "utf8"))), "Byte"); q.make();
+    qrcode.stringToBytes = saved;
+    let path = ""; const n = q.getModuleCount();
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) path += "M" + (c + 4) + " " + (r + 4) + "h1v1h-1z";
+    assert.ok(svg.includes('d="' + path + '"'), "pattern matches the UTF-8 bytes");
+  } finally { delete global.qrcode; }
+});
