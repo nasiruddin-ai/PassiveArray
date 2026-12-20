@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand test · Passive Array SEO 0.1.0</title>
+<style>
+  :root { --ink: #1B2A33; --soft: #50626C; --mute: #8A99A1; --line: #E3E8EA; --bg: #F5F7F7; --card: #fff;
+          --teal: #1F7F73; --teal-bg: #E4F3F0; --red: #B4342A; --red-bg: #FBEAE8; --amber: #8A5A00; --amber-bg: #FFF4DB; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  code, kbd { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #EDF1F2; border-radius: 4px; padding: 1px 5px; }
+  a { color: var(--teal); }
+
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--line); }
+  .bar .in { max-width: 860px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
+  .mark { width: 28px; height: 28px; flex: none; }
+  .ttl { font-weight: 700; white-space: nowrap; }
+  .ttl small { display: block; font-weight: 400; color: var(--mute); font-size: 12px; }
+  .prog { flex: 1; min-width: 120px; }
+  .prog .track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; display: flex; }
+  .prog .p { background: var(--teal); } .prog .f { background: var(--red); } .prog .s { background: #C7D0D4; }
+  .prog .txt { font-size: 12px; color: var(--soft); margin-top: 4px; }
+  button { font: inherit; cursor: pointer; }
+  .btn { border: 1px solid var(--teal); background: var(--teal); color: #fff; border-radius: 8px; padding: 7px 14px; font-weight: 600; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--soft); border-color: var(--line); font-weight: 500; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 28px 24px 80px; }
+  .intro { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+  .intro p { margin: 0 0 8px; } .intro p:last-child { margin: 0; }
+  .pages { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .pages a { text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; background: var(--bg); font-weight: 600; }
+  .pages a span { font-weight: 400; color: var(--soft); }
+
+  h2 { font-size: 13px; letter-spacing: .02em; color: var(--soft); margin: 36px 0 10px; font-weight: 600; }
+  h2 b { color: var(--ink); font-size: 18px; letter-spacing: 0; margin-right: 6px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; }
+  .step[data-state="pass"] { border-left-color: var(--teal); }
+  .step[data-state="fail"] { border-left-color: var(--red); }
+  .step[data-state="skip"] { border-left-color: #C7D0D4; }
+  .step .hd { display: flex; align-items: baseline; gap: 10px; }
+  .step .n { color: var(--mute); font-variant-numeric: tabular-nums; min-width: 22px; }
+  .step h3 { font-size: 16px; margin: 0; flex: 1; }
+  .step .opt { font-size: 12px; color: var(--mute); font-weight: 400; }
+  .step .body { margin-left: 32px; }
+  .step .do { margin: 6px 0 0; }
+  .see { margin: 10px 0 0; padding: 10px 14px; background: var(--bg); border-radius: 8px; }
+  .see > b { display: block; font-size: 12px; color: var(--soft); margin-bottom: 2px; }
+  .see ul { margin: 0; padding-left: 18px; } .see li { margin: 2px 0; }
+  .warn { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--amber-bg); color: var(--amber); font-size: 14px; }
+
+  .verdict { display: flex; gap: 6px; margin: 12px 0 0 32px; align-items: center; flex-wrap: wrap; }
+  .verdict button { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 4px 14px; font-size: 13px; color: var(--soft); }
+  .verdict button[aria-pressed="true"][data-v="pass"] { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); font-weight: 600; }
+  .verdict button[aria-pressed="true"][data-v="fail"] { background: var(--red-bg); border-color: var(--red); color: var(--red); font-weight: 600; }
+  .verdict button[aria-pressed="true"][data-v="skip"] { background: #EDF1F2; border-color: #C7D0D4; color: var(--ink); font-weight: 600; }
+  .verdict textarea { flex: 1 1 100%; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 38px; resize: vertical; margin-top: 4px; }
+  .step:not([data-state="fail"]) textarea:placeholder-shown { display: none; }
+  .step:not([data-state="fail"]) .addnote { display: inline; }
+  .addnote { display: none; border: 0 !important; background: none !important; color: var(--mute) !important; text-decoration: underline; }
+
+  table.exp { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 14px; }
+  table.exp caption { text-align: left; font-size: 12px; color: var(--soft); padding-bottom: 6px; }
+  table.exp caption b { color: var(--ink); }
+  table.exp th { text-align: left; font-size: 12px; color: var(--mute); font-weight: 500; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  table.exp td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  table.exp tr:last-child td { border-bottom: 0; }
+  .vd { font-size: 12px; font-weight: 600; border-radius: 99px; padding: 2px 9px; white-space: nowrap; }
+  .vd.fix { background: var(--red-bg); color: var(--red); } .vd.good { background: var(--teal-bg); color: var(--teal); }
+  .vd.none { color: var(--mute); font-weight: 400; }
+
+  .report { display: none; margin-top: 12px; width: 100%; min-height: 160px; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  @media (max-width: 640px) { .ttl small { display: none; } .step .body, .verdict { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <svg class="mark" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#1B2A33"/><rect x="30" y="72" width="16" height="28" rx="4" fill="#fff"/><rect x="56" y="54" width="16" height="46" rx="4" fill="#fff"/><rect x="82" y="38" width="16" height="62" rx="4" fill="#fff"/><circle cx="90" cy="24" r="8" fill="#6EE7C8"/></svg>
+  <div class="ttl">Hand test<small>Passive Array SEO 0.1.0 in Chrome</small></div>
+  <div class="prog"><div class="track"><span class="p"></span><span class="f"></span><span class="s"></span></div><div class="txt" data-progress></div></div>
+  <button class="btn" type="button" data-copy>Copy results</button>
+  <button class="btn ghost" type="button" data-reset>Reset</button>
+</div></div>
+
+<main>
+  <div class="intro">
+    <p>Work down the list in Chrome with the extension loaded. For each step, do what it says, compare what you see, and mark it <b>Pass</b>, <b>Fail</b> or <b>Skip</b>. When something fails, write what you saw instead. Your marks are saved in this browser.</p>
+    <p>When you're done, click <b>Copy results</b> and paste the text back to Claude. Nothing gets committed until you've tested.</p>
+    <div class="pages">
+      <a href="broken.html" target="_blank">Broken page <span>· 5 planted problems</span></a>
+      <a href="clean.html" target="_blank">Clean page <span>· passes every check</span></a>
+    </div>
+  </div>
+
+  <h2><b>1</b> Set up</h2>
+
+  <section class="step" data-id="setup-files">
+    <div class="hd"><span class="n"></span><h3>Prepare the files</h3></div>
+    <div class="body">
+      <p class="do">In a terminal in the <code>seo-extension</code> folder, run <code>node pack.js --vendor</code>. Keep the terminal running <code>node testing/serve.js</code> open too; it serves this page.</p>
+      <div class="see"><b>You should see</b><ul><li>"Copied 4 shared files into vendor/ and wrote tools.json."</li></ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="setup-load">
+    <div class="hd"><span class="n"></span><h3>Load the extension</h3></div>
+    <div class="body">
+      <p class="do">Open <code>chrome://extensions</code>, turn on <b>Developer mode</b> (top right), click <b>Load unpacked</b> and choose the <code>seo-extension</code> folder. Then pin it from the puzzle-piece menu.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>A card named <b>Passive Array SEO</b>, version 0.1.0, with no red <b>Errors</b> button.</li>
+        <li>A dark square icon with three rising bars and a mint dot in the toolbar.</li>
+      </ul></div>
+      <p class="warn">If you loaded it before today, click the reload arrow on its card so Chrome uses the latest files. It needs Chrome 116 or newer.</p>
+    </div>
+  </section>
+
+  <h2><b>2</b> Page checks on a page with problems</h2>
+
+  <section class="step" data-id="popup-opens">
+    <div class="hd"><span class="n"></span><h3>Click the icon: the popup</h3></div>
+    <div class="body">
+      <p class="do">Open the <a href="broken.html" target="_blank">broken page</a> in a new tab. While on that tab, click the Passive Array icon.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>A small popup under the icon, <b>not</b> the side panel, with a <b>Passive Array SEO</b> row at the top: the mark, the name and a round theme button on the right.</li>
+        <li>White cards on a light grey background (or dark cards, if Windows is in dark mode).</li>
+        <li>A screen icon, <b>127.0.0.1:5178</b> and "Local and private addresses have no public data. Page checks still work."</li>
+        <li><b>Page checks</b> with "5 to fix" in red, a strip of seven segments (five red, two grey) reading "5 to fix · 2 for info", then only the five failing rows (Title, Description, H1, Indexable, Images), each on a pale red background with its own small icon and a solid red <b>Fix ↗</b> button.</li>
+        <li>A dark <b>Open full panel</b> button at the bottom (a light one in dark mode).</li>
+      </ul></div>
+      <p class="warn">Mark Fail if the popup says "Chrome doesn't let extensions read this page" here. That would mean clicking the icon did not give it access to this tab.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="popup-fix">
+    <div class="hd"><span class="n"></span><h3>Fix from the popup</h3></div>
+    <div class="body">
+      <p class="do">In the popup, click <b>Fix</b> on the Images row.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>The second shoe picture on the page gets a red dashed outline and a <b>No alt text</b> label.</li>
+        <li><b>Image Alt Text Checker</b> opens in a background tab. The popup may close; that's normal.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="panel-opens">
+    <div class="hd"><span class="n"></span><h3>Open full panel</h3></div>
+    <div class="body">
+      <p class="do">Back on the broken page tab, click the icon again, then <b>Open full panel</b>.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>The popup closes and the side panel opens on the right.</li>
+        <li>A row of seven tabs, each an icon with its name under it: <b>Page</b>, <b>Headings</b>, <b>Links</b>, <b>Images</b>, <b>Schema</b>, <b>Social</b>, <b>Tools</b>. Page is underlined in teal. Chrome's own title bar names the extension, so there is no second "Passive Array SEO" heading inside the panel.</li>
+        <li>At the top of Page, the screen icon and <b>127.0.0.1:5178</b>, with <b>Domain age</b> on the right of the same card. On this local page it shows "–".</li>
+        <li>Under Page checks: <b>On this page</b> with three boxes (Headings, Links, Images), then <b>Meta and indexing</b>. Meta robots says <b>noindex</b> in red, and X-Robots-Tag says "Not sent" or "Couldn't check".</li>
+        <li>With the panel open, clicking the icon again shows the popup; the panel stays open.</li>
+      </ul></div>
+      <p class="warn">Mark Fail if nothing happens on Open full panel, or if the panel asks you to "Allow Passive Array SEO to read the pages you open" here.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="theme">
+    <div class="hd"><span class="n"></span><h3>Light and dark</h3></div>
+    <div class="body">
+      <p class="do">In the panel, click the round button at the right end of the tab row three times, watching after each click. Then click the toolbar icon to open the popup.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>Click 1: <b>Light</b>, a sun icon. Click 2: <b>Dark</b>, a moon icon, dark cards on a near-black background. Click 3: back to <b>Auto</b>, a half-filled circle, following Windows' own light or dark setting. Hover the button to see the name.</li>
+        <li>Every text stays readable in both, including the red Fix buttons, the grey notes and the teal links.</li>
+        <li>The popup uses the same theme as the panel, and switching it in the popup changes the open panel straight away.</li>
+        <li>The theme is still the same after closing and reopening the panel.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="checks-broken">
+    <div class="hd"><span class="n"></span><h3>Compare the page checks</h3></div>
+    <div class="body">
+      <p class="do">Compare the <b>Page checks</b> section of the panel with this table.</p>
+      <div class="see">
+        <table class="exp" data-page="broken.html" data-to-fix="5">
+          <caption>Red text to the right of the heading: <b>5 to fix</b></caption>
+          <thead><tr><th>Row</th><th>Value</th><th>Button</th></tr></thead>
+          <tbody>
+            <tr data-check="title" data-value="82 characters" data-verdict="fix"><td>Title</td><td data-show="value">82 characters</td><td><span class="vd fix">Fix ↗</span></td></tr>
+            <tr data-check="description" data-value="Missing" data-verdict="fix"><td>Description</td><td data-show="value">Missing</td><td><span class="vd fix">Fix ↗</span></td></tr>
+            <tr data-check="h1" data-value="2 headings" data-verdict="fix"><td>H1</td><td data-show="value">2 headings</td><td><span class="vd fix">Fix ↗</span></td></tr>
+            <tr data-check="indexable" data-value="No · noindex" data-verdict="fix"><td>Indexable</td><td data-show="value">No · noindex</td><td><span class="vd fix">Fix ↗</span></td></tr>
+            <tr data-check="images" data-value="2 of 3 without alt text" data-verdict="fix"><td>Images</td><td data-show="value">2 of 3 without alt text</td><td><span class="vd fix">Fix ↗</span></td></tr>
+            <tr data-check="schema" data-value="None found" data-verdict=""><td>Schema</td><td data-show="value">None found</td><td><span class="vd none">nothing</span></td></tr>
+            <tr data-check="words" data-value="114" data-verdict=""><td>Words</td><td data-show="value">114</td><td><span class="vd none">nothing</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="see"><b>Also check</b><ul><li>Above the rows, a strip of seven segments: five red, then two grey, reading "5 to fix · 2 for info".</li><li>Each row starts with its own small icon. The five failing rows sit on a pale red background.</li><li>Under the Title value, a thin ruler: a shaded band for the 30–60 target and a <b>red</b> tick near the right end, at 82 of 90.</li><li>No "Good" words anywhere in this list.</li></ul></div>
+      <p class="warn">Images must say "of 3", not "of 4". The page also has an image inside <code>&lt;noscript&gt;</code>, which visitors never see, so it is not counted. Another extension that adds text to pages can change Words slightly.</p>
+    </div>
+  </section>
+
+  <h2><b>3</b> The Fix button</h2>
+
+  <section class="step" data-id="fix-images">
+    <div class="hd"><span class="n"></span><h3>Fix on Images</h3></div>
+    <div class="body">
+      <p class="do">On the broken page tab, click <b>Fix</b> on the Images row.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>The second shoe picture gets a red dashed outline and a <b>No alt text</b> label. The first one (which has alt text) is not outlined.</li>
+        <li>No label in the top-left corner of the page. The third image is hidden, so it gets no label.</li>
+        <li><b>Image Alt Text Checker</b> opens on passivearray.com in a new tab <b>behind</b> this one. You stay on the test page.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="fix-h1">
+    <div class="hd"><span class="n"></span><h3>Fix on H1</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Fix</b> on the H1 row.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>The image outline from the last step is gone.</li>
+        <li>Both large headings ("Ridgeline Trail Shoes" and "Why hikers choose Ridgeline") are outlined with an <b>H1</b> label.</li>
+        <li><b>Heading Outline Extractor</b> opens in a background tab.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="fix-title">
+    <div class="hd"><span class="n"></span><h3>Fix on Title</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Fix</b> on the Title row.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>The heading outlines are cleared and nothing new is outlined. The title isn't shown on the page, so there's nothing to point at.</li>
+        <li><b>On-Page SEO Checker</b> opens in a background tab.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <h2><b>4</b> Following you between tabs</h2>
+
+  <section class="step" data-id="follow-tab">
+    <div class="hd"><span class="n"></span><h3>Switch to another tab</h3></div>
+    <div class="body">
+      <p class="do">Open the <a href="clean.html" target="_blank">clean page</a> in a new tab and switch to it, keeping the panel open.</p>
+      <div class="see"><b>You should see one of these. Both are correct</b><ul>
+        <li>The panel updates to the clean page's results, or</li>
+        <li>"Allow Passive Array SEO to read the pages you open". This appears because Chrome's access from the icon click covers one tab and ends when you switch tabs.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="allow">
+    <div class="hd"><span class="n"></span><h3>Allow on all sites <span class="opt">· skip if the panel already updated</span></h3></div>
+    <div class="body">
+      <p class="do">Click <b>Allow on all sites</b>, then <b>Allow</b> in Chrome's prompt.</p>
+      <div class="see"><b>You should see</b><ul><li>The panel shows the clean page's results straight away, without another click.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="checks-clean">
+    <div class="hd"><span class="n"></span><h3>Compare the clean page</h3></div>
+    <div class="body">
+      <div class="see">
+        <table class="exp" data-page="clean.html" data-to-fix="0">
+          <caption>Grey text to the right of the heading: <b>All good</b>. No Fix buttons. Title and Description each have a ruler with a dark tick inside the shaded band</caption>
+          <thead><tr><th>Row</th><th>Value</th><th>At the end</th></tr></thead>
+          <tbody>
+            <tr data-check="title" data-value="48 characters" data-verdict="good"><td>Title</td><td data-show="value">48 characters</td><td><span class="vd good">✓ grey tick</span></td></tr>
+            <tr data-check="description" data-value="120 characters" data-verdict="good"><td>Description</td><td data-show="value">120 characters</td><td><span class="vd good">✓ grey tick</span></td></tr>
+            <tr data-check="h1" data-value="1 heading" data-verdict="good"><td>H1</td><td data-show="value">1 heading</td><td><span class="vd good">✓ grey tick</span></td></tr>
+            <tr data-check="indexable" data-value="Yes · canonical is this page" data-verdict="good"><td>Indexable</td><td data-show="value">Yes · canonical is this page</td><td><span class="vd good">✓ grey tick</span></td></tr>
+            <tr data-check="images" data-value="All 2 have alt text" data-verdict="good"><td>Images</td><td data-show="value">All 2 have alt text</td><td><span class="vd good">✓ grey tick</span></td></tr>
+            <tr data-check="schema" data-value="Article" data-verdict="good"><td>Schema</td><td data-show="value">Article</td><td><span class="vd good">✓ grey tick</span></td></tr>
+            <tr data-check="words" data-value="96" data-verdict=""><td>Words</td><td data-show="value">96</td><td><span class="vd none">nothing</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-id="follow-nav">
+    <div class="hd"><span class="n"></span><h3>Go to a new page in the same tab</h3></div>
+    <div class="body">
+      <p class="do">At the bottom of the clean page, click "page with planted problems". Then switch back to the other test tab.</p>
+      <div class="see"><b>You should see</b><ul><li>Within a second each time, the panel switches between <b>5 to fix</b> and <b>All good</b> to match the page in front of you.</li></ul></div>
+    </div>
+  </section>
+
+  <h2><b>5</b> Other screens</h2>
+
+<section class="step" data-id="tab-headings" data-audit-page="broken.html">
+    <div class="hd"><span class="n"></span><h3>Headings tab</h3></div>
+    <div class="body">
+      <p class="do">On the broken page tab, click <b>Headings</b> in the panel. Then click <b>Show on page</b>, look at the page, and click it again.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>Six small boxes, H1 to H6. H1 shows <b data-audit="headings.counts.0" data-value="2">2</b>, H2 shows <b data-audit="headings.counts.1" data-value="1">1</b>, the rest 0 in grey.</li>
+        <li>A red line: "There are 2 H1s. A page should have one."</li>
+        <li>The outline: two H1 rows and the H2 indented under the second. Both H1 rows are tinted red.</li>
+        <li>Show on page draws a teal box labelled H1 or H2 round each heading on the page. The second click removes them.</li>
+        <li><b>Copy</b> changes to "Copied" for a moment. <b>CSV</b> downloads <code>page-headings.csv</code> (a local page has no domain to name it by).</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="tab-images" data-audit-page="broken.html">
+    <div class="hd"><span class="n"></span><h3>Images tab</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Images</b>, then the <b>Missing alt</b> filter, then <b>All</b> again.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>Three boxes: Images <b data-audit="images.total" data-value="3">3</b>, Missing alt <b data-audit="images.noAlt" data-value="2">2</b> in red, No size set <b data-audit="images.noSize" data-value="0">0</b>. The image inside <code>&lt;noscript&gt;</code> is not counted.</li>
+        <li>Three rows with a small picture of the shoe. The first shows its alt text; the other two say "No alt attribute" on a red tint.</li>
+        <li>Each row starts its size line with "320 × 200". The two visible images add "· shown" and the size the page draws them at; the hidden one has no "shown" part.</li>
+        <li>The Missing alt filter leaves the two red rows.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="tab-empty" data-audit-page="broken.html">
+    <div class="hd"><span class="n"></span><h3>Links, Schema and Social with nothing to show</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Links</b>, then <b>Schema</b>, then <b>Social</b>.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>Links: "No links on this page." The page has <b data-audit="links.total" data-value="0">0</b> links.</li>
+        <li>Schema: "No structured data on this page." and "No hreflang tags on this page."</li>
+        <li>Social: a share card with "No image set", the domain, and the page title as the headline. Under it Open Graph says "0 of 6 set", and og:title, og:description and og:image say "Missing" in red.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="tab-links" data-audit-page="clean.html">
+    <div class="hd"><span class="n"></span><h3>Links and Schema on the clean page</h3></div>
+    <div class="body">
+      <p class="do">Switch to the clean page tab. Click <b>Links</b>, then <b>Schema</b>, then click <b>Article</b> to close and open it.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>Links: Total <b data-audit="links.total" data-value="1">1</b>, Unique URLs 1, Nofollow 0. One row, "page with planted problems", with <code>/broken.html</code> under it in small grey type. Clicking it opens that page in a new tab.</li>
+        <li>Schema: "1 type · JSON-LD" and an open <b>Article</b> block with <b data-audit="schema.blocks.length" data-value="1">1</b> JSON-LD block printed in grey. Its header says "2 fields".</li>
+        <li><b>Rich Results</b> and <b>Validator</b> open Google's Rich Results Test and the Schema.org validator in new tabs.</li>
+      </ul></div>
+    </div>
+  </section>
+
+
+  <section class="step" data-id="tools">
+    <div class="hd"><span class="n"></span><h3>Tools tab</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Tools</b> and type <kbd>schema</kbd> in the search box. Click a result.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>At the top, <b>Quick links for this site</b>: robots.txt, Sitemap, PageSpeed Insights, Rich Results Test, Pages Google has indexed and Wayback Machine, each opening in a new tab.</li>
+        <li>The box first reads "Search 225 tools". Typing keeps focus in the box.</li>
+        <li>"N of 225 tools" above the results, and each result's category in small grey letters on the right.</li>
+        <li><b>Schema Markup Validator</b> is in the list, and clicking a result opens that tool on passivearray.com.</li>
+        <li>No blue "×" inside the search box.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="unreadable">
+    <div class="hd"><span class="n"></span><h3>A page Chrome protects</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Page</b>, then open <code>chrome://extensions</code> in a tab. In the panel's box, type <kbd>example.com</kbd> and press Enter.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>"Chrome doesn't let extensions read this page."</li>
+        <li>After Enter: a card for <b>example.com</b> whose Domain age fills in, or shows "–".</li>
+        <li>The other tabs show the same message, since there is no page to read.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="footer">
+    <div class="hd"><span class="n"></span><h3>Footer link</h3></div>
+    <div class="body">
+      <p class="do">Click <b>All SEO tools ↗</b> at the bottom of the panel.</p>
+      <div class="see"><b>You should see</b><ul><li>passivearray.com/seo-tools/ opens. The footer also says "Free · no account needed" and never mentions signing in.</li></ul></div>
+    </div>
+  </section>
+
+  <h2><b>6</b> A real website <span class="opt">· needs "Allow on all sites" from step 4</span></h2>
+
+  <section class="step" data-id="real-site">
+    <div class="hd"><span class="n"></span><h3>Site numbers</h3></div>
+    <div class="body">
+      <p class="do">Open <a href="https://www.wikipedia.org/" target="_blank">www.wikipedia.org</a> with the panel open.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>Wikipedia's own icon next to <b>wikipedia.org</b>, not a letter in a box, and nothing under the domain (no page path, "Homepage" or "https").</li>
+        <li><b>Domain age</b> on the right of the same card, in years. No authority score, rank or PageRank anywhere.</li>
+        <li>Headings, Links and Images each list what the page has. If the page has more than 50 links, Links ends with "Show N more", where N is how many are left.</li>
+        <li>No <b>0</b> anywhere. A number that can't be fetched shows "–".</li>
+      </ul></div>
+      <p class="warn">Domain age comes from passivearray.com/api/seo/up. If it shows "–" here, mark Fail.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="new-site">
+    <div class="hd"><span class="n"></span><h3>A young site</h3></div>
+    <div class="body">
+      <p class="do">Open <a href="https://passivearray.com/" target="_blank">passivearray.com</a> with the panel open.</p>
+      <div class="see"><b>You should see</b><ul><li><b>Domain age</b> shows a value in months or years, not "–".</li></ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="real-speed">
+    <div class="hd"><span class="n"></span><h3>Real-user speed</h3></div>
+    <div class="body">
+      <div class="see"><b>You should see one of these</b><ul>
+        <li>LCP, INP and CLS with a rating under each and a thin bar below with a dark tick. The shaded left part of each bar is Google's good range. Or:</li>
+        <li>"Speed data isn't available right now." This shows when the server has no Chrome UX Report key.</li>
+      </ul></div>
+      <p class="warn">Mark Fail if it says "No real-user data for this site yet". Wikipedia has plenty of Chrome traffic.</p>
+    </div>
+  </section>
+
+
+  <h2><b>7</b> Google results</h2>
+
+  <section class="step" data-id="google-bar">
+    <div class="hd"><span class="n"></span><h3>Keyword bar</h3></div>
+    <div class="body">
+      <p class="do">Open <a href="https://www.google.com/search?q=trail+running+shoes" target="_blank">google.com search for "trail running shoes"</a>.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>A bar above the results with the Passive Array mark, <b>trail running shoes</b>, then <b>Related ideas ↗</b> in teal and <b>Hide</b> on the right.</li>
+        <li>No Monthly volume, no CPC, no "Pro" and no purple anywhere in the bar.</li>
+        <li>No line under the results yet. This is correct: those lines need the domain data service, which isn't built yet.</li>
+      </ul></div>
+      <p class="warn">Only www.google.com works for now. If Chrome sends you to a country site such as google.co.uk, no bar appears.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="google-private">
+    <div class="hd"><span class="n"></span><h3>Your search stays private</h3></div>
+    <div class="body">
+      <p class="do">On <code>chrome://extensions</code>, open the Passive Array SEO card and click <b>service worker</b> next to "Inspect views". In the window that opens, choose the <b>Network</b> tab. Then search Google for something else.</p>
+      <div class="see"><b>You should see</b><ul>
+        <li>Requests to <code>passivearray.com/api/data/domains?d=…</code> listing website domains only.</li>
+        <li>No request anywhere containing the words you searched for.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="google-ideas">
+    <div class="hd"><span class="n"></span><h3>Related ideas link</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Related ideas ›</b> in the bar.</p>
+      <div class="see"><b>You should see</b><ul><li><b>Google Autocomplete Keyword Tool</b> opens on passivearray.com in a new tab. Your search words are not in its address.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="google-dark">
+    <div class="hd"><span class="n"></span><h3>Dark mode <span class="opt">· optional</span></h3></div>
+    <div class="body">
+      <p class="do">Switch Windows to dark mode (Settings › Personalization › Colors) and reload the Google results.</p>
+      <div class="see"><b>You should see</b><ul><li>The bar turns dark and stays readable.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="step" data-id="google-hide">
+    <div class="hd"><span class="n"></span><h3>Hide the bar</h3></div>
+    <div class="body">
+      <p class="do">Click <b>Hide</b>, then run another search.</p>
+      <div class="see"><b>You should see</b><ul><li>The bar disappears and stays hidden on the next search.</li></ul></div>
+      <p class="warn">There's no button to bring it back yet. In the service worker window from step "Your search stays private", choose <b>Console</b> and run <code>chrome.storage.local.remove("barHidden")</code>.</p>
+    </div>
+  </section>
+
+  <section class="step" data-id="no-errors">
+    <div class="hd"><span class="n"></span><h3>No errors</h3></div>
+    <div class="body">
+      <p class="do">Go back to <code>chrome://extensions</code>.</p>
+      <div class="see"><b>You should see</b><ul><li>No red <b>Errors</b> button on the Passive Array SEO card. If there is one, click it and paste what it says into this step's note.</li></ul></div>
+    </div>
+  </section>
+
+  <textarea class="report" readonly aria-label="Results to copy"></textarea>
+</main>
+<div class="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "pax-handtest-v1";
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+
+  steps.forEach(function (step, i) {
+    var id = step.getAttribute("data-id");
+    step.querySelector(".n").textContent = i + 1;
+    var row = document.createElement("div");
+    row.className = "verdict";
+    row.innerHTML = '<button type="button" data-v="pass" aria-pressed="false">Pass</button>' +
+      '<button type="button" data-v="fail" aria-pressed="false">Fail</button>' +
+      '<button type="button" data-v="skip" aria-pressed="false">Skip</button>' +
+      '<button type="button" class="addnote">Add a note</button>' +
+      '<textarea placeholder="What did you see instead?" aria-label="Note for step ' + (i + 1) + '"></textarea>';
+    step.appendChild(row);
+    var note = row.querySelector("textarea");
+    var s = saved[id] || {};
+    note.value = s.note || "";
+    paint(step, s.v || "");
+
+    row.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.classList.contains("addnote")) { note.placeholder = "Note"; note.style.display = "block"; note.focus(); return; }
+      var v = b.getAttribute("data-v");
+      var cur = (saved[id] || {}).v;
+      saved[id] = { v: cur === v ? "" : v, note: note.value };
+      paint(step, saved[id].v);
+      save(); progress();
+      if (saved[id].v === "fail") note.focus();
+    });
+    note.addEventListener("input", function () { saved[id] = { v: (saved[id] || {}).v || "", note: note.value }; save(); });
+  });
+
+  function paint(step, v) {
+    step.setAttribute("data-state", v);
+    Array.prototype.forEach.call(step.querySelectorAll("[data-v]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v)); });
+  }
+
+  function counts() {
+    var c = { pass: 0, fail: 0, skip: 0 };
+    steps.forEach(function (st) { var v = (saved[st.getAttribute("data-id")] || {}).v; if (c[v] !== undefined) c[v]++; });
+    return c;
+  }
+  function progress() {
+    var c = counts(), n = steps.length, done = c.pass + c.fail + c.skip;
+    document.querySelector(".prog .p").style.width = (c.pass / n * 100) + "%";
+    document.querySelector(".prog .f").style.width = (c.fail / n * 100) + "%";
+    document.querySelector(".prog .s").style.width = (c.skip / n * 100) + "%";
+    document.querySelector("[data-progress]").textContent = done + " of " + n + " marked · " + c.pass + " passed · " + c.fail + " failed · " + c.skip + " skipped";
+  }
+
+  function report() {
+    var c = counts();
+    var chrome = (navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || "unknown";
+    var lines = ["Passive Array SEO 0.1.0 hand test, " + new Date().toISOString().slice(0, 10) + ", Chrome " + chrome,
+      c.pass + " passed, " + c.fail + " failed, " + c.skip + " skipped, " + (steps.length - c.pass - c.fail - c.skip) + " not marked", ""];
+    steps.forEach(function (st, i) {
+      var s = saved[st.getAttribute("data-id")] || {};
+      var mark = { pass: "PASS", fail: "FAIL", skip: "skip" }[s.v] || "----";
+      lines.push(mark + "  " + (i + 1) + ". " + st.querySelector("h3").firstChild.textContent.trim() + (s.note ? "\n      " + s.note.replace(/\n/g, "\n      ") : ""));
+    });
+    return lines.join("\n");
+  }
+
+  function toast(msg) {
+    var t = document.querySelector(".toast");
+    t.textContent = msg; t.classList.add("on");
+    setTimeout(function () { t.classList.remove("on"); }, 2200);
+  }
+
+  document.querySelector("[data-copy]").addEventListener("click", function () {
+    var text = report(), box = document.querySelector(".report");
+    navigator.clipboard.writeText(text).then(function () { toast("Results copied. Paste them back to Claude."); }, function () {
+      box.value = text; box.style.display = "block"; box.select(); toast("Copy the text at the bottom of the page.");
+    });
+  });
+  document.querySelector("[data-reset]").addEventListener("click", function () {
+    if (!confirm("Clear every mark and note?")) return;
+    saved = {}; save();
+    steps.forEach(function (st) { paint(st, ""); st.querySelector("textarea").value = ""; });
+    progress();
+  });
+
+  progress();
+})();
+</script>
+</body>
+</html>

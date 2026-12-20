@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Passive Array SEO · v3 mockup, light and dark</title>
+<style>
+@font-face{font-family:Geist;font-weight:100 900;src:url(../../assets/fonts/geist-var.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;src:url(../../assets/fonts/geist-mono-var.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Geist,system-ui,sans-serif;background:#d9dbdf;padding:40px 48px;width:1720px;-webkit-font-smoothing:antialiased}
+.cap{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;color:#171717}
+.cap h1{font-size:20px;line-height:28px;font-weight:500}
+.cap p{font-size:13px;color:#525252}
+.frames{display:flex;gap:28px;align-items:flex-start}
+.lbl{font-size:12px;color:#525252;margin:0 0 8px 2px}
+
+/* themes */
+.t{--bg:#f3f4f5;--card:#fff;--raised:#f4f4f5;--line:rgba(23,23,23,.08);--line2:rgba(23,23,23,.14);--t1:#171717;--t2:#525252;--t3:#737373;
+   --accent:#1F7F73;--accent-bg:#e3f1ee;--neg:#B4342A;--neg-bg:#fbeceb;--pos:#1a7f4b;--warn:#a16207;
+   --b-good:#cfe8de;--b-ni:#f4e3c1;--b-poor:#f5d5d1;--seg-n:#e2e3e6;--shadow:0 1px 2px rgba(0,0,0,.05)}
+.t.dark{--bg:#111214;--card:#1a1b1e;--raised:#232428;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.14);--t1:#ededed;--t2:#a1a1a6;--t3:#85858b;
+   --accent:#5cc2b2;--accent-bg:rgba(92,194,178,.12);--neg:#f07167;--neg-bg:rgba(240,113,103,.12);--pos:#4cc38a;--warn:#e2a336;
+   --b-good:rgba(76,195,138,.32);--b-ni:rgba(226,163,54,.3);--b-poor:rgba(240,113,103,.3);--seg-n:#2c2d31;--shadow:none}
+.t{font-size:13px;line-height:20px;color:var(--t1);font-variant-numeric:tabular-nums}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* chrome shell */
+.shell{background:#2f3130;border-radius:12px;padding:0 6px 6px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.cbar{height:40px;display:flex;align-items:center;gap:8px;padding:0 8px;color:#e8e8e8;font-size:13px;font-weight:500}
+.cbar img{width:16px;height:16px}.cbar .sp{flex:1}
+.cbar svg{width:16px;height:16px;stroke:#bdbdbd;fill:none;stroke-width:1.5}
+.panel{width:380px;height:1100px;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+
+/* top row: tabs + theme */
+.top{display:flex;align-items:center;padding:0 8px 0 12px;background:var(--card);border-bottom:1px solid var(--line);flex:none}
+.tabs{display:flex;gap:4px;flex:1}
+.tabs span{height:44px;display:flex;align-items:center;padding:0 8px;color:var(--t3);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs span.on{color:var(--t1);border-color:var(--accent)}
+.tbtn{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--t2);border:1px solid var(--line)}
+.view{flex:1;padding:12px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sh h3{font-size:13px;font-weight:500}
+.meta{font-size:12px;line-height:16px;color:var(--t3)}
+.neg{color:var(--neg)}
+
+/* site card */
+.site{display:flex;gap:12px;align-items:center}
+.fav{width:40px;height:40px;border-radius:10px;background:var(--raised);display:grid;place-items:center;flex:none}
+.fav svg.logo{width:22px;height:22px}
+.site b{display:block;font-size:16px;line-height:22px;font-weight:500}
+.site small{display:flex;gap:6px;align-items:center;font-size:12px;line-height:16px;color:var(--t3)}
+.site small svg.sm{width:12px;height:12px}
+.pa{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;border-radius:10px;background:var(--raised)}
+.pa .num{width:44px;height:44px;border-radius:10px;border:1.5px dashed var(--line2);display:grid;place-items:center;font-size:18px;color:var(--t3);flex:none}
+.pa b{display:block;font-weight:500;font-size:13px}
+.pa p{font-size:12px;line-height:16px;color:var(--t3)}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:12px}
+.facts div{padding:0 12px;border-left:1px solid var(--line)}
+.facts div:first-child{padding-left:0;border-left:0}
+.facts small{display:block;font-size:12px;line-height:16px;color:var(--t3)}
+.facts b{display:block;font-size:15px;line-height:22px;font-weight:500;margin-top:2px}
+.facts b.none{color:var(--t3);font-weight:400}
+
+/* checks */
+.meter{display:flex;gap:3px;height:8px}
+.meter i{flex:1;border-radius:2px;background:var(--seg-n)}
+.meter i.p{background:var(--accent)} .meter i.f{background:var(--neg)}
+.mlegend{display:flex;gap:12px;margin-top:8px;font-size:12px;line-height:16px;color:var(--t3)}
+.mlegend span{display:flex;align-items:center;gap:6px}
+.mlegend span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--seg-n)}
+.mlegend .lp::before{background:var(--accent)} .mlegend .lf::before{background:var(--neg)}
+.rows{margin-top:12px}
+.row{display:grid;grid-template-columns:24px 84px minmax(0,1fr) auto;column-gap:8px;align-items:center;min-height:40px;border-top:1px solid var(--line)}
+.row .ri{color:var(--t3);display:flex}
+.row .l{color:var(--t2)}
+.row .v{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v.mut{color:var(--t3)}
+.row .ok{color:var(--pos);display:flex;justify-content:flex-end}
+.row.fixrow{background:var(--neg-bg);margin:4px -8px;padding:8px;border-radius:10px;border-top:0;align-items:start}
+.row.fixrow + .row{border-top:0}
+.row.fixrow .ri{color:var(--neg);margin-top:2px}
+.fix{height:28px;padding:0 10px;border-radius:8px;background:var(--neg);color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px}
+.dark .fix{color:#1a1b1e}
+.fix svg{width:12px;height:12px}
+.rng{position:relative;height:12px;margin-top:6px}
+.rng .tr{position:absolute;left:0;right:0;top:5px;height:2px;background:var(--line2);border-radius:1px}
+.rng .bd{position:absolute;top:2px;height:8px;background:var(--b-good);border-radius:2px}
+.rng .tk{position:absolute;top:0;width:2px;height:12px;background:var(--neg);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-size:11px;line-height:16px;color:var(--t3);margin-top:2px}
+
+/* speed */
+.cwv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cwv > div{background:var(--raised);border-radius:10px;padding:10px 12px}
+.cwv small{display:block;font-size:12px;line-height:16px;color:var(--t3)}
+.cwv b{display:block;font-size:20px;line-height:28px;font-weight:500}
+.cwv em{font-style:normal;font-size:12px;line-height:16px;color:var(--pos);display:flex;align-items:center;gap:4px}
+.cwv em::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.seg{display:flex;gap:2px;height:4px;margin-top:8px;position:relative}
+.seg i{height:4px}
+.seg i:nth-child(1){background:var(--b-good);border-radius:2px 0 0 2px}
+.seg i:nth-child(2){background:var(--b-ni)}
+.seg i:nth-child(3){background:var(--b-poor);border-radius:0 2px 2px 0}
+.seg .tk{position:absolute;top:-4px;width:2px;height:12px;background:var(--t1);border-radius:1px}
+
+/* search + footer */
+.search{height:40px;border:1px solid var(--line2);border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--t3);background:var(--card)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:8px;background:var(--raised);font-size:12px;color:var(--t2)}
+.tags span svg{width:14px;height:14px;color:var(--t3)}
+.foot{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:var(--card);border-top:1px solid var(--line);font-size:12px;color:var(--t3);flex:none}
+.foot a{color:var(--accent);font-weight:500;display:flex;align-items:center;gap:4px}
+.foot a svg{width:14px;height:14px}
+
+/* popup */
+.popwrap{padding-top:0}
+.pop{width:340px;border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand svg.logo{width:20px;height:20px}
+.brand b{font-size:13px;font-weight:500;flex:1}
+.pop .view{padding:12px;gap:10px}
+.pop .card{padding:14px}
+.pop .facts b{font-size:14px}
+.sline{display:flex;gap:16px}
+.sline small{font-size:12px;color:var(--t3)}
+.sline b{font-weight:500;color:var(--pos)}
+.open{height:40px;border-radius:10px;background:var(--t1);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500}
+.icon-anchor{position:relative;height:28px;margin-bottom:6px}
+.icon-anchor .ib{position:absolute;right:24px;top:0;width:28px;height:28px;border-radius:6px;background:#2f3130;display:grid;place-items:center}
+.icon-anchor .ib svg{width:16px;height:16px}
+</style>
+</head>
+<body>
+<div class="cap">
+  <div><h1>Passive Array SEO · v3: cards, a checks meter, and a theme switch</h1><p>Real data from steadfast.com.bd · the sun / moon button switches Auto, Light and Dark</p></div>
+  <p class="mono" style="color:#525252">v3 mockup · 19 Dec 2026</p>
+</div>
+<div class="frames" id="frames"></div>
+
+<script>
+const I = {
+  check:'<path d="M20 6 9 17l-5-5"/>', out:'<path d="M7 17 17 7M7 7h10v10"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  title:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>', desc:'<path d="M3 6h18M3 12h18M3 18h12"/>', head:'<path d="M6 4v16M18 4v16M6 12h12"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  braces:'<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
+  words:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  heading:'<path d="M4 12h8M4 18V6M12 18V6M17 10l3-2v10"/>', redirect:'<path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>'
+};
+const ic = (n, c) => `<svg class="i${c ? " " + c : ""}" viewBox="0 0 24 24">${I[n]}</svg>`;
+const logo = `<svg class="logo" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#1F2A44"/><rect x="22" y="70" width="18" height="28" rx="5" fill="#2A9D8F"/><rect x="51" y="50" width="18" height="48" rx="5" fill="#2A9D8F"/><rect x="80" y="30" width="18" height="68" rx="5" fill="#5B6ABF"/><circle cx="89" cy="22" r="10" fill="#8FD3C7"/></svg>`;
+const favicon = `<svg class="logo" viewBox="0 0 24 24"><path d="M4 18 12 4l8 14z" fill="#1aa36b"/><path d="M12 4l8 14H12z" fill="#0f7a4f"/></svg>`;
+
+const meter = `<div class="meter"><i class="f"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i></div>
+  <div class="mlegend"><span class="lp">4 pass</span><span class="lf">1 to fix</span><span>2 for info</span></div>`;
+const fixTitle = (ruler) => `<div class="row fixrow"><span class="ri">${ic("title")}</span><span class="l">Title</span>
+  <div><span class="v">61 characters</span>${ruler ? `<div class="rng"><div class="tr"></div><div class="bd" style="left:33.3%;width:33.3%"></div><div class="tk" style="left:67.8%"></div></div><div class="rng-l mono"><span>0</span><span>target 30–60</span><span>90</span></div>` : ""}</div>
+  <span class="fix">Fix${ic("out")}</span></div>`;
+const row = (i, l, v, ok, mut) => `<div class="row"><span class="ri">${ic(i)}</span><span class="l">${l}</span><span class="v${mut ? " mut" : ""}">${v}</span><span class="ok">${ok ? ic("check") : ""}</span></div>`;
+
+function panel(dark) {
+  return `<div><p class="lbl">Side panel · ${dark ? "dark" : "light"}</p><div class="shell"><div class="cbar"><img src="../icons/mark.svg"><span>Passive Array SEO</span><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M12 17v5M9 10.76V6h6v4.76l2 3.24H7z"/></svg><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+  <div class="panel t${dark ? " dark" : ""}">
+    <div class="top"><div class="tabs"><span class="on">This page</span><span>Links</span><span>Keywords</span><span>Tools</span></div><span class="tbtn" title="Theme">${ic(dark ? "moon" : "sun")}</span></div>
+    <div class="view">
+      <section class="card">
+        <div class="site"><div class="fav">${favicon}</div><div><b>steadfast.com.bd</b><small>${ic("lock","sm")}Homepage · https</small></div></div>
+        <div class="pa"><span class="num">–</span><div><b>PA Authority</b><p>Not available yet. It arrives with the web graph data.</p></div></div>
+        <div class="facts"><div><small>Tranco rank</small><b>#9,785</b></div><div><small>Domain age</small><b class="none">–</b></div><div><small>PageRank</small><b class="none">–</b></div></div>
+      </section>
+      <section class="card">
+        <div class="sh"><h3>Page checks</h3><span class="meta neg">1 to fix</span></div>
+        ${meter}
+        <div class="rows">
+          ${fixTitle(true)}
+          ${row("desc", "Description", "125 characters", 1)}
+          ${row("head", "H1", "1 heading", 1)}
+          ${row("eye", "Indexable", "Yes · canonical is this page", 1)}
+          ${row("img", "Images", "All 27 have alt text", 1)}
+          ${row("braces", "Schema", "None found", 0, 1)}
+          ${row("words", "Words", "617", 0)}
+        </div>
+      </section>
+      <section class="card">
+        <div class="sh"><h3>Real-user speed</h3><span class="meta">Chrome users, 28 days</span></div>
+        <div class="cwv">
+          <div><small>LCP</small><b>1s</b><em>Good</em><div class="seg"><i style="flex:50"></i><i style="flex:30"></i><i style="flex:20"></i><span class="tk" style="left:20%"></span></div></div>
+          <div><small>INP</small><b>99ms</b><em>Good</em><div class="seg"><i style="flex:32"></i><i style="flex:48"></i><i style="flex:20"></i><span class="tk" style="left:16%"></span></div></div>
+          <div><small>CLS</small><b>0</b><em>Good</em><div class="seg"><i style="flex:32"></i><i style="flex:48"></i><i style="flex:20"></i><span class="tk" style="left:1%"></span></div></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="search">${ic("search")}<span>Search 225 tools</span></div>
+        <div class="tags"><span>${ic("braces")}Schema validator</span><span>${ic("link")}Broken links</span><span>${ic("heading")}Heading map</span><span>${ic("redirect")}Redirects</span></div>
+      </section>
+    </div>
+    <div class="foot"><span>Free · no account needed</span><a>All SEO tools${ic("out")}</a></div>
+  </div></div></div>`;
+}
+
+function popup(dark) {
+  return `<div class="popwrap"><p class="lbl">Popup under the icon · ${dark ? "dark" : "light"}</p>
+  <div class="icon-anchor"><span class="ib"><img src="../icons/mark.svg" width="16" height="16"></span></div>
+  <div class="pop t${dark ? " dark" : ""}">
+    <div class="brand">${logo}<b>Passive Array SEO</b><span class="tbtn">${ic(dark ? "moon" : "sun")}</span></div>
+    <div class="view">
+      <section class="card">
+        <div class="site"><div class="fav">${favicon}</div><div><b>steadfast.com.bd</b><small>${ic("lock","sm")}Homepage · https</small></div></div>
+        <div class="facts"><div><small>PA Authority</small><b class="none">–</b></div><div><small>Tranco rank</small><b>#9,785</b></div><div><small>Domain age</small><b class="none">–</b></div></div>
+      </section>
+      <section class="card">
+        <div class="sh"><h3>Page checks</h3><span class="meta neg">1 to fix</span></div>
+        ${meter}
+        <div class="rows">${fixTitle(false)}</div>
+      </section>
+      <section class="card">
+        <div class="sh" style="margin-bottom:8px"><h3>Real-user speed</h3><span class="meta">28 days</span></div>
+        <p class="sline"><span><small>LCP</small> <b>1s</b></span><span><small>INP</small> <b>99ms</b></span><span><small>CLS</small> <b>0</b></span></p>
+      </section>
+      <div class="open">Open full panel</div>
+    </div>
+  </div></div>`;
+}
+
+document.getElementById("frames").innerHTML = panel(false) + panel(true) + `<div style="display:flex;flex-direction:column;gap:40px">${popup(false)}${popup(true)}</div>`;
+</script>
+</body>
+</html>

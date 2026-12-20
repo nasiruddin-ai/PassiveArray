@@ -1,0 +1,5 @@
+store/*.zip
+vendor/
+tools.json
+.render/
+design/.shots/

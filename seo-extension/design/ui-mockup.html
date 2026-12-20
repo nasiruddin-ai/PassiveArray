@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Passive Array SEO: UI concept</title>
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(../../dist/fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;src:url(../../dist/fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;src:url(../../dist/fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:Geist;font-weight:100 900;src:url(../../dist/fonts/geist-var.woff2) format("woff2")}
+
+:root{
+  --ink:#1F2A44; --teal:#2A9D8F; --deep:#1F7F73; --indigo:#5B6ABF; --mint:#8FD3C7; --cloud:#F4F7F9;
+  --line:#E3E8EE; --muted:#6B7280; --soft:#F4F7F9;
+  --good:#1F7F73; --good-bg:#E5F3F0; --warn:#9A6516; --warn-bg:#FBF1DF; --bad:#B4342A; --bad-bg:#FBE9E7;
+  --g-link:#1a0dab; --g-url:#4d5156; --g-text:#474747;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:1800px;background:#E9EEF2;font-family:Geist,system-ui,sans-serif;color:var(--ink);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased;padding:28px 20px}
+h1,h2,h3,.num{font-family:Poppins,sans-serif}
+
+/* page header */
+.head{display:flex;align-items:baseline;gap:16px;margin:0 8px 18px}
+.head h1{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.head p{color:var(--muted);font-size:14px}
+.cap{font-size:12px;color:var(--muted);margin:0 8px 8px;display:flex;gap:8px;align-items:center}
+.cap b{color:var(--ink);font-weight:600}
+.step{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:600;font-family:Poppins}
+
+/* browser frame */
+.win{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(31,42,68,.08),0 8px 28px rgba(31,42,68,.10);overflow:hidden;border:1px solid #D6DDE4}
+.tabs{height:36px;background:#DFE5EB;display:flex;align-items:flex-end;padding:0 10px;gap:6px}
+.dots{display:flex;gap:7px;align-self:center;margin-right:10px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#C3CCD5;display:block}
+.tab{background:#fff;border-radius:9px 9px 0 0;height:29px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:12px;width:250px;color:var(--ink)}
+.tab .fav{width:14px;height:14px;border-radius:4px;background:var(--teal)}
+.bar{height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:14px;color:#9AA4B0;font-size:15px;padding:0 4px}
+.url{flex:1;height:30px;border-radius:15px;background:#EEF2F5;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#3c4652}
+.url .host{color:var(--ink)}
+.url .rest{color:#8A94A0}
+.exts{display:flex;align-items:center;gap:10px}
+.ext{position:relative;width:26px;height:26px;border-radius:7px;display:grid;place-items:center}
+.ext.on{background:#E5F3F0}
+.badge{position:absolute;right:-6px;bottom:-4px;background:var(--deep);color:#fff;font-size:9.5px;font-weight:600;border-radius:5px;padding:0 4px;line-height:14px;border:1.5px solid #fff;font-family:Poppins}
+.puzzle{width:16px;height:16px;border:2px solid #9AA4B0;border-radius:4px}
+.avatar{width:24px;height:24px;border-radius:50%;background:#C9D2DA}
+
+.body{display:flex}
+.site{flex:1;overflow:hidden;position:relative}
+.panel{width:384px;border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+
+/* the article page (fictional site) */
+.art-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 48px;border-bottom:1px solid #eee}
+.logo-s{font-family:Poppins;font-weight:600;font-size:17px;color:#222}
+.logo-s span{color:#E4572E}
+.art-nav nav{display:flex;gap:26px;color:#555;font-size:13px}
+.art{max-width:700px;margin:38px auto 0;padding:0 24px}
+.crumb{font-size:12px;color:#888;margin-bottom:10px}
+.art h2{font-size:34px;line-height:1.18;font-weight:600;color:#1b1b1b;letter-spacing:-.015em}
+.byline{color:#777;font-size:12.5px;margin:14px 0 22px}
+.hero{height:250px;border-radius:10px;background:linear-gradient(135deg,#F1E7DC,#E2D3C3);position:relative;overflow:hidden}
+.hero i{position:absolute;border-radius:48% 52% 40% 60%;background:#D6C0A8}
+.p{height:10px;border-radius:5px;background:#E6E6E6;margin:12px 0}
+.hl{outline:2px dashed var(--bad);outline-offset:3px;border-radius:6px}
+.flag{position:absolute;background:var(--bad);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;font-family:Poppins}
+
+/* side panel */
+.ph{height:46px;display:flex;align-items:center;gap:9px;padding:0 14px;border-bottom:1px solid var(--line)}
+.ph b{font-family:Poppins;font-weight:600;font-size:13.5px}
+.ph .x{margin-left:auto;color:#9AA4B0;font-size:16px;display:flex;gap:14px}
+.ptabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line)}
+.ptabs span{padding:11px 10px 10px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}
+.ptabs span.on{color:var(--ink);border-color:var(--teal)}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.dom{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dom .fv{width:28px;height:28px;border-radius:7px;background:#FCEBE5;color:#E4572E;display:grid;place-items:center;font-family:Poppins;font-weight:600;font-size:13px}
+.dom b{font-size:14px;font-weight:600;display:block;line-height:1.2}
+.dom small{color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.ring{position:relative;width:112px;height:112px}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .v b{font-family:Poppins;font-weight:600;font-size:34px;line-height:1;display:block}
+.ring .v small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.kv div small{display:block;font-size:11.5px;color:var(--muted)}
+.kv div b{font-family:Poppins;font-weight:600;font-size:16px}
+.src{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.i{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;border:1.2px solid #A0A8B4;font-size:9px;font-weight:700;color:#7a8592;font-family:Poppins}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sh h3{font-size:13.5px;font-weight:600}
+.pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.row{display:grid;grid-template-columns:10px 92px 1fr auto;gap:8px;align-items:center;padding:6.5px 0;border-top:1px solid #F0F3F6}
+.row:first-of-type{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.g{background:var(--teal)} .dot.w{background:#D69A2D} .dot.b{background:var(--bad)}
+.row .l{font-weight:500}
+.row .val{color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.vd{font-size:12px;font-weight:600}
+.vd.g{color:var(--good)} .vd.b{color:var(--bad)}
+.vd.fix{color:var(--bad);display:flex;align-items:center;gap:3px}
+.cwv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cwv div{background:var(--soft);border-radius:8px;padding:8px 10px}
+.cwv small{display:block;font-size:11px;color:var(--muted)}
+.cwv b{font-family:Poppins;font-weight:600;font-size:15px}
+.cwv em{font-style:normal;font-size:11px;color:var(--good);font-weight:600;margin-left:4px}
+.search{display:flex;align-items:center;gap:8px;height:36px;border:1px solid #D3DAE1;border-radius:9px;padding:0 12px;color:#8A94A0}
+.mag{width:12px;height:12px;border:2px solid #8A94A0;border-radius:50%;position:relative}
+.mag:after{content:"";position:absolute;width:2px;height:6px;background:#8A94A0;right:-4px;bottom:-5px;transform:rotate(-45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#374151}
+.pf{margin-top:auto;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);background:var(--soft)}
+.pf a{color:var(--deep);font-weight:600;text-decoration:none}
+
+/* bottom row */
+.row2{display:grid;grid-template-columns:1090px 1fr;gap:20px;margin-top:22px}
+
+/* google page, simplified */
+.gpage{padding:18px 0 10px 40px;position:relative}
+.gq{width:640px;height:44px;border-radius:22px;border:1px solid #dfe1e5;box-shadow:0 1px 4px rgba(32,33,36,.12);display:flex;align-items:center;padding:0 18px;font-size:15px;color:#202124;margin-bottom:8px}
+.gt{display:flex;gap:22px;font-size:13px;color:#5f6368;margin:6px 0 12px 4px}
+.gt span.on{color:#1a73e8;border-bottom:3px solid #1a73e8;padding-bottom:7px}
+.kwbar{width:640px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:12px;margin-bottom:16px;background:#fff}
+.kwbar .k{font-size:12px;color:var(--muted)}
+.kwbar .k b{font-family:Poppins;font-weight:600;color:var(--ink);font-size:13px;display:block}
+.lock{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--indigo);background:#EEF0FA;border-radius:6px;padding:2px 8px}
+.kwbar .sep{width:1px;height:28px;background:var(--line)}
+.kwbar .end{margin-left:auto;font-size:12px;color:var(--muted);display:flex;gap:12px}
+.kwbar .end a{color:var(--deep);font-weight:600;text-decoration:none}
+.res{width:640px;margin-bottom:16px}
+.res .site-l{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.res .gf{width:26px;height:26px;border-radius:50%;background:#F1F3F4;display:grid;place-items:center;font-size:11px;font-weight:600;color:#555;font-family:Poppins}
+.res .nm{font-size:13.5px;color:#202124;line-height:1.2}
+.res .bc{font-size:12px;color:var(--g-url)}
+.res h4{font-family:Arial,sans-serif;font-weight:400;font-size:19px;color:var(--g-link);margin:2px 0 3px}
+.res p{font-family:Arial,sans-serif;font-size:13.5px;color:var(--g-text);line-height:1.5}
+.pa{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;color:#4B5563}
+.pa .sc{font-family:Poppins;font-weight:600;font-size:11.5px;color:#fff;background:var(--deep);border-radius:5px;padding:0 6px;line-height:18px}
+.pa .sc.mid{background:var(--teal)}
+.pa .sc.low{background:#8A94A0}
+.pa .sc.none{background:#fff;color:var(--muted);border:1px dashed #B7C0CA;line-height:16px}
+.pa .d{color:#C3CAD2}
+
+/* states */
+.states{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.st{background:#fff;border-radius:12px;border:1px solid #D6DDE4;box-shadow:0 1px 2px rgba(31,42,68,.06);padding:14px 16px;min-height:340px}
+.st .t{font-size:12px;color:var(--muted);margin-bottom:12px;display:flex;justify-content:space-between}
+.st .t b{color:var(--ink);font-weight:600}
+.sk{background:#EDF1F4;border-radius:6px;height:12px;margin:9px 0}
+.big0{font-family:Poppins;font-weight:600;font-size:30px;color:#B7C0CA;line-height:1}
+.st p{font-size:12.5px;color:#4B5563;margin-top:8px}
+.btn{display:inline-block;margin-top:12px;background:var(--deep);color:#fff;font-weight:600;font-size:12.5px;padding:7px 14px;border-radius:8px;font-family:Poppins}
+.btn.ghost{background:#fff;color:var(--deep);border:1px solid #BFE0DA}
+.lockrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #F0F3F6;font-size:12.5px}
+.lockrow:first-of-type{border-top:0}
+.blur{filter:blur(4px);color:#555;font-family:Poppins;font-weight:600}
+.note{font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="pa-g" gradientUnits="userSpaceOnUse" x1="7" y1="7" x2="113" y2="113"><stop offset="0" stop-color="#2A9D8F"/><stop offset="1" stop-color="#5B6ABF"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 120 120"><rect x="7" y="7" width="30" height="30" rx="7" fill="url(#pa-g)"/><rect x="45" y="7" width="30" height="30" rx="7" fill="url(#pa-g)"/><rect x="83" y="7" width="30" height="30" rx="7" fill="url(#pa-g)"/><rect x="7" y="45" width="30" height="30" rx="7" fill="url(#pa-g)"/><rect x="45" y="45" width="30" height="30" rx="7" fill="url(#pa-g)"/><rect x="83" y="45" width="30" height="30" rx="7" fill="url(#pa-g)"/><rect x="7" y="83" width="30" height="30" rx="7" fill="url(#pa-g)"/><rect x="45" y="83" width="30" height="30" rx="7" fill="url(#pa-g)"/><circle cx="98" cy="98" r="15" fill="#8FD3C7"/></symbol>
+    <symbol id="seo" viewBox="0 0 120 120"><rect x="0" y="0" width="120" height="120" rx="26" fill="#1F2A44"/><rect x="22" y="70" width="18" height="28" rx="5" fill="#2A9D8F"/><rect x="51" y="50" width="18" height="48" rx="5" fill="#2A9D8F"/><rect x="80" y="30" width="18" height="68" rx="5" fill="#5B6ABF"/><circle cx="89" cy="22" r="10" fill="#8FD3C7"/></symbol>
+    <symbol id="padlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="head">
+  <h1>Passive Array SEO: UI concept</h1>
+  <p>Chrome extension, light theme. Side panel for the page you are on, a quiet line under each Google result, and the states every screen needs.</p>
+</div>
+
+<!-- 1. Page panel on a normal website -->
+<div class="cap"><span class="step">1</span><b>Page panel</b> Open on any website. Toolbar badge shows the site's PA Authority. Page problems are outlined on the page itself.</div>
+<div class="win">
+  <div class="tabs"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><span class="fav" style="background:#E4572E"></span>Best Running Shoes for Flat Feet…</div></div>
+  <div class="bar">
+    <div class="nav">‹ › ↻</div>
+    <div class="url"><span class="host">stridelab.co</span><span class="rest">/guides/flat-feet-running-shoes</span></div>
+    <div class="exts">
+      <div class="ext on"><svg width="20" height="20"><use href="#seo"/></svg><span class="badge">54</span></div>
+      <div class="ext"><div class="puzzle"></div></div>
+      <div class="avatar"></div>
+    </div>
+  </div>
+  <div class="body" style="height:850px">
+    <div class="site">
+      <div class="art-nav"><div class="logo-s">stride<span>lab</span></div><nav><span>Shoes</span><span>Training</span><span>Injuries</span><span>Guides</span></nav></div>
+      <div class="art">
+        <div class="crumb">Guides › Shoes</div>
+        <h2>Best Running Shoes for Flat Feet (2026 Tested)</h2>
+        <div class="byline">By Dana Okafor · Updated 2 Dec 2026 · 11 min read</div>
+        <div class="hero hl"><i style="width:300px;height:120px;left:180px;top:80px"></i><i style="width:160px;height:60px;left:90px;top:150px;background:#CDB79E"></i></div>
+        <span class="flag" style="left:calc(50% - 340px);top:262px">No alt text</span>
+        <div class="p" style="width:96%;margin-top:22px"></div><div class="p" style="width:88%"></div><div class="p" style="width:92%"></div><div class="p" style="width:60%"></div>
+        <div class="p" style="width:94%;margin-top:22px"></div><div class="p" style="width:85%"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><svg width="20" height="20"><use href="#seo"/></svg><b>Passive Array SEO</b><span class="x"><span>⚙</span><span>✕</span></span></div>
+      <div class="ptabs"><span class="on">This page</span><span>Links</span><span>Keywords</span><span>Tools</span></div>
+
+      <div class="sec">
+        <div class="dom"><div class="fv">s</div><div><b>stridelab.co</b><small>/guides/flat-feet-running-shoes</small></div></div>
+        <div class="metrics">
+          <div class="ring">
+            <svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="#E8EEF2" stroke-width="9"/><circle cx="56" cy="56" r="48" fill="none" stroke="#2A9D8F" stroke-width="9" stroke-linecap="round" stroke-dasharray="162.9 301.6" transform="rotate(-90 56 56)"/></svg>
+            <div class="v"><div><b>54</b><small>PA Authority</small></div></div>
+          </div>
+          <div class="kv">
+            <div><small>Referring domains</small><b>1,240</b></div>
+            <div><small>Tranco rank</small><b>#8,412</b></div>
+            <div><small>Domain age</small><b>11 yrs</b></div>
+            <div><small>Open PageRank</small><b>4.6</b></div>
+          </div>
+        </div>
+        <div class="src"><span class="i">i</span>From the Common Crawl web graph · score 2026-Q3</div>
+      </div>
+
+      <div class="sec">
+        <div class="sh"><h3>Page checks</h3><span class="pill warn">2 to fix</span></div>
+        <div class="row"><span class="dot g"></span><span class="l">Title</span><span class="val">52 characters</span><span class="vd g">Good</span></div>
+        <div class="row"><span class="dot b"></span><span class="l">Description</span><span class="val">Missing</span><span class="vd fix">Fix ›</span></div>
+        <div class="row"><span class="dot g"></span><span class="l">H1</span><span class="val">1 heading</span><span class="vd g">Good</span></div>
+        <div class="row"><span class="dot g"></span><span class="l">Indexable</span><span class="val">Yes · canonical is this page</span><span class="vd g">Good</span></div>
+        <div class="row"><span class="dot b"></span><span class="l">Images</span><span class="val">4 of 18 without alt text</span><span class="vd fix">Fix ›</span></div>
+        <div class="row"><span class="dot g"></span><span class="l">Schema</span><span class="val">Article, BreadcrumbList, FAQPage</span><span class="vd g">Good</span></div>
+        <div class="row"><span class="dot g"></span><span class="l">Words</span><span class="val">2,310</span><span class="vd g"></span></div>
+      </div>
+
+      <div class="sec">
+        <div class="sh"><h3>Real-user speed</h3><span class="note">Chrome users, last 28 days</span></div>
+        <div class="cwv">
+          <div><small>LCP</small><b>2.1s</b><em>Good</em></div>
+          <div><small>INP</small><b>180ms</b><em>Good</em></div>
+          <div><small>CLS</small><b>0.04</b><em>Good</em></div>
+        </div>
+      </div>
+
+      <div class="sec" style="border-bottom:0">
+        <div class="search"><span class="mag"></span>Run any of 225 tools on this page</div>
+        <div class="chips"><span class="chip">Schema validator</span><span class="chip">Broken links</span><span class="chip">Heading map</span><span class="chip">Redirects</span></div>
+      </div>
+
+      <div class="pf"><span>Free · no account needed</span><a>Sign in for Pro data</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="row2">
+  <!-- 2. Google results overlay -->
+  <div>
+    <div class="cap"><span class="step">2</span><b>Google results</b> One quiet line under each result. Keyword data sits above the results. Free users see where Pro data would go.</div>
+    <div class="win">
+      <div class="bar"><div class="nav">‹ › ↻</div><div class="url"><span class="host">google.com</span><span class="rest">/search?q=running+shoes+for+flat+feet</span></div><div class="exts"><div class="ext on"><svg width="20" height="20"><use href="#seo"/></svg></div><div class="avatar"></div></div></div>
+      <div class="gpage" style="height:650px">
+        <div class="gq">running shoes for flat feet</div>
+        <div class="gt"><span class="on">All</span><span>Images</span><span>Shopping</span><span>Videos</span><span>News</span></div>
+        <div class="kwbar">
+          <svg width="18" height="18"><use href="#seo"/></svg>
+          <div class="k"><b>running shoes for flat feet</b></div>
+          <span class="sep"></span>
+          <div class="k">Monthly volume<br><span class="lock"><svg width="11" height="11"><use href="#padlock"/></svg>Pro</span></div>
+          <div class="k">CPC<br><span class="lock"><svg width="11" height="11"><use href="#padlock"/></svg>Pro</span></div>
+          <div class="end"><a>14 related ideas ›</a><span>Hide</span></div>
+        </div>
+
+        <div class="res">
+          <div class="site-l"><span class="gf">s</span><div><div class="nm">StrideLab</div><div class="bc">https://stridelab.co › guides › flat-feet-running-shoes</div></div></div>
+          <h4>Best Running Shoes for Flat Feet (2026 Tested)</h4>
+          <p>We ran 140 miles in 22 stability shoes to find the best picks for flat feet and overpronation, from budget trainers to race-day…</p>
+          <div class="pa"><svg width="13" height="13"><use href="#mark"/></svg><span class="sc">PA 54</span><span>1.2K ref. domains</span><span class="d">·</span><span>Tranco #8,412</span><span class="d">·</span><span>Indexable</span></div>
+        </div>
+        <div class="res">
+          <div class="site-l"><span class="gf">f</span><div><div class="nm">Foot Care Journal</div><div class="bc">https://footcarejournal.com › flat-feet › shoes</div></div></div>
+          <h4>Flat Feet and Running: What a Podiatrist Recommends</h4>
+          <p>Arch collapse changes how force moves through the knee. Here is what to look for in a shoe, and when an insole is enough…</p>
+          <div class="pa"><svg width="13" height="13"><use href="#mark"/></svg><span class="sc mid">PA 41</span><span>486 ref. domains</span><span class="d">·</span><span>Tranco #61,203</span><span class="d">·</span><span>Indexable</span></div>
+        </div>
+        <div class="res" style="margin-bottom:0">
+          <div class="site-l"><span class="gf">m</span><div><div class="nm">Miles With Mo</div><div class="bc">https://mileswithmo.blog › 2026 › flat-feet</div></div></div>
+          <h4>I Have Flat Feet. These 5 Shoes Finally Worked</h4>
+          <p>After two stress fractures I tried everything. These are the five pairs that stayed in my rotation, and the three I returned…</p>
+          <div class="pa"><svg width="13" height="13"><use href="#mark"/></svg><span class="sc none">PA –</span><span>Not in the web graph yet</span><span class="d">·</span><span>Open PageRank 1.9</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. States -->
+  <div>
+    <div class="cap"><span class="step">3</span><b>States</b> Designed up front, so nothing shows blank or a fake zero.</div>
+    <div class="states">
+      <div class="st">
+        <div class="t"><b>Loading</b><span>first 300 ms</span></div>
+        <div style="display:flex;gap:14px;align-items:center">
+          <div style="width:72px;height:72px;border-radius:50%;border:8px solid #EDF1F4"></div>
+          <div style="flex:1"><div class="sk" style="width:80%"></div><div class="sk" style="width:55%"></div><div class="sk" style="width:68%"></div></div>
+        </div>
+        <div class="sk" style="width:100%;margin-top:18px"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:75%"></div>
+      </div>
+
+      <div class="st">
+        <div class="t"><b>Not in the web graph</b><span>small or new site</span></div>
+        <div style="display:flex;gap:12px;align-items:baseline"><span class="big0">–</span><span style="font-weight:600">PA Authority</span></div>
+        <p>This domain is not in the Common Crawl web graph yet. New and small sites often aren't. It will be checked again in the next release.</p>
+        <p class="note" style="margin-top:10px">Showing instead: Open PageRank 1.9 · domain age 2 yrs</p>
+      </div>
+
+      <div class="st">
+        <div class="t"><b>Pro data, free account</b><span>Keywords tab</span></div>
+        <div class="lockrow"><span>Monthly volume</span><span class="blur">12,100</span></div>
+        <div class="lockrow"><span>Cost per click</span><span class="blur">$2.10</span></div>
+        <div class="lockrow"><span>Related ideas</span><b style="color:var(--good)">14 free</b></div>
+        <span class="btn">Get Pro · $9/month</span>
+        <p class="note" style="margin-top:8px">1 credit per keyword · cached answers are free</p>
+      </div>
+
+      <div class="st">
+        <div class="t"><b>Page can't be read</b><span>chrome:// and store pages</span></div>
+        <p style="margin-top:0;font-weight:600;color:var(--ink)">Chrome doesn't let extensions read this page.</p>
+        <p>Open any website to see its PA Authority and page checks, or type a domain below.</p>
+        <div class="search" style="margin-top:12px;height:34px"><span class="mag"></span>example.com</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

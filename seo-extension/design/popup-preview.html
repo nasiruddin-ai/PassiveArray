@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Popup preview (design aid, not packed)</title>
+<base href="../">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="popup.css">
+<style>html{background:#d9dbdf;padding:24px}body.popup{margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.12);border-radius:8px;overflow:hidden}</style>
+<script>/* ?theme=auto|light|dark for this preview */try{localStorage.setItem("pax-theme",new URLSearchParams(location.search).get("theme")||"auto")}catch(e){}</script>
+<script src="theme.js"></script>
+</head>
+<body class="popup">
+<header id="brand"></header>
+<main id="pop"></main>
+<script>
+/* Stand-in for the Chrome APIs so the real popup code can be looked at in a normal browser tab.
+   ?state=site | local | good | protected. Sample data for this preview only. */
+(function () {
+  var st = new URLSearchParams(location.search).get("state") || "site";
+  var page = "<html><head><title>" + "x".repeat(61) + "</title><meta name=description content='" + "y".repeat(125) + "'></head><body><h1>x</h1>" + "word ".repeat(617) + "</body></html>";
+  if (st === "local") page = "<html><head><title>" + "x".repeat(82) + "</title><meta name=robots content=noindex></head><body><h1>a</h1><h1>b</h1><img alt=a><img><img></body></html>";
+  if (st === "good") page = "<html><head><title>" + "x".repeat(48) + "</title><meta name=description content='" + "y".repeat(120) + "'></head><body><h1>x</h1><img alt=a></body></html>";
+  var url = st === "local" ? "http://127.0.0.1:5178/broken.html" : st === "protected" ? "chrome://extensions/" : "https://steadfast.com.bd/";
+  var site = { domain: "steadfast.com.bd", registered: null };
+  var none = { addListener: function () {} };
+  window.chrome = {
+    runtime: { sendMessage: function (m) { return Promise.resolve(m.type === "pax-site" ? site : m.type === "pax-speed" ? { status: "ok", lcp: { value: 1000, rating: "good" }, inp: { value: 99, rating: "good" }, cls: { value: 0, rating: "good" } } : null); },
+      getURL: function () { return "icons/icon-48.png"; } },
+    tabs: { query: function () { return Promise.resolve([{ id: 1, windowId: 1, url: url }]); }, create: function () {} },
+    scripting: { executeScript: function () { return Promise.resolve([{ result: page }]); } },
+    sidePanel: { open: function () { return Promise.resolve(); } },
+  };
+})();
+</script>
+<script src="vendor/kit.js"></script>
+<script src="format.js"></script>
+<script src="checks.js"></script>
+<script src="client.js"></script>
+<script src="views.js"></script>
+<script src="highlight.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

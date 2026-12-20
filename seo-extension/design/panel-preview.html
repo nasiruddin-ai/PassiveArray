@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panel preview (design aid, not packed)</title>
+<base href="../">
+<link rel="stylesheet" href="panel.css">
+<style>html{background:#d9dbdf}body{width:360px;height:auto;min-height:100vh;margin:0 auto;box-shadow:0 0 0 1px #D6DDE4}</style>
+<script>/* ?theme=auto|light|dark for this preview */try{localStorage.setItem("pax-theme",new URLSearchParams(location.search).get("theme")||"auto")}catch(e){}</script>
+<script src="theme.js"></script>
+</head>
+<body>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<div id="foot"></div>
+<script>
+/* Stand-in for the Chrome APIs so the real panel code can be looked at in a normal browser tab.
+   ?state=full | new | unreadable | access     &tab=page | headings | links | images | schema | social | tools     &q=search words (tools tab)
+   "new" is a two-month-old site that Tranco does not rank, like passivearray.com in December 2026.
+   The numbers below are sample data for this preview only. */
+(function () {
+  var q = new URLSearchParams(location.search), st = q.get("state") || "full";
+  var shoes = ["brooks-adrenaline-gts-24.webp", "asics-kayano-31-top.jpg", "saucony-guide-18.webp", "hoka-arahi-7-sole.jpg"];
+  var imgs = "", live = [];
+  for (var i = 0; i < 18; i++) {
+    var f = "/img/" + (i < 4 ? shoes[i] : "photo-" + i + ".webp"), noAlt = i === 1 || i === 3 || i === 9 || i === 12;
+    imgs += '<img src="' + f + '"' + (noAlt ? "" : ' alt="Running shoe photo ' + (i + 1) + '"') + (i === 5 || i === 7 ? "" : ' width="640" height="427"') + ">";
+    live.push({ src: "https://stridelab.co" + f, nw: 1200, nh: 800, w: 640, h: 427 });
+  }
+  var links = '<a href="/how-we-test">How we test running shoes</a><a href="/reviews/brooks-adrenaline-gts-24">Brooks Adrenaline GTS 24</a>' +
+    '<a href="https://www.amazon.com/dp/B0D1K7Q2XZ?tag=stridelab-20" rel="sponsored nofollow">Check price</a><a href="/reviews/asics-gel-kayano-31">ASICS Gel-Kayano 31</a>' +
+    '<a href="/reviews/hoka-arahi-7"><img src="/img/hoka-thumb.webp" alt="Hoka Arahi 7 side view"></a><a href="https://www.apma.org/patients-and-the-public">American Podiatric Medical Association</a>' +
+    '<a href="https://www.rei.com/product/236178/saucony-guide-18" rel="nofollow">Check price</a>';
+  for (i = 0; i < 40; i++) links += '<a href="/guides/page-' + i + '">Related guide ' + (i + 1) + "</a>";
+  live.splice(4, 0, { src: "https://stridelab.co/img/hoka-thumb.webp", nw: 400, nh: 267, w: 200, h: 133 });
+  var page = '<html lang="en-US"><head><title>Best Running Shoes for Flat Feet in 2026 | StrideLab</title><link rel=canonical href="https://stridelab.co/guides/flat-feet-running-shoes">' +
+    '<meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Maya Okafor">' +
+    '<meta property="og:title" content="Best Running Shoes for Flat Feet in 2026"><meta property="og:description" content="We ran 400 miles in 14 stability shoes. These five kept flat-footed runners comfortable past mile 10.">' +
+    '<meta property="og:image" content="/testing/shoe.svg"><meta property="og:url" content="https://stridelab.co/guides/flat-feet-running-shoes"><meta property="og:type" content="article">' +
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@stridelab">' +
+    '<link rel="alternate" hreflang="en-us" href="https://stridelab.co/guides/flat-feet-running-shoes"><link rel="alternate" hreflang="en-gb" href="https://stridelab.co/uk/guides/flat-feet-running-shoes"><link rel="alternate" hreflang="x-default" href="https://stridelab.co/guides/flat-feet-running-shoes">' +
+    '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Best Running Shoes for Flat Feet in 2026","author":{"@type":"Person","name":"Maya Okafor"},"datePublished":"2026-03-14","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"StrideLab"}},{"@type":"BreadcrumbList","itemListElement":[]},{"@type":"FAQPage","mainEntity":[]}]}<\/script></head><body>' +
+    "<h1>Best Running Shoes for Flat Feet in 2026</h1><h2>How we tested</h2><h2>Our top picks</h2><h3>Brooks Adrenaline GTS 24</h3><h3>ASICS Gel-Kayano 31</h3><h3>Saucony Guide 18</h3><h3>Hoka Arahi 7</h3>" +
+    "<h2>What flat feet need from a shoe</h2><h4>Arch support vs stability</h4><h2>Frequently asked questions</h2><h3>Can flat feet run in neutral shoes?</h3><h3>How often should I replace running shoes?</h3>" +
+    "word ".repeat(2310) + imgs + links + "</body></html>";
+  var site = { domain: "stridelab.co", registered: "2015-06-01T00:00:00Z" };
+  var speed = { status: "ok", lcp: { value: 2100, rating: "good" }, inp: { value: 180, rating: "good" }, cls: { value: 0.04, rating: "good" } };
+  if (st === "new") {
+    site = { domain: "stridelab.co", registered: "2026-10-12T00:00:00Z" };
+    speed = { status: "ok", lcp: { value: 1200, rating: "good" }, inp: { value: 132, rating: "good" }, cls: { value: 0.06, rating: "good" } };
+    page = page.replace("Best Running Shoes for Flat Feet in 2026 | StrideLab", "Best Running Shoes for Flat Feet in 2026, Tested on Real Runners").replace(/<img>/g, '<img alt="a">');
+  }
+  var none = { addListener: function () {} };
+  window.chrome = {
+    runtime: { sendMessage: function (m) { return Promise.resolve(m.type === "pax-site" ? site : m.type === "pax-speed" ? speed : null); },
+      getURL: function () { return "icons/icon-48.png"; } },
+    tabs: { query: function () { return Promise.resolve([{ id: 1, url: st === "unreadable" ? "chrome://extensions" : st === "access" ? undefined : "https://stridelab.co/guides/flat-feet-running-shoes" }]); }, create: function () {}, onActivated: none, onUpdated: none },
+    scripting: { executeScript: function (o) { return Promise.resolve([{ result: o.args ? 0 : { html: page, imgs: live, xRobots: null } }]); } },
+    permissions: { contains: function () { return Promise.resolve(st !== "access"); }, request: function () { return Promise.resolve(false); } },
+  };
+  if (q.get("tab")) window.addEventListener("load", function () { setTimeout(function () { var b = document.querySelector('[data-tab="' + q.get("tab") + '"]'); if (b) b.click();
+    var input = document.querySelector("[data-tool-search]"); if (input && q.get("q")) { input.value = q.get("q"); input.dispatchEvent(new Event("input", { bubbles: true })); input.focus(); } }, 300); });
+})();
+</script>
+<script src="vendor/kit.js"></script>
+<script src="format.js"></script>
+<script src="checks.js"></script>
+<script src="client.js"></script>
+<script src="views.js"></script>
+<script src="audit.js"></script>
+<script src="audit-views.js"></script>
+<script src="highlight.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

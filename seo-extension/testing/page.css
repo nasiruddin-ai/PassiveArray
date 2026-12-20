@@ -1,0 +1,14 @@
+/* Look of the two test pages. Plain, so the panel's outlines on Fix are easy to see. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1B2A33; background: #FAFBFB; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #fff; border-bottom: 1px solid #E3E8EA; }
+.brand { font-weight: 700; }
+.tag { font-size: 13px; padding: 3px 10px; border-radius: 99px; background: #FBEAE8; color: #B4342A; }
+.tag.ok { background: #E4F3F0; color: #1F7F73; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 28px 64px; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 22px; margin: 28px 0 6px; }
+.lede { font-size: 18px; color: #50626C; margin-top: 0; }
+.gallery { display: flex; gap: 16px; flex-wrap: wrap; margin: 24px 0; }
+.gallery img { border-radius: 10px; max-width: 100%; height: auto; }
+a { color: #1F7F73; }
