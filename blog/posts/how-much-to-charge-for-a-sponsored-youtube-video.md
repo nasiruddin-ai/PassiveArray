@@ -2,15 +2,18 @@
 title: How much to charge for a sponsored YouTube video: the CPM method
 description: Price a sponsorship from average views and the CPM brands pay for placements, with the multipliers for dedicated videos and Shorts that our calculator uses.
 date: 2026-08-21
+updated: 2026-12-20
 keyword: how much should i charge for a sponsored youtube video
 category: Sponsorships
 tools: youtube-sponsorship-price-calculator, youtube-engagement-rate-calculator, youtube-money-calculator
 image: How to price a YouTube sponsorship by CPM, with the Passive Array sponsorship price calculator pricing an integration for @YouTubeCreators
 ---
 
+To price a sponsored YouTube video, multiply your average views on recent uploads by a sponsorship CPM and divide by 1,000. As of December 2026, the Passive Array calculator assumes **$20 to $50 per 1,000 views** for a 60-second integration, so a channel averaging 50,000 views would quote about $1,000 to $2,500. That rate is the calculator's default assumption, not a figure any platform publishes, and niche, audience country and engagement move it.
+
 Most creators price their first sponsorship by guessing, then find out a year later they were charging a third of the rate. [Brands, meanwhile, price on one thing](../how-influencer-marketing-works/): how many people will see the message. Once you price the same way they do, the negotiation gets much shorter.
 
-## Brands buy views, not subscribers
+## Do brands pay for subscribers or views?
 
 A subscriber count tells a brand how many people once clicked a button. Average views on recent uploads tells them how many people will actually see the sponsor read. That is why every serious media kit leads with average views, and why the Passive Array [YouTube sponsorship calculator](../../creator-tools/youtube-sponsorship-price-calculator/) pulls the average views of a channel's last 10 uploads from the YouTube API before it prices anything.
 
@@ -44,6 +47,10 @@ So a channel averaging 120,000 views prices a mid-range integration at 120 x $35
 - **Exclusivity.** Not working with competitors for three or six months costs you future income. Charge for it.
 - **Links and codes.** A tracked link or discount code turns the deal into a performance test. Fine, but do not let it replace the flat fee.
 - **Bundles.** Three integrations across three videos should cost less per video than one, and more in total. Brands love bundles; they de-risk the buy.
+
+## Do you have to disclose a sponsored YouTube video?
+
+Yes. YouTube requires you to select the paid promotion option in the video details for any sponsorship, endorsement or other branded content, which adds a disclosure label at the start of the video ([YouTube Help: branded content and disclosure labels](https://support.google.com/youtube/answer/154235)). In the US, the FTC also expects you to disclose any financial, employment, personal or family relationship with a brand, including free or discounted products, and says a disclosure in a video should be in the video itself, not only in the description ([FTC: Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers)). Other countries have their own advertising rules. Build the disclosure into the integration you quote; it is part of the deal, not a favour to the brand.
 
 ## Where creators go wrong
 
