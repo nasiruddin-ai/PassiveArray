@@ -134,6 +134,7 @@ const DEEP = [
   "faq-schema-generator", "schema-validator", "ai-crawler-access-checker", "llms-txt-generator", "search-console-export-analyzer",
   "character-counter", "qr-code-generator", "what-is-my-ip", "meta-description-generator", "mx-lookup",
   "text-summarizer", "grammar-checker", "amazon-keyword-tool", "image-resizer", "favicon-generator",
+  "case-converter", "table-of-contents-generator", "headline-analyzer", "html-to-text-converter", "lorem-ipsum-generator",
 ];
 const guideText = (t) => { const g = t.guide || {}; return [].concat(g.about || [], g.how || [], ...(g.sections || []).map((s) => [s.h].concat(s.p || [], s.list || [])), ...(g.faq || []).map((f) => f)).join(" "); };
 const shingles = (s) => { const w = s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean), out = new Set(); for (let i = 0; i + 5 <= w.length; i++) out.add(w.slice(i, i + 5).join(" ")); return out; };

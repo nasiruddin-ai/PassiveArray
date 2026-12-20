@@ -316,3 +316,21 @@ test("favicon guidance follows Google's current size rule, not the old multiple 
   assert.ok(g.includes("at least 8 by 8 pixels"));
   assert.ok(!/multiple of 48/i.test(String(tool("favicon-generator").run)));
 });
+
+test("Markdown contents links follow GitHub's heading anchor rules", () => {
+  require("./tools/content.js");
+  const src = "## Setup\n\n## FAQ: Pricing & plans\n\n## Setup\n\n## Café menu";
+  const out = tool("table-of-contents-generator").run({ src, levels: "2-3", out: "md", ordered: false }, { parse: () => null });
+  const toc = out.filter((b) => b && b.code)[0].code;
+  assert.ok(toc.includes("[Setup](#setup)"), toc);
+  assert.ok(toc.includes("[FAQ: Pricing & plans](#faq-pricing--plans)"), toc);
+  assert.ok(toc.includes("[Setup](#setup-1)"), toc);
+  assert.ok(toc.includes("[Café menu](#café-menu)"), toc);
+});
+
+test("HTML contents ids stay clean slugs, numbered from 2 when repeated", () => {
+  require("./tools/content.js");
+  const out = tool("table-of-contents-generator").run({ src: "## Setup\n\n## Setup", levels: "2-3", out: "html", ordered: false }, { parse: () => null });
+  const toc = out.filter((b) => b && b.code)[0].code;
+  assert.ok(toc.includes('href="#setup"') && toc.includes('href="#setup-2"'), toc);
+});

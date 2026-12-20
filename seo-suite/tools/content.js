@@ -415,22 +415,71 @@
         var labels = { sentence: "Sentence case", title: "Title Case", upper: "UPPER CASE", lower: "lower case", cap: "Capitalise Each Word", alt: "aLtErNaTiNg cAsE", swap: "Swap case", kebab: "kebab-case", snake: "snake_case", camel: "camelCase" };
         var mode = fns[v.mode] ? v.mode : "sentence", out = fns[mode](t), letters = t.match(/\p{L}/gu) || [];
         var up = letters.filter(function (c) { return c !== c.toLowerCase(); }).length;
-        var notes = { sentence: "Sentence case lowers everything first, so names and acronyms such as London or SEO lose their capitals. Check those by hand.", title: "Title case keeps short words such as a, and, of and to in lower case unless they start or end the line. Style guides differ on the details.", kebab: "Each line becomes a lower-case slug: accents are removed and anything that is not a letter or digit becomes a hyphen." };
+        var notes = { sentence: "Sentence case lowers everything first, so names and acronyms such as London or SEO lose their capitals. Check those by hand.", title: "Title case keeps short words such as a, and, of and to in lower case unless they start or end the line. It lowers every word before capitalising it, so acronyms such as SEO come out as Seo. Style guides differ on the details.", kebab: "Each line becomes a lower-case slug: accents are removed and anything that is not a letter or digit becomes a hyphen." };
         return [
           { title: labels[mode], code: out, download: "converted.txt" },
           { stats: [["Characters", fmt(chars(t))], ["Words", fmt(PA.words(t).length)], ["Capital letters before", fmt(up)], ["Capital letters after", fmt((out.match(/\p{L}/gu) || []).filter(function (c) { return c !== c.toLowerCase(); }).length)]] },
           notes[mode] ? { note: notes[mode] } : null,
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the Google developer documentation style guide, the Microsoft Writing Style Guide and Google Search Central's guidance on URL structure",
+      guideSources: [
+        { name: "Google developer documentation style guide: Capitalization", url: "https://developers.google.com/style/capitalization" },
+        { name: "Microsoft Writing Style Guide: Capitalization", url: "https://learn.microsoft.com/en-us/style-guide/capitalization" },
+        { name: "Google Search Central: URL structure best practices", url: "https://developers.google.com/search/docs/crawling-indexing/url-structure" },
+      ],
       guide: {
         about: [
-          "Paste text, pick a case, and copy the result. The converter handles the four everyday cases (sentence, title, upper and lower) plus capitalising every word, alternating and swapped case, and three formats used in URLs and code: kebab-case, snake_case and camelCase.",
-          "It is a mechanical conversion and does not know which words are names. Sentence case capitalises the first letter of each sentence and the word I, and lowers everything else, so proper nouns and acronyms need a quick check afterwards. Title case follows the common convention of leaving short articles, conjunctions and prepositions in lower case.",
+          "A case converter changes the capital letters in a piece of text without retyping it. Paste text, choose one of ten cases, and copy the result. Four are everyday writing cases: sentence case, Title Case, UPPER CASE and lower case. Three are for effect or repair: Capitalise Each Word, alternating case and swap case. The last three turn words into identifiers for addresses and code: kebab-case, snake_case and camelCase.",
+          "The conversion is mechanical and runs in your browser. It works line by line, so a list of headings stays a list, and it does not know which words are names. Only swap case keeps any trace of the capitals you typed. Every other mode sets each letter by rule, so London, iPhone and SEO lose their capitals in sentence case, title case and Capitalise Each Word, and need a quick check afterwards.",
+        ],
+        how: [
+          "Paste or type into Your text. The sample is a short passage typed with stray capitals; replace it with your own.",
+          "Choose a case from Convert to. The result appears under the name of the case you picked.",
+          "Compare Capital letters before and after in the stats row. A big drop in sentence case is normal, but look for names and acronyms you expected to keep.",
+          "Restore proper nouns by hand, then copy the result or download it as a text file.",
+        ],
+        sections: [
+          {
+            h: "Should headings use sentence case or title case?",
+            p: [
+              "Both are correct, and search engines do not reward either. The choice is a house style, and two of the most widely used technical style guides have both picked sentence case. The [Google developer documentation style guide](https://developers.google.com/style/capitalization) says: \"In document titles and headings, use sentence case.\" The [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/capitalization) tells writers to use sentence style capitalization in most titles and headings, and names blog posts, documentation articles and press releases among them.",
+              "Sentence case is easier to apply consistently because there is no rule to remember about which small words stay low. Title case suits publications that already use it, such as many news sites and book titles. Whichever you choose, use it on every page: a mix of styles across a site's titles looks careless when they appear together in search results or a blog index.",
+              "On the sample text, the three writing styles give these first lines:",
+            ],
+            table: {
+              head: ["Case", "First sentence of the sample"],
+              rows: [
+                ["Sentence case", "The quick guide to writing page titles."],
+                ["Title Case", "The Quick Guide to Writing Page Titles."],
+                ["Capitalise Each Word", "The Quick Guide To Writing Page Titles."],
+              ],
+            },
+            after: ["Title case leaves the word to in lower case and Capitalise Each Word does not. On this line that is the only difference between them."],
+          },
+          {
+            h: "Which words stay lower case in title case?",
+            p: [
+              "The converter keeps seventeen short words in lower case unless they open or close the line: a, an, and, as, at, but, by, for, in, nor, of, on, or, the, to, vs and via. Every other word gets a capital first letter, including longer prepositions such as with, from and about. Style guides disagree about those longer words, so compare the result with the guide your publication follows.",
+              "Like sentence case, title case lowers each word before capitalising it, so text with acronyms comes out wrong. Converting seo tips for iPhone apps with SEO to title case gives Seo Tips for Iphone Apps With Seo, which needs three fixes by hand. Capitalise Each Word behaves the same way, so convert first and retype brand names and acronyms afterwards.",
+            ],
+          },
+          {
+            h: "Which case should a URL slug use?",
+            p: [
+              "Use kebab-case. Google Search Central's [URL structure guidance](https://developers.google.com/search/docs/crawling-indexing/url-structure) recommends hyphens to separate words in an address and says it does not recommend underscores, because hyphens clearly signal a word boundary. That rules out snake_case for page addresses, even though it is common in code.",
+              "The kebab-case mode makes one slug from each line. It removes accents, turns an ampersand into the word and, lowers every letter, and replaces any run of other characters with a single hyphen. Café & Bar: Top 10 Ideas (2026) becomes cafe-and-bar-top-10-ideas-2026. Keep slugs short and descriptive, and do not change the slug of a published page unless you also redirect the old address to the new one.",
+              "snake_case joins words with underscores, and camelCase joins them with a capital at the start of each new word, as in pageTitleLength. Both belong in code, such as variable names, database columns and JSON keys, where a hyphen could be read as a minus sign.",
+            ],
+          },
         ],
         faq: [
-          ["What is the difference between title case and sentence case?", "Title case capitalises the main words: \"How to Write a Page Title\". Sentence case capitalises only the first word and proper nouns: \"How to write a page title\"."],
-          ["Should page titles use title case or sentence case?", "Either works. Search engines do not prefer one. Pick the style your brand uses and apply it consistently."],
-          ["How do I fix text typed with caps lock on?", "Choose sentence case to turn it into normal text, or swap case if only the capitals and small letters are reversed."],
+          ["What is the difference between title case and sentence case?", "Title case capitalises the main words of a heading: How to Write a Page Title. Sentence case capitalises only the first word and proper nouns: How to write a page title. Google and Microsoft both use sentence case for headings in their documentation."],
+          ["Does title case or sentence case help SEO?", "Neither. Search engines read the words, not the capitals. Choose one style for readability and brand consistency, and apply it to every title on the site."],
+          ["How do I fix text typed with caps lock on?", "Choose sentence case to turn shouting into normal text, then restore names and acronyms. If only the capitals and small letters are reversed, as in hELLO wORLD, swap case turns it back into Hello World in one step."],
+          ["Why did my acronyms turn into ordinary words?", "Sentence case, title case and Capitalise Each Word set each letter by rule and ignore the capitals you typed, so SEO becomes Seo or seo. Convert first, then retype acronyms and brand names such as iPhone by hand."],
+          ["Is my text sent anywhere?", "No. The conversion runs in your browser, and nothing you paste is uploaded or stored."],
         ],
       },
     },
@@ -466,15 +515,69 @@
           { note: "The score only adds up the rules shown. It does not predict clicks or rankings. Word types come from short fixed lists, so a word that is not on a list counts as other. The balance targets are conventions used by headline tools, not research findings." },
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central documentation on helpful content, title links and Google Discover, and this tool's own scoring code",
+      guideSources: [
+        { name: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
+        { name: "Google Search Central: Influencing title links in Google Search", url: "https://developers.google.com/search/docs/appearance/title-link" },
+        { name: "Google Search Central: Google Discover", url: "https://developers.google.com/search/docs/appearance/google-discover" },
+      ],
       guide: {
         about: [
-          "This headline analyzer gives a score out of 100 from nine stated rules, and shows the points for each so you can see exactly where the number comes from. The rules cover length in characters and words, whether there is a number, whether the headline is a question or another clear format, and the mix of common, uncommon, emotional and power words.",
-          "The word types come from short lists built into the tool. Common words are everyday function words such as the, to and that. The other three lists hold typical headline vocabulary. The score is a writing aid: it rewards headlines that are specific and a sensible length. It cannot tell whether a headline is accurate or interesting to your audience, and it does not predict clicks.",
+          "A headline analyzer scores a title against fixed rules so you can compare drafts quickly. This one adds up nine rules to a score out of 100 and shows the points won on each, so nothing about the number is hidden. Two rules look at length, in characters and in words. Two reward a number and a clear format such as a question, a how to or a list. Four look at vocabulary using short word lists built into the tool, and the last checks that the headline is not shouting.",
+          "It also estimates how wide the headline would be in pixels at a typical search result font size. Treat the score as a checklist for drafts, not a forecast. It cannot tell whether a headline is true, whether it matches the page, or whether your readers care about the topic, and it does not predict clicks or rankings.",
+        ],
+        how: [
+          "Type or paste a headline. The sample, 7 Simple Ways to Write Headlines That People Actually Read, scores 85.",
+          "Read the score and the verdict, then the list under How the score is made. Each line shows the points won out of the points available.",
+          "Rewrite to fix rules marked with a warning or a cross, but only where the change stays honest. Do not add a number or a power word that the page cannot back up.",
+          "Score two or three versions and keep the one that describes the page most accurately, even if another scores a little higher.",
+        ],
+        sections: [
+          {
+            h: "How is the headline score calculated?",
+            p: [
+              "The nine rules and their points are fixed in the tool's code. Length earns 20 points for 40 to 60 characters, or 10 for 30 to 39 and 61 to 70. Word count earns 15 points for 6 to 12 words, or 8 for 5, 13 or 14. Any digit earns 10. A closing question mark, an opening word such as how, why or what, or a format word such as guide, tips, steps or vs earns 10.",
+              "The vocabulary rules use the word lists. Common words such as the, to and that earn 10 points when they make up 20 to 30 percent of the headline, or 5 between 10 and 40 percent. Uncommon words earn 10 at 10 to 20 percent, or 5 at any other share above zero. One word from the emotional list earns 10, one from the power list earns 10, and normal capitalisation without repeated punctuation earns the last 5. This is how the sample reaches 85:",
+            ],
+            table: {
+              head: ["Rule", "Sample headline", "Points"],
+              rows: [
+                ["Length", "58 characters", "20 of 20"],
+                ["Word count", "10 words", "15 of 15"],
+                ["Number", "7", "10 of 10"],
+                ["Format", "ways, a list", "10 of 10"],
+                ["Common words", "20 percent: to, that", "10 of 10"],
+                ["Uncommon words", "30 percent: ways, people, actually", "5 of 10"],
+                ["Emotional word", "none", "0 of 10"],
+                ["Power word", "simple", "10 of 10"],
+                ["No shouting", "normal capitals", "5 of 5"],
+              ],
+            },
+            after: ["The targets for common and uncommon words are conventions shared by headline tools, not research findings. The lists are short, so a strong word that is not on one simply counts as other."],
+          },
+          {
+            h: "What does a headline score miss?",
+            p: [
+              "Vocabulary rules are easy to satisfy without making a headline better. Changing the sample to 7 Simple Mistakes to Avoid When Writing Headlines adds a word from the emotional list and lifts the score to 90, yet that is only an improvement if the page really is about mistakes. In the other direction, How to Write Headlines scores 15 because it is short, has no number and uses none of the listed words, even though it is a clear and accurate title for a beginner's guide.",
+              "Google's own advice is about accuracy rather than word choice. Its guidance on [helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) asks whether the main heading or page title provides a descriptive, helpful summary of the content, and whether it avoids exaggerating or being shocking in nature. The [Google Discover guidance](https://developers.google.com/search/docs/appearance/google-discover) warns against clickbait and asks for page titles and headlines that capture the essence of the content. A high score here never outweighs those questions.",
+            ],
+          },
+          {
+            h: "How long should a headline be for search results?",
+            p: [
+              "Google does not set a character limit. Its documentation on [title links](https://developers.google.com/search/docs/appearance/title-link) says there is no limit on how long a title element can be, but title links are truncated to fit the width of the device. It also asks for descriptive and concise titles without keyword stuffing or repeated boilerplate. The 40 to 60 character band in this tool is a rule of thumb that usually stays clear of the cut on desktop.",
+              "Because truncation depends on width rather than letter count, the tool also estimates the headline's width in pixels. The sample measures about 547. Treat roughly 600 pixels as a soft guide for desktop results: it is an approximation, not a published figure, and narrow letters such as i and l let a long headline fit where wide letters such as W and M would not.",
+              "Other places have other limits. The H1 on the page can be longer than the title element, and social posts and email subject lines follow their own conventions. Write the title element for search first, then adapt it.",
+            ],
+          },
         ],
         faq: [
-          ["What is a good headline score?", "Seventy or more means the headline meets most of the rules. Do not chase 100. A clear, accurate headline that scores 60 is better than a contorted one that scores 90."],
-          ["How long should a headline be?", "For a page title shown in search results, about 40 to 60 characters usually fits without being cut off. Headlines for social posts and email can run longer."],
-          ["Are power words clickbait?", "They can be. Words such as proven or ultimate set an expectation, and the page has to meet it. Use them only when they are true."],
+          ["What is a good headline score?", "Seventy or more means the headline meets most of the nine rules. Do not chase 100: a clear, accurate headline that scores 60 serves readers better than a contorted one that scores 90."],
+          ["Does a higher score mean more clicks?", "No. The score only adds up the rules on the page. It has not been tested against click data, and it cannot see your audience, the other results on the page, or whether your article delivers what the headline promises."],
+          ["Are power words clickbait?", "They can be. Words such as proven, ultimate or free set an expectation the page must meet. Google's Discover guidance warns against clickbait and exaggerated preview text, so use these words only when they are literally true."],
+          ["Why does a headline with a number score higher?", "A number makes the promise specific, such as 7 ways or a 2026 checklist, and specific headlines are easier to judge before clicking. The rule gives points for any digit, so a year counts too; it does not check that the number means anything."],
+          ["Should the headline match the page title?", "They can differ. The title element is what search results usually show, and the H1 is what readers see on the page. Keep both about the same topic, so a reader who clicks finds what the result promised."],
         ],
       },
     },
@@ -716,6 +819,8 @@
     return round1(days / 365.25) + " years ago";
   }
   function uniqueId(text, used) { var base = PA.slugify(text) || "section", id = base, n = 2; while (used[id]) id = base + "-" + n++; used[id] = 1; return id; }
+  /* GitHub's heading anchors: lower case, spaces become hyphens, other punctuation is dropped, repeats get -1, -2. */
+  function githubId(text, used) { var base = String(text).toLowerCase().replace(/[^\p{L}\p{M}\p{N} _-]/gu, "").replace(/ /g, "-"), id = base, n = 1; while (used[id]) id = base + "-" + n++; used[id] = 1; return id; }
   function pad(n) { return new Array(n + 1).join("  "); }
 
   var SKIP_TAGS = setOf("script style noscript template head svg iframe canvas object select button input textarea");
@@ -881,7 +986,8 @@
         if (!hs.length) return { note: "No headings found. Use h1 to h6 tags in HTML, or lines starting with # in Markdown." };
         var lv = v.levels.split("-"), lo = +lv[0] || 2, hi = +lv[1] || 3, used = {}, stack = [];
         hs.forEach(function (h) { if (h.id) used[h.id] = 1; });
-        hs.forEach(function (h) { if (!h.id) h.id = uniqueId(h.text, used); });
+        var gh = !isHtml && v.out === "md";
+        hs.forEach(function (h) { if (!h.id) h.id = gh ? githubId(h.text, used) : uniqueId(h.text, used); });
         var items = hs.filter(function (h) { return h.level >= lo && h.level <= hi; });
         if (!items.length) return { note: "There are " + hs.length + " headings, but none at the levels you chose. Pick a wider range." };
         items.forEach(function (h) { while (stack.length && stack[stack.length - 1] >= h.level) stack.pop(); h.depth = stack.length; stack.push(h.level); });
@@ -905,18 +1011,69 @@
           { title: "Table of contents", code: toc, download: v.out === "md" ? "contents.md" : "contents.html" },
           { title: "Headings with matching ids", code: idBlock },
           skipped ? { verdict: ["warn", "Skipped levels", skipped + " heading(s) jump more than one level, for example an H2 followed by an H4. The list still works, but the outline is uneven."] } : null,
-          { note: "Each link points to an id made from the heading text. The links only work if the headings on your page carry the same ids, so copy the second block too, or check that your editor creates ids in the same way. " + (isHtml ? "Ids already present in your HTML are kept." : v.out === "md" ? "Many Markdown renderers, GitHub included, create ids like these automatically. The {#id} form is an extension that only some renderers support." : "") },
+          { note: "Each link points to an id made from the heading text. The links only work if the headings on your page carry the same ids, so copy the second block too, or check that your editor creates ids in the same way. " + (isHtml ? "Ids already present in your HTML are kept." : v.out === "md" ? "The links follow GitHub's rules for heading anchors: lower case, spaces become hyphens, other punctuation is dropped, and a repeated heading gets -1, -2 and so on. Other Markdown renderers make ids their own way; the {#id} form sets them explicitly where it is supported." : "") },
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against GitHub's documentation on section links, the WHATWG HTML standard and Google Search Central's snippet documentation",
+      guideSources: [
+        { name: "GitHub Docs: Basic writing and formatting syntax, section links", url: "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" },
+        { name: "WHATWG HTML Living Standard: the id attribute", url: "https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute" },
+        { name: "Google Search Central: Read more deep links in snippets", url: "https://developers.google.com/search/docs/appearance/snippet" },
+      ],
       guide: {
         about: [
-          "Paste an article in HTML or Markdown and this tool builds a table of contents from its headings: a nested list in which each entry links to its section. Choose which heading levels to include, whether the list is numbered, and whether you want HTML or Markdown back.",
-          "A contents link needs a target, so the tool also gives each heading an id made from its text, in lower case with hyphens, and prints the headings with those ids for you to paste back into the page. Ids that already exist in your HTML are kept, and repeated headings get a number on the end so every id stays unique.",
+          "A table of contents generator reads the headings of an article and builds a nested list of links to its sections. Paste HTML or Markdown, choose which heading levels to include, and get the list back as HTML or as Markdown, with plain bullets or numbers.",
+          "Each link needs a target on the page, so the tool also gives every heading an id and prints the headings again with those ids attached. Ids already in your HTML are kept. For an HTML list, new ids are lower case slugs with accents removed, and a repeated heading gets -2, -3 and so on. For a Markdown list made from Markdown, the links follow the rules GitHub uses for heading anchors, so they work when the file is viewed on GitHub.",
+        ],
+        how: [
+          "Paste the article into Your article. HTML is read from its h1 to h6 tags, and Markdown from lines that start with hash marks or are underlined with = or - signs. Headings inside fenced code blocks are ignored.",
+          "Choose which levels to Include. H2 and H3 is the default and suits most articles; the H1 is usually the page title and does not belong in its own contents list.",
+          "Pick HTML list or Markdown list as the Output, and tick Numbered list for an ordered list.",
+          "Copy the contents list into the page, then replace your headings with the second block, Headings with matching ids, so every link has a target.",
+          "If the tool warns about skipped levels, fix the heading order in the article rather than editing the list.",
+        ],
+        sections: [
+          {
+            h: "How does the generator make heading ids?",
+            p: [
+              "An id is the name a link uses to jump to an element, written after a hash at the end of the address. The [HTML standard](https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute) says the value must be unique amongst all the IDs in the element's tree, so two headings with the same text cannot share one. The generator solves this in two ways, because the two most common destinations disagree.",
+              "For an HTML list it slugifies the heading text: lower case, accents removed, an ampersand turned into the word and, and any other run of punctuation or spaces turned into one hyphen. A second heading with the same text gets -2. For a Markdown list it follows [GitHub's section link rules](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax): letters are converted to lower case, spaces are replaced by hyphens, other punctuation is removed, and a repeated heading gets a hyphen and a number counting from 1. Accented letters and letters from other alphabets are kept.",
+              "This example has four headings, two of them identical:",
+            ],
+            table: {
+              head: ["Heading", "Id in an HTML list", "Link in a Markdown list"],
+              rows: [
+                ["Setup", "setup", "setup"],
+                ["FAQ: Pricing & plans", "faq-pricing-and-plans", "faq-pricing--plans"],
+                ["Setup, a second time", "setup-2", "setup-1"],
+                ["Café menu", "cafe-menu", "café-menu"],
+              ],
+            },
+            after: ["The double hyphen in faq-pricing--plans is what GitHub produces: the ampersand is removed, and the spaces on either side of it each become a hyphen."],
+          },
+          {
+            h: "Which headings belong in a table of contents?",
+            p: [
+              "Include the levels a reader would scan for. For a typical article that means the H2 sections and their H3 subsections. Going down to H4 makes the list nearly as long as the article itself, while H2 only suits long guides that have many short subsections.",
+              "The list mirrors the outline, so the outline has to be sound. Headings should step down one level at a time; an H2 followed directly by an H4 is a skipped level, and the tool warns about each one. The list still works, but a jump usually means a heading was chosen for its size rather than its place in the structure, which also makes the page harder to browse for people who move through it heading by heading with a screen reader.",
+              "On the built in sample, a Markdown article on starting a vegetable garden, the tool finds 12 headings and lists 11. The H1 title is left out at the default H2 and H3 setting, leaving five sections with their subsections.",
+            ],
+          },
+          {
+            h: "Does a table of contents help a page in search?",
+            p: [
+              "Its main job is to help readers move around a long page, but it also gives each section a clear address. Google sometimes adds links inside a snippet that jump to a section of the page, and its [snippet documentation](https://developers.google.com/search/docs/appearance/snippet) lists ways to make these Read more deep links more likely, starting with making sure content is immediately visible to a human and not hidden behind an expandable section or tabbed interface. The documentation is about visible content, not about having a contents list, and the links are never guaranteed.",
+              "Keep the list itself visible and short, place it after the introduction so the first screen still answers the reader's question, and make every entry match its heading word for word. A contents list whose links do not jump anywhere is worse than none, so click a few of them after publishing.",
+            ],
+          },
         ],
         faq: [
-          ["Does a table of contents help SEO?", "It helps readers move around a long page. Google sometimes shows links to sections of a page in a result, and clear headings with ids make that possible, but it is never guaranteed."],
-          ["Which headings should a table of contents include?", "H2 and H3 are enough for most articles. Listing every level makes the contents longer than it is useful."],
-          ["Why do my contents links not jump anywhere?", "The id in the link has to match an id on a heading in the page. Add the ids from the second block, or check what ids your CMS generates and use those."],
+          ["Does a table of contents help SEO?", "Indirectly. It helps readers reach the section they want, and headings with ids give Google clear targets for links into parts of a page. Google decides when to show those links, so treat them as a bonus rather than a goal."],
+          ["Which headings should a table of contents include?", "H2 and H3 are enough for most articles. Leave out the H1, which is the page title, and add H4 only for long reference pages."],
+          ["Why do my contents links not jump anywhere?", "The id in each link must match an id on a heading. Paste the second block, Headings with matching ids, into your page, or check what ids your CMS creates and make the links match those."],
+          ["Will the Markdown links work on GitHub?", "Yes, when the source is Markdown: the tool makes anchors the way GitHub documents them, including -1 and -2 on repeated headings and accented letters kept as they are. Other Markdown renderers make ids their own way, so test a link or two there."],
+          ["Is my article uploaded?", "No. The headings are read in your browser, and nothing you paste leaves the page."],
         ],
       },
     },
@@ -1121,15 +1278,68 @@
           { note: "Scripts, styles, forms and hidden templates are removed. Lists keep their bullets or numbers, table cells are joined with a | character, and quotes are marked with >. HTML entities such as &amp; are decoded." },
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central documentation on JavaScript SEO and image alt text, and this tool's own conversion code",
+      guideSources: [
+        { name: "Google Search Central: Understand JavaScript SEO basics", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" },
+        { name: "Google Search Central: Image SEO best practices", url: "https://developers.google.com/search/docs/appearance/google-images" },
+      ],
       guide: {
         about: [
           "This converter turns HTML source into readable plain text. It parses the markup the way a browser does, drops scripts, styles and form controls, decodes entities, and writes out the text that a visitor would read.",
           "Unlike a simple tag stripper, it keeps the shape of the content. Headings and paragraphs are separated by blank lines, list items keep their bullets or numbers, each table row sits on its own line, and block quotes are marked. Tick the options to keep link addresses or image alt text. It is handy for pulling copy out of a page for editing, for plain text emails, and for checking what text a page really contains.",
         ],
+        how: [
+          "Paste the HTML into the box. A whole page source works, and so does a fragment copied from a CMS editor's code view. The sample is a short recipe for pour-over coffee.",
+          "Leave Keep link addresses in brackets ticked if the text should show where links go, as in a plain text email. Untick it for clean reading copy.",
+          "Tick Keep image alt text to add each image's description as a bracketed line, which helps when you check what a page says without its pictures.",
+          "Copy the plain text or download it as page.txt, and read the stats for the word count and the text share of the HTML.",
+        ],
+        sections: [
+          {
+            h: "What does the converter keep and what does it drop?",
+            p: [
+              "It drops elements that never show readable content: script, style, noscript, template, head, svg, iframe, canvas and object, plus form controls such as select, button, input and textarea. Everything else is walked in document order and written out as text. Nothing in the pasted HTML runs, and nothing is uploaded.",
+              "On the built in sample with the default options, 885 bytes of HTML become 521 bytes of text: 99 words on 23 lines, a text share of 59 percent. This is how each part of the sample comes out:",
+            ],
+            table: {
+              head: ["In the HTML", "In the plain text"],
+              rows: [
+                ["h1 and h2 headings", "Their own lines, with a blank line before and after"],
+                ["A link to example.com/drippers/", "dripper (https://example.com/drippers/)"],
+                ["An unordered list of three items", "Three lines that start with a dash"],
+                ["An ordered list", "Lines numbered 1. 2. 3."],
+                ["Strong and emphasis tags", "Plain words with the tags removed"],
+                ["A blockquote", "The quote on its own line, marked as a quote"],
+                ["A table with three rows", "Cups | Coffee | Water, then one line per row"],
+                ["A horizontal rule", "A line of ten dashes"],
+                ["An image", "Nothing, or a bracketed Image line when alt text is kept"],
+              ],
+            },
+            after: ["With link addresses off and alt text on, the same sample gives 103 words on 25 lines, ending with [Image: Water poured over coffee in a dripper]."],
+          },
+          {
+            h: "Why is text missing from the converted page?",
+            p: [
+              "The converter only sees the HTML you paste. Many sites build part of their content with JavaScript after the page loads, and that text is not in the source a browser's view source window shows. Google's [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) describes the same split for its own crawler: it processes JavaScript web apps in three phases, crawling, rendering and indexing, and parsing the HTML response works well for classical websites or server side rendered pages where the HTML in the HTTP response contains all content.",
+              "So if the text here is much shorter than the page you see in the browser, the missing part is probably drawn by scripts. Copy the rendered HTML instead: open the browser's developer tools, select the html element and copy its outer HTML. Converting both versions is a quick way to see how much of a page depends on JavaScript.",
+              "Text can also be missing on purpose. Words inside the dropped elements listed above are left out, so labels inside buttons, placeholder text in form fields and fallback messages in noscript tags do not appear.",
+            ],
+          },
+          {
+            h: "When should image alt text be kept?",
+            p: [
+              "Keep it when the text is meant to stand in for the whole page, for example when you check what a screen reader user or a search engine learns from the content. Google's [image SEO guidance](https://developers.google.com/search/docs/appearance/google-images) calls alt text the most important attribute for providing metadata about an image, and says Google uses alt text along with computer vision algorithms and the contents of the page to understand the subject matter of the image. Reading every alt text in sequence makes missing or keyword stuffed descriptions easy to spot.",
+              "Leave it out when you only want the readable copy, such as text for editing, translation or a word count. An image with no alt attribute, or an empty one, produces nothing either way.",
+            ],
+          },
+        ],
         faq: [
-          ["Will it run scripts in the HTML I paste?", "No. The HTML is parsed as an inert document and script tags are discarded. Nothing is uploaded."],
-          ["Can I convert a live web page?", "Paste its source: open the page, view source, copy and paste. To count the words on a live URL directly, use the web page word counter."],
-          ["Why is some text missing?", "Text inside script, style, template and form control tags is left out on purpose. Text that a page adds with JavaScript is not in the source you copied."],
+          ["Will it run scripts in the HTML I paste?", "No. The HTML is parsed as an inert document, script elements are discarded without running, and nothing is uploaded."],
+          ["Can I convert a live web page?", "Paste its source: open the page, view the source, select all, copy and paste it here. For text that scripts add after loading, copy the rendered HTML from the browser's developer tools instead."],
+          ["What does the text share of HTML mean?", "It is the length of the plain text divided by the length of the HTML, as a percentage. The sample scores 59 percent because it is almost all words. A full page with navigation, scripts and styles is usually far lower, which says more about the template than about the writing."],
+          ["How are tables converted?", "Each row goes on its own line, and the cells are joined by a vertical bar with a space on each side. The table stays readable, and a spreadsheet can split it back into columns on the bar."],
+          ["Is the output Markdown?", "Not quite. Lists, quotes and tables look like Markdown, but headings are plain lines without hash marks and link addresses sit in brackets after the link text, so treat the result as plain text."],
         ],
       },
     },
@@ -1334,15 +1544,61 @@
           PA.num(v.n, 3) > max ? { note: "Limited to " + fmt(max) + " " + (unit === "p" ? "paragraphs" : unit === "s" ? "sentences" : "words") + " per run." } : null,
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Cicero's De finibus bonorum et malorum, book 1, in The Latin Library edition, and this tool's own generator code",
+      guideSources: [
+        { name: "Cicero: De finibus bonorum et malorum, book 1 (The Latin Library)", url: "https://www.thelatinlibrary.com/cicero/fin1.shtml" },
+      ],
       guide: {
         about: [
-          "Lorem ipsum is scrambled Latin used as placeholder text, so a design can be judged on layout and typography without real copy distracting the eye. This generator builds it by paragraphs, sentences or an exact number of words, as plain text or wrapped in HTML paragraph tags.",
-          "The same settings always give the same text, which keeps mock-ups stable between edits. Change the variation number for a different passage. Remember to replace every placeholder before a page goes live: leftover lorem ipsum on a published page looks unfinished, and search engines can index it like any other text.",
+          "Lorem ipsum is placeholder text: words that look like Latin but carry no meaning, used so a layout can be judged on its type and spacing before the real copy exists. This generator makes it by paragraphs, sentences or an exact number of words, as plain text or with each paragraph wrapped in HTML paragraph tags.",
+          "The output is repeatable. The same count, unit, variation number and options always produce the same text, so a mock-up does not change every time it is regenerated, and a different variation number gives a different passage of the same size. The first sentence can be the familiar Lorem ipsum dolor sit amet, consectetur adipiscing elit, or random words from the start.",
+        ],
+        how: [
+          "Enter How many and choose paragraphs, sentences or words under Of. One run gives up to 100 paragraphs, 500 sentences or 5,000 words.",
+          "Change Variation for a different passage with the same settings; the same number always returns the same text.",
+          "Untick the classic start if you do not want the familiar opening, and tick the option to wrap paragraphs in tags if you will paste straight into HTML.",
+          "Copy the text or download it as a text or HTML file, and check the stats row for the exact word and character counts.",
+        ],
+        sections: [
+          {
+            h: "Where does lorem ipsum come from?",
+            p: [
+              "It is adapted from De finibus bonorum et malorum, On the ends of good and evil, a philosophical dialogue by Cicero. In section 32 of book 1, in [The Latin Library's text](https://www.thelatinlibrary.com/cicero/fin1.shtml), one sentence contains the words neque porro quisquam est, qui dolorem ipsum, quia dolor sit, amet, consectetur, adipisci velit. Roughly translated, nor is there anyone who loves, pursues or wants pain itself, because it is pain.",
+              "The familiar opening takes dolorem ipsum, drops the first syllable to leave lorem ipsum, and carries on with dolor sit amet, consectetur. The rest of the traditional text keeps cutting and altering words from the same work, which is why it looks like Latin but cannot be read as Latin. This generator follows that tradition: after the optional classic opening, it builds sentences at random from a fixed list of words drawn from the traditional lorem ipsum vocabulary.",
+            ],
+          },
+          {
+            h: "How much text do the settings produce?",
+            p: [
+              "Paragraph mode gives each paragraph three to six sentences, chosen at random. Sentence mode groups sentences in fives, so 12 sentences come out as paragraphs of five, five and two. Word mode returns exactly the number of words you ask for as a single paragraph ending in a full stop. With the classic start ticked, the first sentence, or in word mode the first eight words, is always the classic opening.",
+              "These are the outputs at variation 1 with the classic start:",
+            ],
+            table: {
+              head: ["Setting", "Paragraphs", "Sentences", "Words", "Characters"],
+              rows: [
+                ["3 paragraphs, the default", "3", "16", "147", "1,043"],
+                ["12 sentences", "3", "12", "121", "855"],
+                ["50 words", "1", "1", "50", "346"],
+              ],
+            },
+            after: ["Running the default again returns exactly the same 147 words, and changing the variation to 2 gives a different passage."],
+          },
+          {
+            h: "Is placeholder text bad for SEO?",
+            p: [
+              "Only if it is published. Lorem ipsum on a live page is text without meaning, and search engines can crawl and index it like any other words, so a template or product page that goes live with placeholder copy offers visitors nothing and can show nonsense in its search snippet. It also tells anyone who lands on it that the site is unfinished.",
+              "Before launch, search the site and the CMS for lorem, ipsum and dolor sit amet, including places that are easy to miss: meta descriptions, image alt text, footer columns, empty blog categories and the default text in page builder blocks. On a site that is already live, a Google search for a distinctive placeholder phrase restricted to your domain can reveal pages published by mistake.",
+              "Placeholder text can also hide design problems. Real headings and product names are often longer than lorem ipsum words, so test the layout with the longest real copy you expect before you sign it off.",
+            ],
+          },
         ],
         faq: [
-          ["What does lorem ipsum mean?", "Nothing as it stands. It is derived from a passage by Cicero, \"De finibus bonorum et malorum\", with words altered, added and removed, so it is not readable Latin."],
-          ["Why use lorem ipsum instead of real text?", "Readable text draws attention to itself. Placeholder text has a natural spread of word lengths without meaning, so reviewers look at the design."],
-          ["Is placeholder text bad for SEO?", "Only if it is published. Pages that go live with lorem ipsum have no useful content, so check templates and new pages before launch."],
+          ["What does lorem ipsum mean?", "Nothing as it stands. It comes from a passage about pleasure and pain in Cicero's De finibus bonorum et malorum, with words cut and altered, so it is not readable Latin. The opening word lorem is the end of the Latin word dolorem."],
+          ["Why use lorem ipsum instead of real text?", "Readable text pulls reviewers into its meaning. Placeholder text has a natural spread of word and sentence lengths without any meaning, so attention stays on the layout, type and spacing."],
+          ["Can I get the same text again later?", "Yes. Use the same count, unit, variation number and options and the generator returns identical text, because it draws from a seeded random sequence rather than a fresh one each time."],
+          ["How do I get HTML paragraphs?", "Tick the option to wrap paragraphs in tags. Each paragraph then sits on its own line inside paragraph tags, ready to paste into HTML, and the download is saved as an HTML file."],
+          ["Is there a limit on how much text I can make?", "Each run gives up to 100 paragraphs, 500 sentences or 5,000 words. For more, run it again with a different variation number and join the results."],
         ],
       },
     },
