@@ -953,14 +953,69 @@
           { note: "This is an extractive summary. It selects sentences that already exist in your text and shows them in their original order. It does not rewrite, merge or shorten sentences, so a kept sentence may refer to something that was left out. No AI model is used." },
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against H. P. Luhn's 1958 IBM Journal paper on automatic abstracts and this tool's own scoring code",
+      guideSources: [
+        { name: "H. P. Luhn: The Automatic Creation of Literature Abstracts, IBM Journal, April 1958", url: "https://courses.ischool.berkeley.edu/i256/f06/papers/luhn58.pdf" },
+      ],
       guide: {
         about: [
-          "This summarizer is extractive: it chooses the most representative sentences from your text and returns them unchanged, in their original order. It counts how often each meaningful word appears, ignoring common words such as the and of, then scores every sentence by the repeated words it contains. The sentences with the highest scores are kept.",
-          "Because it only selects, it never invents facts, which makes it safe for a quick first pass over an article or report. The trade off is polish. The result can read as abrupt, and a pronoun may point back to a sentence that was dropped. Use the scored table to see why each sentence was or was not chosen, and adjust the number of sentences to keep.",
+          "A text summarizer shortens a piece of writing to its main points. This one is extractive: it picks the most representative sentences from your text and returns them unchanged, in their original order, so it never adds a word or a fact that was not already there.",
+          "The method goes back to [H. P. Luhn's 1958 paper](https://courses.ischool.berkeley.edu/i256/f06/papers/luhn58.pdf) in the IBM Journal, which used word frequency to compute a relative measure of significance, first for individual words and then for sentences, and printed the highest scoring sentences as an auto-abstract. This tool follows the same idea with a simple, visible scoring rule, and it runs entirely in your browser.",
+          "Alongside the summary you get the share of words removed, the ten terms that drive the scores, and a table of every sentence with its score, so you can see why each one was kept or dropped.",
+        ],
+        how: [
+          "Paste the text into Text to summarise. The box opens with a 12 sentence sample about how search engines work; replace it with your own.",
+          "Set Sentences to keep. Three suits a short article; for a long report, start at about one sentence in ten.",
+          "Read the Summary, then the stats row, which shows how many sentences and words were kept.",
+          "Open Every sentence, scored to check nothing essential was dropped, and raise the count if an important sentence sits just below the cut.",
+          "Copy or download the summary, then fix any pronoun that now points at a sentence that is no longer there.",
+        ],
+        sections: [
+          {
+            h: "How does the summarizer score sentences?",
+            p: [
+              "It works in four steps. First it splits the text into paragraphs and sentences. Second it lists each sentence's content words: words of three letters or more that are not common words such as the, of or and, and are not plain numbers. Third it counts how often each content word appears across the whole text. Fourth it scores each sentence by adding up the counts of its words that appear more than once, then dividing by the square root of how many different content words the sentence has, so a long sentence cannot win on length alone. Sentences of fewer than five words score zero.",
+              "The highest scoring sentences are kept, up to the number you ask for and always at least one fewer than the text contains, then put back in their original order. Scores in the table run from 0 to 100, relative to the top sentence.",
+              "On the built in sample with three sentences kept, the summary is 48 of 171 words, 72% shorter. These six rows from the scored table show how the choice was made.",
+            ],
+            table: {
+              head: ["Sentence", "Score", "Result"],
+              rows: [
+                ["1. Search engines discover pages by following links.", "100", "Kept"],
+                ["4. Pages that many other pages link to are usually found sooner than pages with few links.", "88", "Kept"],
+                ["12. Good internal links help at every stage, because they help crawlers find pages, help the engine understand how pages relate, and pass value between them.", "83", "Kept"],
+                ["6. It reads the text, the headings and the title, and it notes which other pages the page links to.", "82", "Dropped, just below the cut"],
+                ["11. The weather on the day of the search has no effect.", "32", "Dropped"],
+                ["7. This step is called indexing.", "0", "Dropped"],
+              ],
+            },
+            after: [
+              "Sentence 7 scores zero because none of its content words, step, called and indexing, appears anywhere else in the text, even though it names the key idea of its paragraph. Sentence 11 is a deliberate distraction in the sample: search is its only repeated word, so it scores low and is left out, which is what you want.",
+            ],
+          },
+          {
+            h: "Extractive or abstractive: which summary do you need?",
+            p: [
+              "An extractive summary copies whole sentences from the source, as Luhn's method and this tool do. An abstractive summary writes new sentences, the way a person or a large language model would. Abstractive summaries read more smoothly and can merge two points into one sentence, but they can also state something the source never said.",
+              "Use this tool when accuracy matters more than polish: pulling the key lines from a report, a policy or a set of meeting notes, or seeing what an article covers before you read it in full. Every sentence in the result appears word for word in the original, so you can quote it.",
+              "Write the summary yourself, or use an abstractive tool and check it, when the result will be published as it is, such as an abstract or a social post. Even then, the scored table is a quick way to find the sentences that matter most before you start.",
+            ],
+          },
+          {
+            h: "Limits of an extractive summary",
+            p: [
+              "A kept sentence that starts with It, This or They can lose its subject when the sentence before it is dropped. Read the summary once and replace such words with the noun they stand for.",
+              "Frequency is a sign of importance, not a measure of it. A conclusion stated in fresh words, a definition, or a sentence built around a single number can score low. Bulleted lists, headings without full stops and very short paragraphs also confuse the sentence splitter, so tidy pasted text first.",
+              "The tool accepts up to 300,000 characters, but on a long document, summarise each section separately so one dominant topic does not crowd out the rest. No AI model is used and nothing is uploaded, so the same text and count always give the same result.",
+            ],
+          },
         ],
         faq: [
           ["What is the difference between extractive and abstractive summaries?", "An extractive summary copies whole sentences from the source. An abstractive summary writes new sentences, which reads more smoothly but needs a language model and can introduce errors."],
-          ["How does the score work?", "Each sentence gets the sum of the frequencies of the repeated content words in it, divided by the square root of how many content words it has, so long sentences do not win on length alone. Scores are shown from 0 to 100, relative to the top sentence."],
+          ["How many sentences should I keep?", "Enough to cover each main point once. Three to five suits a blog post. For a report, start at about one sentence in ten and check the scored table for important sentences just below the cut."],
+          ["Why was an important sentence left out?", "Its content words did not repeat elsewhere in the text, so it scored low. That often happens to conclusions, definitions and sentences built around one number. Raise Sentences to keep, or add the sentence back by hand."],
+          ["Can I use the summary as a meta description?", "Only as a starting point. A meta description is written for searchers and should fit in about 150 to 160 characters, while an extracted sentence was written for readers of the full text. Take the top sentence and rework it with the meta description generator in this toolkit."],
           ["Is my text sent anywhere?", "No. The summary is worked out in your browser and the text is not uploaded."],
         ],
       },
@@ -1360,15 +1415,66 @@
           ];
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against LanguageTool's public API documentation and Google Search Central's guidance on helpful content",
+      guideSources: [
+        { name: "LanguageTool: Public HTTP Proofreading API", url: "https://dev.languagetool.org/public-http-api" },
+        { name: "LanguageTool on GitHub", url: "https://github.com/languagetool-org/languagetool" },
+        { name: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
+      ],
       guide: {
         about: [
-          "Paste up to 10,000 characters and this tool lists the spelling, grammar, punctuation and style issues it finds. Each row shows the flagged words, an explanation, suggested replacements and the surrounding context. You also get a count by category and a copy of the text with the first suggestion applied to every issue, to review and edit.",
-          "The checking is done by LanguageTool, an open source proofreading engine, through its free public API. That means your text is sent to LanguageTool's servers for the check, so do not paste anything confidential. A rule based checker catches typos, agreement errors and common confusions well. It does not understand your meaning, so it will miss some mistakes and flag some correct sentences.",
+          "Paste up to 10,000 characters and this tool lists the spelling, grammar, punctuation and style issues it finds. Each row shows the flagged words, an explanation, suggested replacements and the surrounding context. You also get counts by type and category, and a copy of the text with the first suggestion applied to every issue, to review and edit.",
+          "The checking is done by [LanguageTool](https://github.com/languagetool-org/languagetool), an open source proofreading engine for more than 25 languages whose core is released under the LGPL, through its free public API. Your text is sent from this site's server to LanguageTool for the check, so do not paste anything confidential.",
+          "A rule based checker is strong on typos, agreement errors and commonly confused words. It does not understand what you mean, so it will miss some mistakes and flag some correct sentences.",
+        ],
+        how: [
+          "Paste up to 10,000 characters into Your text. Check a longer document one section at a time.",
+          "Choose the Language. English (US) and English (UK) differ on spellings such as color and colour, so pick the variant your readers use.",
+          "Press Check text and read the stats row for the number of issues by type.",
+          "Work down the Issues table. Each row shows what was flagged, why, and the suggested replacements; accept only the ones that fit.",
+          "Treat the corrected text at the bottom as a draft, since it applies the first suggestion to every issue.",
+        ],
+        sections: [
+          {
+            h: "What does the grammar checker catch, and what does it miss?",
+            p: [
+              "The tool's own test text shows both. Checked as US English on 20 December 2026, LanguageTool flagged 8 issues in This are a sentence with some erors. I has went to the store yesterday and buyed three apple. Their going to love it, its a great oportunity. Four were spelling and four grammar.",
+            ],
+            table: {
+              head: ["Flagged", "Type", "First suggestion"],
+              rows: [
+                ["This", "Grammar", "These"], ["are", "Grammar", "is"], ["erors", "Spelling", "errors"], ["has", "Grammar", "have"],
+                ["went", "Grammar", "gone"], ["buyed", "Spelling", "bought"], ["its", "Spelling", "it's"], ["oportunity", "Spelling", "opportunity"],
+              ],
+            },
+            after: [
+              "It missed two real mistakes: three apple should be three apples, and Their going should be They're going. Two of its first suggestions also work against each other. This and are were flagged separately, so applying both gives These is a sentence, which is still wrong; the right fix changes only one of them. Likewise, I have gone to the store yesterday swaps one error for an awkward tense, where the right fix is I went.",
+              "That is the pattern to expect from any rule based checker: reliable on spelling and simple agreement, weaker when two errors interact or when the right word depends on meaning.",
+            ],
+          },
+          {
+            h: "Limits of the free LanguageTool API",
+            p: [
+              "LanguageTool's [public API documentation](https://dev.languagetool.org/public-http-api) limits each IP address to 20 requests and 75 KB of text a minute, and each request to 20 KB. It describes the service as free, with no guarantees about performance or availability, and says the limits may change at any time. This tool caps each check at 10,000 characters to stay inside the per request limit.",
+              "Requests reach LanguageTool from this site's server rather than from your browser, so the per minute limits are shared by everyone using the tool at that moment. If a check comes back as Not available, wait a minute and try again.",
+            ],
+          },
+          {
+            h: "Do spelling and grammar mistakes affect SEO?",
+            p: [
+              "Google's guidance on [creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) lists Does the content have any spelling or stylistic issues? among the questions it suggests asking about your own pages. Careless errors are one of the signs readers use to judge whether a page was made with care.",
+              "Treat the checker as a proofreading pass before you publish, not as a quality score. A page with no flagged issues can still be thin, and a page with a couple of typos can still be the most useful result for a search.",
+              "In SEO copy, watch for suggestions that change brand names, product terms or the exact keyword a page targets. A dictionary does not know them, so the checker may flag them as misspellings that are not wrong.",
+            ],
+          },
         ],
         faq: [
-          ["Is the grammar checker free?", "Yes. It uses LanguageTool's free public API, which limits how much text and how many requests it accepts. If a check is refused, wait a minute and try again."],
+          ["Is the grammar checker free?", "Yes. It uses LanguageTool's free public API, which allows 20 requests and 75 KB of text a minute per IP address. Requests come from this site's server, so a busy minute can hit that limit; wait and try again."],
           ["Which languages does it support?", "Several English variants plus German, French, Spanish, Portuguese, Italian and Dutch are in the menu, and automatic detection handles other languages LanguageTool supports."],
-          ["Do spelling and grammar affect SEO?", "Google has said spelling and grammar are not direct ranking factors. Mistakes do cost reader trust, and trust is what gets content read, shared and linked."],
+          ["Is my text private?", "Your text is sent to LanguageTool's public API to be checked, as the note above the tool says. Do not paste confidential or personal information."],
+          ["Why did it flag a correct sentence?", "Rules match patterns, not meaning. Names, technical terms, deliberate fragments and informal style are common false alarms. Ignore any suggestion that would change what you meant."],
+          ["Should I use the corrected text?", "Only as a draft. It applies the first suggestion to every issue that has one, and on the test text that produced These is a sentence. Review each change before you use it."],
         ],
       },
     },

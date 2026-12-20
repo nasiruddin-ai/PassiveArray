@@ -309,3 +309,10 @@ test("QR code generator encodes non-Latin text as UTF-8", async () => {
     assert.ok(svg.includes('d="' + path + '"'), "pattern matches the UTF-8 bytes");
   } finally { delete global.qrcode; }
 });
+
+test("favicon guidance follows Google's current size rule, not the old multiple of 48", () => {
+  const g = guideText(tool("favicon-generator"));
+  assert.ok(!/multiple of 48/i.test(g));
+  assert.ok(g.includes("at least 8 by 8 pixels"));
+  assert.ok(!/multiple of 48/i.test(String(tool("favicon-generator").run)));
+});
