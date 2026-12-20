@@ -1,5 +1,7 @@
-// Packs the extension into the zip you upload to the Chrome Web Store.
-//   node pack.js            -> store/passive-array-seo-v<version>.zip
+// Packs the extension for the Chrome Web Store.
+//   node pack.js            -> store/passive-array-seo-v<version>/ : the zip to upload, the unpacked
+//                              extension (to load and check exactly what is uploaded), the listing
+//                              text, the privacy policy text, the screenshots, promo tile and icon
 //   node pack.js --vendor   -> only copy the shared files into vendor/ and write tools.json,
 //                              so this folder can be loaded unpacked in chrome://extensions
 // Only runtime files go in. Tests, fixtures, design files and this script stay out.
@@ -26,8 +28,14 @@ const VENDORED = [
 ];
 // Files a script writes before packing.
 const GENERATED = ["tools.json"];
+// Store listing files copied next to the zip. The images come from store-listing/make-store-assets.js.
+const STORE_KIT = [
+  "store-listing/STORE-LISTING.md", "store-listing/privacy-policy.md",
+  "store-listing/screenshot-1-page.png", "store-listing/screenshot-2-headings.png", "store-listing/screenshot-3-links.png",
+  "store-listing/screenshot-4-images.png", "store-listing/screenshot-5-social.png", "store-listing/promo-small-440x280.png",
+];
 
-module.exports = { FILES, VENDORED, GENERATED };
+module.exports = { FILES, VENDORED, GENERATED, STORE_KIT, buildStore };
 
 function vendor() {
   for (const v of VENDORED) {
@@ -75,19 +83,41 @@ function zip(entries) {
   return Buffer.concat([...locals, ...centrals, end]);
 }
 
-if (require.main === module) {
+/* buildStore(outRoot) -> the folder it wrote: <outRoot>/passive-array-seo-v<version>/, replaced whole each run. */
+function buildStore(outRoot, opts) {
+  const log = opts && opts.quiet ? () => {} : console.log;
   vendor();
+  const manifest = JSON.parse(fs.readFileSync(path.join(HERE, "manifest.json"), "utf8"));
+  const names = FILES.concat(VENDORED.map((v) => v.to));
+  for (const f of names.concat(STORE_KIT)) if (!fs.existsSync(path.join(HERE, f))) throw new Error("Cannot pack: missing " + f);
+  const base = "passive-array-seo-v" + manifest.version;
+  const dir = path.join(outRoot, base);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const zipPath = path.join(dir, base + ".zip");
+  fs.writeFileSync(zipPath, zip(names.map((f) => ({ name: f, data: fs.readFileSync(path.join(HERE, f)) }))));
+  for (const f of names) {
+    const to = path.join(dir, "extension", f);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(path.join(HERE, f), to);
+  }
+  for (const f of STORE_KIT) fs.copyFileSync(path.join(HERE, f), path.join(dir, path.basename(f)));
+  fs.copyFileSync(path.join(HERE, "icons/icon-128.png"), path.join(dir, "icon-128.png"));
+  log("Packed v" + manifest.version + " (" + names.length + " files, " + Math.round(fs.statSync(zipPath).size / 1024) + " KB) into " + dir);
+  const row = (name, what) => log("  " + name.padEnd(32) + what);
+  row(base + ".zip", "upload this");
+  row("extension/", "the same files unpacked, to load in chrome://extensions and check");
+  row("STORE-LISTING.md", "the text to paste, and a checklist to do first");
+  row("privacy-policy.md", "publish at the privacy policy URL the listing names");
+  STORE_KIT.filter((f) => /\.png$/.test(f)).concat(["icon-128.png"]).forEach((f) => row(path.basename(f), "store image"));
+  return dir;
+}
+
+if (require.main === module) {
   if (process.argv.includes("--vendor")) {
+    vendor();
     console.log("Copied " + VENDORED.length + " shared files into vendor/ and wrote tools.json. Load this folder unpacked in chrome://extensions.");
   } else {
-    const manifest = JSON.parse(fs.readFileSync(path.join(HERE, "manifest.json"), "utf8"));
-    const names = FILES.concat(VENDORED.map((v) => v.to));
-    for (const f of names) if (!fs.existsSync(path.join(HERE, f))) { console.error("Cannot pack: missing " + f); process.exit(1); }
-    const outDir = path.join(HERE, "store");
-    fs.mkdirSync(outDir, { recursive: true });
-    const zipPath = path.join(outDir, "passive-array-seo-v" + manifest.version + ".zip");
-    fs.writeFileSync(zipPath, zip(names.map((f) => ({ name: f, data: fs.readFileSync(path.join(HERE, f)) }))));
-    console.log("Packed v" + manifest.version + " (" + names.length + " files) -> " + path.relative(HERE, zipPath) + " (" + Math.round(fs.statSync(zipPath).size / 1024) + " KB)");
-    names.forEach((n) => console.log("  " + n));
+    try { buildStore(path.join(HERE, "store")); } catch (e) { console.error(e.message); process.exit(1); }
   }
 }

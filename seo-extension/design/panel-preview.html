@@ -6,6 +6,7 @@
 <base href="../">
 <link rel="stylesheet" href="panel.css">
 <style>html{background:#d9dbdf}body{width:360px;height:auto;min-height:100vh;margin:0 auto;box-shadow:0 0 0 1px #D6DDE4}</style>
+<script>/* &bare=1 fills the window like the real side panel and hides scrollbars, for the store images */if(new URLSearchParams(location.search).get("bare"))document.write("<style>html{background:none}body{width:auto;height:100%;min-height:0;box-shadow:none}*::-webkit-scrollbar{display:none}</style>")</script>
 <script>/* ?theme=auto|light|dark for this preview */try{localStorage.setItem("pax-theme",new URLSearchParams(location.search).get("theme")||"auto")}catch(e){}</script>
 <script src="theme.js"></script>
 </head>
@@ -20,23 +21,25 @@
    The numbers below are sample data for this preview only. */
 (function () {
   var q = new URLSearchParams(location.search), st = q.get("state") || "full";
-  var shoes = ["brooks-adrenaline-gts-24.webp", "asics-kayano-31-top.jpg", "saucony-guide-18.webp", "hoka-arahi-7-sole.jpg"];
+  // Sample images live in design/sample/, so thumbnails and the share card show a real picture.
+  var SAMPLE = new URL("sample/", location.href).href;
+  var shoes = ["brooks-adrenaline-gts-24", "asics-kayano-31-top", "saucony-guide-18", "hoka-arahi-7-sole", "trail-test-loop", "arch-support-insole"];
   var imgs = "", live = [];
   for (var i = 0; i < 18; i++) {
-    var f = "/img/" + (i < 4 ? shoes[i] : "photo-" + i + ".webp"), noAlt = i === 1 || i === 3 || i === 9 || i === 12;
+    var f = SAMPLE + shoes[i % shoes.length] + ".svg", noAlt = i === 1 || i === 3 || i === 9 || i === 12;
     imgs += '<img src="' + f + '"' + (noAlt ? "" : ' alt="Running shoe photo ' + (i + 1) + '"') + (i === 5 || i === 7 ? "" : ' width="640" height="427"') + ">";
-    live.push({ src: "https://stridelab.co" + f, nw: 1200, nh: 800, w: 640, h: 427 });
+    live.push({ src: f, nw: 1200, nh: 800, w: 640, h: 427 });
   }
   var links = '<a href="/how-we-test">How we test running shoes</a><a href="/reviews/brooks-adrenaline-gts-24">Brooks Adrenaline GTS 24</a>' +
     '<a href="https://www.amazon.com/dp/B0D1K7Q2XZ?tag=stridelab-20" rel="sponsored nofollow">Check price</a><a href="/reviews/asics-gel-kayano-31">ASICS Gel-Kayano 31</a>' +
-    '<a href="/reviews/hoka-arahi-7"><img src="/img/hoka-thumb.webp" alt="Hoka Arahi 7 side view"></a><a href="https://www.apma.org/patients-and-the-public">American Podiatric Medical Association</a>' +
+    '<a href="/reviews/hoka-arahi-7"><img src="' + SAMPLE + 'hoka-arahi-7-sole.svg" alt="Hoka Arahi 7 side view"></a><a href="https://www.apma.org/patients-and-the-public">American Podiatric Medical Association</a>' +
     '<a href="https://www.rei.com/product/236178/saucony-guide-18" rel="nofollow">Check price</a>';
   for (i = 0; i < 40; i++) links += '<a href="/guides/page-' + i + '">Related guide ' + (i + 1) + "</a>";
-  live.splice(4, 0, { src: "https://stridelab.co/img/hoka-thumb.webp", nw: 400, nh: 267, w: 200, h: 133 });
+  live.push({ src: SAMPLE + "hoka-arahi-7-sole.svg", nw: 1200, nh: 800, w: 200, h: 133 });
   var page = '<html lang="en-US"><head><title>Best Running Shoes for Flat Feet in 2026 | StrideLab</title><link rel=canonical href="https://stridelab.co/guides/flat-feet-running-shoes">' +
     '<meta name="robots" content="index, follow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Maya Okafor">' +
     '<meta property="og:title" content="Best Running Shoes for Flat Feet in 2026"><meta property="og:description" content="We ran 400 miles in 14 stability shoes. These five kept flat-footed runners comfortable past mile 10.">' +
-    '<meta property="og:image" content="/testing/shoe.svg"><meta property="og:url" content="https://stridelab.co/guides/flat-feet-running-shoes"><meta property="og:type" content="article">' +
+    '<meta property="og:image" content="' + SAMPLE + 'og-flat-feet.svg"><meta property="og:url" content="https://stridelab.co/guides/flat-feet-running-shoes"><meta property="og:type" content="article">' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@stridelab">' +
     '<link rel="alternate" hreflang="en-us" href="https://stridelab.co/guides/flat-feet-running-shoes"><link rel="alternate" hreflang="en-gb" href="https://stridelab.co/uk/guides/flat-feet-running-shoes"><link rel="alternate" hreflang="x-default" href="https://stridelab.co/guides/flat-feet-running-shoes">' +
     '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Best Running Shoes for Flat Feet in 2026","author":{"@type":"Person","name":"Maya Okafor"},"datePublished":"2026-03-14","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"StrideLab"}},{"@type":"BreadcrumbList","itemListElement":[]},{"@type":"FAQPage","mainEntity":[]}]}<\/script></head><body>' +
@@ -58,7 +61,7 @@
     scripting: { executeScript: function (o) { return Promise.resolve([{ result: o.args ? 0 : { html: page, imgs: live, xRobots: null } }]); } },
     permissions: { contains: function () { return Promise.resolve(st !== "access"); }, request: function () { return Promise.resolve(false); } },
   };
-  if (q.get("tab")) window.addEventListener("load", function () { setTimeout(function () { var b = document.querySelector('[data-tab="' + q.get("tab") + '"]'); if (b) b.click();
+  if (q.get("tab")) window.addEventListener("load", function () { setTimeout(function () { var b = document.querySelector('[data-tab="' + q.get("tab") + '"]'); if (b) { b.click(); document.activeElement.blur(); }
     var input = document.querySelector("[data-tool-search]"); if (input && q.get("q")) { input.value = q.get("q"); input.dispatchEvent(new Event("input", { bubbles: true })); input.focus(); } }, 300); });
 })();
 </script>
@@ -70,6 +73,9 @@
 <script src="audit.js"></script>
 <script src="audit-views.js"></script>
 <script src="highlight.js"></script>
+<script>/* Preview only: the sample og:image is a local file, so its row shows the address a real site would use. */
+(function () { var real = PAX.audit; PAX.audit = function () { var a = real.apply(this, arguments);
+  a.social.og.forEach(function (r) { if (r.key === "og:image" && r.value) r.value = "https://stridelab.co/img/og-flat-feet.jpg"; }); return a; }; })();</script>
 <script src="panel.js"></script>
 </body>
 </html>

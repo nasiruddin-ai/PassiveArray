@@ -1,4 +1,4 @@
-store/*.zip
+store/
 vendor/
 tools.json
 .render/

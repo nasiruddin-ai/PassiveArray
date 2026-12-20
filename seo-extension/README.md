@@ -18,6 +18,17 @@ Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpack
 folder. Click the toolbar icon for a quick look in a popup, then **Open full panel** for the side panel. After editing a file, press the reload arrow
 on the extension's card. Run `node pack.js --vendor` again when `../seo-suite/` changes.
 
+## Publish to the Chrome Web Store
+
+```
+node pack.js
+```
+
+This writes `store/passive-array-seo-v<version>/`. Upload the zip in it, and follow
+`STORE-LISTING.md` in the same folder for the listing text, the store images and the privacy
+answers. Raise `version` in `manifest.json` before each upload. After a UI change, run
+`node store-listing/make-store-assets.js` first to redraw the screenshots.
+
 ## What works today
 
 | Part | Source | State |
@@ -59,8 +70,9 @@ on the extension's card. Run `node pack.js --vendor` again when `../seo-suite/` 
 | `serp.js`, `overlay.js`, `overlay.css` | Google results: find results, build markup, inject |
 | `make-catalogue.js` | Writes `tools.json` from the suite |
 | `make-icons.js` | Renders `icons/mark.svg` to PNG |
-| `pack.js` | Copies shared files into `vendor/` and writes the store zip |
-| `design/` | Mockup, and `panel-preview.html` to see the real panel in a normal tab with sample data |
+| `pack.js` | Copies shared files into `vendor/`. Without `--vendor` it also writes `store/passive-array-seo-v<version>/`: the zip to upload, the same files unpacked, the listing text and the store images |
+| `store-listing/` | Chrome Web Store listing text, privacy policy text, and the store images. `make-store-assets.js` redraws the images from the real panel code |
+| `design/` | Mockups, and `panel-preview.html` to see the real panel in a normal tab with sample data (`design/sample/` holds its pictures) |
 
 `vendor/`, `tools.json` and `store/*.zip` are generated and git-ignored.
 
