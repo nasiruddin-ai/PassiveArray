@@ -537,20 +537,70 @@
         var a = num(v.old, NaN), b = num(v.now, NaN), n = num(v.periods, 1);
         if (isNaN(a) || isNaN(b)) return { note: "Enter both values." };
         if (a === 0) return { verdict: ["warn", "No percentage", "Percentage change from zero is undefined. The absolute change is " + fmt(b, 2) + "."] };
-        var ch = ((b - a) / Math.abs(a)) * 100, st = [["Change", (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%"], ["Absolute change", (b - a >= 0 ? "+" : "") + fmt(b - a, 2)], ["Multiple", (b / a).toFixed(2) + "x"]];
+        var ch = ((b - a) / Math.abs(a)) * 100, st = [["Change", (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%"], ["Absolute change", (b - a >= 0 ? "+" : "") + fmt(b - a, 2)]];
+        /* A multiple only means something when both values are zero or above: -200 to 100 is not "-0.5 times". */
+        if (a > 0 && b >= 0) st.push(["Multiple", (b / a).toFixed(2) + "x"]);
         if (n > 1 && a > 0 && b > 0) st.push(["Average per period", ((Math.pow(b / a, 1 / n) - 1) * 100 >= 0 ? "+" : "") + ((Math.pow(b / a, 1 / n) - 1) * 100).toFixed(2) + "%", "compound, over " + n + " periods"]);
         var back = ((a - b) / Math.abs(b || 1)) * 100;
         return [{ stats: st }, { verdict: ch >= 0 ? ["ok", "Increase", "Up " + ch.toFixed(2) + "% from " + fmt(a, 2) + " to " + fmt(b, 2) + "."] : ["bad", "Decrease", "Down " + Math.abs(ch).toFixed(2) + "% from " + fmt(a, 2) + " to " + fmt(b, 2) + "."] }, b ? { note: "Formula: (later - earlier) / earlier x 100. To get back from " + fmt(b, 2) + " to " + fmt(a, 2) + " would take a " + (back >= 0 ? "+" : "") + back.toFixed(2) + "% change, which is why a 50% drop needs a 100% rise to recover." } : null];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Search Console Help on comparing date ranges in the Performance report and this calculator's own formulas",
+      guideSources: [
+        { name: "Search Console Help: Performance report, advanced filtering and comparison", url: "https://support.google.com/webmasters/answer/17011165" },
+      ],
       guide: {
         about: [
           "Percentage change is the difference between two values divided by the earlier one, times 100. It is the figure behind every month over month and year over year line in an SEO report. Enter the two numbers; add the number of periods between them and the calculator also gives the average compound change per period.",
           "Compare like with like. Search traffic is seasonal, so year over year, the same month against the same month, is usually a fairer comparison than month over month.",
         ],
+        how: [
+          "Enter the earlier value and the later value, such as clicks last March and clicks this March. The sample compares 8,200 with 9,750.",
+          "Optionally enter the number of periods between them, such as 12 for twelve months, to get the average compound change per period.",
+          "Read the change, the absolute change and the multiple, then the note, which shows the change needed to get back to the earlier value.",
+          "Copy the figures into your report together with both raw numbers, so readers can check them.",
+        ],
+        sections: [
+          {
+            h: "How is percentage change calculated?",
+            p: [
+              "Subtract the earlier value from the later one, divide by the earlier value, and multiply by 100. For the sample, 9,750 minus 8,200 is 1,550, and 1,550 divided by 8,200 is 0.189, so the change is plus 18.90 percent and the later value is 1.19 times the earlier one. These are the results for five inputs:",
+            ],
+            table: {
+              head: ["Earlier", "Later", "Periods", "Change", "Average per period"],
+              rows: [
+                ["8,200", "9,750", "12", "+18.90%", "+1.45%, compound"],
+                ["1,200", "900", "3", "-25.00%", "-9.14%, compound"],
+                ["100", "50", "1", "-50.00%", ""],
+                ["50", "100", "1", "+100.00%", ""],
+                ["0", "40", "1", "No percentage", ""],
+              ],
+            },
+            after: ["The average per period is the steady rate that, applied every period, turns the earlier value into the later one. For the sample, 1.45 percent a month for 12 months gives 18.90 percent. Dividing 18.90 by 12 would give 1.58 percent, which overstates the monthly rate because it ignores compounding."],
+          },
+          {
+            h: "Why does a fall need a bigger rise to recover?",
+            p: [
+              "Each percentage is taken from its own starting point. From 100, a 50 percent fall leaves 50, and getting from 50 back to 100 needs a 100 percent rise. The note under every result shows this return figure: going from 9,750 back to 8,200 would be a 15.90 percent fall, smaller than the 18.90 percent rise because the base is larger.",
+              "Rates need extra care. If a click through rate goes from 2 percent to 3 percent, it rose by one percentage point, which is a 50 percent increase. Both statements are true, so say which one you mean: calling it a 50 percent rise when readers expect points makes a small change sound large.",
+              "When the earlier value is negative, such as a loss of 200 that becomes a profit of 100, the calculator divides by the size of the earlier value and reports plus 150 percent. That follows a common convention, but percentages across zero are easy to misread, so report the absolute change alongside them. The multiple is hidden in that case because it has no sensible meaning.",
+            ],
+          },
+          {
+            h: "How should SEO reports compare periods?",
+            p: [
+              "Search demand is seasonal, so compare like with like: this month against the same month last year, unless you are watching a short term change such as a site migration. Google's Search Console help on [advanced filtering and comparison](https://support.google.com/webmasters/answer/17011165) describes comparing different time periods, such as this week versus last week, and when comparing two date ranges suggests the weekly or monthly granularity option, because aggregating by week or month neutralizes the day of the week effect.",
+              "In a Performance report comparison the results table shows a Difference column. Use this calculator when you need the percentage for a summary, a slide or a client email, or the compound monthly rate across a longer span.",
+              "Small numbers swing wildly in percentage terms. A page that goes from 4 clicks to 10 is up 150 percent, yet six extra clicks can be chance. Quote the raw numbers with every percentage, and treat large percentages on small bases with caution.",
+            ],
+          },
+        ],
         faq: [
           ["How do I calculate year over year growth?", "Subtract last year's value from this year's, divide by last year's, and multiply by 100."],
           ["Why is a 50% drop not undone by a 50% rise?", "Because the second percentage is taken from a smaller base. From 100 down 50% is 50; up 50% from there is only 75."],
           ["What is the difference between percent and percentage points?", "A rate going from 2% to 3% rose by one percentage point, which is a 50% increase. Say which you mean."],
+          ["What is the compound average per period?", "The single rate that, repeated every period, takes the earlier value to the later one. It is shown when you enter more than one period and both values are above zero."],
+          ["Why is there no result when the earlier value is zero?", "A change from zero cannot be expressed as a percentage, because any increase from nothing is infinitely large in relative terms. The calculator shows the absolute change instead."],
         ],
       },
     },

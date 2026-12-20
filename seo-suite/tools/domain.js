@@ -367,7 +367,7 @@
         return PA.pool(list, 4, function (dm) { return ctx.up("rdap", { domain: dm }).then(function (d) { ctx.progress("Checked " + (++done) + " of " + list.length); return d; }); }).then(function (res) {
           var rows = res.map(function (d, i) {
             if (d.error) return { dm: list[i], left: null, state: "Lookup failed", badge: "warn", note: d.error };
-            if (!d.found) return { dm: list[i], left: null, state: "No record", badge: "warn", note: "Not registered, or the extension has no RDAP service." };
+            if (!d.found) return d.noService ? { dm: list[i], left: null, state: "No RDAP service", badge: "warn", note: "This extension's registry publishes no RDAP record, so the expiry date cannot be read here. Check with the registrar." } : { dm: list[i], left: null, state: "Not registered", badge: "warn", note: "The registry has no record of this name, so it is probably available to register." };
             var left = daysTo(d.expires);
             return { dm: list[i], left: left, exp: day(d.expires), registrar: d.registrar, state: left == null ? "No expiry date published" : left < 0 ? "Expired" : left < 30 ? "Under 30 days" : left < 90 ? "Under 90 days" : "OK", badge: left == null ? "warn" : left < 30 ? "bad" : left < 90 ? "warn" : "ok" };
           }).sort(function (a, b) { return (a.left == null ? 1e9 : a.left) - (b.left == null ? 1e9 : b.left); });
@@ -379,15 +379,67 @@
           ];
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against ICANN's RDAP page, ICANN's Expired Registration Recovery Policy, RFC 9083 and live RDAP lookups",
+      guideSources: [
+        { name: "ICANN: Registration Data Access Protocol (RDAP)", url: "https://www.icann.org/rdap" },
+        { name: "ICANN: Expired Registration Recovery Policy", url: "https://www.icann.org/resources/pages/errp-2013-02-28-en" },
+        { name: "RFC 9083: JSON Responses for the Registration Data Access Protocol", url: "https://www.rfc-editor.org/rfc/rfc9083.html" },
+      ],
       guide: {
         about: [
           "A domain that expires takes the website and the email with it, and a lapsed name can be bought by someone else. This tool looks up the registry record for up to 20 domains at once and sorts them by days left, with anything under 30 days marked in red and anything under 90 in amber.",
           "It reads the expiry date the registry publishes through RDAP. Some country extensions do not publish an expiry date, or have no RDAP service, and those rows say so instead of guessing.",
         ],
+        how: [
+          "Paste up to 20 domains, one per line. Full addresses are fine: https://shop.example.co.uk/page is checked as example.co.uk, and repeats are checked once.",
+          "Press Check expiry dates. Four lookups run at a time, and the progress line counts them off.",
+          "Read the table, sorted with the soonest expiry first. Red means under 30 days or already expired, amber means under 90 days.",
+          "Download the CSV and put the dates in a calendar, or confirm with each registrar that automatic renewal is switched on and the payment card is current.",
+        ],
+        sections: [
+          {
+            h: "Where do the expiry dates come from?",
+            p: [
+              "Each date is read from the registry's RDAP record. ICANN's [RDAP page](https://www.icann.org/rdap) describes RDAP as the replacement for the WHOIS protocol, and says all gTLD registries and registrars are required to provide RDAP services, while as of 28 January 2025 they are no longer required to provide WHOIS services, except for .com, .name and .post. An RDAP record lists events with dates, and the expiry date is the event named expiration in the format set by [RFC 9083](https://www.rfc-editor.org/rfc/rfc9083.html).",
+              "The tool asks rdap.org, which forwards each query to the right registry. A registry with no record of the name answers not found, and the tool shows that as Not registered. Some country code registries run no RDAP service at all; for those the tool says No RDAP service rather than guessing, and you need to ask the registrar. Any other failure, such as a busy registry, is shown as Lookup failed with the reason, so a temporary error is never mistaken for an unregistered name.",
+              "These were the results for six names on 20 December 2026:",
+            ],
+            table: {
+              head: ["Domain", "Status", "Expires on", "Days left"],
+              rows: [
+                ["google.co.uk", "Under 90 days", "2027-02-14", "56"],
+                ["example.com", "OK", "2027-08-13", "235"],
+                ["bbc.co.uk", "OK", "2034-12-13", "2,914"],
+                ["wordpress.org", "OK", "2035-03-28", "3,019"],
+                ["nic.de", "No RDAP service", "", ""],
+                ["this-domain-should-not-exist-9x7q.com", "Not registered", "", ""],
+              ],
+            },
+            after: ["An amber row is not a problem in itself. A domain on automatic renewal with a valid payment method renews whatever the date; what matters is that renewal is set up, not how far away the date is."],
+          },
+          {
+            h: "What happens after a domain expires?",
+            p: [
+              "For generic extensions, ICANN's [Expired Registration Recovery Policy](https://www.icann.org/resources/pages/errp-2013-02-28-en) sets the minimum. Registrars must send at least two reminders, one approximately one month and one approximately one week before expiration. After expiry the registrar may delete the registration, but for at least the last eight consecutive days that the owner can still renew, it must interrupt the domain's DNS resolution, which takes the website and email offline.",
+              "Deletion is not the end. The same policy says all gTLD registries, except sponsored ones, must offer a Redemption Grace Period of 30 days immediately following deletion, during which the registration may be restored; the registry disables DNS resolution and blocks transfers during that time. Restoring costs more than renewing, and registrars must publish their renewal and post expiration fees. Country code extensions set their own rules, so check with the registrar for those.",
+              "When a name is finally released anyone can register it, including someone who wants its old links and traffic. That is why a spreadsheet of renewal dates is worth less than automatic renewal with a valid payment method on every important domain.",
+            ],
+          },
+          {
+            h: "Why is a date in the past or missing?",
+            p: [
+              "A past date on a name that still works usually means the renewal has not reached the registry record yet, or the registry is in an automatic renewal window and will update the date shortly. If it is your domain, check the registrar's control panel the same day rather than waiting.",
+              "A missing date has three causes. The registry may publish the record without an expiration event, the extension may have no RDAP service, or the name may not be registered. The Status column tells these apart, and the registrar can always tell you the real date for a domain you own.",
+            ],
+          },
+        ],
         faq: [
           ["What happens when a domain expires?", "For most generic extensions the site and email stop working within days, then there is a grace period in which the owner can renew at the normal price, followed by a redemption period with a restore fee. After that the name is released."],
           ["Why is a date in the past shown for a domain that still works?", "Registries often keep a domain live for a while after the date, and auto renewal can be recorded a little late. Check with the registrar straight away if it is your domain."],
           ["Can I check subdomains?", "Expiry belongs to the registrable domain. If you enter a subdomain, the tool checks the domain it sits under."],
+          ["What does Not registered mean?", "The registry has no record of the name, so it is probably available. Some names are reserved or held back by the registry, so confirm with a registrar before you rely on it."],
+          ["Why does it say No RDAP service?", "Some country code registries do not run an RDAP service, so there is no public record for the tool to read. Ask the registrar, or look on the registry's own website for a lookup."],
         ],
       },
     },

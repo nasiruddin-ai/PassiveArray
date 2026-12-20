@@ -1402,6 +1402,9 @@
 
   /* ---------------------------------------------------------------- batch 4 helpers: Markdown, lorem ipsum, E-E-A-T */
   var RE_FENCE = /^ {0,3}(`{3,}|~{3,})\s*([\w+#.\-]*)\s*$/, RE_H = /^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/, RE_HR = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/, RE_LI = /^( {0,3})([-*+]|\d{1,9}[.)])( +|$)(.*)$/, RE_BQ = /^ {0,3}>/, RE_SEP = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
+  /* Link destinations may hold balanced parentheses, three levels deep as CommonMark asks: wiki/Python_(language). */
+  var MD_PAREN = "\\((?:[^\\s()]|\\((?:[^\\s()]|\\([^\\s()]*\\))*\\))*\\)", MD_DEST = "\\(\\s*((?:[^\\s()]|" + MD_PAREN + ")+)(?:\\s+&quot;(.*?)&quot;)?\\s*\\)";
+  var RE_MD_IMG = new RegExp("!\\[([^\\]]*)\\]" + MD_DEST, "g"), RE_MD_LINK = new RegExp("\\[([^\\]]+)\\]" + MD_DEST, "g");
   function safeUrl(u) { return /^[a-z][a-z0-9+.\-]*:/i.test(u) && !/^(https?|mailto|tel):/i.test(u) ? "#" : u; }
   function mdInline(s) {
     var hold = [], keep = function (h) { hold.push(h); return "" + (hold.length - 1) + ""; };
@@ -1410,8 +1413,8 @@
     s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, function (m, c) { return keep(esc(c)); });
     s = s.replace(/<((?:https?:\/\/|mailto:)[^\s<>]+)>/g, function (m, u) { return keep('<a href="' + esc(u) + '">' + esc(u.replace(/^mailto:/, "")) + "</a>"); });
     s = esc(s);
-    s = s.replace(/!\[([^\]]*)\]\(\s*([^\s)]+)(?:\s+&quot;(.*?)&quot;)?\s*\)/g, function (m, alt, u, t) { return keep('<img src="' + safeUrl(u) + '" alt="' + alt + '"' + (t ? ' title="' + t + '"' : "") + ">"); });
-    s = s.replace(/\[([^\]]+)\]\(\s*([^\s)]+)(?:\s+&quot;(.*?)&quot;)?\s*\)/g, function (m, text, u, t) { return keep('<a href="' + safeUrl(u) + '"' + (t ? ' title="' + t + '"' : "") + ">") + text + keep("</a>"); });
+    s = s.replace(RE_MD_IMG, function (m, alt, u, t) { return keep('<img src="' + safeUrl(u) + '" alt="' + alt + '"' + (t ? ' title="' + t + '"' : "") + ">"); });
+    s = s.replace(RE_MD_LINK, function (m, text, u, t) { return keep('<a href="' + safeUrl(u) + '"' + (t ? ' title="' + t + '"' : "") + ">") + text + keep("</a>"); });
     s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<strong>$1</strong>").replace(/(^|[^\p{L}\p{N}])__(?=\S)([\s\S]*?\S)__(?![\p{L}\p{N}])/gu, "$1<strong>$2</strong>");
     s = s.replace(/\*(?=\S)([^*]*?\S)\*/g, "<em>$1</em>").replace(/(^|[^\p{L}\p{N}_])_(?=\S)([^_]*?\S)_(?![\p{L}\p{N}_])/gu, "$1<em>$2</em>");
     s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, "<del>$1</del>");
@@ -1552,15 +1555,67 @@
           { note: "Supports headings, paragraphs, bold, italic, strikethrough, links, images, nested lists, inline and fenced code, block quotes, horizontal rules and pipe tables. Raw HTML inside the Markdown is escaped and shown as text. Footnotes, task lists, definition lists and indented code blocks are not supported." },
         ];
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the CommonMark specification (version 0.31.2), the GitHub Flavored Markdown specification and this tool's own converter",
+      guideSources: [
+        { name: "CommonMark Spec, version 0.31.2", url: "https://spec.commonmark.org/0.31.2/" },
+        { name: "GitHub Flavored Markdown Spec", url: "https://github.github.com/gfm/" },
+      ],
       guide: {
         about: [
           "Markdown is a plain text way to write formatted content: a # for a heading, asterisks for emphasis, hyphens for a list. This converter turns it into clean HTML you can paste into a CMS or template, and shows a preview. Switch the direction and it does the reverse, turning HTML into Markdown.",
           "Both converters are small and run in your browser, so nothing is uploaded. They cover the syntax most documents use: headings, paragraphs, bold and italic, links, images, ordered and unordered lists, code, block quotes, horizontal rules and simple tables. Raw HTML inside Markdown is escaped instead of passed through, and less common extensions such as footnotes are not supported, so check complex documents after converting.",
         ],
+        how: [
+          "Choose the direction under Convert: Markdown to HTML, or HTML to Markdown.",
+          "Paste your text. The sample is a short pour-over coffee guide that uses headings, emphasis, a link, a nested list, a numbered list, a quote, a table, an image and a code block.",
+          "Check the result. In the Markdown to HTML direction a preview shows how the HTML renders, and the stats count headings, paragraphs, links, images, list items and tables.",
+          "Copy the output or download it as an HTML or Markdown file. If a warning says the input looks like the other format, switch the direction.",
+        ],
+        sections: [
+          {
+            h: "Which Markdown syntax does the converter support?",
+            p: [
+              "The core follows the [CommonMark specification](https://spec.commonmark.org/0.31.2/): ATX headings with hash marks and setext headings underlined with = or -, emphasis with asterisks or underscores, links and images with optional titles, nested bullet and numbered lists, block quotes, inline code, fenced code blocks with a language name, horizontal rules and hard line breaks made with two trailing spaces.",
+              "Two extensions come from [GitHub Flavored Markdown](https://github.github.com/gfm/): pipe tables, including left, centre and right alignment from the colons in the delimiter row, and strikethrough with double tildes. The GFM spec also allows a single tilde, task list items and bare web addresses as autolinks; this converter does not support those, nor footnotes, definition lists or indented code blocks.",
+              "On the built in sample, 612 bytes of Markdown become 1,018 bytes of HTML:",
+            ],
+            table: {
+              head: ["Markdown", "HTML produced"],
+              rows: [
+                ["# Pour-over coffee guide", "An h1 heading"],
+                ["**simple** and *clean*", "strong and em elements"],
+                ["[dripper](https://example.com/drippers/)", "A link with that address"],
+                ["A bullet list with an indented item", "A ul list with a nested ul inside the second item"],
+                ["1. 2. 3.", "An ol list with three items"],
+                ["A table with ---: under Water", "A table whose Water column is aligned right"],
+                ["A fenced block marked js", "pre and code, with the class language-js"],
+              ],
+            },
+            after: ["The stats for the sample count 3 headings, 3 paragraphs, 1 link, 1 image, 7 list items and 1 table."],
+          },
+          {
+            h: "How does it handle links, parentheses and unsafe input?",
+            p: [
+              "CommonMark allows parentheses inside a link address only if they are backslash escaped or part of a balanced pair, and says implementations should support at least three levels of nesting. The converter follows that, so a Wikipedia address such as https://en.wikipedia.org/wiki/Python_(programming_language) keeps its closing parenthesis instead of ending the link early.",
+              "It also treats every input as untrusted, because the preview renders the HTML on this page. Raw HTML in the Markdown is escaped and shown as text, so a script tag appears as words rather than running. Link and image addresses that use a scheme other than http, https, mailto or tel, such as javascript or data, are replaced with a harmless # address. Titles and alt text are escaped too.",
+              "If you need raw HTML in the output, for an embed or a custom element, add it to the converted HTML afterwards rather than in the Markdown source.",
+            ],
+          },
+          {
+            h: "What happens in the HTML to Markdown direction?",
+            p: [
+              "The HTML is parsed as an inert document in your browser, scripts, styles and form controls are dropped, and the structure is written back as Markdown: hash marks for headings, asterisks for bold and italic, bracketed links, dashes and numbers for lists, a greater than sign for quotes, pipe tables and three dashes for a rule.",
+              "Markdown has fewer features than HTML, so some things cannot survive the trip. Classes, ids and inline styles are dropped, merged table cells are not preserved, and table alignment is not carried back. Converting the HTML sample turns 885 bytes of HTML into 638 bytes of Markdown, 111 words on 26 lines, with every heading, link, list, quote, table and image kept.",
+            ],
+          },
+        ],
         faq: [
           ["Which Markdown flavour does it follow?", "The common core of CommonMark plus pipe tables and strikethrough from GitHub Flavored Markdown. Edge cases can differ from a full parser."],
           ["Why are my HTML tags shown as text?", "In the Markdown to HTML direction, raw HTML is escaped for safety. If your input is HTML, switch the direction to HTML to Markdown."],
           ["Does HTML to Markdown keep my classes and styles?", "No. Markdown has no way to express them, so classes, ids and inline styles are dropped. The structure and text are kept."],
+          ["Why did my link stop at a parenthesis?", "It should not, as long as the parentheses in the address are balanced, up to three levels deep. An unbalanced parenthesis has to be escaped with a backslash, or encoded as %28 or %29, as CommonMark requires."],
+          ["Is my text uploaded?", "No. Both directions run in your browser, and nothing you paste leaves the page."],
         ],
       },
     },
