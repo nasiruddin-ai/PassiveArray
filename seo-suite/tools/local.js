@@ -283,6 +283,7 @@
         return ctx.lib("qrcode").then(function () {
           var make = typeof qrcode === "function" ? qrcode : (typeof window !== "undefined" && window.qrcode); // eslint-disable-line no-undef
           if (!make) throw new Error("The QR library did not load. Reload the page and try again.");
+          if (make.stringToBytesFuncs && make.stringToBytesFuncs["UTF-8"]) make.stringToBytes = make.stringToBytesFuncs["UTF-8"]; // the default keeps only the low byte of each character
           var qr = make(0, v.ec);
           qr.addData(text, "Byte"); qr.make();
           var n = qr.getModuleCount(), quiet = 4, total = n + quiet * 2, path = "";
@@ -300,15 +301,72 @@
           ];
         }, function () { return [{ note: "The QR code is drawn in your browser. If it does not appear, reload the page." }]; });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Denso Wave's QR code documentation and Google Business Profile Help",
+      guideSources: [
+        { name: "DENSO WAVE: QR Code standardization", url: "https://www.qrcode.com/en/about/standards.html" },
+        { name: "DENSO WAVE: Error correction feature", url: "https://www.qrcode.com/en/about/error_correction.html" },
+        { name: "DENSO WAVE: Information capacity and versions of QR Code", url: "https://www.qrcode.com/en/about/version.html" },
+        { name: "DENSO WAVE: Point for determining the code area", url: "https://www.qrcode.com/en/howto/code.html" },
+        { name: "Google Business Profile Help: Tips to get more reviews", url: "https://support.google.com/business/answer/3474122?hl=en" },
+      ],
       guide: {
         about: [
-          "A QR code turns a link into a pattern a phone camera can read. Local businesses use them on counters, receipts, menus and vans to send people straight to a review form, booking page or website. This generator makes the code in your browser and gives you a PNG for screens and an SVG that stays sharp at any print size.",
-          "The code is static: it stores the link itself, with no redirect service in between. That means it works for as long as the link does, with no subscription and no scan limit. The trade-off is that you cannot change the destination later or count scans.",
+          "A QR code turns a link into a pattern a phone camera can read. Local businesses put them on counters, receipts, menus and vans to send people straight to a review form, booking page or website. This generator draws the code in your browser and gives you a PNG for screens and an SVG that stays sharp at any print size.",
+          "The code is static: it stores the link itself, with no redirect service in between. It works for as long as the link does, with no subscription and no scan limit. The trade-off is that you cannot change the destination later or count scans from the code alone.",
+          "The pattern grows with what you put in it. According to [Denso Wave](https://www.qrcode.com/en/about/version.html), which invented the QR code, there are 40 versions, from 21 by 21 modules (the small squares) at Version 1 to 177 by 177 at Version 40, adding 4 modules per side at each step. The generator picks the smallest version that holds your text at the error correction level you choose.",
+        ],
+        how: [
+          "Paste the full link, including https://, into Link or text. A shorter link gives a smaller, easier to scan pattern.",
+          "Choose Size in pixels: 512 suits screens and documents, 2048 suits large prints. The SVG download is a vector, so it scales to any size.",
+          "Pick an error correction level. Medium is the default; choose Highest if the code will be small, outdoors or partly covered by a logo.",
+          "Keep the code colour much darker than the background. The tool warns when the contrast looks too low for phone cameras.",
+          "Scan the result with two different phones, then download the PNG or copy the SVG.",
+        ],
+        sections: [
+          {
+            h: "Which QR code error correction level should I choose?",
+            p: [
+              "Error correction is extra data that lets a scanner rebuild a code that is dirty, scratched or partly covered. Denso Wave's [standards page](https://www.qrcode.com/en/about/standards.html) says the four levels restore about 7% (L), 15% (M), 25% (Q) and 30% (H) of the codewords, and its [error correction page](https://www.qrcode.com/en/about/error_correction.html) notes that Level M is the one most often chosen. The menu here labels them Low, Medium, High and Highest.",
+              "More correction costs space. The same link needs more modules at a higher level, so each module prints smaller at a fixed width. The table shows the grid this generator draws for a 50 character and a 100 character link, before the margin is added.",
+            ],
+            table: {
+              head: ["Level", "Restores about", "50 character link", "100 character link"],
+              rows: [
+                ["L, Low", "7%", "29 x 29, Version 3", "37 x 37, Version 5"],
+                ["M, Medium", "15%", "33 x 33, Version 4", "41 x 41, Version 6"],
+                ["Q, High", "25%", "37 x 37, Version 5", "49 x 49, Version 8"],
+                ["H, Highest", "30%", "41 x 41, Version 6", "57 x 57, Version 10"],
+              ],
+            },
+            after: [
+              "Denso Wave suggests Q or H where codes get dirty, such as a factory floor, and L for clean surfaces carrying a lot of data. For a sticker on a counter or a table tent, M is enough. For a code with a logo over its centre, or one that will live outdoors, use H.",
+            ],
+          },
+          {
+            h: "How big should a printed QR code be?",
+            p: [
+              "Work it out from the module size. Denso Wave's [sizing guide](https://www.qrcode.com/en/howto/code.html) requires a clear margin, the quiet zone, four modules wide on every side. The printed width is therefore the module count plus 8, multiplied by the width of one module. This generator always includes that margin, so do not crop it away.",
+              "Take the default example, https://example.com/review, at Medium: 25 by 25 modules, or 33 with the margin. Printed 2 cm wide, the smallest size the tool suggests, each module is about 0.6 mm. A 100 character link at Highest is 57 modules, 65 with the margin, so at the same 2 cm each module shrinks to about 0.3 mm. To keep 0.6 mm modules, print that code about 4 cm wide, or shorten the link.",
+              "Distance matters as much as size: a poster read from across a room needs a far larger code than a business card read at arm's length. Test the printed proof at the real distance.",
+              "The PNG is drawn with a whole number of pixels per module, so it can come out slightly under the size you pick. At 512 pixels the default example is 495 pixels wide, 15 per module. Use the SVG for print work.",
+            ],
+          },
+          {
+            h: "Static and dynamic QR codes",
+            p: [
+              "A static code, the kind made here, carries your link in the pattern. It never expires, needs no account, cannot be switched off by anyone else, and records nothing about who scans it. It is also fixed: to change where it points you print a new code, so encode a link you control, such as a page on your own site that you can redirect later.",
+              "A dynamic code carries a short link on a service that forwards each scan to your real address. That lets you change the destination and count scans, but the code stops working if the subscription lapses or the service closes.",
+              "Plain text works as well as links. The generator encodes it as UTF-8, so accented letters, other scripts and emoji survive, though phones only offer to open text that is a web address. Denso Wave gives the largest capacity as 2,953 bytes of binary data, which fills a 177 by 177 grid.",
+            ],
+          },
         ],
         faq: [
-          ["Do these QR codes expire?", "No. The link is encoded in the pattern itself. Codes that expire are dynamic codes that route through a paid service."],
-          ["Which error correction level should I use?", "Medium suits most uses. Choose the highest level if the code will be printed small, placed outdoors or have a logo placed over its centre."],
-          ["How do I make a QR code for Google reviews?", "Get your review link from your Business Profile under Ask for reviews, or use the review link generator in this toolkit, and paste it here."],
+          ["Do these QR codes expire?", "No. The link is encoded in the pattern itself, so the code works for as long as the link does. Codes that expire are dynamic codes that route through a paid service."],
+          ["Can I put a logo in the middle of a QR code?", "Yes, if you choose Highest error correction and keep the logo small. A logo hides modules, and the code only scans while the hidden part is within what error correction can rebuild. Test the finished design on several phones before printing."],
+          ["How do I make a QR code for Google reviews?", "[Google Business Profile Help](https://support.google.com/business/answer/3474122?hl=en) suggests asking customers to visit a Google link or scan a QR code to leave a review. Copy the review link from your Business Profile, or build one with the review link generator in this toolkit, paste it here and print the code where customers finish their visit."],
+          ["Can I count how many people scan my code?", "Not from the code itself, because a static code has no service in between. Add UTM parameters to the link before you generate the code, for example utm_source=qr and utm_medium=print, and the visits show up in your analytics under that source."],
+          ["Why will my QR code not scan?", "The usual causes are low contrast, a light code on a dark background that some scanners cannot read, a margin cropped away, or modules printed too small. Make the code dark on light, keep the white border, print it larger, or shorten the link so the pattern is less dense."],
         ],
       },
     },

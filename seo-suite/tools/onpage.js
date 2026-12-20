@@ -757,15 +757,67 @@
           ];
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central documentation on meta descriptions and snippets",
+      guideSources: [
+        { name: "Google Search Central: How to write meta descriptions", url: "https://developers.google.com/search/docs/appearance/snippet" },
+      ],
       guide: {
         about: [
-          "A good meta description reads like a small advert for the page: what is on it, why it is worth the click, and what to do next. This generator turns a keyword, a one line summary of the page and a call to action into several versions, and marks which ones fit within the roughly 160 characters Google shows.",
-          "The more specific the summary you give it, the better the output. Numbers, named features and concrete benefits beat adjectives.",
+          "A meta description is the short summary of a page written into its HTML head, and Google sometimes shows it as the snippet under the result. This generator takes the page's main keyword, an optional brand name, a one line summary of what the page offers and a call to action, then writes several descriptions to choose from, each with its length and a fit check.",
+          "When the AI writer is available, it is asked for six descriptions of 120 to 158 characters that use the keyword once, state only what your summary says and end with your call to action. Template versions built from the same facts are always added: six when you describe the page, three when you leave that box empty. Duplicates are removed, so you see up to 12 options.",
+          "The Fits column marks anything over 160 characters as Too long and anything under 70 as Short. Those are this tool's working thresholds, since Google sets no length limit of its own.",
+        ],
+        how: [
+          "Enter the Main keyword or topic the way a searcher would type it, such as standing desk for small spaces.",
+          "Describe the page in What the page offers with facts rather than adjectives: numbers, named features, what was tested or what is included.",
+          "Add a Brand name if you want it in some versions, and pick the Call to action that matches what the page lets people do.",
+          "Press Generate descriptions and read each option against the page. Drop any claim the page does not back up.",
+          "Polish your favourite so it reads naturally, paste it into your CMS's meta description field, and download the CSV to keep the alternatives.",
+        ],
+        sections: [
+          {
+            h: "How long should a meta description be?",
+            p: [
+              "There is no required length. Google's documentation on [writing meta descriptions](https://developers.google.com/search/docs/appearance/snippet) says there is no limit on how long one can be, but the snippet is truncated in search results as needed, typically to fit the device width. In practice about 150 to 160 characters usually shows in full on a desktop result, and less on a narrow phone, which is why this tool marks anything over 160 as Too long.",
+              "Use that as a reason to put the important words first, not as a target to fill. Place the facts that earn the click early, so a cut on mobile costs you only the call to action. The table shows template output for the tool's own example: keyword standing desk for small spaces, summary 12 compact desks tested for stability, noise and price, and call to action Read the guide.",
+            ],
+            table: {
+              head: ["Description", "Characters", "Fits"],
+              rows: [
+                ["Looking for a standing desk for small spaces? 12 compact desks tested for stability, noise and price. Read the guide.", "117", "Yes"],
+                ["12 compact desks tested for stability, noise and price. Find the right standing desk for small spaces without the guesswork. Read the guide.", "140", "Yes"],
+                ["Compare your options for standing desk for small spaces. 12 compact desks tested for stability, noise and price. Clear, current and free to use. Read the guide.", "160", "Yes, at the limit"],
+                ["Standing desks reviewed. Read the guide.", "40", "Short"],
+              ],
+            },
+            after: [
+              "The last line is a hand written example, not generator output. At 40 characters it says almost nothing about the page, which gives Google little reason to prefer it over a sentence taken from the page itself.",
+            ],
+          },
+          {
+            h: "Will Google use the meta description I write?",
+            p: [
+              "Not always. Google says snippets are primarily created from the page content itself, and that it uses the meta description when that gives searchers a more accurate summary than text taken from the page. Because snippets are chosen to suit each search, one page can show your description for one query and a sentence from its body for another.",
+              "You improve the odds by describing the specific page accurately. Google asks for a unique description on each page, says identical or similar descriptions across a site are not helpful, and warns that descriptions made of long strings of keywords give users no clear idea of the page. For large database driven sites it encourages descriptions generated from page specific data, such as price, size or author, which is the approach this generator's templates take.",
+              "The same Google page explains how to show less: the nosnippet and max-snippet robots meta tags, and the data-nosnippet attribute for keeping parts of a page out of snippets.",
+            ],
+          },
+          {
+            h: "Writing a description that earns the click",
+            p: [
+              "Lead with the answer to the search. For a comparison page, say how many options and what was compared; for a service page, say what, where and for whom. Use the keyword once so the searcher can see the page matches; repeating it adds nothing.",
+              "Make every claim true for the page. A description that promises a free quote on a page with no quote form, or 12 desks on a page that reviews 10, sends people straight back to the results. The generator only works from the facts you type, and the AI is told to use only your summary, but read every option before you publish it.",
+              "Edit for grammar. The templates drop your keyword into fixed sentences, so a keyword without an article can read awkwardly, as in Everything you need to know about standing desk for small spaces. Fix such lines by hand rather than bending the keyword to suit a template.",
+            ],
+          },
         ],
         faq: [
-          ["What makes a meta description effective?", "It matches the search, states a specific benefit and ends with a clear next step. Vague descriptions that could fit any page get rewritten by Google."],
-          ["Should the keyword be in the meta description?", "Yes, once and naturally. Google bolds words that match the search, which draws the eye to your result."],
-          ["Can I use the same description on several pages?", "No. A duplicated description gives searchers no reason to choose one page over another. If you cannot write a unique one, leave it empty and let Google pick text from the page."],
+          ["Should the keyword be in the meta description?", "Yes, once and naturally, so a searcher can see the page matches what they typed. Repeating it does not help, and Google warns that strings of keywords give users no clear idea of what the page is about."],
+          ["Can I use the same description on several pages?", "No. Google's guidance says identical or similar descriptions across a site are not helpful when pages appear in results. Write one for each page, and if time is short, start with the home page and your most visited URLs."],
+          ["Why does Google show different text from my meta description?", "Google builds most snippets from the page content and picks the text that best fits each search. It uses your description when it judges that more accurate, so an accurate, page specific description is the main lever you have."],
+          ["Is it fine to use AI written meta descriptions?", "Yes, if a person checks them. Google encourages generating descriptions programmatically where writing each by hand is impractical, as long as they are readable, varied and specific to the page. Check every claim before you publish."],
+          ["What makes a meta description effective?", "It says what is on this particular page, includes a specific fact or number, matches what the searcher wants and ends with a clear next step. Vague text that could describe any page gives Google little reason to show it."],
         ],
       },
     },

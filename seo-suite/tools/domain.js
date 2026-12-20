@@ -538,15 +538,16 @@
           if (r.status === 3) return [{ verdict: ["bad", "No such domain", host + " does not exist in DNS, so it cannot receive email."] }];
           if (!mx.length) return [{ verdict: ["warn", "No MX records", host + " has no MX records. Mail servers will fall back to the domain's A record if there is one, and most mail will not be delivered."] }];
           if (mx.length === 1 && (mx[0].host === "" || mx[0].host === ".")) return [{ verdict: ["warn", "Mail refused", host + " publishes a null MX record, which states that the domain accepts no email."] }];
-          return PA.pool(mx.slice(0, 8), 4, function (m) { return ctx.dns(m.host, "A"); }).then(function (as) {
+          // A mail server needs an A or AAAA record (RFC 5321, section 5.1), so try AAAA when there is no A.
+          return PA.pool(mx.slice(0, 8), 4, function (m) { return ctx.dns(m.host, "A").then(function (a) { return typed(a, "A").length ? a : ctx.dns(m.host, "AAAA").then(function (b) { return typed(b, "AAAA").length ? b : a; }, function () { return a; }); }); }).then(function (as) {
             var providers = PA.uniq(mx.map(function (m) { return mailProvider(m.host); }).filter(Boolean));
-            var rows = mx.map(function (m, i) { var a = as[i], ips = a && !a.error ? typed(a, "A").map(function (x) { return x.data; }) : []; m.ips = ips; return [m.pri, m.host, ips.join("\n") || (i < 8 ? "Does not resolve" : "Not checked"), mailProvider(m.host) || "", ttl(m.ttl)]; });
+            var rows = mx.map(function (m, i) { var a = as[i], ips = a && !a.error ? typed(a, "A").concat(typed(a, "AAAA")).map(function (x) { return x.data; }) : []; m.ips = ips; return [m.pri, m.host, ips.join("\n") || (i < 8 ? "Does not resolve" : "Not checked"), mailProvider(m.host) || "", ttl(m.ttl)]; });
             var dead = mx.slice(0, 8).filter(function (m) { return !m.ips.length; }), pris = PA.uniq(mx.map(function (m) { return m.pri; }));
             return [
               { stats: [["Mail servers", mx.length], ["Email provider", providers.join(", ") || "Not recognised"], ["Lowest priority value", mx[0].pri, "tried first"]] },
               { title: "MX records for " + host, csv: "mx-records.csv", table: { head: ["Priority", "Mail server", "IP address", "Provider", "TTL"], rows: rows } },
               { title: "Checks", checks: [
-                dead.length ? ["fail", plural(dead.length, "mail server") + " did not resolve to an IPv4 address: " + dead.map(function (m) { return m.host; }).join(", ") + ".", "An MX record must point to a host name that has an A or AAAA record."] : ["pass", "Every mail server resolves to an IP address."],
+                dead.length ? ["fail", plural(dead.length, "mail server") + " did not resolve to an IP address: " + dead.map(function (m) { return m.host; }).join(", ") + ".", "An MX record must point to a host name that has an A or AAAA record."] : ["pass", "Every mail server resolves to an IP address."],
                 mx.length === 1 ? ["info", "There is one mail server. That is fine with a hosted provider, which balances load behind a single name."] : ["pass", mx.length + " mail servers give a fallback if one is unreachable."],
                 mx.some(function (m) { return isIp4(m.host); }) ? ["fail", "An MX record points to an IP address. It must point to a host name."] : ["pass", "All MX records point to host names."],
                 pris.length < mx.length && mx.length > 1 ? ["info", "Servers that share a priority value are used in turn to spread the load."] : null,
@@ -555,15 +556,66 @@
           });
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against RFC 5321 (SMTP), RFC 7505 (null MX) and RFC 2181 (DNS clarifications)",
+      guideSources: [
+        { name: "RFC 5321: Simple Mail Transfer Protocol, section 5.1", url: "https://www.rfc-editor.org/rfc/rfc5321#section-5.1" },
+        { name: "RFC 7505: A Null MX No Service Resource Record for Domains That Accept No Mail", url: "https://www.rfc-editor.org/rfc/rfc7505" },
+        { name: "RFC 2181: Clarifications to the DNS Specification, section 10.3", url: "https://www.rfc-editor.org/rfc/rfc2181#section-10.3" },
+      ],
       guide: {
         about: [
-          "MX records name the servers that accept email for a domain. Each has a priority number, and sending servers try the lowest number first, moving to the next only when it cannot be reached. This tool lists the MX records in that order, resolves each mail server to its IP address and recognises common providers such as Google Workspace and Microsoft 365 from the host names.",
-          "Use it to confirm a mail migration, to find out why mail to a domain bounces, or to see which provider a company uses. It checks that the records exist and resolve. It does not connect to the mail servers or send a test message.",
+          "MX records name the servers that accept email for a domain. Each record has a priority number, and sending servers try the lowest number first. This tool looks up a domain's MX records through Cloudflare's public DNS resolver, lists them in priority order, resolves each mail server to its IP addresses and names common providers, such as Google Workspace and Microsoft 365, from the server names.",
+          "You can type a bare domain or paste a whole email address, since everything up to the @ is ignored. The result shows each record's TTL, offers a CSV download, and checks that every server resolves, that there is a fallback, and that no record points at an IP address.",
+          "It reads DNS only. It does not connect to the mail servers, test that they accept mail, or check SPF, DKIM and DMARC; the SPF, DKIM and DMARC checkers in this category cover those.",
+        ],
+        how: [
+          "Type the domain, such as example.com, or paste an email address.",
+          "Press Look up mail servers.",
+          "Read the stats row: how many mail servers there are, which provider runs them, and the lowest priority value, which senders try first.",
+          "Look down the table for any server marked Does not resolve, and compare the server names with the ones your email provider asked you to set.",
+          "Work through Checks. A fail needs fixing in your DNS; an info line describes a setup that is valid.",
+        ],
+        sections: [
+          {
+            h: "How do sending servers use MX priority?",
+            p: [
+              "[RFC 5321](https://www.rfc-editor.org/rfc/rfc5321#section-5.1), the standard for sending email, says lower preference numbers are more preferred. A sending server tries the lowest number first and moves down the list only when delivery there fails. Where several records share a number, the sender must choose between them at random to spread the load.",
+              "Take a domain with three records: 10 mx1.example.com, 10 mx2.example.com and 20 backup.example.com. Senders split their mail between mx1 and mx2 at random, and use backup only when neither can be reached. The numbers mean nothing beyond their order, so 1, 5 and 10 behave exactly like 10, 50 and 100.",
+              "The same section requires an MX record to hold a domain name, not an address, and that name must return at least one A or AAAA record. [RFC 2181](https://www.rfc-editor.org/rfc/rfc2181#section-10.3) adds that the name must not be an alias, so pointing an MX at a CNAME falls outside the standard even where some senders cope with it.",
+            ],
+          },
+          {
+            h: "What happens when a domain has no MX records?",
+            p: [
+              "With no MX records at all, RFC 5321 tells senders to treat the domain itself as an implicit mail server with priority 0 and deliver to its A or AAAA address. Mail then arrives only if a mail server happens to run at the domain's web address, which is rare, so this tool warns when MX records are missing.",
+              "A domain that should never receive mail can say so with a null MX, defined in [RFC 7505](https://www.rfc-editor.org/rfc/rfc7505): a single MX record with preference 0 and a lone dot as the server name, written 0 . in a zone file. A domain with a null MX must not publish any other MX record. The RFC explains that this lets a mail system report the failure as soon as someone sends to the domain, rather than hours or days later, and this tool shows it as Mail refused rather than as an error.",
+            ],
+            table: {
+              head: ["What the lookup finds", "What senders do", "What this tool shows"],
+              rows: [
+                ["One or more MX records", "Try the lowest number first, at random among equals", "The table, provider and checks"],
+                ["No MX records", "Fall back to the domain's own A or AAAA address", "No MX records warning"],
+                ["A single MX of 0 .", "Do not deliver; the domain accepts no mail", "Mail refused"],
+                ["The domain does not exist", "Report an error", "No such domain"],
+              ],
+            },
+          },
+          {
+            h: "Limits of this MX check",
+            p: [
+              "Only the first eight mail servers are resolved. Each is looked up for IPv4 addresses first and for IPv6 addresses when it has no IPv4 address, so a server reachable only over IPv6 still counts as resolving.",
+              "Providers are recognised from patterns in the server names. A provider the tool does not know shows as Not recognised, and a filtering service in front of the real mailbox, such as Proofpoint or Mimecast, shows the filter rather than the mailbox behind it.",
+              "The lookup is a snapshot from one resolver. After a change, resolvers that cached the old records keep using them until their TTL runs out, which the TTL column shows, so another tool may briefly report something different.",
+            ],
+          },
         ],
         faq: [
-          ["What does MX priority mean?", "It sets the order in which servers are tried. Lower numbers come first. Equal numbers share the load between servers."],
-          ["Can a domain work without MX records?", "Mail standards let senders fall back to the domain's A record, but few domains run a mail server there, so in practice mail fails. Set MX records for any domain that should receive email."],
-          ["How long do MX changes take to apply?", "Until the old records' TTL expires at each resolver, often an hour to a day. Keep the old mailbox running during that period so nothing is lost."],
+          ["What does MX priority mean?", "It sets the order in which sending servers try your mail servers. Lower numbers are tried first, and servers that share a number are picked at random so the load is shared."],
+          ["Can a domain receive email without MX records?", "Technically yes, because senders fall back to the domain's A or AAAA address. Few domains run a mail server there, so in practice mail fails. Set MX records for any domain that should receive email, and a null MX for one that should not."],
+          ["How long do MX changes take to apply?", "Until the old records' TTL expires at each resolver that cached them, shown in the TTL column. Lower the TTL a day before a planned move, and keep the old mailbox running until mail stops arriving there."],
+          ["Can an MX record point to an IP address?", "No. RFC 5321 requires the MX value to be a host name with an A or AAAA record. Create a name such as mail.example.com that points to the server's address and set the MX to that name. This tool flags any MX that holds an IP address."],
+          ["How can I tell which email provider a domain uses?", "The server names usually say. Names ending in google.com or googlemail.com belong to Google Workspace or Gmail, and names ending in protection.outlook.com belong to Microsoft 365. The Provider column names these and other common services."],
         ],
       },
     },
@@ -847,15 +899,71 @@
           ];
         });
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the IETF address standards (RFC 791, RFC 8200, RFC 1918, RFC 6598 and RFC 4193) and Vercel's request header documentation",
+      guideSources: [
+        { name: "RFC 791: Internet Protocol", url: "https://www.rfc-editor.org/rfc/rfc791" },
+        { name: "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification", url: "https://www.rfc-editor.org/rfc/rfc8200" },
+        { name: "RFC 1918: Address Allocation for Private Internets", url: "https://www.rfc-editor.org/rfc/rfc1918" },
+        { name: "RFC 6598: IANA-Reserved IPv4 Prefix for Shared Address Space", url: "https://www.rfc-editor.org/rfc/rfc6598" },
+        { name: "RFC 4193: Unique Local IPv6 Unicast Addresses", url: "https://www.rfc-editor.org/rfc/rfc4193" },
+        { name: "Vercel: Request headers", url: "https://vercel.com/docs/headers/request-headers" },
+      ],
       guide: {
         about: [
-          "Your public IP address is the address the rest of the internet sees when you connect, assigned by your internet provider, mobile network or VPN. This page reads it from your request as it loads and shows it with its version, IPv4 or IPv6, and the city, region and country that location databases associate with it.",
-          "The location is approximate. It describes where the address is registered or routed, not where you are sitting, and it can be a different city altogether. Nothing here reveals your street address, and the address is not stored.",
+          "Your public IP address is the address the rest of the internet sees when you connect. It belongs to whoever connects you: your broadband provider, your mobile network, your workplace or a VPN. This page reads it from the request your browser made to load the result, then shows it with its version, IPv4 or IPv6, and the place that address is associated with.",
+          "The location comes from the geolocation headers that [Vercel](https://vercel.com/docs/headers/request-headers), which hosts this site, adds to each request: country, region, city, coordinates and time zone. It describes where the address is routed, not where you are sitting, so it is often the nearest large city or your provider's hub. Nothing here reveals a street address.",
+          "Leave Show browser and language details ticked to add the user agent string your browser sent and its preferred languages, which helps when a support team asks what browser you are using.",
+        ],
+        how: [
+          "Open the page. Your address appears as soon as it loads, with no button to press.",
+          "Read Version. An address written with dots, such as 203.0.113.9, is IPv4; one written with colons, such as 2001:db8::1, is IPv6.",
+          "Copy the address from the Your address box when a support team, a firewall allowlist or a hosting panel asks for it.",
+          "Check Connection details for the estimated location and time zone.",
+          "Turn a VPN on or off and reload to see which address websites see in each case.",
+        ],
+        sections: [
+          {
+            h: "What is the difference between IPv4 and IPv6?",
+            p: [
+              "An IPv4 address is 32 bits long, as [RFC 791](https://www.rfc-editor.org/rfc/rfc791) defines it, and is written as four numbers from 0 to 255 separated by dots. That allows about 4.3 billion addresses, far fewer than the devices now online, which is why providers share them. IPv6, specified in [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200), raises the size from 32 to 128 bits and is written as groups of hexadecimal digits separated by colons, with a run of zero groups shortened to a double colon.",
+              "Many connections now have both. Your browser picks one for each site, usually preferring IPv6 when both work, so this page may show an IPv6 address while another site shows your IPv4 one. Neither is better for browsing. What matters is that a firewall rule, allowlist or game server uses the version it will actually see.",
+            ],
+          },
+          {
+            h: "Why is this IP address different from the one on my computer or router?",
+            p: [
+              "Your computer's network settings usually show a private address, such as 192.168.1.20. Private ranges, reserved by [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918), are reused in millions of homes and offices and never appear on the public internet. Your router translates between them and the single public address your provider gives it, and that public address is what websites, and this page, see.",
+              "Sometimes even the router's outside address is not public. Mobile networks and some broadband providers put many customers behind one shared address using carrier grade NAT, and [RFC 6598](https://www.rfc-editor.org/rfc/rfc6598) reserves 100.64.0.0/10 for the link between your router and that equipment. If your router reports an address from 100.64 to 100.127, the address shown here belongs to your provider and is shared with other customers, which is why forwarding a port to a home camera or game server may not work.",
+            ],
+            table: {
+              head: ["Range", "What it is", "Defined in"],
+              rows: [
+                ["10.0.0.0/8", "Private IPv4, often used by large networks", "RFC 1918"],
+                ["172.16.0.0/12", "Private IPv4, 172.16 to 172.31", "RFC 1918"],
+                ["192.168.0.0/16", "Private IPv4, common on home routers", "RFC 1918"],
+                ["100.64.0.0/10", "Shared address space for carrier grade NAT", "RFC 6598"],
+                ["127.0.0.0/8", "Loopback, the device talking to itself", "RFC 1122"],
+                ["fc00::/7", "Unique local IPv6, for private networks", "[RFC 4193](https://www.rfc-editor.org/rfc/rfc4193)"],
+                ["fe80::/10", "Link-local IPv6, one network segment only", "RFC 4291"],
+              ],
+            },
+          },
+          {
+            h: "How accurate is IP address location?",
+            p: [
+              "IP location is an estimate made by matching address ranges to places, and it is more reliable for the country than for the city. Providers move address blocks between regions, mobile networks route traffic through a few large hubs, and VPNs and privacy relays show the location of their own servers. A result in the wrong city, or in the right country but hundreds of kilometres away, is normal.",
+              "Websites use the same kind of estimate to choose a language, a currency or local results. If a site keeps showing the wrong country, check here first: if this page shows a VPN server or a distant hub, the site is seeing that too. Switch the VPN off, or ask your provider whether your address is registered to the right region.",
+              "For SEO work, remember that searches from your own connection reflect the location your address suggests. When you need results for a particular city, use a rank checker that sets the location explicitly rather than trusting your own browser.",
+            ],
+          },
         ],
         faq: [
-          ["What is the difference between a public and a private IP address?", "A private address, such as 192.168.1.20, is used inside your home or office network. The public address is the one your router or provider presents to the internet, and it is the one shown here."],
-          ["Why does my IP address change?", "Most providers assign addresses dynamically, so it can change when your router reconnects. Mobile networks and VPNs change it far more often."],
-          ["Why is the location wrong?", "Location comes from databases that map address ranges to places. They are often accurate to the country and less so to the city, and a VPN shows the location of its server."],
+          ["Can someone find my home address from my IP address?", "Not from the address alone. Public databases link it to an area, usually a city or region, and to your provider. Only the provider knows which customer used an address at a given time, and it normally discloses that only when the law requires it."],
+          ["Why does my IP address change?", "Most providers assign addresses dynamically, so yours can change when your router reconnects or restarts. Mobile networks and VPNs change it far more often."],
+          ["Does a VPN hide my IP address?", "From websites, yes. They see the VPN server's address and location instead of yours, as this page will if you reload it with the VPN on. Your provider can still see that you are connected to a VPN, and the VPN service sees your real address."],
+          ["Why does this page show IPv6 when I expected IPv4?", "Your connection has both, and your browser reached this site over IPv6. Sites that only support IPv4 see your IPv4 address instead. If an allowlist needs your IPv4 address, check your router's status page or ask your provider."],
+          ["Is my IP address stored?", "This tool reads it from the single request that loads the result, shows it to you and does not save it. As with any website, the hosting platform's standard request logs may record it for a short time."],
         ],
       },
     },
