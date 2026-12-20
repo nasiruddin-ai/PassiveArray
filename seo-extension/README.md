@@ -41,7 +41,7 @@ answers. Raise `version` in `manifest.json` before each upload. After a UI chang
 | Real-user speed (LCP, INP, CLS) | Chrome UX Report through the same API | Live when the server has a `CRUX_API_KEY`. The server allows 40 of these lookups an hour per connection |
 | Fix and Show on page: outline images without alt, extra H1s, every heading, or nofollow links | `highlight.js` | Live |
 | Tools tab: all suite tools, searchable | `tools.json`, generated from `../seo-suite/` | Live, links open on passivearray.com |
-| Line under Google results | Same API | Shows nothing until the API exists (a failed lookup adds no line) |
+| Line under Google results | `/api/data/domains` | **Switched off** (`RESULT_LINES` in `overlay.js`) until the API exists, so nothing on a Google page is sent. Turning it on means updating the privacy policy and store listing |
 | Keyword bar on Google | Shows the query with a link to the related-ideas tool | Volume and CPC are left out until there is real data for them |
 
 ## Not yet
@@ -71,7 +71,7 @@ answers. Raise `version` in `manifest.json` before each upload. After a UI chang
 | `make-catalogue.js` | Writes `tools.json` from the suite |
 | `make-icons.js` | Renders `icons/mark.svg` to PNG |
 | `pack.js` | Copies shared files into `vendor/`. Without `--vendor` it also writes `store/passive-array-seo-v<version>/`: the zip to upload, the same files unpacked, the listing text and the store images |
-| `store-listing/` | Chrome Web Store listing text, privacy policy text, and the store images. `make-store-assets.js` redraws the images from the real panel code |
+| `store-listing/` | Chrome Web Store listing text and the store images (the privacy policy is a website page, `../pages/seo-extension-privacy.js`). `make-store-assets.js` redraws the images from the real panel code |
 | `design/` | Mockups, and `panel-preview.html` to see the real panel in a normal tab with sample data (`design/sample/` holds its pictures) |
 
 `vendor/`, `tools.json` and `store/*.zip` are generated and git-ignored.

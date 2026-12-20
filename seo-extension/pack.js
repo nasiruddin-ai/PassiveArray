@@ -1,7 +1,8 @@
 // Packs the extension for the Chrome Web Store.
 //   node pack.js            -> store/passive-array-seo-v<version>/ : the zip to upload, the unpacked
 //                              extension (to load and check exactly what is uploaded), the listing
-//                              text, the privacy policy text, the screenshots, promo tile and icon
+//                              text, the screenshots, promo tile and icon. The privacy policy is a
+//                              page on the website: ../pages/seo-extension-privacy.js
 //   node pack.js --vendor   -> only copy the shared files into vendor/ and write tools.json,
 //                              so this folder can be loaded unpacked in chrome://extensions
 // Only runtime files go in. Tests, fixtures, design files and this script stay out.
@@ -30,7 +31,7 @@ const VENDORED = [
 const GENERATED = ["tools.json"];
 // Store listing files copied next to the zip. The images come from store-listing/make-store-assets.js.
 const STORE_KIT = [
-  "store-listing/STORE-LISTING.md", "store-listing/privacy-policy.md",
+  "store-listing/STORE-LISTING.md",
   "store-listing/screenshot-1-page.png", "store-listing/screenshot-2-headings.png", "store-listing/screenshot-3-links.png",
   "store-listing/screenshot-4-images.png", "store-listing/screenshot-5-social.png", "store-listing/promo-small-440x280.png",
 ];
@@ -108,7 +109,6 @@ function buildStore(outRoot, opts) {
   row(base + ".zip", "upload this");
   row("extension/", "the same files unpacked, to load in chrome://extensions and check");
   row("STORE-LISTING.md", "the text to paste, and a checklist to do first");
-  row("privacy-policy.md", "publish at the privacy policy URL the listing names");
   STORE_KIT.filter((f) => /\.png$/.test(f)).concat(["icon-128.png"]).forEach((f) => row(path.basename(f), "store image"));
   return dir;
 }

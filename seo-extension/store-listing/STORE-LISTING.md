@@ -6,17 +6,11 @@ a new developer account.
 
 ## Before you upload (checklist)
 
-1. **Privacy policy page.** The store asks for one, and the site's general policy at
-   https://passivearray.com/privacy/ does not mention this extension. Publish the text in
-   `privacy-policy.md` (next to this file) at https://passivearray.com/seo-extension/privacy/ and
-   check that it opens.
-2. **Google results line.** It asks `passivearray.com/api/data/domains` for data on every Google
-   results page, and that API does not exist yet (it answers 404). Decide before uploading whether
-   to ship it switched off. The listing below does not advertise it, but the privacy answers
-   describe it as it ships today. If you switch it off, delete the sentences marked (Google line)
-   here and in `privacy-policy.md`.
-3. Upload `passive-array-seo-v0.1.0.zip` from this folder.
-4. Upload the five screenshots and the promo tile from this folder.
+1. **Privacy policy page.** Deploy the website and check that
+   https://passivearray.com/seo-extension/privacy/ opens. It is built by
+   `pages/seo-extension-privacy.js` in the website repo.
+2. Upload `passive-array-seo-v0.1.0.zip` from this folder.
+3. Upload the five screenshots and the promo tile from this folder.
 
 ## Store listing tab
 
@@ -64,7 +58,7 @@ TOOLS
 • Search all 225 free SEO tools on passivearray.com
 
 PRIVATE BY DESIGN
-The audit runs in your browser. The page's content never leaves your computer. Only domain names are sent to passivearray.com: the site you check, for its age and speed, and the sites listed on a Google results page you view (Google line). Search queries are never sent. No account, no ads, no tracking.
+The audit runs in your browser. The page's content never leaves your computer. Only the domain of the site you check is sent to passivearray.com, to look up its age and speed. Search queries are never sent. No account, no ads, no tracking.
 
 Light and dark themes. Works in Chrome, Edge and Brave.
 
@@ -91,13 +85,13 @@ Audits the on-page SEO of the page the user is viewing (meta tags, headings, lin
 - `storage`: caches domain-age and speed answers for up to 6 hours in session storage, so switching back to a site does not repeat the lookup, and remembers whether the user hid the bar on Google.
 - `favicon`: shows the site's own icon next to its domain, from Chrome's favicon cache, without a network request.
 - Host permission `https://passivearray.com/*`: our server. It returns a domain's registration date and its Chrome UX Report speed data. Only the domain (and the site's origin, for speed) is sent.
-- Host permission `https://www.google.com/*`: on Google results pages, adds a small bar with a link to the keyword ideas tool, and looks up the domains of the listed results to add a line of data under each (Google line). The search query is not sent anywhere.
+- Host permission `https://www.google.com/*`: on Google results pages, adds a small bar with a link to the keyword ideas tool. Nothing on the Google page, including the search query, is sent anywhere.
 - Optional host permissions `https://*/*` and `http://*/*`: asked for only when the user clicks "Allow on all sites" in the panel, so the panel can follow the user from tab to tab instead of needing an icon click on each page. Not requested at install.
 
 **Remote code:** No, I am not using remote code. All JavaScript is in the package. The extension only fetches JSON data from passivearray.com.
 
 **Data usage, what the extension collects:**
-- "Web history": tick it. The domain of a site the user checks is sent to passivearray.com to look up its age and speed, and so are the domains of the results on a Google results page the user views (Google line). Full page addresses, page content and search queries are not sent.
+- "Web history": tick it. The domain of a site the user checks is sent to passivearray.com to look up its age and speed. Full page addresses, page content and search queries are not sent.
 - "Website content": do not tick. Page content is read and audited inside the browser and is never transmitted.
 - "Personally identifiable information", "Health", "Financial", "Authentication", "Personal communications", "Location", "User activity": not collected. Do not tick.
 

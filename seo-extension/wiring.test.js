@@ -94,3 +94,22 @@ test("a page image that fails to load is swapped for an empty tile, caught in th
   const p = read("panel.js");
   assert.match(p, /\$view\.addEventListener\("error",[\s\S]{0,600}replaceWith\([\s\S]{0,200}\}, true\);/);
 });
+
+test("on Google, the overlay adds the keyword bar but sends no result domains while the data API does not exist", async () => {
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM(read("fixtures/serp-basic.html"), { url: "https://www.google.com/search?q=trail+running+shoes", runScripts: "outside-only" });
+  const w = dom.window, sent = [];
+  w.chrome = {
+    runtime: { sendMessage: (m) => { sent.push(m); return Promise.resolve(null); } },
+    storage: { local: { get: () => Promise.resolve({}), set: () => Promise.resolve() } },
+  };
+  ["../seo-suite/kit.js", "format.js", "client.js", "serp.js"].forEach((f) => w.eval(read(f)));
+  assert.ok(w.PAX.serp.find(w.document).length > 0, "the fixture has results, so a lookup would happen if the line were on");
+  w.eval(read("overlay.js"));
+  await new Promise((r) => setTimeout(r, 20));
+  w.document.body.appendChild(w.document.createElement("div")); // a page change, as "More results" makes
+  await new Promise((r) => setTimeout(r, 500));
+  assert.deepEqual(sent.filter((m) => m && m.type === "pax-domains"), [], "result domains were sent");
+  assert.ok(w.document.querySelector('[data-pax="bar"]'), "the keyword bar is missing");
+  w.close();
+});

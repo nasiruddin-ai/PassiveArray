@@ -1,11 +1,14 @@
-/* Passive Array SEO: Google results overlay. Adds one line under each organic result and a
-   keyword bar above them. Finding results and building markup is serp.js; the numbers come
-   from the service worker, because a content script cannot call passivearray.com itself.
-   Only the result domains are sent. The search query stays in the page. */
+/* Passive Array SEO: Google results overlay. Adds a keyword bar above the results. Finding results
+   and building markup is serp.js. The search query stays in the page.
+   The line under each result is switched off (RESULT_LINES) until passivearray.com/api/data/domains
+   exists: while it is off, nothing on a Google page is sent anywhere. Switching it on sends the
+   result domains through the service worker, and the privacy policy and store listing must then
+   say so again. */
 (function () {
   "use strict";
   if (typeof PAX === "undefined" || !PAX.serp) return;
   var S = PAX.serp;
+  var RESULT_LINES = false;
 
   function ask(msg) {
     try { return chrome.runtime.sendMessage(msg).catch(function () { return null; }); }
@@ -46,11 +49,13 @@
     chrome.storage.local.set({ barHidden: true }).catch(function () {});
   });
 
-  addLines();
   addBar();
 
-  // "More results" and continuous scroll add cards later.
-  var timer = null;
-  var root = document.querySelector("#search") || document.body;
-  new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(addLines, 400); }).observe(root, { childList: true, subtree: true });
+  if (RESULT_LINES) {
+    addLines();
+    // "More results" and continuous scroll add cards later.
+    var timer = null;
+    var root = document.querySelector("#search") || document.body;
+    new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(addLines, 400); }).observe(root, { childList: true, subtree: true });
+  }
 })();
