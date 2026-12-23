@@ -2,6 +2,7 @@
 title: Is Social Blade accurate? What its earnings estimates mean
 description: Social Blade's subscriber and view data come from YouTube's API, but its earnings are a wide estimate. Here is its method and how real RPM differs.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: is social blade income accurate
 category: Earnings
 tools: youtube-subscriber-count-checker, youtube-money-calculator, youtube-channel-growth-tracker
@@ -13,7 +14,9 @@ Social Blade is accurate for public numbers and loose for money. Its subscriber 
 
 So Social Blade is not "fake", but its earnings line answers a different question from the one most people ask. Below is what each number on a Social Blade page really is, how the earnings estimate is built according to Social Blade's own help pages, and how YouTube says real earnings vary. To check a channel's public numbers straight from the official source, the [YouTube Subscriber Count Checker](../../creator-tools/youtube-subscriber-count-checker/) reads them from the YouTube Data API, free and with no account.
 
-## The short answer, number by number
+## How accurate is each number on Social Blade?
+
+Social Blade's subscriber, view and video counts are as accurate as YouTube's public data, while its earnings figures are a wide estimate built from views alone:
 
 | Number on Social Blade | Where it comes from | How accurate |
 |---|---|---|
@@ -28,7 +31,7 @@ Social Blade has been tracking YouTube channels since 2010, according to Wikiped
 
 ## How accurate are Social Blade's subscriber counts?
 
-As accurate as public data can be, and no more. YouTube's Data API documentation says a channel's subscriber count is "rounded down to three significant figures". A channel with 1,234,567 subscribers reports 1,230,000 to every outside tool, including Social Blade and ours.
+Social Blade's subscriber counts are as accurate as YouTube's public data, and no more. YouTube's Data API documentation says a channel's subscriber count is "rounded down to three significant figures". A channel with 1,234,567 subscribers reports 1,230,000 to every outside tool, including Social Blade and ours.
 
 YouTube's Help Center describes the same thing from the creator side: the public sees a shortened subscriber count, and the step size grows with the channel. Its example: a channel with 1,234 subscribers shows as 1.23K, and the next visible change is 1.24K. Only the channel owner sees the exact figure, in YouTube Studio.
 
@@ -42,16 +45,16 @@ Small channels (under 1,000 subscribers) are an exception: YouTube shows those c
 
 ## How accurate are Social Blade's view counts?
 
-Total views come straight from YouTube and are exact as reported. Two caveats apply to anything built on them:
+Social Blade's total view counts come straight from YouTube and are exact as reported. Two caveats apply to anything built on them:
 
 - **Channel views include every format.** YouTube's API documentation defines a channel's view count as the total for "all the videos in all formats", so long-form, Shorts and Live are mixed together. That matters a lot for earnings, as the next sections show.
 - **The definition changed in 2026.** The same documentation says that from 24 August 2026, the API's view count counts a view "the moment a video begins to play", for long-form, Live and Shorts. Daily view gains measured from public totals after that date are not directly comparable with gains from before it.
 
 YouTube also removes views it decides are not genuine. [How YouTube counts views](../how-youtube-counts-views/) explains which views it throws away.
 
-## How Social Blade calculates estimated earnings
+## How does Social Blade calculate estimated earnings?
 
-Here is the method, only as far as Social Blade itself documents it in its help pages and money calculator:
+Social Blade estimates earnings by dividing a channel's daily views by 1,000 and multiplying by a low value of $0.25 and a high value of $4.00. The method, only as far as Social Blade itself documents it in its help pages and money calculator:
 
 1. Take the channel's **daily views** (the increase in total views from one day to the next).
 2. Divide by 1,000.
@@ -64,18 +67,18 @@ Social Blade's help page adds two important points. The estimate **assumes every
 
 We were not able to load Social Blade's help pages directly while writing this (its site blocked automated access); the quotes above are from its pages as indexed by search, on 1 November 2026.
 
-### What that method does not know
+### What Social Blade's earnings method does not know
 
-The formula only sees views. It cannot see:
+Social Blade's earnings formula only sees views. It cannot see:
 
 - **Whether the channel is monetized at all.** A channel outside the YouTube Partner Program earns $0 from ads, whatever the range says. [How to tell if a YouTube channel is monetized](../how-to-tell-if-a-youtube-channel-is-monetized/) shows the public clues.
 - **The mix of Shorts and long-form.** Shorts revenue works differently from long-form ad revenue. [How much YouTube pays for Shorts](../how-much-does-youtube-pay-for-shorts/) explains the revenue pool.
 - **The audience's countries, the niche and the season.**
 - **Income that is not ads:** memberships, Super Chat, sponsorships, merchandise, affiliate links.
 
-## How YouTube says real earnings vary
+## Why do real YouTube earnings vary so much?
 
-YouTube's own Help Center on RPM and CPM is the best guide to why a single range cannot fit every channel:
+Real YouTube earnings vary because RPM depends on unmonetized views, non-ad income, Shorts versus long-form views and CPM swings by season and viewer country, so a single range cannot fit every channel. YouTube's own Help Center on RPM and CPM explains each factor:
 
 - **RPM is what the creator earns** per 1,000 views, "calculated after YouTube's revenue share". **CPM is what advertisers pay** per 1,000 ad impressions, before that share. They are not the same number, and RPM is usually lower.
 - **RPM counts all views, including unmonetized ones.** YouTube says your RPM may go down when there is an increase in unmonetized views.
@@ -85,9 +88,9 @@ YouTube's own Help Center on RPM and CPM is the best guide to why a single range
 
 Put those together and the problem with one site-wide range is clear. A finance channel with a mainly US audience can sit well above $4.00 per 1,000 views; [YouTube CPM by niche](../youtube-cpm-by-niche/) explains why advertisers pay more in some topics. A Shorts-heavy entertainment channel with a global audience can sit below $0.25. The causes of a low number are covered one by one in [why is my YouTube RPM low](../why-is-my-youtube-rpm-low/).
 
-## A worked example
+## Worked example: Social Blade's estimate for 50,000 views a day
 
-Say a channel gains 50,000 views a day. These figures are an example, not a real channel.
+This worked example takes a made-up channel that gains 50,000 views a day.
 
 **Social Blade's method:** 50,000 / 1,000 x $0.25 = $12.50 a day at the low end, and 50,000 / 1,000 x $4.00 = $200 a day at the high end. Over 30 days, that is roughly **$375 to $6,000 a month**.
 
@@ -103,9 +106,9 @@ Now three different channels that all get those same 50,000 daily views:
 
 The Social Blade range is "wrong" for all three, in different directions, because the formula cannot see what makes them different. That is not a flaw in the arithmetic. It is the limit of what anyone can calculate from public view counts. Channel A's creator might also earn more from one sponsorship than from a month of ads; [how much a YouTuber makes](../how-much-does-a-youtuber-make/) covers the other income lines.
 
-## Social Blade vs real income: why creators see big gaps
+## Why is Social Blade's income different from real YouTube earnings?
 
-Creators often compare their Social Blade page with YouTube Studio and find the numbers far apart. The usual reasons:
+Social Blade's income figure differs from real YouTube earnings when a channel's RPM falls outside $0.25 to $4.00, many views are Shorts or unmonetized, or Studio revenue includes non-ad income. Creators who compare their Social Blade page with YouTube Studio usually find one of these four reasons:
 
 1. **RPM outside the default range.** If your actual RPM is $6, Social Blade's high estimate at $4 is too low. If it is $0.15, even the low estimate is too high.
 2. **Lots of Shorts views.** The channel's daily views include Shorts, which pay differently from long-form, so Shorts-heavy channels usually look richer on Social Blade than in Studio.
@@ -114,9 +117,9 @@ Creators often compare their Social Blade page with YouTube Studio and find the 
 
 ## Does Social Blade underestimate or overestimate?
 
-Both, depending on the channel. It tends to **overestimate** channels that are not monetized, Shorts-heavy channels, and channels with mostly low-RPM audiences. It tends to **underestimate** high-RPM niches such as finance, business and some tech, and any creator whose main income is sponsorships or memberships. The range is wide precisely because Social Blade cannot tell which kind of channel it is looking at.
+Social Blade both underestimates and overestimates, depending on the channel. Social Blade tends to **overestimate** channels that are not monetized, Shorts-heavy channels, and channels with mostly low-RPM audiences. It tends to **underestimate** high-RPM niches such as finance, business and some tech, and any creator whose main income is sponsorships or memberships. The range is wide precisely because Social Blade cannot tell which kind of channel it is looking at.
 
-## How to check real YouTube earnings
+## How do you check real YouTube earnings?
 
 Only one place has real numbers: **YouTube Studio > Analytics > Revenue** on the channel's own account. It shows estimated revenue, RPM and the revenue sources. Nobody outside the channel can see it, including Social Blade, vidIQ, TubeBuddy and Passive Array.
 
@@ -133,7 +136,7 @@ To watch a channel's public subscribers and views day by day from now on, add it
 
 ## Is Social Blade still useful?
 
-Yes, for what it is good at. Its long daily history lets you see when a channel took off, whether growth is steady or spiky, and how a channel compares with others over years. For those questions it has an advantage that no newer tool can match, because history cannot be collected after the fact. Our list of [Social Blade alternatives](../social-blade-alternatives/) is honest about that too.
+Social Blade is still useful for what it is good at: its long daily history of public numbers. That history lets you see when a channel took off, whether growth is steady or spiky, and how a channel compares with others over years. For those questions it has an advantage that no newer tool can match, because history cannot be collected after the fact. Our list of [Social Blade alternatives](../social-blade-alternatives/) is honest about that too.
 
 Use it for **trends in public numbers**. Do not use its earnings line to judge a creator's income, to price a sponsorship, or to decide whether a niche is worth entering. For sponsorship pricing, average views per video and an agreed CPM are a better basis.
 

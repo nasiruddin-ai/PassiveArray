@@ -2,6 +2,7 @@
 title: How influencer marketing works, start to finish
 description: How influencer marketing works for small brands: the deal types, nine steps from goal to report, a worked budget example and the disclosure rules to follow.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how influencer marketing works
 category: For brands
 tools: find-youtube-influencers-by-niche, youtube-sponsorship-price-calculator, instagram-pricing-calculator
@@ -26,9 +27,9 @@ Four parties are usually involved:
 
 The reason brands pay for this rather than running their own ads is simple: a creator's audience chose to follow that person. A recommendation inside content people chose to watch is received differently from an ad they tried to skip. Whether that difference is worth the price is the question [does influencer marketing work](../does-influencer-marketing-work/) answers with real measurement steps.
 
-## The main types of influencer deals
+## What are the main types of influencer deals?
 
-Not every deal is a paid post. These are the formats most small brands use, and how each is usually paid:
+The main types of influencer deals are sponsored integrations, dedicated videos or posts, short-form mentions, gifting, affiliate deals, UGC and partnership ads or whitelisting. Not every deal is a paid post; the table shows how each format is usually paid:
 
 | Deal type | What the creator does | How they are usually paid |
 |---|---|---|
@@ -45,7 +46,9 @@ Most small brands start with one of three: a sponsored integration with a mid-si
 
 One rule applies across all of them: a free product is still a payment for disclosure purposes. The FTC's guide for influencers says to disclose "if you got anything of value to mention a product", and Instagram's creator site says "anything received from business partners counts, whether it be money or otherwise".
 
-## How influencer marketing works, step by step
+## How does influencer marketing work, step by step?
+
+An influencer marketing campaign runs in nine steps, from setting one goal to measuring the results and deciding who to work with again:
 
 1. Set one goal and one number to judge it by.
 2. Set a budget, including a test budget.
@@ -141,11 +144,11 @@ Collect the numbers at a fixed point, for example 30 days after posting. Ask the
 
 Measurement is where most small brands stop too early. Work out cost per view (fee divided by views, times 1,000), cost per click and cost per sale for each creator, and compare them with what the same result costs you through ads. If a creator's content is good enough to reuse, count that too: content you would otherwise have paid a production team for has value even when the post itself sold little.
 
-## A worked example: a $3,000 first campaign
+## Worked example: a $3,000 first influencer campaign
 
-Say a small brand selling a $45 skincare product has $3,000 for a first test. These numbers are an example, not a quote.
+This worked example follows a made-up small brand selling a $45 skincare product with $3,000 for a first test. These numbers are an example, not a quote.
 
-They shortlist one YouTube creator and two Instagram creators:
+The brand shortlists one YouTube creator and two Instagram creators:
 
 | Creator | Public numbers | Estimated price range |
 |---|---|---|
@@ -161,9 +164,9 @@ A plan within budget: the YouTube integration at about $1,000, a reel from accou
 
 Notice what drove the choice. Account B has twice the followers of account A but costs about the same, because its engagement is below typical for its size. Price follows reach and engagement, not follower count.
 
-## Disclosure: what the rules require
+## What do influencer disclosure rules require?
 
-Disclosure is not optional, and it is not only the creator's problem. YouTube's branded content policy says creators and their partners are "responsible for understanding and complying with all applicable legal requirements". The UK's Advertising Standards Authority says "both brands and influencers are responsible for ensuring that ads are obviously identifiable".
+Influencer disclosure rules require any paid, gifted or otherwise connected post to be clearly labelled as an ad where the audience will see it, and the brand shares responsibility with the creator. Disclosure is not optional, and it is not only the creator's problem. YouTube's branded content policy says creators and their partners are "responsible for understanding and complying with all applicable legal requirements". The UK's Advertising Standards Authority says "both brands and influencers are responsible for ensuring that ads are obviously identifiable".
 
 ### What the FTC says (United States)
 
@@ -190,7 +193,9 @@ The ASA's guidance, written with the Competition and Markets Authority, prefers 
 
 YouTube says creators "must" use its paid promotion declaration, and that its systems may add the label automatically if they detect undisclosed branded content. TikTok says commercial content that is not disclosed may become ineligible for [the For You feed](../how-to-grow-on-tiktok/). So the brief should require both: the platform tool switched on, and a clear "ad" in the content itself.
 
-## Where influencer marketing usually goes wrong
+## Where does influencer marketing usually go wrong?
+
+Influencer marketing usually goes wrong through choosing creators by follower count, skipping tracking, over-scripting, judging on one post, forgetting usage rights and weak disclosure:
 
 - **Choosing by follower count.** Followers are history. Recent average views and engagement are what you will actually get.
 - **No tracking.** Without a unique code or tracked link per creator, you cannot tell which creator drove sales.

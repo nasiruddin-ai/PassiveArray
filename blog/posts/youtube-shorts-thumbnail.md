@@ -1,7 +1,8 @@
 ---
 title: YouTube Shorts thumbnail: can you change it?
-description: Yes. Pick a frame in the YouTube app, or upload a custom 9:16 image in YouTube Studio on a computer. The official steps, sizes and where it is seen.
+description: Yes. Pick a frame in the YouTube app, or upload a 9:16 image in YouTube Studio on a computer or in the Studio mobile app. Official steps, sizes and limits.
 date: 2026-11-15
+updated: 2026-12-22
 keyword: youtube shorts thumbnail
 category: YouTube SEO
 tools: youtube-thumbnail-tester, youtube-title-analyzer
@@ -9,32 +10,34 @@ related: youtube-thumbnail-size, youtube-shorts-seo, how-to-grow-youtube-channel
 image: YouTube Shorts thumbnail options: pick a frame in the YouTube app, or upload a custom 9:16 image in YouTube Studio on a computer
 ---
 
-Yes, you can change a YouTube Shorts thumbnail, in two ways. In the **YouTube app** you can "choose a frame from your Short to be used as the thumbnail before and after you upload". In **YouTube Studio on a computer** you can upload a **custom image**: YouTube's Help Center says "Custom thumbnails for Shorts are currently only available to add in YouTube Studio on a computer", your account must be verified, and the recommended aspect ratio is **9:16**. Both can be done after the Short is published.
+Yes, you can change a YouTube Shorts thumbnail, before or after the Short is published, in two ways. In the **YouTube app** you can choose a frame from the Short and add text or filters to it. In **YouTube Studio** you can upload a **custom image**, either on a computer or, since late November 2026, in the YouTube Studio mobile app. A custom image needs a verified account, and YouTube Help recommends a **9:16** image at **2160 x 3840 pixels**.
 
-This guide quotes what YouTube Help says today about each method, lists the official sizes, and looks at where a Shorts thumbnail is and is not seen, including the points where Help is silent. One note on our own tools first: the free [YouTube thumbnail tester](../../creator-tools/youtube-thumbnail-tester/) checks a thumbnail against the 16:9 rules for regular videos, so it is the right tool for your long-form videos, not for a vertical Shorts image.
+This guide quotes what YouTube Help says about each method as of December 2026, lists the official sizes, and looks at where a Shorts thumbnail is and is not seen, including the points where Help is silent. One note on Passive Array's own tools first: the free [YouTube thumbnail tester](../../creator-tools/youtube-thumbnail-tester/) checks a thumbnail against the 16:9 rules for regular videos, so it is the right tool for long-form videos, not for a vertical Shorts image.
 
-## The two ways to set a Shorts thumbnail
+## How can you change a YouTube Shorts thumbnail?
 
-| | Pick a frame | Upload a custom image |
-|---|---|---|
-| Where | The YouTube app on a phone | YouTube Studio on a computer |
-| What you get | A frame from the Short, with optional text and filters | Any image file from your device |
-| Before publishing | Yes, on the final upload screen | Yes, when uploading on a computer |
-| After publishing | Yes | Yes |
-| Account requirement | None stated | "Your account must be verified" |
-| Recommended shape | The frame is already the shape of the Short | 9:16 |
+A YouTube Shorts thumbnail can be set in three places: the YouTube app (pick a frame), YouTube Studio on a computer (upload an image) and the YouTube Studio mobile app (upload an image). All three work after the Short is published.
 
-![Two cards comparing the ways to set a Shorts thumbnail: pick a frame in the YouTube app, or upload a custom image in YouTube Studio on a computer](shorts-thumbnail-two-ways.webp "The two ways to set a Shorts thumbnail, as YouTube Help describes them.")
+| | Pick a frame | Upload a custom image (computer) | Upload a custom image (phone) |
+|---|---|---|---|
+| Where | The YouTube app | YouTube Studio on a computer | The YouTube Studio app on Android or iPhone |
+| What you get | A frame from the Short, with optional text and filters | Any image file from your device | Any image from your phone |
+| Before publishing | Yes, on the final upload screen | Yes, when uploading on a computer | Yes, per YouTube's Creator Insider channel |
+| After publishing | Yes | Yes | Yes |
+| Account requirement | None stated | A verified account | A verified account |
+| Recommended shape | The frame is already the shape of the Short | 9:16 | 9:16 |
 
-Everything in that table comes from two Help pages, "Create YouTube Shorts" and "Add custom thumbnails on YouTube". The sections below go through each.
+![Two cards comparing the ways to set a Shorts thumbnail: pick a frame in the YouTube app, or upload a custom image in YouTube Studio on a computer](shorts-thumbnail-two-ways.webp "The frame and computer routes, as YouTube Help describes them. A custom image can now also be uploaded in the YouTube Studio mobile app.")
 
-## Pick a frame in the YouTube app
+The table comes from two YouTube Help pages, "Create YouTube Shorts" and "Add custom thumbnails on YouTube", plus a November 2026 Creator Insider video for the phone route before publishing. The sections below go through each method.
 
-YouTube's "Create YouTube Shorts" page has a section called "Select a thumbnail". It opens with: "You can choose a frame from your Short to be used as the thumbnail before and after you upload your Shorts."
+## How do you pick a Shorts thumbnail frame in the YouTube app?
+
+To pick a Shorts thumbnail frame, open the Short in the YouTube app, tap Edit on its thumbnail, select a frame and tap Done. YouTube's "Create YouTube Shorts" page has a section called "Select a thumbnail" that opens with: "You can choose a frame from your Short to be used as the thumbnail before and after you upload your Shorts."
 
 ### Before you upload
 
-These are the steps as Help gives them:
+These are the steps as YouTube Help gives them:
 
 1. Tap **Create**, then **Short**.
 2. Record your Short and enter the video details.
@@ -50,46 +53,55 @@ These are the steps as Help gives them:
 4. Select a frame to use as your thumbnail.
 5. Tap **Done**.
 
-Help adds a tip to both sets of steps: "You can add text and apply filters to your thumbnail. Once done with an edit, you cannot go back to previous edits to make any changes." So check the text before you tap Done.
+YouTube Help adds a tip to both sets of steps: "You can add text and apply filters to your thumbnail. Once done with an edit, you cannot go back to previous edits to make any changes." Check the text before you tap Done.
 
-Two limits are worth knowing. The page that holds these steps is published for Android phones and tablets and for iPhone and iPad, not for computers. And the same page notes that "the Shorts camera in the YouTube app is not available on tablets right now", so a phone is the safe choice.
+The frame picker has two limits. The "Create YouTube Shorts" page is published for Android phones and tablets and for iPhone and iPad, not for computers. And the same page notes that "the Shorts camera in the YouTube app is not available on tablets right now", so a phone is the safe choice.
 
-## Upload a custom Shorts thumbnail in YouTube Studio
+## How do you upload a custom Shorts thumbnail in YouTube Studio?
 
-The second method is on YouTube's "Add custom thumbnails on YouTube" page, which now covers Shorts as well as regular videos: "Custom video and Shorts thumbnails let your audience view a quick snapshot of your content."
-
-The page carries this note at the top: "Custom thumbnails for Shorts are currently only available to add in YouTube Studio on a computer. Your account must be verified to use this feature."
+To upload a custom Shorts thumbnail on a computer, open the Short in YouTube Studio under Content, then Shorts, click **Upload file** below "Thumbnail" and click **Save**. YouTube's "Add custom thumbnails on YouTube" page covers Shorts as well as regular videos: "Custom video and Shorts thumbnails let your audience view a quick snapshot of your content."
 
 The steps, from the computer version of the page:
 
 1. Sign in to YouTube Studio.
 2. From the left menu, select **Content**, then **Shorts** at the top.
-3. Go to the Short you want to edit and open it.
-4. Below "Thumbnail", click **Upload file** "to create a custom Shorts thumbnail from an image on your device."
+3. Go to the Short you want to edit and click the edit icon.
+4. Below "Thumbnail", click **Upload file** and choose an image from your device.
 5. "For uploaded files, the recommended aspect ratio is 9:16."
 6. Click **Save**.
 
-Help adds: "It may take time for your thumbnail changes to appear on YouTube."
+YouTube Help adds: "It may take time for your thumbnail changes to appear on YouTube."
 
-### Can you do it from a phone?
+### Can you upload a custom Shorts thumbnail from your phone?
 
-Not the custom upload. The Android and iPhone versions of the same page both say: "Custom Shorts thumbnails are currently only available to add in YouTube Studio on a computer. You can add a custom thumbnail to a Short when uploading it on a computer or after it is uploaded."
+Yes, in the YouTube Studio app, not the main YouTube app. The Android and iPhone versions of "Add custom thumbnails on YouTube" now give these steps for a Short:
 
-That sentence also answers the timing question. A custom image can be added at upload or later, as long as you do it on a computer.
+1. Open the **YouTube Studio** app.
+2. Tap **Content** in the bottom menu.
+3. Select the Short you want to edit.
+4. Tap **Edit**, then **Edit thumbnail**.
+5. Tap **Upload**, choose your image and tap **Select**.
+6. Tap **Update**, then **Upload Short**.
 
-"Verified" here means phone verification. YouTube's verification page says "you'll be asked to enter a phone number", and that once verified you can "add custom thumbnails".
+YouTube announced the phone route in a Creator Insider video on 27 November 2026: "You can now upload custom thumbnail images for shorts directly from your phone in the YouTube Studio app." Until then, the same Help page said custom Shorts thumbnails could only be added in YouTube Studio on a computer. YouTube has not said whether every channel has the phone option yet, so if it is missing, update the YouTube Studio app and use a computer in the meantime.
 
-## Two Help pages that seem to disagree
+### Who can upload a custom Shorts thumbnail?
 
-If you read both pages, you will find a sentence on the "Create YouTube Shorts" page that looks like it rules out the second method: "Keep in mind that you can only edit your thumbnail from the YouTube app and not from Studio."
+Any channel with a verified YouTube account can upload a custom Shorts thumbnail. The Help page says: "You can choose from auto generated suggested options, or upload your own if your account is verified."
 
-The custom thumbnails page says the opposite for uploaded images: they are "only available to add in YouTube Studio on a computer."
+"Verified" means phone verification. YouTube's verification page says "you'll be asked to enter a phone number", and lists "Add custom thumbnails" among the features verification unlocks.
 
-Our reading, not a YouTube ruling: the two sentences describe two different things. **Choosing a frame** from the video, with text and filters, is the app feature. **Uploading an image file** is the Studio feature. If the upload option is missing from your Studio, check that the channel is verified and that you are on a computer. Help gives no date for when custom Shorts thumbnails were added, so we do not state one.
+Custom Shorts thumbnails started on 24 July 2026, when the YouTube blog announced that "YouTube Partner Program creators can start uploading custom thumbnails for Shorts" and that YouTube would "expand this to more creators over time." The same post added three suggested thumbnail frames for Shorts on desktop. The current Help page names verification as the only requirement.
 
-## Shorts thumbnail size and aspect ratio
+## Why do two YouTube Help pages disagree about Shorts thumbnails?
 
-YouTube's custom thumbnail best practices give these figures for Shorts. We have put the regular-video figures beside them, because the two are easy to mix up.
+Two YouTube Help pages disagree because the "Create YouTube Shorts" page still carries an older sentence: "Keep in mind that you can only edit your thumbnail from the YouTube app and not from Studio." The "Add custom thumbnails on YouTube" page, read on 22 December 2026, gives steps for uploading a Shorts thumbnail in YouTube Studio on a computer and in the YouTube Studio app.
+
+Our reading, not a YouTube ruling: the two pages describe two different features. **Choosing a frame** from the video, with text and filters, is the YouTube app feature. **Uploading an image file** is the YouTube Studio feature, and it arrived after the "Create YouTube Shorts" page was written. If the upload option is missing from your Studio, check that the channel is verified and that the app is up to date.
+
+## What size should a YouTube Shorts thumbnail be?
+
+A YouTube Shorts thumbnail should be a 9:16 image at 2160 x 3840 pixels, at least 640 pixels high, saved as a JPG or PNG under 50MB. Those figures come from YouTube's custom thumbnail best practices. The regular-video figures sit beside them, because the two are easy to mix up.
 
 | Setting | Shorts thumbnail | Regular video thumbnail |
 |---|---|---|
@@ -98,26 +110,27 @@ YouTube's custom thumbnail best practices give these figures for Shorts. We have
 | Minimum | A height of 640 pixels | A width of 640 pixels |
 | Formats | "Image formats such as JPG or PNG" | The same |
 | File size limit on desktop | 50MB | 50MB |
+| File size limit on mobile | Not listed for Shorts | 50MB |
 
-The wording on the page is that custom thumbnails should "have a resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos and a minimum height of 640 pixels for Shorts." For file size, Help lists "Desktop: 50MB for video, Shorts, and podcast thumbnails." It also lists a mobile limit of 2 MB for video thumbnails, but since custom Shorts thumbnails can only be added on a computer, the desktop figure is the one that applies to Shorts.
+The wording on the page is that custom thumbnails should "have a resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts", with a minimum width of 640 pixels for videos and a minimum height of 640 pixels for Shorts. For file size, Help lists "Desktop: 50MB for video, Shorts, and podcast thumbnails" and, for mobile, 50MB for video thumbnails and 10MB for podcasts. Help gives no separate mobile figure for Shorts, so a Shorts image under 50MB is the safe target on either device.
 
 YouTube's general advice applies to both: "Your custom thumbnail image should be as large as possible."
 
-A Short itself can be square or vertical, and Help says you can upload Shorts "with a maximum resolution of 1080p." The only shape Help recommends for a Shorts thumbnail image is 9:16. It does not say what happens if you upload a different shape for a Short, so we do not guess. [How long can a YouTube Short be](../how-long-can-youtube-shorts-be/) covers the length and aspect-ratio rules that decide whether an upload is a Short at all, and [YouTube thumbnail size](../youtube-thumbnail-size/) covers regular videos.
+A Short itself is a vertical video, and YouTube's Shorts guide says you can upload Shorts "with a maximum resolution of 1080p." The only shape Help recommends for a Shorts thumbnail image is 9:16, and Help does not say what happens to a thumbnail of a different shape on a Short, so this guide does not guess. [How long can a YouTube Short be](../how-long-can-youtube-shorts-be/) covers the length and aspect-ratio rules that decide whether an upload is a Short at all, and [YouTube thumbnail size](../youtube-thumbnail-size/) covers regular videos.
 
-### The 4:5 note on vertical videos
+### Why might a vertical video show a 4:5 thumbnail?
 
-The same best-practices section has a note that is easy to misread: "Vertical videos with 16:9 custom thumbnails will be replaced by an auto-generated 4:5 thumbnail on the home, explore, and subscription pages. Your custom thumbnail will still appear on the watch feed, watch history, and non-mobile platforms."
+A vertical video with a 16:9 custom thumbnail gets an auto-generated 4:5 thumbnail on some pages. The best-practices section says: "Vertical videos with 16:9 custom thumbnails will be replaced by an auto-generated 4:5 thumbnail on the home, explore, and subscription pages. Your custom thumbnail will still appear on the watch feed, watch history, and non-mobile platforms."
 
-The note is about "vertical videos" with a 16:9 thumbnail. Help does not say whether it applies to Shorts. The lesson is the same either way: give a vertical video a vertical thumbnail, and keep the subject and any text near the middle.
+The note is about "vertical videos" with a 16:9 thumbnail, and Help does not say whether it applies to Shorts. The lesson is the same either way: give a vertical video a vertical thumbnail, and keep the subject and any text near the middle. In the November 2026 Creator Insider video, YouTube's presenter advised keeping "all the important parts inside that 2x3 sweet spot" in the centre of a 9:16 image.
 
-## Where a Shorts thumbnail is seen
+## Where is a YouTube Shorts thumbnail seen?
 
-This is the part that decides whether the thumbnail is worth your time, and Help is only partly explicit about it.
+YouTube Help lists six places where viewers find Shorts, but it does not say which of them show your chosen thumbnail. This is the part that decides whether the thumbnail is worth your time.
 
-### What Help says
+### Where does YouTube Help say viewers find Shorts?
 
-YouTube's Shorts guide lists where viewers find Shorts. First, the feed: viewers tap Shorts at the bottom of the app, and "from the player, they can scroll to watch a never-ending stream of videos in the Shorts Feed." Then it lists the other places:
+YouTube's Shorts guide starts with the feed: viewers tap Shorts at the bottom of the app, and "from the player, they can scroll to watch a never-ending stream of videos in the Shorts Feed." Then it lists the other places:
 
 - "In search results across YouTube, including on most smart TVs, game consoles, and other streaming devices."
 - "On the YouTube homepage."
@@ -125,46 +138,44 @@ YouTube's Shorts guide lists where viewers find Shorts. First, the feed: viewers
 - "By checking their Subscriptions."
 - "In their notifications."
 
-### What Help does not say
+### Where does a Shorts thumbnail matter most?
 
-Help does not state which of those places show your chosen thumbnail and which show something else. The description of the feed is the clearest: viewers scroll from one Short to the next in the player. On the other surfaces, a viewer picks a Short from a set of results or a shelf before it opens.
+YouTube Help does not state which of those places show the thumbnail and which show something else. The description of the feed is the clearest: viewers scroll from one Short to the next in the player. On the other surfaces, a viewer picks a Short from a set of results or a shelf before it opens.
 
 ![Two cards: in the Shorts feed viewers scroll from one playing Short to the next, while in search, on the homepage, on a channel page and in Subscriptions a viewer picks a Short before it opens](where-shorts-are-found.webp "Where viewers find Shorts, per YouTube Help. The reading of where the thumbnail matters is ours.")
 
-Our reading, not a YouTube statement: the thumbnail matters most where a viewer has to choose, which is search, the homepage, your channel page and Subscriptions. It matters least in the swipe feed, where the opening of the video has to do the work. [YouTube Shorts SEO](../youtube-shorts-seo/) covers how Shorts are found through search.
+Our reading, not a YouTube statement: a Shorts thumbnail matters most where a viewer has to choose, which is search, the homepage, your channel page and Subscriptions. It matters least in the swipe feed, where the opening of the video has to do the work. [YouTube Shorts SEO](../youtube-shorts-seo/) covers how Shorts are found through search.
 
-### Check your own traffic first
+### How do you check where your Shorts views come from?
 
-You do not have to take anyone's word for it. YouTube Analytics has a report called "How viewers find your Shorts", which Help says shows "how your viewers found your Shorts within Shorts feed, YouTube search, channel pages, browse features, external, and others."
-
-Open it before you spend an hour on thumbnails:
+YouTube Analytics has a report called "How viewers find your Shorts", which Help says shows "how your viewers found your Shorts within Shorts feed, YouTube search, channel pages, browse features, external, and others." Open it before you spend an hour on thumbnails:
 
 - If nearly all your Shorts views come from the **Shorts feed**, the first seconds matter far more than the thumbnail. The metric to watch is "stayed to watch", which YouTube defines as "the percentage of times viewers stayed to watch past the initial seconds of a Short."
 - If a real share comes from **YouTube search**, **channel pages** or **browse features**, a clear thumbnail is worth setting on every Short.
 
-## Does the Shorts thumbnail matter?
+## Does the YouTube Shorts thumbnail matter?
 
-A fair answer has two halves.
+A YouTube Shorts thumbnail matters less than a long-form thumbnail, but it still matters on your channel page and in search.
 
-**It matters less than on long-form.** For regular videos, YouTube offers A/B testing of thumbnails. For Shorts, Help says plainly: "A/B testing is not available for Shorts." The page that describes the Shorts section of the Content tab lists a key metrics card with "views, likes, and subscribers", and an engagement report built on stayed to watch, not on thumbnail clicks. Our guide to [click-through rate on YouTube](../youtube-click-through-rate/) explains how thumbnail impressions work on regular videos.
+**It matters less than on long-form.** For regular videos, YouTube offers A/B testing of thumbnails. For Shorts, YouTube Help says plainly: "A/B testing is not available for Shorts", and the November 2026 Creator Insider video repeated that there is no A/B testing for Shorts thumbnails "at least for now." The Shorts key metrics card in YouTube Analytics shows "views, likes, and subscribers", and the Shorts engagement report is built on stayed to watch, not on thumbnail clicks. The Passive Array guide to [click-through rate on YouTube](../youtube-click-through-rate/) explains how thumbnail impressions work on regular videos.
 
-**It still matters in two places.** This is our reading of the surfaces Help lists:
+**It still matters in two places.** This is our reading of the surfaces YouTube Help lists:
 
 1. **Your channel page.** A visitor deciding whether to subscribe sees your Shorts side by side. Readable, consistent thumbnails make the channel look deliberate.
 2. **Search.** A frame that shows the result, or a few words naming the topic, tells a searcher they found the right video.
 
-Help gives no figure for how much a Shorts thumbnail changes views, so we do not give one.
+YouTube Help gives no figure for how much a Shorts thumbnail changes views, so this guide does not give one.
 
-## How to choose a good Shorts thumbnail
+## How do you choose a good YouTube Shorts thumbnail?
 
-These are practical suggestions, built on the official options above.
+A good YouTube Shorts thumbnail shows the payoff of the Short, in a vertical 9:16 frame, with the subject and any text near the centre. These are practical suggestions, built on the official options above.
 
-1. **Decide at upload.** Both methods work after publishing, but Help warns that changes may take time to appear.
+1. **Decide at upload.** All three methods work after publishing, but Help warns that changes may take time to appear.
 2. **Pick a frame that shows the payoff.** The finished dish, the after shot, the final score. The first frame is often a blur.
-3. **Add a few words if the frame needs them.** The app lets you add text, but you cannot go back to earlier edits once done.
-4. **Keep the subject and text near the middle**, in case a surface shows a tighter crop.
+3. **Add a few words if the frame needs them.** The YouTube app lets you add text, but you cannot go back to earlier edits once done.
+4. **Keep the subject and text near the middle**, in case a surface shows a tighter crop. YouTube's Creator Insider presenter suggests the central 2:3 area of the image.
 5. **For a custom image, build it at 9:16**, up to the recommended 2160 x 3840, and save it as a JPG or PNG.
-6. **Match the title.** The [title analyzer](../../creator-tools/youtube-title-analyzer/) scores a title on length, keyword position and click appeal. Help gives Shorts titles a maximum of 100 characters.
+6. **Match the title.** The Passive Array [title analyzer](../../creator-tools/youtube-title-analyzer/) scores a title on length, keyword position and click appeal. YouTube Help gives Shorts titles a maximum of 100 characters.
 7. **Do not mislead.** A thumbnail that promises something the Short does not show loses the viewer in the first seconds.
 
 [YouTube thumbnail examples](../youtube-thumbnail-examples/) has seven patterns that work on regular videos, and [how to grow a YouTube channel with Shorts](../how-to-grow-youtube-channel-with-shorts/) covers the opening seconds, which matter more than the thumbnail in the feed.
@@ -178,30 +189,32 @@ These are practical suggestions, built on the official options above.
 - The thumbnail and title describe the same thing
 - Nothing in it breaks the thumbnail policies below
 
-## Rules and limits on custom thumbnails
+## What rules and limits apply to custom Shorts thumbnails?
 
-The custom thumbnails page applies the same rules to Shorts as to regular videos.
+Custom Shorts thumbnails follow the same rules as custom thumbnails on regular videos: YouTube's Community Guidelines and a daily upload limit.
 
-**Policies.** "All custom thumbnail images must follow our Community Guidelines." Help lists nudity or sexually provocative content, hate speech, violence, and harmful or dangerous content as reasons a thumbnail may be rejected and a strike issued. "Repeat offenses may lead to the removal of your custom thumbnail privileges for 30 days or even account termination."
+**Policies.** "All custom thumbnail images must follow our Community Guidelines." YouTube Help lists nudity or sexually provocative content, hate speech, violence, and harmful or dangerous content as reasons a thumbnail may be rejected and a strike issued. "Repeat offenses may lead to the removal of your custom thumbnail privileges for 30 days or even account termination."
 
-**Daily limit.** "There's a limit to how many custom thumbnails a channel can upload each day." If you see "Daily custom thumbnail limit reached", Help says to try again in 24 hours. It does not publish the number.
+**Daily limit.** "There's a limit to how many custom thumbnails a channel can upload each day." If you see "Daily custom thumbnail limit reached", Help says to try again in 24 hours. YouTube does not publish the number, and Help says "Limits may vary by country/region or channel history" and that "Community Guidelines strikes will affect how many custom thumbnails you can upload."
 
 ## Sources
 
-- YouTube Help: [Add custom thumbnails on YouTube](https://support.google.com/youtube/answer/72431) (custom Shorts thumbnails in YouTube Studio on a computer, verification, 9:16, resolution, file size, policies, daily limit; computer, Android and iPhone versions read)
-- YouTube Help: [Create YouTube Shorts](https://support.google.com/youtube/answer/10343433) ("Select a thumbnail" steps in the YouTube app, before and after upload; the tablet note)
+- YouTube Help: [Add custom thumbnails on YouTube](https://support.google.com/youtube/answer/72431) (custom Shorts thumbnails in YouTube Studio on a computer and in the YouTube Studio app, verification, 9:16, resolution, file size, policies, daily limit; computer, Android and iPhone versions read)
+- YouTube Help: [Create YouTube Shorts](https://support.google.com/youtube/answer/10343433) ("Select a thumbnail" steps in the YouTube app, before and after upload; the tablet note; the "not from Studio" sentence)
 - YouTube Help: [Get started creating YouTube Shorts](https://support.google.com/youtube/answer/10059070) (where viewers find Shorts, 1080p maximum, 100-character title)
 - YouTube Help: [Verify your YouTube account](https://support.google.com/youtube/answer/171664) (phone verification unlocks custom thumbnails)
 - YouTube Help: [A/B test titles and thumbnails](https://support.google.com/youtube/answer/13861714) ("A/B testing is not available for Shorts")
 - YouTube Help: [Understand your YouTube content performance](https://support.google.com/youtube/answer/12220281) ("How viewers find your Shorts", stayed to watch, the Shorts key metrics card)
+- YouTube Official Blog: [YouTube Studio custom thumbnail updates](https://blog.youtube/news-and-events/youtube-studio-custom-thumbnail-updates/) (24 July 2026; custom Shorts thumbnails for YouTube Partner Program creators first, three suggested frames on desktop)
+- PPC Land: [YouTube lets creators add Shorts thumbnails from their phones](https://ppc.land/youtube-lets-creators-add-shorts-thumbnails-from-their-phones/) (28 November 2026; quotes the Creator Insider video of 27 November 2026)
 
-All pages were read on 15 November 2026.
+The YouTube Help pages were first read on 15 November 2026 and read again on 22 December 2026.
 
 ## Frequently asked questions
 
 ### How do I change a YouTube Shorts thumbnail?
 
-In the YouTube app, go to your channel page, open Your videos, tap More on the Short, then Edit, select a frame and tap Done. To use your own image, open the Short in YouTube Studio on a computer and click Upload file below Thumbnail. Both work after the Short is published.
+In the YouTube app, go to your channel page, open Your videos, tap More on the Short, then Edit, select a frame and tap Done. To use your own image, open the Short in YouTube Studio on a computer and click Upload file below Thumbnail, or open it in the YouTube Studio app and tap Edit, then Edit thumbnail. All of these work after the Short is published.
 
 ### What is the YouTube Shorts thumbnail size?
 
@@ -209,7 +222,7 @@ YouTube recommends a 9:16 aspect ratio for a custom Shorts thumbnail, a resoluti
 
 ### Can I upload a custom thumbnail for YouTube Shorts on my phone?
 
-No. YouTube Help says custom thumbnails for Shorts are currently only available to add in YouTube Studio on a computer, and the account must be verified. On a phone you can choose a frame from the Short in the YouTube app and add text or filters to it.
+Yes, in the YouTube Studio app since late November 2026: open Content, select the Short, tap Edit, then Edit thumbnail, then Upload. The account must be verified. In the main YouTube app you can only choose a frame from the Short and add text or filters to it.
 
 ### Does the YouTube Shorts thumbnail matter?
 

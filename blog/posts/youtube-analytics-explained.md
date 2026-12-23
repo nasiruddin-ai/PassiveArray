@@ -1,65 +1,68 @@
 ---
 title: YouTube Analytics explained: the metrics that matter
-description: A plain guide to YouTube Studio Analytics in 2026. What every tab shows at channel and video level, what impressions, CTR, retention, returning viewers, traffic sources, RPM and CPM really measure, how to read them together, and the five numbers worth checking every week.
+description: YouTube Analytics, now Insights in Studio on desktop: what impressions, CTR, retention, returning viewers and traffic sources mean, plus 5 weekly checks.
 date: 2026-10-29
+updated: 2026-12-23
 keyword: youtube analytics
 category: Growth
 tools: youtube-channel-growth-tracker, youtube-engagement-rate-calculator, youtube-title-analyzer
 image: YouTube Analytics explained, with half of all channels at 2% to 10% impressions CTR and a 28-day default date range
 ---
 
-YouTube Analytics lives in **YouTube Studio**, under **Analytics** in the left menu. It shows how your channel and each video perform: how often YouTube showed them, how many people clicked, how long they watched, who they are, where they came from and, once you are monetized, what you earned. The metrics that matter most are **impressions**, **impressions click-through rate**, **average view duration**, **returning viewers** and **traffic sources**. Read together, they tell you whether a video is not being shown, not being clicked or not being watched.
+YouTube Analytics is the set of reports in **YouTube Studio** that shows how a channel and each video perform: how often YouTube showed them, how many people clicked, how long they watched, who the viewers are, where they came from and, for monetized channels, what the channel earned. On desktop, YouTube renamed the Analytics page **Insights** in November 2026; the Studio mobile app and many guides still say Analytics. The YouTube Analytics metrics that matter most are **impressions**, **impressions click-through rate**, **average view duration**, **returning viewers** and **traffic sources**. Read together, they show whether a video is not being shown, not being clicked or not being watched.
 
-This guide explains every tab, defines each key metric in YouTube's own terms, shows how to read them together with a worked example, and ends with five numbers to check every week. It is about your own channel. To see the public stats of someone else's channel, read [how to check any YouTube channel's stats](../how-to-check-any-youtube-channel-stats/).
+This guide explains every tab, defines each key metric in YouTube's own terms (checked against YouTube Help in December 2026), shows how to read the metrics together with a worked example, and ends with five numbers to check every week. YouTube Analytics covers only channels you own or manage. For the outside view of any channel, read [how to check any YouTube channel's stats](../how-to-check-any-youtube-channel-stats/).
 
-YouTube has been redesigning Studio gradually through 2026, so the layout on your account may differ slightly from this description. The metric definitions do not change with the layout.
+## Where do you find YouTube Analytics?
 
-## Where to find YouTube Analytics
+YouTube Analytics is in YouTube Studio: choose **Insights** (labelled **Analytics** on older layouts and in the Studio app) in the left menu for the channel, or open **Content**, point to a video and choose its Insights or Analytics icon for one video. YouTube Help says "We've updated the 'Analytics' page to the 'Insights' page on desktop", and that some reports may not be available on mobile.
 
-- **Channel analytics:** open [YouTube Studio](https://studio.youtube.com), then choose **Analytics** in the left menu.
-- **Video analytics:** in Studio, open **Content**, hover over a video and choose the **Analytics** icon.
-- **On your phone:** the YouTube Studio app shows the same core reports in a simpler layout. Advanced mode is easier on a computer.
-- **Advanced mode:** the link at the top right of any analytics page opens an expanded report. You can compare periods, filter by video, format, country or traffic source, group videos, and export to a spreadsheet.
+- **Channel reports:** open [YouTube Studio](https://studio.youtube.com), then choose **Insights** or **Analytics** in the left menu.
+- **Video reports:** in Studio, open **Content**, point to a video and choose the Insights or Analytics icon.
+- **On a phone:** the YouTube Studio app shows the same core reports in a simpler layout. Advanced mode is easier on a computer.
+- **Advanced mode:** the link at the top right of any report opens an expanded report. Advanced mode compares periods, filters by video, format, country or traffic source, groups videos and exports to a spreadsheet.
 
-Change the date range at the top right. The default is the last 28 days. For a single video, the first 7 days and the lifetime view are usually the most useful.
+Change the date range at the top right. The default is the last 28 days. For a single video, the first 7 days and the lifetime view are usually the most useful. YouTube has been rolling out an updated Studio layout since July 2026, so menus on a given account may differ slightly from this description. The metric definitions do not change with the layout.
 
-## The channel tabs
+## What do the YouTube Analytics channel tabs show?
+
+The YouTube Analytics channel tabs are Overview, Content, Audience, Revenue and Trends (being replaced by Research on desktop). Each answers one question:
 
 | Tab | What it shows | Use it to answer |
 |---|---|---|
-| Overview | Views, watch time, subscribers and revenue for the period, Realtime activity and your top content | "Is the channel up or down?" |
+| Overview | Views, watch time, subscribers and revenue for the period, Realtime activity and top content | "Is the channel up or down?" |
 | Content | Results split by format: videos, Shorts, [live streams](../how-to-get-more-views-on-youtube-live/) and posts, with impressions, CTR and traffic sources | "Which format and which videos are working?" |
-| Audience | Returning and new viewers, unique viewers, countries, age, gender, other channels and content your viewers watch, and when they are on YouTube | "Who watches, and are they coming back?" |
-| Revenue | Estimated revenue, RPM, CPM and revenue sources, once you are in the Partner Program | "What do I earn, and from where?" |
-| Trends | What viewers search for on YouTube, including your audience's searches over the last 28 days | "What should my next video be about?" |
+| Audience | Returning and new viewers, unique viewers, countries, age, gender, other channels and content the viewers watch, and when they are on YouTube | "Who watches, and are they coming back?" |
+| Revenue | Estimated revenue, RPM, CPM and revenue sources, for YouTube Partner Program members | "What does the channel earn, and from where?" |
+| Trends or Research | Trends: what viewers across YouTube and the channel's own audience search for. Research: what works across YouTube and in the channel's niche, with outlier scores | "What should the next video be about?" |
 
-### Overview
+### What does the YouTube Analytics Overview tab show?
 
-The Overview tab is the summary. Its most useful card is **Realtime**, which shows views in the last 48 hours and the last 60 minutes. Realtime numbers are estimates and can change once YouTube finishes processing. The other useful card is **typical performance**, which ranks your latest video against your usual results for the same time since publishing. It is a fairer comparison than raw view counts, because a video two days old cannot be compared with one two years old.
+The YouTube Analytics Overview tab is the channel summary. Its most useful card is **Realtime**, which shows views in the last 48 hours and the last 60 minutes. Realtime numbers are estimates and can change once YouTube finishes processing. The other useful card is **typical performance**, which ranks the latest video against the channel's usual results for the same time since publishing. Typical performance is a fairer comparison than raw view counts, because a video two days old cannot be compared with one two years old.
 
-### Content
+### What does the YouTube Analytics Content tab show?
 
-The Content tab splits results by format. This matters because Shorts and long-form videos behave very differently: Shorts are watched in a swipe feed and long-form videos are chosen from thumbnails. Look at each format separately, or Shorts views will hide what is happening to your long-form videos, and the other way round.
+The YouTube Analytics Content tab splits results by format. The split matters because Shorts and long-form videos behave very differently: Shorts are watched in a swipe feed and long-form videos are chosen from thumbnails. Look at each format separately, or Shorts views will hide what is happening to long-form videos, and the other way round.
 
-### Audience
+### What does the YouTube Analytics Audience tab show?
 
-The Audience tab answers who is watching. Its most important cards are returning and new viewers, unique viewers and **When your viewers are on YouTube**. It also shows the other channels and content your audience watches, which are some of the best free research data you will find, because they show what else your actual viewers choose.
+The YouTube Analytics Audience tab shows who is watching. Its most important cards are returning and new viewers, unique viewers and **When your viewers are on YouTube**. The Audience tab also shows the other channels and content a channel's viewers watch, which is some of the best free research data available, because it shows what else the channel's actual viewers choose.
 
-### Revenue
+### What does the YouTube Analytics Revenue tab show?
 
-The Revenue tab appears once you are in the YouTube Partner Program. It shows estimated revenue, **RPM** (your revenue per 1,000 views, after YouTube's share, from all sources) and **CPM** (what advertisers paid per 1,000 ad impressions, before YouTube's share). It also breaks revenue down by source: watch page ads, Shorts feed ads, YouTube Premium, memberships, Supers and shopping. [Why is my YouTube RPM low](../why-is-my-youtube-rpm-low/) explains the gap between RPM and CPM, and [YouTube CPM by niche](../youtube-cpm-by-niche/) explains why some topics pay more.
+The YouTube Analytics Revenue tab appears once a channel is in the YouTube Partner Program. It shows estimated revenue, **RPM** (revenue per 1,000 views, after YouTube's share, from all sources) and **CPM** (what advertisers paid per 1,000 ad impressions, before YouTube's share). The Revenue tab also breaks revenue down by source: watch page ads, Shorts feed ads, YouTube Premium, memberships, Supers and shopping. [Why is my YouTube RPM low](../why-is-my-youtube-rpm-low/) explains the gap between RPM and CPM, and [YouTube CPM by niche](../youtube-cpm-by-niche/) explains why some topics pay more.
 
-### Trends
+### What do the YouTube Analytics Trends and Research tabs show?
 
-The Trends tab shows what people are searching for on YouTube, including searches made by your own audience. Use it to [find topics your viewers already want](../youtube-video-ideas-for-beginners/). It is the closest thing Studio has to a [keyword tool](../best-free-youtube-seo-tools/). Our [keyword generator](../../creator-tools/youtube-keyword-generator/) adds the long-tail phrases people type into the search box.
+The YouTube Analytics Trends tab shows what people are searching for on YouTube, including searches made by the channel's own audience. On desktop, YouTube announced on 13 November 2026 that a **Research** tab replaces Trends. YouTube Help gives the path as **Insights** in the left menu, then **Research** in the top menu. YouTube Help describes Research as a way to see what works across YouTube and in a niche, with a "Watched by my viewers" filter and an Outlier Score for videos getting far more traffic than their channel's average. Use either tab to [find topics viewers already want](../youtube-video-ideas-for-beginners/). Trends and Research are the closest things Studio has to a [keyword tool](../best-free-youtube-seo-tools/). The Passive Array [YouTube keyword generator](../../creator-tools/youtube-keyword-generator/) adds the long-tail phrases people type into the search box.
 
-## The video tabs
+## What do the YouTube Analytics video tabs show?
 
-Each video has its own analytics, with five tabs.
+Each video has its own YouTube Analytics report, with five tabs: Overview, Reach, Engagement, Audience and Revenue.
 
 | Tab | Key reports |
 |---|---|
-| Overview | Views, watch time, subscribers and revenue for this video, and how it compares with your typical results |
+| Overview | Views, watch time, subscribers and revenue for this video, and how it compares with the channel's typical results |
 | Reach | Impressions, impressions CTR, traffic sources, and the YouTube search terms that found the video |
 | Engagement | Watch time, average view duration, the retention graph and **Key moments for audience retention**, plus end screen and card clicks |
 | Audience | Returning and new viewers for this video, countries, age and gender |
@@ -67,33 +70,35 @@ Each video has its own analytics, with five tabs.
 
 Two video reports deserve special attention.
 
-**Search terms**, in the Reach tab under YouTube search, shows [the exact phrases people typed](../how-to-check-if-a-youtube-video-is-ranking/) before watching. If the terms do not match what you thought the video was about, rewrite the title and description for the terms people actually use.
+**Search terms**, in the Reach tab under YouTube search, shows [the exact phrases people typed](../how-to-check-if-a-youtube-video-is-ranking/) before watching. If the terms do not match what the video was meant to be about, rewrite the title and description for the terms people actually use.
 
-**Key moments for audience retention**, in the Engagement tab, shows how well each part of the video held attention. YouTube lets you compare it with your **typical retention**, based on your 10 latest videos of similar length. It marks the intro, the top moments where viewers rewatched, spikes and dips.
+**Key moments for audience retention**, in the Engagement tab, shows how well each part of the video held attention. YouTube Help says the report can be compared with **typical retention**, based on the channel's 10 most recent videos of similar length. Key moments marks the intro, the top moments where viewers rewatched, spikes and dips.
 
-## The metrics that matter, defined
+## What do the key YouTube Analytics metrics mean?
 
-### Impressions
+The key YouTube Analytics metrics measure three stages: whether YouTube showed a video (impressions), whether people clicked (impressions CTR) and whether they kept watching (watch time, average view duration and retention). Audience metrics (unique, new, casual and regular viewers, subscribers) and traffic sources explain who watched and from where.
 
-How many times YouTube showed your thumbnail to a viewer, on Home, in suggested videos, in search, in subscriptions and elsewhere on YouTube. YouTube notes that not every time a thumbnail appears counts as an impression, and that impressions on external websites or end screens are not included. Impressions tell you how much YouTube is offering your video to people.
+### What are impressions on YouTube?
 
-### Impressions click-through rate (CTR)
+YouTube impressions count how many times YouTube showed a video's thumbnail to a viewer, on Home, in suggested videos, in search, in subscriptions and elsewhere on YouTube. YouTube Help notes that not all impressions are counted, "such those on external websites or end screens." Impressions show how much YouTube is offering a video to people.
 
-The share of impressions that turned into a view. YouTube says half of all channels and videos have an impressions CTR between **2% and 10%**. It also says that "if a video gets a lot of impressions (such as if it appears on the Home Page), it's natural for the CTR to be lower." So a falling CTR on a growing video is normal: the video is reaching people who know you less.
+### What is impressions click-through rate (CTR) on YouTube?
 
-Compare CTR between your own videos of the same type, not with other channels. The [title analyzer](../../creator-tools/youtube-title-analyzer/) and [thumbnail tester](../../creator-tools/youtube-thumbnail-tester/) help with the two things that drive it.
+Impressions click-through rate (CTR) is the share of YouTube impressions that turned into a view. YouTube Help says "Half of all channels and videos on YouTube have an impressions CTR that can range between 2% and 10%," and that "If a video gets a lot of impressions (such as if it appears on the Home Page), it's natural for the CTR to be lower." A falling CTR on a growing video is therefore normal: the video is reaching people who know the channel less.
 
-### Watch time
+Compare CTR between a channel's own videos of the same type, not with other channels. The [YouTube title analyzer](../../creator-tools/youtube-title-analyzer/) and [YouTube thumbnail tester](../../creator-tools/youtube-thumbnail-tester/) check the two things that drive CTR.
 
-Total hours viewers spent watching. It matters for two reasons. It is one of the signals YouTube's recommendations use, and long-form **public watch hours** count towards the Partner Program. [YouTube monetization requirements](../youtube-monetization-requirements/) covers the thresholds.
+### What is watch time on YouTube?
 
-### Average view duration and average percentage viewed
+YouTube watch time is the total hours viewers spent watching. Watch time matters for two reasons: it is one of the signals YouTube's recommendations use, and long-form public watch hours count toward the YouTube Partner Program. As of December 2026, the ad-revenue tier needs 4,000 public watch hours in 12 months (or 10 million Shorts views in 90 days); from 1 February 2027, new applicants need 8,000 qualified watch hours in 365 days or 20 million qualified Shorts views in 90 days. [YouTube monetization requirements](../youtube-monetization-requirements/) covers the thresholds.
 
-**Average view duration** is the average number of minutes watched per view. **Average percentage viewed** is the same thing as a share of the video's length. YouTube says both are signals: the percentage matters more for short videos, the duration more for long ones. For Shorts, both are [calculated from engaged views](../youtube-shorts-engagement-rate/).
+### What is the difference between average view duration and average percentage viewed?
 
-### The retention graph
+**Average view duration** is the average number of minutes watched per view; **average percentage viewed** is the same figure as a share of the video's length. YouTube Help defines average view duration as "Average minutes watched among those who stayed to watch" and calculates it from engaged views and their watch time. YouTube's performance FAQ says "relative watch time is more important for short videos" and "absolute watch time is more important for longer videos". For Shorts, see how these are [calculated from engaged views](../youtube-shorts-engagement-rate/).
 
-The line in the Engagement tab shows the share of viewers still watching at each moment. Four shapes to recognize:
+### How do you read a YouTube retention graph?
+
+A YouTube retention graph, in the Engagement tab, shows the share of viewers still watching at each moment of a video. Four shapes to recognize:
 
 - **A steep drop in the first 30 seconds.** [The opening](../how-to-write-a-youtube-script/) did not match what the title and thumbnail promised.
 - **A slow, steady decline.** Normal. Every video loses viewers over time.
@@ -102,130 +107,144 @@ The line in the Engagement tab shows the share of viewers still watching at each
 
 ![Four cards explaining retention graph shapes: a steep early drop, a slow steady decline, a sudden dip mid-video and a spike](retention-graph-shapes.webp "The four retention shapes to recognize in the Engagement tab.")
 
-### Views and engaged views
+### What is the difference between YouTube views and engaged views?
 
-Since 24 August 2026, YouTube counts a view the moment a video starts to play, across all formats. The Partner Program still uses engaged views and engaged watch hours. [How YouTube counts views](../how-youtube-counts-views/) explains the difference, and why your Studio numbers and public count can differ.
+YouTube views count every play from the moment a video starts, across all formats, since 24 August 2026, while the YouTube Partner Program still pays and qualifies channels on engaged views and engaged watch hours. YouTube Help says "Views are counted the moment a video starts to play across all formats." From November 2026, public view counts also estimate co-viewers watching together on TV screens; YouTube says that change does not affect YPP earnings or eligibility. [How YouTube counts views](../how-youtube-counts-views/) explains why Studio numbers and the public count can differ.
 
-### Unique viewers
+### What are unique viewers on YouTube?
 
-An estimate of how many different people watched in the period, counting each person once even if they watched on several devices. Comparing views with unique viewers tells you how many videos each viewer watches.
+YouTube unique viewers are an estimate of how many different people watched in the period, counting each person once even if they watched on several devices. Comparing views with unique viewers shows how many videos each viewer watches.
 
-### New, casual and regular viewers
+### What are new, casual and regular viewers on YouTube?
 
-**New viewers** watched your channel for the first time in the period. **Returning viewers** had watched before. YouTube splits returning viewers into two groups:
+YouTube splits a channel's audience into new viewers, who "watched your content for the first time", and returning viewers, who are either casual or regular, according to YouTube Help:
 
-- **Regular viewers** have watched a video on your channel at least once a month for more than six months of the past year. YouTube calls them your most loyal audience.
-- **Casual viewers** watch your channel occasionally.
+| Segment | YouTube's definition |
+|---|---|
+| New viewers | Watched the channel's content for the first time |
+| Casual viewers | Watched the channel at least once per month for one to 5 months in the past year |
+| Regular viewers | Watched a video on the channel at least once per month for more than 6 months in the past year |
 
-YouTube notes that these segments do not affect reach or monetization. They describe your audience, they do not change how it is served. A [growing number of regular viewers](../how-to-grow-a-youtube-channel/) is still the strongest sign of a healthy channel, because they are the people who watch whatever you publish next. Regular viewers are a high bar, so small percentages are normal, especially on new or Shorts-led channels.
+YouTube Help says "Audience segments do not affect reach or monetization." The segments describe an audience; they do not change how it is served. YouTube also says viewers who return regularly are more likely to be recommended more of a channel's videos, so a [growing number of regular viewers](../how-to-grow-a-youtube-channel/) is still the strongest sign of a healthy channel. Regular viewers are a high bar, so small percentages are normal, especially on new or Shorts-led channels.
 
-### Subscribers
+### Where does YouTube Analytics show subscribers?
 
-Studio shows [subscribers gained and lost](../why-did-my-youtube-subscribers-go-down/), and which videos brought new ones. A video that brings in many subscribers per view is a guide to what new viewers want more of.
+YouTube Analytics shows [subscribers gained and lost](../why-did-my-youtube-subscribers-go-down/) for the period, and which videos and traffic sources brought new subscribers. A video that brings in many subscribers per view is a guide to what new viewers want more of.
 
-### Traffic sources
+### What do YouTube traffic sources mean?
 
-Traffic sources show where views came from. The main ones, as YouTube defines them:
+YouTube traffic sources show where a video's views came from. The main ones, as YouTube Help defines them:
 
 | Source | Where the viewer came from |
 |---|---|
-| Browse features | Home, Subscriptions, Watch later and other browsing areas |
-| Suggested videos | Suggestions beside or after other videos, and links in video descriptions |
+| Browse features | Home, subscriptions, Watch Later, Trending/Explore and other browsing features |
+| Suggested videos | Suggestions next to or after other videos, and links in video descriptions |
 | YouTube search | YouTube search results |
-| Shorts | The Shorts vertical feed |
-| Channel pages | Your channel page or other channels' pages |
-| Playlists | Any playlist containing the video, including other people's |
+| Shorts | The Shorts vertical viewing experience |
+| Channel pages | The channel's own page or other YouTube channels |
+| Playlists | Any playlist that included the video, including other people's |
 | Notifications | Notifications and emails sent to subscribers |
-| End screens | Your end screens |
+| End screens | Creator end screens |
 | External | Websites and apps that embed or link to the video |
-| Direct or unknown | Typed URLs, bookmarks, signed-out viewers and unidentified apps |
+| Direct or unknown | Direct URL entry, bookmarks, signed-out viewers and unidentified apps |
 
-Each source tells a different story. Search traffic means [your title answers what people type](../how-youtube-seo-works/). Suggested traffic means your video works next to others in your niche. Browse traffic means YouTube is putting you on people's Home page. If one source falls, you know where to look.
+Each source tells a different story. Search traffic means [the title answers what people type](../how-youtube-seo-works/). Suggested traffic means the video works next to others in its niche. Browse traffic means YouTube is putting the video on people's Home page. When one source falls, the table shows where to look.
 
-## How to read the numbers together
+## How do you read YouTube Analytics metrics together?
 
-One metric on its own rarely explains anything. Read them in the order a viewer meets your video: shown, clicked, watched.
+Read YouTube Analytics metrics in the order a viewer meets a video: shown (impressions), clicked (impressions CTR), watched (view duration and retention). One metric on its own rarely explains anything.
 
 ![Three-step diagram: shown (impressions), clicked (impressions CTR) and watched (view duration and retention), with what to fix when each is low](shown-clicked-watched.webp "Read the metrics in the order a viewer meets your video.")
 
-| What you see | Likely problem | What to try |
+| What the numbers show | Likely problem | What to try |
 |---|---|---|
-| Low impressions | YouTube is not showing the video much | A clearer topic for one audience, a title matched to real searches, links from your other videos |
+| Low impressions | YouTube is not showing the video much | A clearer topic for one audience, a title matched to real searches, links from the channel's other videos |
 | Good impressions, low CTR | The title and thumbnail are not convincing | A sharper promise, a simpler thumbnail, a Test & compare run |
 | Good CTR, steep early drop in retention | The opening does not match the click | Deliver the promise in the first 30 seconds |
 | Good retention, few impressions | Viewers like it, but too few were shown it | More videos on the same topic, so YouTube learns who it suits |
 | Many new viewers, few returning | People find one video but not the channel | Series, playlists, end screens to related videos |
 
-### A worked example
+### Worked example: high impressions, low CTR
 
-Here is an example with made-up numbers, to show the method.
+The numbers in this example are made up, to show the method.
 
-A cooking channel posts a video. After 7 days, Studio shows 40,000 impressions, a CTR of 2.1% and an average view duration of 6:10 on a 9-minute video. The channel's typical CTR is about 5%, and its typical duration on similar videos is 4:30.
+A cooking channel posts a video. After 7 days, YouTube Studio shows 40,000 impressions, a CTR of 2.1% and an average view duration of 6:10 on a 9-minute video. The channel's typical CTR is about 5%, and its typical duration on similar videos is 4:30.
 
 - **Impressions are healthy.** YouTube is offering the video.
 - **CTR is far below normal.** People see it and do not click.
 - **Duration is above normal.** The people who do click enjoy it.
 
-So the video is good and the packaging is not. The fix is a new title or thumbnail, not a new video. Running Test & compare with two alternatives would show which works. If the duration had been poor too, the problem would be the topic or the opening, and changing the thumbnail would not help.
+The video is good and the packaging is not. The fix is a new title or thumbnail, not a new video. A Test & compare run with two alternatives would show which works. If the duration had been poor too, the problem would be the topic or the opening, and changing the thumbnail would not help.
 
-## Five numbers to check every week
+## Which YouTube Analytics numbers should you check every week?
 
-1. **Views and watch time against your typical week.** Use the typical performance card, not raw totals.
-2. **CTR on your last three videos.** If one is well below your others of the same format, change its title or thumbnail.
-3. **The first 30 seconds of the retention graph** on your latest video. A steep drop means the opening did not match the title.
-4. **Returning and regular viewers.** Rising means people come back for you, not just for one video.
-5. **The top traffic source for your newest video.** It tells you whether YouTube is recommending it or only your subscribers watched.
+Check five YouTube Analytics numbers every week, in about ten minutes:
 
-That takes ten minutes. Most of the rest of Analytics is for [diagnosing a specific problem](../how-to-audit-a-youtube-channel/) once these five have shown you one.
+1. **Views and watch time against a typical week.** Use the typical performance card, not raw totals.
+2. **CTR on the last three videos.** If one is well below the channel's others of the same format, change its title or thumbnail.
+3. **The first 30 seconds of the retention graph** on the latest video. A steep drop means the opening did not match the title.
+4. **Returning and regular viewers.** A rising number means people come back for the channel, not just for one video.
+5. **The top traffic source for the newest video.** It shows whether YouTube is recommending the video or only subscribers watched.
 
-## What analytics cannot tell you
+Most of the rest of YouTube Analytics is for [diagnosing a specific problem](../how-to-audit-a-youtube-channel/) once these five have shown one.
 
-**Analytics measures behaviour, not reasons.** A low CTR could be the thumbnail, the title or simply a topic your audience does not want. Change one thing at a time and compare.
+## What can YouTube Analytics not tell you?
+
+YouTube Analytics measures viewer behaviour on a channel you own, not the reasons behind it, and not other people's channels. Four limits to keep in mind:
+
+**YouTube Analytics measures behaviour, not reasons.** A low CTR could be the thumbnail, the title or simply a topic the audience does not want. Change one thing at a time and compare.
 
 **Small numbers are noisy.** A video with a few hundred impressions can swing from 3% to 9% CTR by chance. Wait for a few thousand impressions before drawing conclusions.
 
-**Revenue figures are estimates.** Studio shows estimated revenue. The amount you are paid is finalized at the start of the next month. [How and when YouTube pays you](../how-does-youtube-pay-you/) explains the timing.
+**Revenue figures are estimates.** YouTube Studio shows estimated revenue. A month's earnings are finalized between the 7th and 12th of the following month. [How and when YouTube pays you](../how-does-youtube-pay-you/) explains the timing.
 
-**It only shows your own channel.** No one can see another channel's Studio analytics. To compare yourself with others, [use public numbers](../social-blade-alternatives/). The [growth tracker](../../creator-tools/youtube-channel-growth-tracker/) records any channel's subscribers and views daily. The [engagement rate calculator](../../creator-tools/youtube-engagement-rate-calculator/) compares likes and comments per view, and [YouTube engagement rate benchmarks](../youtube-engagement-rate-benchmarks/) show what is typical.
+**YouTube Analytics only shows your own channel.** No one can see another channel's Studio analytics. For the outside view of a channel, [check any YouTube channel's public stats](../how-to-check-any-youtube-channel-stats/) or [use public-data tools](../social-blade-alternatives/). The Passive Array [YouTube channel growth tracker](../../creator-tools/youtube-channel-growth-tracker/) records any channel's subscribers and views daily. The [YouTube engagement rate calculator](../../creator-tools/youtube-engagement-rate-calculator/) compares likes and comments per view, and [YouTube engagement rate benchmarks](../youtube-engagement-rate-benchmarks/) show what is typical.
 
 ## Sources
 
+- YouTube Help: [Get started with YouTube Insights](https://support.google.com/youtube/answer/9002587)
+- YouTube Help: [Research content & find trends](https://support.google.com/youtube/answer/17232321)
 - YouTube Help: [Impressions and click-through rate](https://support.google.com/youtube/answer/7628154)
 - YouTube Help: [Traffic sources](https://support.google.com/youtube/answer/9314355)
 - YouTube Help: [Understand your YouTube engagement](https://support.google.com/youtube/answer/9313698)
 - YouTube Help: [Understand new, casual and regular viewers](https://support.google.com/youtube/answer/10246996)
+- YouTube Help: [How engagement metrics are counted](https://support.google.com/youtube/answer/2991785)
 - YouTube Help: [YouTube performance FAQ and troubleshooting](https://support.google.com/youtube/answer/141805)
 
 ## Frequently asked questions
 
 ### How do I see analytics on YouTube?
 
-Open YouTube Studio on a computer or in the Studio app and choose Analytics. For one video, go to Content and choose the Analytics icon next to it. Analytics is only available for channels you own or manage.
+YouTube analytics are in YouTube Studio: on a computer, choose Insights (called Analytics on older layouts) in the left menu; in the Studio app, choose Analytics. For one video, go to Content and choose the Insights or Analytics icon next to it. YouTube Analytics is only available for channels you own or manage.
+
+### Is YouTube Analytics now called Insights?
+
+On desktop, yes. YouTube Help says the Analytics page has been updated to the Insights page on desktop, and a Research tab is replacing Trends there, announced on 13 November 2026. The metric definitions do not change with the new name.
 
 ### What is a good click-through rate on YouTube?
 
-YouTube says half of all channels and videos have an impressions CTR between 2% and 10%. What counts as good depends on your niche, format and where impressions come from. Compare each video with your own recent videos of the same type.
+YouTube says half of all channels and videos have an impressions CTR between 2% and 10%. A good CTR depends on the niche, the format and where impressions come from, and CTR falls naturally when a video reaches Home. Compare each video with the channel's own recent videos of the same type.
 
 ### Can I see the analytics of other YouTube channels?
 
-No. Studio analytics are private to each channel. You can see public numbers for any channel: subscribers, views, upload dates, likes and comments. The [growth tracker](../../creator-tools/youtube-channel-growth-tracker/) records those daily so you can see a channel's growth over time.
+No. YouTube Studio analytics are private to each channel. Anyone can see public numbers for any channel: subscribers, views, upload dates, likes and comments. [How to check any YouTube channel's stats](../how-to-check-any-youtube-channel-stats/) shows where, and the [YouTube channel growth tracker](../../creator-tools/youtube-channel-growth-tracker/) records them daily so a channel's growth shows over time.
 
-### What is the difference between views and unique viewers?
+### What is the difference between views and unique viewers on YouTube?
 
-Views count every play. Unique viewers estimate how many different people watched, counting each person once across devices. If you have 10,000 views from 4,000 unique viewers, the average viewer watched two or three times.
+YouTube views count every play; unique viewers estimate how many different people watched, counting each person once across devices. A video with 10,000 views from 4,000 unique viewers was watched two or three times by the average viewer.
 
 ### What are subscriber analytics on YouTube?
 
-Studio shows subscribers gained and lost in the period, and which videos and traffic sources brought new subscribers. The Audience tab also shows how much of your watch time comes from subscribers and non-subscribers.
+YouTube subscriber analytics show subscribers gained and lost in the period, and which videos and traffic sources brought new subscribers. The Audience tab also shows how much of the channel's watch time comes from subscribers and non-subscribers.
 
 ### Why do my Studio views differ from the public view count?
 
-The two are processed at different speeds and Studio can filter by period, format and source. YouTube can also remove views it finds invalid. Small differences are normal, especially in the first days after upload.
+YouTube Studio views and the public view count are processed at different speeds, and Studio can filter by period, format and source. YouTube can also remove views it finds invalid, and since November 2026 the public count estimates TV co-viewers. Small differences are normal, especially in the first days after upload.
 
 ### Do returning or regular viewers affect my reach?
 
-No. YouTube says audience segments such as casual and regular viewers do not affect reach or monetization. They are a way to understand your audience, not a ranking signal.
+No. YouTube Help says "Audience segments do not affect reach or monetization." Casual and regular viewer segments are a way to understand an audience, not a ranking signal.
 
-### Which YouTube metric matters most?
+### Which YouTube Analytics metric matters most?
 
-There is no single one. For a new video, impressions CTR and the first 30 seconds of retention show whether the packaging and opening work. For the channel, growth in returning and regular viewers shows whether people come back.
+No single YouTube Analytics metric matters most. For a new video, impressions CTR and the first 30 seconds of retention show whether the packaging and opening work. For the channel, growth in returning and regular viewers shows whether people come back.

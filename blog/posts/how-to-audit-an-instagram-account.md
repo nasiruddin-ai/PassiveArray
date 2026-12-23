@@ -2,6 +2,7 @@
 title: How to audit an Instagram account
 description: A step-by-step Instagram audit for your own account or anyone else's: profile, content, engagement, audience quality, growth and Insights, with a template.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to do instagram audit
 category: Engagement
 tools: instagram-audit, instagram-engagement-rate-calculator, instagram-fake-follower-checker
@@ -13,7 +14,9 @@ An Instagram audit is a structured check of an account's profile, content, engag
 
 This guide gives you a six-part audit you can run in under an hour, a template to record it, and a worked example. The [Instagram account audit](../../creator-tools/instagram-audit/) tool does the number-crunching part: enter the visible figures plus the follower count from 30 days ago and how often the account posts, and it returns an audience quality score out of 100 covering engagement, authenticity, growth and consistency.
 
-## What an Instagram audit covers
+## What does an Instagram audit cover?
+
+An Instagram audit covers six parts: the profile, the content, engagement, audience quality, growth, and account health and Insights, which only the owner can see.
 
 | Part | Question it answers | Where the data comes from |
 |---|---|---|
@@ -28,9 +31,9 @@ Parts 1 to 5 work on any public account. Part 6 needs the account owner, either 
 
 ![Two cards: profile, content, engagement, audience quality and growth work on any public account; Account Status and Insights need the owner](instagram-audit-six-parts.webp "Five parts work from public numbers; the sixth needs the account owner.")
 
-## Before you start: get the numbers down
+## What numbers do you need before an Instagram audit?
 
-Open the account and write down, in one place:
+Before an Instagram audit, write down in one place the account's followers and following, number of posts, and the likes and comments on each of the last 12 feed posts:
 
 - Followers and following
 - Number of posts
@@ -42,7 +45,7 @@ Twelve posts is enough to smooth out one viral post without reaching back to a t
 
 ## Step 1: audit the profile
 
-The profile is the page that turns a visitor into a follower. Check:
+An Instagram profile audit checks the name field, bio, links and other parts of the page that turns a visitor into a follower:
 
 1. **Name field.** Does it include a keyword as well as the name? Instagram's search explainer says usernames and names are matched against what people type in Search.
 2. **Bio.** Does it say what the account posts, who it is for, one reason to trust it and what to do next, inside the 150-character limit?
@@ -54,7 +57,7 @@ If the profile fails here, nothing else in the audit matters as much, because vi
 
 ## Step 2: audit the content
 
-Scroll the last 30 to 60 days and note:
+An Instagram content audit looks at the last 30 to 60 days of posts for format mix, posting frequency and topic focus. Scroll that period and note:
 
 - **Format mix.** How many Reels, carousels and single images? Instagram's creator FAQ calls Reels "the best way to reach new audiences".
 - **Posting frequency.** Count posts per week. The same FAQ says creators with the highest net follower growth post about ten Reels a month on average, while noting that frequency is only one factor of many.
@@ -66,7 +69,7 @@ Mark your three best and three worst posts by engagement. The difference between
 
 ## Step 3: audit engagement
 
-Engagement rate is the core number:
+Engagement rate is the core number of an Instagram audit:
 
 > Engagement rate = (average likes + average comments) / followers x 100
 
@@ -133,9 +136,9 @@ The part brands care most about is audience demographics: age, gender and top lo
 
 There is no public way to see another account's follower gender ratio. Followers do not have a public gender field, so any tool claiming to calculate it from outside is guessing from names or photos. For your own account, open Insights, choose a preset timeframe and look at the audience section. For a creator you are vetting, ask for a screenshot of their audience age, gender and country breakdown. Honest creators share it without fuss, and it is the only reliable source.
 
-## The audit template
+## Instagram audit template
 
-Copy this table into a note or spreadsheet and fill one row per check.
+The Instagram audit template below has one row per check; copy it into a note or spreadsheet and fill it in.
 
 | Check | Finding | Score (good / fix / problem) | Action |
 |---|---|---|---|
@@ -154,9 +157,9 @@ Copy this table into a note or spreadsheet and fill one row per check.
 | Account Status clear | | | |
 | Audience age, gender, countries match the goal | | | |
 
-## A worked example
+## Worked example: auditing a home-baking Instagram account
 
-This is a made-up account to show the method. Say a home-baking account has these numbers:
+This worked example audits a made-up home-baking account to show the method. Say the account has these numbers:
 
 - 24,000 followers, following 850, 310 posts
 - Last 12 posts: average 410 likes, 14 comments; median post 290 likes
@@ -175,15 +178,15 @@ Working through the audit:
 
 ![Instagram audit result for the example home-baking account: 75 out of 100, with scores for engagement, authenticity, growth and consistency](instagram-audit-example-result.webp "The worked example in the audit tool, with example numbers.")
 
-## Free tools versus paid audit tools
+## Should you use free or paid Instagram audit tools?
 
-The Passive Array audit and checkers are free, need no account, and work only from numbers you type in, because Instagram has no free public API for this data. That makes them quick screening tools. Paid audit services can go further, for example by analysing a sample of the follower list itself, which public numbers cannot do. If you are about to spend a large budget on one creator, that extra depth can be worth paying for. For most creators auditing their own account, Insights plus the free tools cover what you need.
+Free Instagram audit tools are enough for quick screening from public numbers; paid audit services go further with data the free tools cannot reach. The Passive Array audit and checkers are free, need no account, and work only from numbers you type in, because Instagram has no free public API for this data. That makes them quick screening tools. Paid audit services can go further, for example by analysing a sample of the follower list itself, which public numbers cannot do. If you are about to spend a large budget on one creator, that extra depth can be worth paying for. For most creators auditing their own account, Insights plus the free tools cover what you need.
 
 For brands, the audit is the first half of vetting. [How to vet a creator before you pay them](../how-to-vet-an-influencer-before-you-pay/) covers the rest: what to ask for, red flags and how to compare a shortlist.
 
-## How often to audit
+## How often should you audit an Instagram account?
 
-Run a full audit once a quarter, and a quick check (engagement rate, growth, Account Status) once a month. Re-audit after any big change: a new content format, a rebrand, a giveaway or a sudden drop in reach. Keep each audit, because the comparison between two audits is more useful than either one alone.
+Run a full Instagram audit once a quarter, and a quick check (engagement rate, growth, Account Status) once a month. Re-audit after any big change: a new content format, a rebrand, a giveaway or a sudden drop in reach. Keep each audit, because the comparison between two audits is more useful than either one alone.
 
 ## Sources
 

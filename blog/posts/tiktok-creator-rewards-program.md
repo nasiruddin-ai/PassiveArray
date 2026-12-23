@@ -2,6 +2,7 @@
 title: TikTok Creator Fund to Creator Rewards: how TikTok pays now
 description: The TikTok Creator Fund closed in 2023. How Creator Rewards replaced it, the 2026 requirements, how qualified views pay, and why it may not show up.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how tiktok creator fund works
 category: Earnings
 tools: tiktok-money-calculator, tiktok-engagement-rate-calculator
@@ -13,9 +14,9 @@ The TikTok Creator Fund no longer exists. TikTok replaced it with the Creativity
 
 So if you are searching for how the Creator Fund works, the useful question is how Creator Rewards works. The [TikTok money calculator](../../creator-tools/tiktok-money-calculator/) estimates what an account could earn from it, using the views on videos over one minute. Below: what changed, who qualifies, how the payout is worked out, how withdrawals work, and what to do if the program is not showing in your app.
 
-## What happened to the TikTok Creator Fund
+## What happened to the TikTok Creator Fund?
 
-The Creator Fund was TikTok's earlier program for paying creators from their videos. It is closed, and its rules no longer apply to anyone.
+The TikTok Creator Fund, TikTok's earlier program for paying creators from their videos, closed in December 2023, and its rules no longer apply to anyone.
 
 TikTok's replacement happened in three steps:
 
@@ -31,9 +32,9 @@ When the switch was announced, TikTok said "All creators currently enrolled in t
 
 If you had money left in the Creator Fund, TikTok's support page on the change says funds collected through the Creator Fund remain available to you and do not expire.
 
-## How the Creator Rewards Program works
+## How does the TikTok Creator Rewards Program work?
 
-The program pays for **qualified views** on eligible videos. The main differences from the old fund:
+The TikTok Creator Rewards Program pays for **qualified views** on original videos at least one minute long, with a rate that depends on quality metrics TikTok sets. The main differences from the old Creator Fund:
 
 - **Longer videos only.** Only videos at least one minute long can earn.
 - **Qualified views, not all views.** TikTok's support pages say a video needs at least 1,000 qualified For You feed views. Views that are artificial, paid or incentivised are excluded under TikTok's terms.
@@ -72,9 +73,9 @@ Once you are in the program, the dashboard is the only place with your real numb
 
 The practical point for creators is simple: videos under one minute earn nothing from Creator Rewards. If your account is built on 15 to 30-second videos, either add a regular longer format or plan to earn mostly from brands and LIVE.
 
-## Creator Rewards Program requirements in 2026
+## What are the Creator Rewards Program requirements in 2026?
 
-From TikTok's US program terms (last updated 20 July 2026) and its support pages:
+To join the TikTok Creator Rewards Program in 2026, a creator must be 18 or older, live in a country where it is offered, use a personal account in good standing with at least 10,000 followers and 100,000 views in the last 30 days, and have a payment account in their own name. From TikTok's US program terms (last updated 20 July 2026) and its support pages:
 
 1. **Age:** 18 or older, or the age of majority where you live. TikTok's support page says 19 in South Korea.
 2. **Residence:** a legal resident of a country where the program is available.
@@ -92,7 +93,7 @@ No. You must be a legal resident of a country where the program is available. Ch
 
 ## How much does Creator Rewards pay?
 
-TikTok does not publish a rate, and RPM varies from account to account. The TikTok money calculator assumes a range of **$0.40 to $1.00 per 1,000 qualified views**. That is our estimate for planning, not a TikTok figure. Only your own dashboard shows your real RPM.
+TikTok does not publish a Creator Rewards rate, and RPM varies from account to account. The Passive Array TikTok money calculator assumes a range of **$0.40 to $1.00 per 1,000 qualified views**. That range is Passive Array's planning estimate, not a TikTok figure. Only your own dashboard shows your real RPM.
 
 ![TikTok money calculator estimate of $120 to $300 a month from 300,000 qualified views](tiktok-money-calculator-estimate.webp "An estimate from the free TikTok money calculator with example numbers (500,000 monthly views). Not a TikTok rate.")
 
@@ -117,7 +118,7 @@ Say a creator gets 800,000 views a month, but only 25% of them come from videos 
 
 Same audience, three times the estimate. The share of views on videos over a minute is the biggest lever most creators have. That does not mean stretching every video past 60 seconds: if a padded video loses viewers, play duration and engagement fall, and so does the rate.
 
-## How payouts and withdrawals work
+## How do Creator Rewards payouts and withdrawals work?
 
 Under TikTok's US terms, rewards are "calculated in the month following the date that the rewards were earned" and are "redeemable and paid on the 15th of each month" once you reach the minimum payment threshold of **$50.00 USD**. Other regions have their own terms, so check the version for your country.
 
@@ -128,9 +129,9 @@ Searches like "how to withdraw TikTok money" or "TikTok money calculator withdra
 
 Local currency conversions, such as rewards in shillings or naira, depend on your payment provider's exchange rate on the day, so any "calculator" showing an exact local amount is guessing.
 
-## Why the Creator Rewards Program is not showing up
+## Why is the Creator Rewards Program not showing up?
 
-If you cannot find the program in your app, check these in order:
+The Creator Rewards Program usually does not show up because of the creator's country, a Business account, age, too few followers or views in the last 30 days, account standing or an old app version. Check these in order:
 
 1. **Country.** The program is only available in some countries. If you are not a resident of one, it will not appear.
 2. **Account type.** Switch from a Business account to a personal account. Business accounts are excluded.
@@ -142,7 +143,9 @@ If you cannot find the program in your app, check these in order:
 
 If all seven are fine and it still does not show, contact TikTok support from inside the app. We could not confirm the current in-app steps for leaving the program, so if you want to leave, use the program's own page in your creator tools or ask TikTok support.
 
-## How to earn more from Creator Rewards
+## How do you earn more from Creator Rewards?
+
+To earn more from Creator Rewards, make videos that hold viewers past one minute, answer searches, stay original, measure engagement by views and grow the follower base that keeps you eligible:
 
 - **Make videos that hold people past one minute.** Plan a structure that needs the time: a step-by-step, a story with a payoff, a ranked list.
 - **Answer searches.** TikTok named search value as a metric. Use the exact words people type in your spoken intro, on-screen text and caption.
@@ -152,9 +155,9 @@ If all seven are fine and it still does not show, contact TikTok support from in
 
 Do not buy views or followers. TikTok's terms count only "authentic" followers and views, and exclude artificial or incentivised activity. Bought numbers do not help you qualify and can cost you the account. Our guide to [spotting fake followers](../how-to-spot-fake-followers/) shows how brands detect them.
 
-## Creator Rewards is not the main income for most creators
+## Is Creator Rewards the main income for TikTok creators?
 
-For many mid-sized accounts, one brand deal pays more than a month of Creator Rewards. The money calculator prices a sponsored video at $10 to $20 per 1,000 average views, so an account averaging 40,000 views a video lands at $400 to $800 for a single sponsored post. Our guide on [how much to charge for a sponsored TikTok](../how-much-to-charge-for-a-sponsored-tiktok/) explains that method, and the [TikTok pricing calculator](../../creator-tools/tiktok-pricing-calculator/) adds the engagement adjustment, series pricing and Spark Ads rights.
+Creator Rewards is not the main income for most TikTok creators: for many mid-sized accounts, one brand deal pays more than a month of Creator Rewards. The Passive Array TikTok money calculator prices a sponsored video at $10 to $20 per 1,000 average views, so an account averaging 40,000 views a video lands at $400 to $800 for a single sponsored post. Our guide on [how much to charge for a sponsored TikTok](../how-much-to-charge-for-a-sponsored-tiktok/) explains that method, and the [TikTok pricing calculator](../../creator-tools/tiktok-pricing-calculator/) adds the engagement adjustment, series pricing and Spark Ads rights.
 
 Other income streams on and off TikTok:
 

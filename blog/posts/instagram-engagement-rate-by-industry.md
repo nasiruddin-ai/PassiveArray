@@ -2,6 +2,7 @@
 title: Instagram engagement rate by industry (2026 benchmarks)
 description: Instagram engagement rate by industry from three named 2026 reports, why their numbers differ by more than ten times, and how to compare your own rate fairly.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: average instagram engagement rate by industry
 category: Engagement
 tools: instagram-engagement-rate-benchmark, instagram-engagement-rate-calculator
@@ -15,7 +16,7 @@ So a "good" rate only means something next to a benchmark measured the same way.
 
 ## Instagram engagement rate by industry: Hootsuite 2026
 
-Hootsuite published these figures on 13 October 2026. It says they "reflect each platform's best-performing content type, measured per post against follower count", using the formula total engagements divided by followers, times 100. Hootsuite does not state the sample size or the period the data covers.
+Hootsuite's 2026 figures put the all-industry Instagram engagement rate at 4.2%, from 3.2% for media and entertainment to 5.5% for nonprofits and utilities. Hootsuite published them on 13 October 2026 and says they "reflect each platform's best-performing content type, measured per post against follower count", using the formula total engagements divided by followers, times 100. Hootsuite does not state the sample size or the period the data covers.
 
 | Industry (Hootsuite's grouping) | Instagram engagement rate |
 |---|---|
@@ -40,7 +41,7 @@ Hootsuite also lists a separate Instagram Reels engagement rate of 2.7% for medi
 
 ## Quid (Rival IQ) 2026 Social Media Industry Benchmark Report
 
-The long-running Rival IQ benchmark report is now published by Quid. The 2026 edition, published 5 March 2026, covers 18 industries: Alcohol, Automotive, Aviation, Beauty, Energy, Fashion, Financial Services, Food, Higher Education, Hotels and Resorts, Influencers, Media, Nonprofits, Pets, Pharma, Retail, Sports and Tech.
+Quid's 2026 report puts the all-industry median Instagram engagement rate for brands at 0.30%, with Higher Education and Sports highest and Retail and Beauty near the bottom. The long-running Rival IQ benchmark report is now published by Quid. The 2026 edition, published 5 March 2026, covers 18 industries: Alcohol, Automotive, Aviation, Beauty, Energy, Fashion, Financial Services, Food, Higher Education, Hotels and Resorts, Influencers, Media, Nonprofits, Pets, Pharma, Retail, Sports and Tech.
 
 Its method:
 
@@ -67,7 +68,9 @@ Socialinsider, a social analytics company, published its 2026 benchmarks in Janu
 
 Socialinsider's article text does not give an Instagram breakdown by industry, so we only use its overall figures.
 
-## The three reports side by side
+## How do the three Instagram benchmark reports compare?
+
+All three Instagram benchmark reports divide by followers, but they differ in which posts, interactions, accounts and statistic they use:
 
 | Report | Year | All-industry Instagram figure | Formula | Accounts | Statistic |
 |---|---|---|---|---|---|
@@ -77,9 +80,9 @@ Socialinsider's article text does not give an Instagram breakdown by industry, s
 
 ![Bar chart comparing the all-industry Instagram figures of Hootsuite 2026 at 4.2%, Socialinsider 2026 at 0.48% and Quid 2026 at 0.30%](instagram-benchmark-reports-compared.webp "Three reports, three methods, three very different answers.")
 
-## Why benchmark reports disagree so much
+## Why do Instagram benchmark reports disagree so much?
 
-If all three divide by followers, how can one say 4.2% and another 0.30%? Five differences explain most of it.
+Instagram benchmark reports disagree because they count different posts, use a median or an average, count different interactions, sample different accounts and define industries differently. All three divide by followers, yet Hootsuite says 4.2% and Quid 0.30%; these five differences explain most of the gap.
 
 ### 1. Which posts are counted
 
@@ -103,9 +106,9 @@ Hootsuite groups construction, mining and manufacturing together; Quid has separ
 
 The practical lesson: **never compare your rate with a benchmark calculated a different way.** A brand with a 0.6% rate on all posts is doing well against Quid's 0.30% median and looks weak against Hootsuite's 4.2%, and only one of those comparisons uses the right ruler.
 
-## What the reports agree on
+## What do the Instagram benchmark reports agree on?
 
-Despite the different numbers, a few patterns repeat:
+Despite their different numbers, the reports agree that brand engagement on Instagram is drifting down, education and mission-driven accounts do well, retail and consumer brands sit lower, and posting more does not mean engaging more:
 
 - **Instagram brand engagement has been drifting down.** Quid reports a fall from 0.36% to 0.30%; Socialinsider from 0.50% to 0.48%.
 - **Education and mission-driven accounts do well.** Higher Education leads in Quid's report; Education and Nonprofit are near the top of Hootsuite's table.
@@ -114,9 +117,9 @@ Despite the different numbers, a few patterns repeat:
 
 These directions are more reliable than any single number, because they hold across different methods.
 
-## Brand benchmarks versus creator benchmarks
+## Should creators use industry benchmarks?
 
-All three reports describe **brand** accounts. Individual creators usually have higher rates, because their followers chose a person rather than a company, and most creator accounts are smaller. That is why the Passive Array tools use benchmarks by follower count rather than by industry for creators: roughly 4% typical under 10,000 followers, about 2% from 10,000 to 100,000, 1.4% to 500,000, 1.1% to a million and 0.8% above. [Instagram engagement rate by follower count](../instagram-engagement-rate-by-follower-count/) explains those tiers and how the grade is worked out.
+Creators should compare their Instagram engagement with benchmarks by follower count, not by industry, because all three reports describe **brand** accounts. Individual creators usually have higher rates, because their followers chose a person rather than a company, and most creator accounts are smaller. That is why the Passive Array tools use benchmarks by follower count rather than by industry for creators: roughly 4% typical under 10,000 followers, about 2% from 10,000 to 100,000, 1.4% to 500,000, 1.1% to a million and 0.8% above. [Instagram engagement rate by follower count](../instagram-engagement-rate-by-follower-count/) explains those tiers and how the grade is worked out.
 
 So the right benchmark depends on who you are:
 
@@ -126,9 +129,9 @@ So the right benchmark depends on who you are:
 | A brand account | An industry figure from one report, calculated with that report's formula |
 | A brand vetting creators | The creator's tier, then their niche peers side by side |
 
-## Why some industries engage more than others
+## Why do some industries get more Instagram engagement?
 
-The reports describe what happened, not why. The reasons below are our reading of the patterns, not findings from the reports, but they help you judge whether an industry figure applies to you.
+The benchmark reports show which industries get more Instagram engagement, not why. The reasons below are Passive Array's reading of the patterns, not findings from the reports, but they help you judge whether an industry figure applies to you.
 
 - **Who follows the account.** Students and alumni follow a university because they belong to it, and sports fans follow a team the same way. A follower who feels part of a community reacts more often than one who followed a shop for a discount code.
 - **What the posts are for.** Retail and beauty brands post many product announcements and promotions. Those posts exist to sell, not to start a conversation, and they pull the rate down. Nonprofits and schools post stories about people, which invite reactions.
@@ -137,9 +140,9 @@ The reports describe what happened, not why. The reasons below are our reading o
 
 If your account is unusual for its industry, such as a small local shop with a loyal community, an industry median may understate what you can achieve. Your own trend, measured the same way each month, is the benchmark that fits you best.
 
-## Using an industry benchmark in a report
+## How do you use an industry benchmark in a client report?
 
-If you report Instagram results to a manager or a client, a benchmark makes the number meaningful. Keep it honest:
+To use an Instagram industry benchmark in a report to a manager or client, name the report and its formula, calculate your own rate the same way, show your trend over at least three periods, and explain large gaps. In order:
 
 1. Name the report, its year and its formula next to the figure, for example "Quid 2026, median, interactions divided by followers".
 2. Calculate your own number with that same formula and the same type of statistic.
@@ -148,7 +151,9 @@ If you report Instagram results to a manager or a client, a benchmark makes the 
 
 When a brand is choosing creators rather than reporting on its own account, industry benchmarks are the wrong tool. Compare each creator with their follower tier and with each other, as [how to vet a creator before you pay them](../how-to-vet-an-influencer-before-you-pay/) explains.
 
-## How to calculate your rate the way the benchmarks do
+## How do you calculate your rate the way the benchmarks do?
+
+To calculate your Instagram engagement rate the way a benchmark does, use that report's interactions, posts and statistic, then divide by followers and multiply by 100:
 
 1. **Pick the report you will compare against** and note its formula.
 2. **Collect the same inputs.** For Socialinsider-style numbers, use likes plus comments. For Quid-style numbers, add shares and other interactions from Insights.
@@ -172,7 +177,9 @@ Same account, three different verdicts. The method decides the answer.
 
 None of these reports gives a cross-industry Reels-only benchmark in its article text, apart from Hootsuite's 2.7% for media and entertainment. Reels are also often judged by views rather than followers, because Instagram's ranking explainer says Reels are shown mostly to people who do not follow the account. For Reels, compare likes, comments and shares per view across your own Reels, and judge each new one against your recent median.
 
-## Using benchmarks without fooling yourself
+## What mistakes should you avoid with engagement benchmarks?
+
+The main mistakes with Instagram engagement benchmarks are mixing reports, ignoring your own trend, trusting an average that one viral post inflated, and buying engagement to reach a number:
 
 - **One report, one formula.** Do not mix numbers from different reports in one comparison.
 - **Track your own trend.** Your rate this quarter against last quarter, calculated the same way, tells you more than any industry figure.

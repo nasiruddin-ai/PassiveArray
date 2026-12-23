@@ -1,7 +1,8 @@
 ---
 title: Influencer marketing trends in 2026
-description: Nine influencer marketing trends for 2026, based only on what platforms, regulators and named reports announced or measured, and what they mean for brands.
+description: Nine influencer marketing trends for 2026, from AI creator search to creator ads and fake-engagement rules, each backed by a named report or platform.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: influencer marketing trends 2026
 category: For brands
 tools: find-youtube-influencers-by-niche, youtube-sponsorship-price-calculator, instagram-emv-calculator
@@ -13,13 +14,14 @@ The biggest influencer marketing trends in 2026 are platforms building their own
 
 For a small brand, most of these trends point the same way: find creators by audience fit, check their real reach, and measure every deal. You can start the first step for free with [Find YouTube Influencers in Your Niche](../../creator-tools/find-youtube-influencers-by-niche/), which lists up to 25 channels for a topic with live stats. If you are new to the field, read [how influencer marketing works](../how-influencer-marketing-works/) first.
 
-## Influencer marketing statistics for 2026, at a glance
+## What are the key influencer marketing statistics for 2026?
 
-These are the figures behind the trends. Each is the publisher's own survey or estimate. Survey samples differ, and some publishers sell influencer marketing services, so read them as each publisher's view, not as neutral facts.
+The key 2026 figures come from three publishers: the IAB, Linqia and Influencer Marketing Hub. These are the figures behind the trends. Each is the publisher's own survey or estimate. Survey samples differ, and some publishers sell influencer marketing services, so read them as each publisher's view, not as neutral facts.
 
 | Source | Figure |
 |---|---|
 | IAB, November 2025 | US creator ad spend projected at $37 billion in 2025, up 26% year over year, growing about 4 times faster than the media industry overall |
+| IAB, November 2025 (as reported by Digiday) | US creator ad spend projected at $43.9 billion in 2026 |
 | IAB, November 2025 | 48% of ad buyers consider creators a "must buy"; 40% rank overall ROI as their top KPI for creator campaigns |
 | Linqia, 2026 (200+ enterprise marketers) | 62% increasing influencer budgets in 2026; 79% struggle to measure ROI |
 | Linqia, 2026 | 100% repurpose influencer content beyond the creator's own channels; 81% say creator content outperforms brand-created assets |
@@ -27,15 +29,15 @@ These are the figures behind the trends. Each is the publisher's own survey or e
 | Influencer Marketing Hub, 2026 | 53.33% not currently using social commerce; among adopters, TikTok Shop accounts for 66.17% of platform selections |
 | Influencer Marketing Hub, 2026 | Fake or bot followers make up 56.5% of reported fraud or quality issues |
 
-## 1. Spending keeps moving toward creators
+## 1. Creator ad spend keeps rising: $37 billion in 2025, $43.9 billion projected for 2026
 
-The IAB's Creator Economy Ad Spend & Strategy Report, released in November 2025, projected US creator ad spend at $37 billion for 2025, up from $29.5 billion in 2024 and $13.9 billion in 2021. It said creator spend was growing about four times faster than the media industry overall. In 2026 surveys, Linqia found 62% of enterprise marketers increasing budgets, and Influencer Marketing Hub found 87.49% of its respondents expecting an increase.
+The IAB's Creator Economy Ad Spend & Strategy Report, released in November 2025, projected US creator ad spend at $37 billion for 2025, up from $29.5 billion in 2024 and $13.9 billion in 2021, and at $43.9 billion for 2026. The IAB said creator spend was growing about four times faster than the media industry overall. The IAB counts the money brands deliberately put into creators: sponsored content, paid amplification of that content and planned ad placements next to creators. Both the 2025 and 2026 figures are projections, not measured totals. In 2026 surveys, Linqia found 62% of enterprise marketers increasing budgets, and Influencer Marketing Hub found 87.49% of its respondents expecting an increase.
 
 ![Bar chart of US creator ad spend from the IAB: $13.9 billion in 2021, $29.5 billion in 2024 and a projected $37 billion in 2025](us-creator-ad-spend-iab.webp "US creator ad spend, from the IAB's November 2025 report. The 2025 figure is a projection.")
 
 **What it means for you:** more brands competing for the same creators. Good creators in a narrow niche get booked earlier, and rates follow demand. Price from data, not from what a creator's last sponsor paid. The [YouTube Sponsorship Price Calculator](../../creator-tools/youtube-sponsorship-price-calculator/) prices an integration from a channel's recent average views, so you know where a fair range sits before you negotiate.
 
-## 2. Platforms are becoming the matchmaker, with AI search
+## 2. YouTube, TikTok and Instagram now match brands with creators using AI search
 
 All three big video platforms announced creator-search tools for brands in 2025 and 2026:
 
@@ -45,7 +47,7 @@ All three big video platforms announced creator-search tools for brands in 2025 
 
 **What it means for you:** discovery is getting easier and cheaper, and the platforms' own tools can see data that outside tools cannot. But a platform's search favours creators who opted in and shared their insights; YouTube says creators who shared channel insights were surfaced 60% more in search. Keep your own search too, so you also find creators who never joined a marketplace. Our guide to [free influencer marketing tools](../free-influencer-marketing-tools/) covers both.
 
-## 3. Creator content is becoming ad creative
+## 3. Creator content is becoming ad creative (partnership and Spark ads)
 
 Brands increasingly pay for a creator's content and then run it as an ad. The platforms all announced tools for this:
 
@@ -57,7 +59,7 @@ Linqia's 2026 survey reported that 100% of its enterprise respondents repurpose 
 
 **What it means for you:** usage rights are now part of almost every deal. Write them into the contract: which channels, for how long, and whether you can run ads from the creator's account. Expect to pay extra for them. Our guide on [how much to charge for a sponsored YouTube video](../how-much-to-charge-for-a-sponsored-youtube-video/) explains why creators price usage rights separately.
 
-## 4. Smaller creators get more of the work
+## 4. Nano and micro creators get more of the work
 
 Influencer Marketing Hub's 2026 report found 51.43% of respondents showing expansion intent for nano creators and 52.83% for micro creators, against 20.59% for macro creators.
 
@@ -67,15 +69,15 @@ YouTube's Open Call, part of Creator Partnerships, points the same way. Brands p
 
 **What it means for you:** a small brand can work with several smaller creators instead of one large one, and test which audiences buy. Smaller creators often answer their own email and price lower in total. The trade-off is more admin per view, which is why tracking each creator separately matters.
 
-## 5. Measurement is the pressure point
+## 5. Measuring ROI is the pressure point
 
-The reports agree that proving results is the hard part. In Linqia's 2026 survey, 79% of enterprise marketers said they struggle to measure ROI, and 48% named attribution as the biggest gap. In IAB's 2025 report, 40% of buyers ranked overall ROI as their top KPI, and advanced attribution and consistent reporting were among the top areas buyers wanted improved. In Influencer Marketing Hub's 2026 report, promo and discount codes were the most used measurement tool, at 45.9%.
+The 2025 and 2026 reports agree that proving results is the hard part of influencer marketing. In Linqia's 2026 survey, 79% of enterprise marketers said they struggle to measure ROI, and 48% named attribution as the biggest gap. In IAB's 2025 report, 40% of buyers ranked overall ROI as their top KPI, and advanced attribution and consistent reporting were among the top areas buyers wanted improved. In Influencer Marketing Hub's 2026 report, promo and discount codes were the most used measurement tool, at 45.9%.
 
 The platforms are responding with their own measurement. YouTube said in March 2026 that Brand Lift, Search Lift and Conversion Lift studies can now measure organic and paid creator content together.
 
-**What it means for you:** platform lift studies need ad spend and are built for larger budgets. For a small brand, a unique code and a tagged link per creator still do most of the work. For awareness campaigns, the [Earned Media Value Calculator](../../creator-tools/instagram-emv-calculator/) turns impressions and engagement into one figure, so you can compare campaigns on the same scale. It is not revenue. [Does influencer marketing work](../does-influencer-marketing-work/) walks through a full measurement example.
+**What it means for you:** platform lift studies need ad spend and are built for larger budgets. For a small brand, a unique code and a tagged link per creator still do most of the work. For awareness campaigns, the [Earned Media Value Calculator](../../creator-tools/instagram-emv-calculator/) turns impressions and engagement into one figure, so you can compare campaigns on the same scale. Earned media value is not revenue. [Does influencer marketing work](../does-influencer-marketing-work/) walks through a full measurement example.
 
-## 6. Social commerce is growing, unevenly
+## 6. Social commerce is growing unevenly, led by TikTok Shop
 
 Influencer Marketing Hub's 2026 report found that 53.33% of respondents were not using social commerce, while 46.67% planned to test it in 2026. Among those using it, TikTok Shop accounted for 66.17% of platform selections, followed by Instagram Checkout at 13.16% and YouTube Shopping at 9.02%.
 
@@ -85,7 +87,7 @@ Influencer Marketing Hub's 2026 report found that 53.33% of respondents were not
 
 ## 7. AI is in the workflow, not in front of the camera
 
-Marketers report using AI for the back-office work, and caution about AI-made creators:
+Marketers use AI for back-office work such as briefs and creator discovery, and remain cautious about AI-made creators:
 
 - Linqia's 2026 survey: 74% use AI to generate ideas, write briefs and streamline workflows, while 89% still avoid virtual influencers.
 - IAB's 2025 report: nearly three in four creator ad buyers use or plan to use AI within a year, and 95% of advertisers have concerns about AI in creator marketing, led by loss of human connection.
@@ -94,7 +96,7 @@ Marketers report using AI for the back-office work, and caution about AI-made cr
 
 **What it means for you:** use AI tools to draft briefs and sort long lists, but judge creators yourself. The value of a creator is a real person whose audience trusts them.
 
-## 8. Disclosure is enforced by platforms as well as regulators
+## 8. Ad disclosure is enforced by platforms as well as regulators
 
 The disclosure rules themselves are not new, but enforcement is tighter and more automatic:
 
@@ -105,17 +107,17 @@ The disclosure rules themselves are not new, but enforcement is tighter and more
 
 **What it means for you:** put disclosure in every brief: the platform tool switched on, plus a clear "Ad" in the content itself, upfront. Approve content before it goes live.
 
-## 9. Fake engagement is now a legal risk, not only a waste
+## 9. Fake engagement is now a legal risk in the US, not only a waste
 
-In August 2024 the FTC announced a final rule banning fake reviews and testimonials. It also bars selling or buying fake indicators of social media influence, such as followers or views generated by bots or hijacked accounts, when the buyer knew or should have known they were fake and used them to misrepresent influence for a commercial purpose. The FTC can seek civil penalties against knowing violators.
+In August 2024 the FTC announced a final rule banning fake reviews and testimonials. The rule also bars selling or buying fake indicators of social media influence, such as followers or views generated by bots or hijacked accounts, when the buyer knew or should have known they were fake and used them to misrepresent influence for a commercial purpose. The FTC can seek civil penalties against knowing violators.
 
 Meanwhile, fake audiences remain the main quality problem brands report: in Influencer Marketing Hub's 2026 report, fake or bot followers made up 56.5% of reported fraud or quality issues.
 
 **What it means for you:** vet every creator before you pay. Check engagement against their size, comments against likes, and following against followers. [How to spot fake followers](../how-to-spot-fake-followers/) explains the seven signals, and [how to vet an influencer before you pay](../how-to-vet-an-influencer-before-you-pay/) gives the full ten-minute routine. Never buy followers or engagement for your own brand accounts either.
 
-## What these trends mean for a small brand in 2026
+## What do these trends mean for a small brand in 2026?
 
-Put together, the trends suggest a simple plan. This is our recommendation, not a finding from the reports.
+For a small brand, the nine trends point to a seven-step plan. The plan is Passive Array's recommendation, not a finding from the reports.
 
 1. **Search by audience, on more than one tool.** Use the platforms' marketplaces where you have access, and free searches for creators outside them.
 2. **Favour several smaller creators for a first test**, chosen for audience fit and recent reach.
@@ -125,13 +127,14 @@ Put together, the trends suggest a simple plan. This is our recommendation, not 
 6. **Make disclosure a contract term**, with content approval before posting.
 7. **Vet for fake engagement every time**, even when a marketplace recommends the creator.
 
-## What we are not saying
+## Which 2026 influencer marketing claims did we leave out?
 
-You will find many "influencer marketing predictions for 2026" with exact market sizes and growth rates. We have left those out unless a named publisher measured or projected them in a report we could open. Where a figure is a projection, such as the IAB's 2025 spend estimate, we say so. Influencer rates for 2026 vary too much by niche, country and format for one honest table, which is why we point to calculators that show a range for a specific creator.
+This guide leaves out market sizes and growth rates that no named publisher measured or projected. You will find many "influencer marketing predictions for 2026" with exact market sizes and growth rates. We have left those out unless a named publisher measured or projected them in a report we could open. Where a figure is a projection, such as the IAB's 2025 and 2026 spend estimates, we say so. Influencer rates for 2026 vary too much by niche, country and format for one honest table, which is why we point to calculators that show a range for a specific creator.
 
 ## Sources
 
 - IAB: [Creator economy ad spend to reach $37 billion in 2025](https://www.iab.com/news/creator-economy-ad-spend-to-reach-37-billion-in-2025-growing-4x-faster-than-total-media-industry-according-to-iab/), 20 November 2025
+- Digiday: [In Graphic Detail: what the creator economy is expected to look like in 2026](https://digiday.com/marketing/in-graphic-detail-heres-what-the-creator-economy-is-expected-to-look-like-in-2026/) (IAB's 2026 projection)
 - Linqia: [2026 State of Influencer Marketing Report](https://www.linqia.com/2026-state-of-influencer-marketing/)
 - Influencer Marketing Hub: [Influencer Marketing Benchmark Report 2026](https://influencermarketinghub.com/influencer-marketing-benchmark-report/), May 2026
 - YouTube Official Blog: [YouTube Creator Partnerships: a new era for brand and creator collaborations](https://blog.youtube/news-and-events/youtube-creator-partnerships-newfronts-2026/), 23 March 2026
@@ -148,19 +151,19 @@ You will find many "influencer marketing predictions for 2026" with exact market
 
 ### What are the key influencer marketing statistics for 2026?
 
-From named reports: the IAB projected US creator ad spend at $37 billion for 2025, up 26%. Linqia's 2026 survey found 62% of enterprise marketers increasing budgets and 79% struggling to measure ROI. Influencer Marketing Hub's 2026 report found 87.49% of respondents expecting budget increases. Each is that publisher's own survey or estimate.
+From named reports: the IAB projected US creator ad spend at $37 billion for 2025, up 26%, and $43.9 billion for 2026. Linqia's 2026 survey found 62% of enterprise marketers increasing budgets and 79% struggling to measure ROI. Influencer Marketing Hub's 2026 report found 87.49% of respondents expecting budget increases. Each is that publisher's own survey or estimate.
 
 ### Is influencer marketing still growing in 2026?
 
-The reports we opened say budgets are still rising. The IAB's November 2025 report put US creator ad spend growth at 26% for 2025, about four times faster than the media industry overall, and 2026 surveys from Linqia and Influencer Marketing Hub found most respondents planning increases.
+Yes, the named reports say influencer budgets are still rising. The IAB's November 2025 report put US creator ad spend growth at 26% for 2025, about four times faster than the media industry overall, and projected $43.9 billion for 2026, and 2026 surveys from Linqia and Influencer Marketing Hub found most respondents planning increases.
 
 ### What are influencer marketing rates in 2026?
 
-There is no single honest rate table, because rates depend on recent reach, engagement, niche, audience country and format. A common method prices YouTube deals on average views times a sponsorship CPM and Instagram deals per 1,000 followers adjusted for engagement. Our calculators give a range for a specific creator.
+There is no single honest influencer rate table for 2026, because rates depend on recent reach, engagement, niche, audience country and format. A common method prices YouTube deals on average views times a sponsorship CPM and Instagram deals per 1,000 followers adjusted for engagement. Our calculators give a range for a specific creator.
 
 ### What do the statistics say about influencer marketing ROI?
 
-The reports focus on how hard ROI is to measure rather than on one ROI figure. Linqia's 2026 survey found 79% of enterprise marketers struggle to measure it and 48% see attribution as the biggest gap. Be careful with any "return per dollar" figure that does not name a publisher and method.
+The 2026 reports focus on how hard ROI is to measure rather than on one ROI figure. Linqia's 2026 survey found 79% of enterprise marketers struggle to measure it and 48% see attribution as the biggest gap. Be careful with any "return per dollar" figure that does not name a publisher and method.
 
 ### Do people trust influencers?
 

@@ -1,7 +1,8 @@
 ---
 title: How to tell if a YouTube channel is monetized
-description: The public signs a YouTube channel is monetized, why ads alone prove nothing, how to check Shorts, and what any monetization checker can and cannot see.
+description: Only the owner knows for sure. Read the public signs together: 1,000+ subscribers, ads on most recent videos, a Join or Thanks button. Ads alone prove nothing.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: is this channel monetized
 category: Earnings
 tools: youtube-monetization-checker, youtube-money-calculator
@@ -13,15 +14,17 @@ You cannot know for certain whether a YouTube channel is monetized unless you ow
 
 The [YouTube monetization checker](../../creator-tools/youtube-monetization-checker/) combines those signals for you and returns a verdict with a confidence score, never a plain yes or no. This guide explains each signal, how to check one by hand, and where every checker, ours included, reaches its limit.
 
-## Why there is no simple "monetized" badge
+## Why is there no public "monetized" badge on YouTube?
 
 YouTube treats Partner Program membership as private account information. There is no icon on the channel page, nothing in the public Data API, and no list of partner channels. Every website, extension or app that says a channel "is monetized" is inferring it from public clues.
 
 The clue most people rely on is ads, and it is also the most misleading one. YouTube's Terms of Service give YouTube "the right to monetize your Content on the Service", which includes showing ads on it, and the same terms say the agreement does not entitle you to any payment. YouTube's Partner Program page spells out what that means for small channels: if you do not meet the eligibility criteria "you may still see ads being served on your content", but "you are not yet eligible to receive a share of the revenue."
 
-So an ad before a video tells you that **YouTube** is making money from the video. It does not tell you that the **creator** is.
+So an ad before a video tells you that **YouTube** is making money from the video. The ad does not tell you that the **creator** is.
 
-## The public signals, and what each one really proves
+## What public signals show a YouTube channel is monetized?
+
+Eight public signals suggest whether a YouTube channel is monetized, and none of them proves it alone:
 
 | Signal | What it suggests | Why it is not proof |
 |---|---|---|
@@ -38,15 +41,15 @@ So an ad before a video tells you that **YouTube** is making money from the vide
 
 Read them together. A channel with 2 million subscribers, ads on five of five recent videos and a Join button is almost certainly a partner. A channel with 300 subscribers and an ad on one video is almost certainly not being paid, whatever the ad suggests.
 
-### Why the Join and Thanks buttons matter
+### What do the Join and Thanks buttons prove?
 
 Channel memberships require a channel to meet YouTube's "minimum requirements for fan funding features." YouTube's 2027 Partner Program page confirms that fan funding, Creator Partnerships and Shopping are available from **500 subscribers** with 3,000 qualified watch hours in the last year or 3 million qualified Shorts views in 90 days. So a Join button means the channel has been accepted into the Partner Program at some level. It does not prove the channel is in the higher tier that shares ad revenue, which needs 1,000 subscribers and 4,000 watch hours or 10 million Shorts views. Our guide to [YouTube monetization requirements](../youtube-monetization-requirements/) lays out both tiers side by side.
 
 Many partner channels never switch these features on, so their absence means nothing.
 
-## How to check if a channel is monetized by hand
+## How do you check if a YouTube channel is monetized by hand?
 
-You can do a reasonable manual check in about five minutes.
+A manual check of a YouTube channel takes about five minutes and seven steps.
 
 1. **Note the subscriber count.** Open the channel page. Below 1,000 means no ad revenue share yet, whatever else you see. Below 500 means no fan funding either. YouTube rounds public subscriber counts, which only matters right at the threshold.
 2. **Turn off anything that removes ads.** Use a browser without an ad blocker, and sign out if you have YouTube Premium, because Premium removes ads for you on every channel.
@@ -56,41 +59,41 @@ You can do a reasonable manual check in about five minutes.
 6. **Check what the channel uploads.** Original commentary, tutorials and vlogs are normal partner content. Compilations of other people's clips with nothing added are the kind of content YouTube's monetization policies exclude.
 7. **Weigh it up.** Ads on most recent videos plus 1,000 or more subscribers is a strong sign. Ads on one video out of five, or ads on a tiny channel, is a weak one.
 
-Ad delivery is not consistent. The same video can show an ad to one viewer and none to the next, depending on the viewer, their country and advertiser demand at that moment. That is why one video and one view is never enough.
+Ad delivery is not consistent. The same video can show an ad to one viewer and none to the next, depending on the viewer, their country and advertiser demand at that moment. One video and one view is therefore never enough.
 
-## How to check if a Shorts channel is monetized
+## How do you check if a YouTube Shorts channel is monetized?
 
-Shorts are harder to read, because ads in the Shorts feed run **between** Shorts, not inside a particular one. YouTube pools the month's Shorts feed ad revenue and splits it by each monetizing creator's share of engaged views. Watching a Short and seeing an ad after it tells you nothing about that creator.
+A Shorts channel is harder to read than a long-form one, because ads in the Shorts feed run **between** Shorts, not inside a particular one. YouTube pools the month's Shorts feed ad revenue and splits it by each monetizing creator's share of engaged views. Watching a Short and seeing an ad after it tells you nothing about that creator.
 
 For a Shorts-first channel, use these instead:
 
 - **Subscribers.** The same 1,000 threshold applies.
-- **Views on recent Shorts.** The Shorts route needs 10 million qualified Shorts views in the last 90 days. Add up the public view counts on Shorts posted in the last three months. If they are nowhere near 10 million, the channel probably qualified another way or has not qualified. This is only a rough guide, because older Shorts can also collect views inside the 90-day window.
+- **Views on recent Shorts.** The Shorts route needs 10 million qualified Shorts views in the last 90 days. Add up the public view counts on Shorts posted in the last three months. If they are nowhere near 10 million, the channel probably qualified another way or has not qualified. The 90-day sum is only a rough guide, because older Shorts can also collect views inside the 90-day window.
 - **Long-form ads.** If the channel also posts long-form videos, check those for ads as in the steps above.
 - **Join or Thanks buttons**, as above.
 
 From 1 February 2027, YouTube says Partner Program creators will also need to "maintain 10M qualified Shorts views over the last 90 days" to earn from the Shorts Creator Pool each month. So a Shorts channel can be in the program yet not earning from Shorts in a given month, and no public signal shows that. [Can YouTube Shorts be monetized](../can-youtube-shorts-be-monetized/) covers the Shorts rules in full.
 
-## What the Passive Array monetization checker actually does
+## What does the Passive Array monetization checker check?
 
-The checker is free and needs no account. It reads only public data, and it shows every signal it used, so you can disagree with the verdict if you know something it does not. Here is exactly what it looks at:
+The Passive Array YouTube monetization checker is free and needs no account. The checker reads only public data and shows every signal it used, so you can disagree with the verdict if you know something it does not. The checker looks at six things:
 
 ![YouTube monetization checker result for @YouTubeCreators: meets every threshold, likely monetized, 65% confidence, with the ad check unavailable](monetization-checker-verdict.webp "A real result for @YouTubeCreators. The ad check was unavailable from the server, so the verdict rests on eligibility signals.")
 
 - **Subscribers** against the 1,000 subscriber threshold for ad revenue and the 500 subscriber threshold for fan funding. If the channel hides its count, the tool says "hidden" rather than guessing.
 - **Uploads in the last 90 days**, against the 3 recent public uploads that YouTube for Artists lists for the lower tier.
 - **Made for kids** flags on recent uploads, because made-for-kids content has restricted features; YouTube's memberships page, for example, excludes channels set as made for kids.
-- **Ad placements on recent videos.** It samples up to 5 recent long-form uploads and checks whether each public watch page carries an ad placement block.
-- **A watch-hour estimate.** Watch hours are private, so the tool brackets them: yearly long-form views times 30 to 50 percent of the channel's median video length, capped at 8 and 15 minutes per view. It labels this as an estimate, and treats the requirement as unknown when recent Shorts views are high enough that the Shorts route may apply.
+- **Ad placements on recent videos.** The checker samples up to 5 recent long-form uploads and checks whether each public watch page carries an ad placement block.
+- **A watch-hour estimate.** Watch hours are private, so the tool brackets them: yearly long-form views times 30 to 50 percent of the channel's median video length, capped at 8 and 15 minutes per view. The tool labels the bracket as an estimate, and treats the requirement as unknown when recent Shorts views are high enough that the Shorts route may apply.
 - **The channel's basics**: total views, video count, average views on recent uploads and when the channel started.
 
-### The ad check has a safety test
+### How does the checker avoid false "no ads" results?
 
 Before reading any of the channel's videos, the checker first probes a video that is known to carry ads. Servers in data centres are sometimes served ad-free pages by YouTube. If the known video comes back without ads, the tool reports the ad signal as **unavailable**, not as "no ads", and the verdict rests on the eligibility signals alone with a lower confidence. Without that test, a blocked server would wrongly label every channel as not monetized.
 
 The free [Passive Array Chrome extension](../../youtube-extension/) runs the same check on YouTube channel pages and reads the ad placements from your own browser, which makes the ad signal more reliable.
 
-### The verdicts and what they mean
+### What do the checker's verdicts mean?
 
 | Verdict | What led to it |
 |---|---|
@@ -103,11 +106,11 @@ The free [Passive Array Chrome extension](../../youtube-extension/) runs the sam
 | Probably not monetized | Ad check unavailable, and estimated watch hours fall short of 4,000 |
 | Eligible, ads unconfirmed | Clears the public thresholds, but the ad check could not run |
 
-Every verdict comes with a confidence score, and the highest the tool will give is 95. That ceiling is deliberate.
+Every verdict comes with a confidence score, and the highest the tool will give is 95. The ceiling is deliberate: partner status is private, so no outside check can be certain.
 
 ## Is a YouTube monetization checker accurate?
 
-No checker can be fully accurate, because the answer it is looking for is private. That applies to every website and browser extension, free or paid. A good one tells you how confident it is and why. A bad one gives you a confident yes or no.
+No monetization checker can be fully accurate, because the answer it is looking for is private. The limit applies to every website and browser extension, free or paid. A good one tells you how confident it is and why. A bad one gives you a confident yes or no.
 
 The usual ways a checker gets it wrong:
 
@@ -122,7 +125,11 @@ Treat any checker result, ours included, as a well-informed estimate. If you nee
 
 Stats sites have the same limit. Earnings figures shown on Social Blade-style sites are estimates from public views, not reported revenue; [is Social Blade accurate](../is-social-blade-accurate/) explains how far to trust them. Tools such as vidIQ and TubeBuddy do things Passive Array does not, especially inside YouTube Studio; our [vidIQ alternative](../../compare/vidiq-alternative/) page is honest about where each one is stronger.
 
-## What YouTube checks before it monetizes a channel
+## How do you check if your own YouTube channel is monetized?
+
+Your own channel's status is the one you can see for certain. In YouTube Studio, open **Earn** in the left menu: a channel in the YouTube Partner Program shows its active monetization features there, and a channel that is not yet in the program shows its progress towards the eligibility thresholds. Once the channel is earning, **Analytics > Revenue** shows estimated revenue and RPM. Individual videos can still have limited or no ads while the channel is monetized; the monetization column on the **Content** page shows each video's ad status.
+
+## What does YouTube check before it monetizes a channel?
 
 If you are checking because you want to know whether a channel **could** be monetized, look at it the way YouTube's reviewers do. YouTube's channel monetization policies say reviewers may focus on:
 
@@ -135,9 +142,9 @@ If you are checking because you want to know whether a channel **could** be mone
 
 Reviewers judge those against the monetization policies, which exclude reused content without meaningful changes and mass-produced or repetitive videos. A channel that clears every number but is built on other people's clips is likely to be rejected or, later, demonetized. [YouTube demonetization](../youtube-demonetization/) covers what happens when that occurs.
 
-## Once you know: estimate what it earns
+## How much does a monetized YouTube channel earn?
 
-If a channel looks monetized, the next question is usually what it makes. The [YouTube money calculator](../../creator-tools/youtube-money-calculator/) uses views on the channel's videos from the last 30 days and an RPM range you can edit, and shows the result as a range. For the subscriber and view history behind it, the [subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/) and [how to check any YouTube channel's stats](../how-to-check-any-youtube-channel-stats/) explain which public numbers are exact and which are rounded.
+A monetized channel's real earnings are visible only to its owner, but you can estimate its ad income from public views. The [YouTube money calculator](../../creator-tools/youtube-money-calculator/) uses views on the channel's videos from the last 30 days and an RPM range you can edit, and shows the result as a range. For the subscriber and view history behind it, the [subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/) and [how to check any YouTube channel's stats](../how-to-check-any-youtube-channel-stats/) explain which public numbers are exact and which are rounded.
 
 Remember that monetization status only tells you a channel **can** earn from ads. [How much YouTube pays after monetization](../how-much-does-youtube-pay-after-monetization/) shows why a newly monetized channel often earns only a few dollars a month.
 
@@ -168,16 +175,20 @@ You cannot tell from watching a Short, because Shorts feed ads run between Short
 
 ### Is a YouTube monetization checker accurate?
 
-It can be a useful estimate, never a certainty, because Partner Program status is private. Recently approved channels, creators who turned ads off, hidden subscriber counts and regional ad supply all cause errors. Prefer a checker that shows a confidence score and the signals behind it.
+A YouTube monetization checker gives a useful estimate, never a certainty, because Partner Program status is private. Recently approved channels, creators who turned ads off, hidden subscriber counts and regional ad supply all cause errors. Prefer a checker that shows a confidence score and the signals behind it.
 
 ### Is there a free YouTube monetization checker?
 
 Yes. The Passive Array monetization checker is free and needs no account: paste a channel link or @handle and it returns a verdict, a confidence score and every public signal it used. The free Passive Array Chrome extension runs the same check on YouTube channel pages.
 
+### How do I check if my own YouTube channel is monetized?
+
+Open YouTube Studio and select Earn in the left menu. A monetized channel shows its active features, such as ad revenue and memberships; a channel outside the Partner Program shows its progress towards eligibility. Per-video ad status is on the Content page.
+
 ### Can I see how much a monetized channel earns?
 
-Not exactly. Real revenue is only visible in the owner's YouTube Studio. You can estimate ad income from recent views and an RPM range with a money calculator, but treat the result as a range, not a figure.
+Not exactly. A channel's real revenue is only visible in the owner's YouTube Studio. You can estimate ad income from recent views and an RPM range with a money calculator, but treat the result as a range, not a figure.
 
 ### What does YouTube check for monetization?
 
-Reviewers look at a channel's main theme, most viewed and newest videos, the videos with the most watch time, titles, thumbnails, descriptions and the About section. They judge them against the monetization policies, which exclude reused content without meaningful changes and mass-produced or repetitive videos.
+YouTube's reviewers look at a channel's main theme, most viewed and newest videos, the videos with the most watch time, titles, thumbnails, descriptions and the About section. They judge them against the monetization policies, which exclude reused content without meaningful changes and mass-produced or repetitive videos.

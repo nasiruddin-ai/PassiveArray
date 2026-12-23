@@ -2,6 +2,7 @@
 title: How to grow on TikTok: followers and engagement
 description: How TikTok decides who sees your videos, in TikTok's own words, how to calculate and read your engagement rate, and a plan to turn For You views into followers.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to grow tiktok followers
 category: Growth
 tools: tiktok-engagement-rate-calculator, tiktok-audit, tiktok-likes-to-followers-ratio
@@ -15,9 +16,9 @@ Engagement rate is how you measure that response. Average the views, likes, comm
 
 Before anything else: **do not buy followers, likes or views.** TikTok's community guidelines do not allow "the trade of services that artificially boost engagement or trick the recommendation system", and say TikTok will "remove fake likes, followers, or other inflated signals" when it detects them. Bought followers also never watch, which drags down every number that matters for reach.
 
-## How TikTok decides who sees your videos
+## How does TikTok decide who sees your videos?
 
-TikTok has explained its For You recommendations in its newsroom post "How TikTok recommends videos #ForYou" and on its support site. The system ranks videos for each viewer by predicting how likely that person is to be interested. It uses three kinds of information:
+TikTok decides who sees a video by predicting how likely each viewer is to be interested, from that viewer's interactions, the video's information and the viewer's device and account settings. TikTok has explained its For You recommendations in its newsroom post "How TikTok recommends videos #ForYou" and on its support site. The system ranks videos for each viewer by predicting how likely that person is to be interested. It uses three kinds of information:
 
 | Factor, in TikTok's words | Examples TikTok gives | Weight |
 |---|---|---|
@@ -35,9 +36,9 @@ Three points from TikTok's explanation matter most for growth.
 
 Viewers can also see why a video was shown to them. TikTok's "Why this video" option, in the share panel on the For You feed, lists reasons such as content the viewer watched or liked, accounts they follow, and content that is popular or recent in their region.
 
-### What does not help
+### What does not help TikTok growth
 
-TikTok has also said what does not work, and much popular advice gets these wrong:
+TikTok has also said what does not help a video's reach, and much popular advice gets these wrong:
 
 - **#FYP, #ForYou and #ForYouPage.** TikTok says these "work just like all other hashtags", and its support page says adding them will not necessarily improve your chances of reaching more For You feeds.
 - **More hashtags.** TikTok's tips for creators say "More hashtags won't guarantee a broader reach." Use the few that describe the video.
@@ -45,7 +46,7 @@ TikTok has also said what does not work, and much popular advice gets these wron
 
 ## What is TikTok engagement rate?
 
-Engagement rate is the share of viewers (or followers) who interact with a video. TikTok does not publish an official engagement-rate formula, so tools and agencies set their own. Passive Array uses the same two formulas across all its TikTok tools and in our [TikTok engagement rate benchmarks](../tiktok-engagement-rate-benchmarks/):
+TikTok engagement rate is the share of viewers (or followers) who interact with a video: likes, comments and shares divided by views (or followers), times 100. TikTok does not publish an official engagement-rate formula, so tools and agencies set their own. Passive Array uses the same two formulas across all its TikTok tools and in our [TikTok engagement rate benchmarks](../tiktok-engagement-rate-benchmarks/):
 
 > Engagement rate by views = (likes + comments + shares) / views x 100
 >
@@ -80,7 +81,7 @@ Say an account has 50,000 followers and its last 12 videos average 30,000 views,
 
 ## What is a good TikTok engagement rate?
 
-On this site's scale, the rate by views is graded the same for every account:
+A good TikTok engagement rate by views is 9% to 12%, over 12% is excellent and 5% to 9% is average, on Passive Array's scale, which grades the rate by views the same for every account:
 
 | Engagement by views | Grade |
 |---|---|
@@ -108,9 +109,9 @@ These are the reference points our tools grade against, not figures published by
 
 TikTok rates by followers run several times higher than Instagram's. On our [Instagram engagement benchmarks by follower count](../instagram-engagement-rate-by-follower-count/), a typical nano account sits around 4% of followers; on TikTok the reference is 12%. The For You feed shows videos to non-followers, and the like button is on screen for the whole video. Never grade a TikTok account on an Instagram scale.
 
-## How to grow TikTok followers: the steps
+## How do you grow TikTok followers?
 
-Engagement tells you whether a video works. These steps make more of your videos work, and turn viewers into followers.
+To grow TikTok followers, pick one audience, win the first seconds, make videos people share, build series, reply to comments with videos, collaborate with similar accounts, post consistently enough to learn, and use your analytics. Engagement tells you whether a video works; these eight steps make more videos work and turn viewers into followers.
 
 ### 1. Pick one audience and stay with it
 
@@ -150,9 +151,9 @@ Volume is not rewarded on its own, according to TikTok, but you cannot learn wha
 
 Open **TikTok Studio > Analytics**. In **Content**, find your three best and three worst videos of the last month and compare their openings, topics and lengths. In **Followers**, match follower jumps to the videos that caused them. Our guide on [how to track TikTok followers](../how-to-track-tiktok-followers/) shows how to log this weekly and work out followers gained per 1,000 views.
 
-## Read your numbers: what to fix
+## What do your TikTok numbers tell you to fix?
 
-Your engagement rate and reach point to different problems. Use the averages from your last 12 videos.
+Your TikTok engagement rate and reach point to different problems: low views with high engagement is a reach problem, high views with low engagement is a content problem, and good engagement with few follows means viewers see no reason to follow. Use the averages from your last 12 videos.
 
 | What you see | Likely problem | What to try |
 |---|---|---|
@@ -164,22 +165,24 @@ Your engagement rate and reach point to different problems. Use the averages fro
 
 For a single score that covers engagement, reach, authenticity, growth and posting consistency, run the [TikTok account audit](../../creator-tools/tiktok-audit/). It shows which part lost points, so you know which row of the table above to work on.
 
-## Check that your growth is real
+## How do you check that TikTok growth is real?
 
-Fast growth is only worth something if the followers watch. Two quick checks:
+Check that TikTok growth is real with two ratios, likes to followers and views against followers, because fast growth is only worth something if the followers watch:
 
 - **Likes to followers.** Divide your total profile likes by followers in the [TikTok likes to followers ratio](../../creator-tools/tiktok-likes-to-followers-ratio/) tool. On its scale, 10 to 40 likes per follower is healthy and under 5 is low. An account that grew through videos people liked builds up many likes per follower.
 - **Views against followers.** If your average views fall far below your follower count, many followers are not watching. That can happen after a viral video brings in people who do not care about your usual topic, or when bots follow an account.
 
 Our guide to [spotting fake followers](../how-to-spot-fake-followers/) explains the signals in more detail, including the innocent reasons they can show up on a real account.
 
-## Growth and money
+## How does TikTok growth turn into money?
 
-Followers and views become income in a few ways. TikTok's Creator Rewards Program requires at least 10,000 authentic followers and 100,000 authentic video views in the last 30 days, among other conditions, and pays only on eligible videos of at least one minute. Our [TikTok Creator Rewards guide](../tiktok-creator-rewards-program/) explains how the program pays now that the Creator Fund has been replaced, and the [TikTok money calculator](../../creator-tools/tiktok-money-calculator/) gives an estimated monthly range from your views.
+TikTok followers and views become income mainly through TikTok's Creator Rewards Program and brand deals. TikTok's Creator Rewards Program requires at least 10,000 authentic followers and 100,000 authentic video views in the last 30 days, among other conditions, and pays only on eligible videos of at least one minute. Our [TikTok Creator Rewards guide](../tiktok-creator-rewards-program/) explains how the program pays now that the Creator Fund has been replaced, and the [TikTok money calculator](../../creator-tools/tiktok-money-calculator/) gives an estimated monthly range from your views.
 
 Brand deals are the other main route. A brand looking at your account will check average views and engagement by views before follower count, so the work in this guide raises your price as well as your reach. See [how much to charge for a sponsored TikTok](../how-much-to-charge-for-a-sponsored-tiktok/) for a pricing method based on views.
 
-## Mistakes that slow TikTok growth
+## What mistakes slow TikTok growth?
+
+The mistakes that slow TikTok growth are buying followers, chasing off-topic trends, deleting videos that flopped, judging a video in its first hour, comparing with accounts of a very different size, and stuffing captions with #FYP:
 
 - **Buying followers or joining engagement groups.** TikTok's guidelines do not allow services that artificially boost engagement, and fake followers lower your views per follower.
 - **Chasing every trend.** A trend outside your topic can bring views from people who will never watch your usual videos. Use trends that fit your audience.
@@ -188,9 +191,9 @@ Brand deals are the other main route. A brand looking at your account will check
 - **Comparing your rate with a much bigger or smaller account.** Rates by followers fall as accounts grow. Compare with your tier.
 - **Stuffing captions with #FYP.** TikTok says these work like any other hashtag.
 
-## A 30-day plan
+## What is a good 30-day TikTok growth plan?
 
-This is our suggestion, not a TikTok rule.
+A 30-day TikTok growth plan sets a baseline, studies your best and worst videos, posts a series on your core topic, measures the latest 12 videos and keeps the format that converted best. It is Passive Array's suggestion, not a TikTok rule.
 
 1. **Days 1 to 2: baseline.** Calculate your engagement rate by views and by followers from your last 12 videos. Run the audit. Note your follower count.
 2. **Days 3 to 5: study your best videos.** Find your three best and three worst videos of the last 60 days in TikTok Studio. Write down what the best ones did in their first two seconds.

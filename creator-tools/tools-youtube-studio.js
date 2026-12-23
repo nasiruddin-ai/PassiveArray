@@ -27,7 +27,7 @@ module.exports = function (NICHES) {
       intent: "create",
       buttonLabel: "Test thumbnail",
       short: "Preview a thumbnail at real feed sizes in light and dark mode, and check size, ratio and clutter.",
-      intro: "Choose your thumbnail image. You see it the way viewers will, in the phone home feed and in suggested videos, next to your title, and you get checks for dimensions, 16:9 ratio, the 2 MB limit, contrast and clutter at small size. The image never leaves your browser.",
+      intro: "Preview a YouTube thumbnail the way viewers see it, free and with no sign-up: about 360 pixels wide in the phone home feed and 168 in suggested videos, next to your title, in light and dark mode. Seven checks cover dimensions, 16:9 ratio, file size, format, contrast, clutter and the bottom-right corner. The image never leaves your browser.",
       inputs: [
         { id: "image", label: "Thumbnail image", type: "file", accept: "image/jpeg,image/png,image/gif,image/webp", hint: "JPG, PNG or GIF, ideally 1280 x 720" },
         { id: "title", label: "Video title", type: "text", placeholder: "Optional, to preview beside the thumbnail", optional: true },
@@ -47,7 +47,7 @@ module.exports = function (NICHES) {
       intent: "create",
       buttonLabel: "Make link",
       short: "Make a YouTube link that starts at any moment: watch link, short link and embed code.",
-      intro: "Paste a video link and the time you want it to start, like 1:30 or 1:02:15. You get the watch link, the youtu.be short link and the embed code, all set to start there, each ready to copy.",
+      intro: "Make a YouTube link that starts at any moment, free and with no sign-up. Paste a video link and a start time written as 1:30, 1:02:15, 90 or 1m30s, and get the watch link, the youtu.be short link and the embed code, all set to start there and ready to copy.",
       inputs: [
         VIDEO_INPUT,
         { id: "time", label: "Start time", type: "text", placeholder: "e.g. 1:30, 1:02:15, 90 or 1m30s" },
@@ -69,7 +69,7 @@ module.exports = function (NICHES) {
       api: "ai",
       action: "yt_titles",
       short: "Ten title angles for any topic, each with a character count and a click check.",
-      intro: "Type what the video is about. You get ten titles across different angles, from how-to to contrarian, each measured against the 60-character limit where YouTube starts cutting titles off in search.",
+      intro: "Get ten YouTube title ideas for any topic, free and with no sign-up. Type what the video is about and get titles across eight angles, from how-to to contrarian, each with a character count checked against the 60 characters where YouTube starts cutting titles off in search.",
       inputs: [
         { id: "topic", label: "What the video is about", type: "text", placeholder: "Type your topic, e.g. squarespace seo for beginners" },
         { id: "related", label: "Related keywords", type: "text", placeholder: "Comma separated, optional", optional: true, hint: "A few phrases you want worked in naturally" },
@@ -89,7 +89,7 @@ module.exports = function (NICHES) {
       api: "ai",
       action: "yt_description",
       short: "A full description with a keyword-led hook, timestamps, links and hashtags.",
-      intro: "Describe the video and get a description laid out the way YouTube rewards: the keyword in the first two lines where it shows above the fold, then what the viewer learns, then chapter timestamps, links and hashtags.",
+      intro: "Write a YouTube video description from your topic and notes, free and with no sign-up: the main keyword in the first two lines viewers see before \"more\", then what the viewer learns, placeholder chapter timestamps, links and hashtags. Anything the tool does not know is left as a [placeholder] for you to fill in.",
       inputs: [
         { id: "topic", label: "What the video is about", type: "text", placeholder: "Type your topic, e.g. how to price a sponsorship" },
         { id: "notes", label: "What the video covers", type: "textarea", rows: 5, placeholder: "Three to five bullet points in your own words", optional: true },
@@ -110,7 +110,7 @@ module.exports = function (NICHES) {
       api: "ai",
       action: "yt_ideas",
       short: "Twelve specific video ideas for your niche, each with a hook and a format.",
-      intro: "Say what your channel is about and who watches it. You get twelve concrete ideas, not categories: a title you could publish, the opening line that earns the first thirty seconds, and the format that suits it.",
+      intro: "Free YouTube video ideas for any niche, with no sign-up. Say what your channel is about and who watches it. You get twelve concrete ideas, not categories: a title you could publish, the opening line that earns the first thirty seconds, and the format that suits it.",
       inputs: [
         { id: "niche", label: "What your channel is about", type: "text", placeholder: "Type your niche, e.g. budget camera gear" },
         { id: "audience", label: "Who watches it", type: "text", placeholder: "Describe your audience, e.g. wedding videographers" },
@@ -131,7 +131,7 @@ module.exports = function (NICHES) {
       api: "ai",
       action: "yt_script",
       short: "A section-by-section outline with a hook, beats, timings and a close.",
-      intro: "Give the topic and a target length. You get an outline with a hook written out in full, the beats in order with rough timings, and a close that earns the next click. It is a structure to film from, not a word-for-word script.",
+      intro: "Turn a topic and a target length into a timed YouTube script outline: the hook written out in full, the beats in order with rough start times, and a close that points to one next video. It is a structure to film from, not a word-for-word script.",
       inputs: [
         { id: "topic", label: "What the video is about", type: "text", placeholder: "Type your topic, e.g. five lighting mistakes" },
         { id: "audience", label: "Who it is for", type: "text", placeholder: "Describe your audience, e.g. beginners with one light", optional: true },
@@ -149,8 +149,8 @@ module.exports = function (NICHES) {
       name: "YouTube Channel Name Generator",
       platform: "YouTube",
       intent: "create",
-      short: "Twenty channel name ideas in the style you pick, with a length check.",
-      intro: "Type your subject and pick a style. You get twenty names built the way channel names actually work, with the ones that are too long to read on mobile flagged.",
+      short: "Up to 20 channel name ideas in the style you pick, with a length check.",
+      intro: "Get up to 20 YouTube channel name ideas from your subject in one of four styles: descriptive, personal, authority or playful. Each name shows its character count, and names over 20 characters are flagged as likely to be cut off on a phone.",
       inputs: [
         { id: "topic", label: "What the channel is about", type: "text", placeholder: "Type your subject, e.g. home coffee" },
         { id: "word", label: "A word about you", type: "text", placeholder: "Your name or a word you like, optional", optional: true },
@@ -172,7 +172,7 @@ module.exports = function (NICHES) {
       platform: "YouTube",
       intent: "create",
       short: "Grab any video's thumbnail in every size YouTube stores, straight from the source.",
-      intro: "Paste a video link. You get every thumbnail size YouTube publishes for it, with a preview and a direct download. Useful for checking what a competitor's thumbnail actually looks like at the size viewers see it.",
+      intro: "Download any public YouTube video's thumbnail, free and with no sign-up: paste a video or Shorts link to preview and save all five sizes YouTube stores, from 1280 x 720 down to 120 x 90. Useful for studying a competitor's thumbnail at the size viewers see it.",
       inputs: [VIDEO_INPUT],
       how: [
         "YouTube stores several fixed sizes for every video at public addresses. This tool works those addresses out from the video ID; nothing is uploaded and no API is used.",
@@ -189,7 +189,7 @@ module.exports = function (NICHES) {
       platform: "YouTube",
       intent: "rank",
       short: "Turn one keyword into dozens of long-tail keyword ideas to check in YouTube search.",
-      intro: "Type a seed keyword. You get it expanded into long-tail phrases, questions, comparisons and buyer-intent variations, grouped so you can see which kind of video each one wants.",
+      intro: "Type one seed keyword to get 35 long-tail YouTube keyword ideas in seven groups by search intent, each with the kind of video that wins it. No search volume is shown, because no tool outside YouTube has it; check each phrase in YouTube search instead.",
       inputs: [
         { id: "keyword", label: "Seed keyword", type: "text", placeholder: "Type a keyword, e.g. youtube seo" },
         { id: "niche", label: "Niche", type: "select", options: [["", "Not sure"]].concat(nicheOptions), optional: true },
@@ -209,7 +209,7 @@ module.exports = function (NICHES) {
       api: "ai",
       action: "yt_tags",
       short: "A copy-ready tag list that fits YouTube's 500-character limit.",
-      intro: "Type your topic and get a tag list built the way tags still help: the exact keyword, long-tail variations, realistic misspellings and broad category terms, all inside the 500-character limit YouTube enforces.",
+      intro: "Turn a video topic into a copy-ready YouTube tag list, free and with no sign-up: the exact keyword, long-tail variations, broad category terms and, when the AI writer is on, realistic misspellings, sized for YouTube's 500-character tag limit. Paste it into the Tags box in YouTube Studio.",
       inputs: [
         { id: "topic", label: "What the video is about", type: "text", placeholder: "Type your topic, e.g. squarespace seo" },
         { id: "related", label: "Related keywords", type: "text", placeholder: "Comma separated, optional", optional: true },
@@ -227,7 +227,7 @@ module.exports = function (NICHES) {
       platform: "YouTube",
       intent: "rank",
       short: "Score a title out of 100 on length, keyword position and click appeal.",
-      intro: "Paste a title you are considering. You get a score with every check shown separately, so you can see which part is weak rather than being handed a number with no reasoning.",
+      intro: "Score a YouTube title out of 100, free and in your browser. The analyzer rates length against 60 characters, where your keyword sits, click appeal and trust, and shows each part on its own bar with a reason and tips to fix the weak spots, so you see which part is weak, not just a number.",
       inputs: [
         { id: "title", label: "Your title", type: "text", placeholder: "Paste the title you are considering", example: "How I Travel Europe for $40 a Day (Budget Tips)" },
         { id: "keyword", label: "Main keyword", type: "text", placeholder: "Type the phrase you want to rank for, optional", optional: true },
@@ -244,8 +244,8 @@ module.exports = function (NICHES) {
       name: "YouTube Hashtag Generator",
       platform: "YouTube",
       intent: "rank",
-      short: "Hashtags for a YouTube video, in the order that decides which three show up.",
-      intro: "YouTube shows up to three hashtags from your description by the title, picking the ones it considers most engaging. This builds a set in the right order: the specific ones first where they do the work, broader ones after.",
+      short: "Hashtags for a YouTube video, specific ones first, ready to paste into your description.",
+      intro: "Type what your video is about to get 5 to 15 copy-ready YouTube hashtags, specific ones first and broad ones last. YouTube shows up to three hashtags it considers most engaging by your title, so keep only tags you would be happy to see there.",
       inputs: [
         { id: "topic", label: "What the video is about", type: "text", placeholder: "Type your topic, e.g. home coffee brewing" },
         { id: "count", label: "How many", type: "select", options: [["5", "5"], ["8", "8"], ["12", "12"], ["15", "15"]], value: "8" },
@@ -263,7 +263,7 @@ module.exports = function (NICHES) {
       platform: "YouTube",
       intent: "rank",
       short: "Compare niches on earning potential, competition and how hard they are to film.",
-      intro: "Pick what you could happily make videos about and what you want from the channel. You get the niches ranked for you, with the trade-off for each one spelled out rather than hidden behind a single score.",
+      intro: "Rank 26 YouTube niches for your goal: earning the most per view, growing fastest or the easiest start. Each niche shows an editorial RPM band, competition and effort, so the trade-off behind the score is spelled out rather than hidden.",
       inputs: [
         {
           id: "goal", label: "What matters most", type: "select", value: "money",

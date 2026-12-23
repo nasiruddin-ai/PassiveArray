@@ -13,7 +13,7 @@ const { esc, SITE } = site;
 const TOOLS = {
   "serp-snippet-preview": {
     name: "SERP Snippet Preview",
-    lead: "See how your title and meta description look in Google on desktop and mobile, measured in pixels the way Google cuts them.",
+    lead: "See your title and meta description as a Google result on desktop and mobile, measured in pixels: 600 px for a desktop title, 920 px and 680 px for a description.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <form class="card inputcard seo-form" data-seo="serp" novalidate>
@@ -37,7 +37,7 @@ const TOOLS = {
   },
   "meta-tag-checker": {
     name: "Meta Tag Checker",
-    lead: "Paste any page URL and check its title, description, robots, canonical, headings, Open Graph, structured data and more, each with a plain fix.",
+    lead: "Paste any public page URL to run 19 checks on its HTML, from title, description, robots and canonical to headings, Open Graph and structured data, each with a plain fix.",
     meta: ["LIVE", "fetched from the page right now"],
     body: `
     <form class="card inputcard seo-form" data-seo="meta" novalidate>
@@ -49,7 +49,7 @@ const TOOLS = {
   },
   "schema-markup-generator": {
     name: "Schema Markup Generator",
-    lead: "Build valid JSON-LD structured data for FAQs, local businesses, articles, products, organisations, people and breadcrumbs, ready to paste.",
+    lead: "Build JSON-LD structured data for 7 types (FAQ page, local business, article, product, organization, person and breadcrumb list) in your browser, ready to paste.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="schema">
@@ -74,7 +74,7 @@ const TOOLS = {
   },
   "robots-txt-generator": {
     name: "Robots.txt Generator & Tester",
-    lead: "Build a valid robots.txt file for Googlebot and AI crawlers, add Allow/Disallow rules and Sitemap URLs, and test any URL path before you publish.",
+    lead: "Build a robots.txt file from 5 presets, edit the User-agent, Allow, Disallow, Crawl-delay and Sitemap lines, and test any URL path against your rules with Google's longest-match rule before you upload the file.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="robots">
@@ -107,7 +107,7 @@ const TOOLS = {
   },
   "xml-sitemap-generator": {
     name: "XML Sitemap Generator & Validator",
-    lead: "Paste your page URLs to build a clean, Google-ready sitemap.xml with lastmod, changefreq and priority, and catch broken or duplicate URLs.",
+    lead: "Paste your page URLs, one per line, to build a sitemap.xml with optional lastmod, changefreq and priority tags, and catch invalid, duplicate, http:// and mixed-domain URLs, all in your browser.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="sitemap">
@@ -161,7 +161,7 @@ https://example.com/contact/</textarea>
   },
   "hreflang-tag-generator": {
     name: "Hreflang & Canonical Tag Generator",
-    lead: "Generate valid HTML hreflang alternate tags, self-referencing canonical links, and XML sitemap xhtml:link blocks for multilingual and global websites.",
+    lead: "Build hreflang alternate tags from 20 language and region codes, with x-default and a self-referencing canonical, as HTML head tags or XML sitemap lines, checked as you type.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="hreflang">
@@ -190,7 +190,7 @@ https://example.com/contact/</textarea>
   },
   "redirect-generator": {
     name: "301 Redirect Rule Generator",
-    lead: "Convert a list of old and new URLs into ready-to-deploy 301 or 302 redirect rules for Vercel (vercel.json), Apache (.htaccess), Netlify, and Nginx.",
+    lead: "Paste old and new URLs, one pair per line, to get permanent or temporary redirect rules for Apache (.htaccess), Nginx, Netlify (_redirects) and Vercel (vercel.json), checked for unreadable lines, loops and duplicates in your browser.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="redirect">
@@ -233,7 +233,7 @@ https://example.com/contact/</textarea>
   },
   "open-graph-preview": {
     name: "Open Graph & Social Card Preview",
-    lead: "Preview how your link looks when shared on Facebook, LinkedIn, X (Twitter), and WhatsApp, and generate clean og: and twitter: meta tags.",
+    lead: "Preview how a shared link looks on Facebook, LinkedIn and X, load a live page's title and description, and generate the og: and twitter: meta tags to paste into your page.",
     meta: ["BROWSER ONLY", "or fetch any live URL"],
     body: `
     <form class="card inputcard seo-form" data-seo="og" novalidate>
@@ -277,7 +277,7 @@ https://example.com/contact/</textarea>
   },
   "keyword-density-checker": {
     name: "Keyword Density Checker",
-    lead: "Paste your article, landing page copy, or script to analyze word count, reading time, and top 1-word, 2-word, and 3-word keyword density.",
+    lead: "Paste an article, landing page or script to count words and reading time, check a target keyword's density, and see the top 20 one, two and three word phrases, all in your browser.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="density">
@@ -311,7 +311,7 @@ https://example.com/contact/</textarea>
   },
   "heading-analyzer": {
     name: "Heading Structure & Readability Checker",
-    lead: "Paste HTML or Markdown to inspect your H1–H6 heading hierarchy, catch skipped heading levels or multiple H1s, and check Flesch readability.",
+    lead: "Paste HTML or Markdown to see your H1 to H6 heading outline, flag a missing H1, extra H1s or skipped heading levels, and get a Flesch Reading Ease score, all in your browser.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="headings">
@@ -340,7 +340,7 @@ Keep your primary keyword near the front of the title and write natural descript
   },
   "utm-url-builder": {
     name: "SEO URL Slug & UTM Builder",
-    lead: "Convert any headline into a clean, SEO-friendly URL slug and build properly encoded UTM tracking links for YouTube descriptions, social posts, and ads.",
+    lead: "Turn a headline into a clean, lowercase URL slug and build a UTM campaign link with utm_source, utm_medium, utm_campaign and utm_content for Google Analytics 4, from 4 presets, all in your browser.",
     meta: ["BROWSER ONLY", "nothing you type is sent anywhere"],
     body: `
     <div class="card inputcard seo-form" data-seo="utm">

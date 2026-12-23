@@ -2,6 +2,7 @@
 title: How to check where your YouTube video ranks
 description: Three free ways to check where a YouTube video ranks for a keyword, why your own search results mislead, and a simple log to track positions over time.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: youtube keyword ranking checker
 category: YouTube SEO
 tools: youtube-keyword-generator, youtube-title-analyzer
@@ -13,9 +14,9 @@ The most reliable way to check if a YouTube video is ranking is not to search fo
 
 No tool outside YouTube can see YouTube's ranking, and YouTube says search results are personalized, so every "rank checker" is showing one version of the results. That is fine as long as you know it. This guide covers the three free methods, how to keep a simple ranking log, and what to do when a video is not ranking. To find the keywords worth checking in the first place, the [YouTube Keyword Generator](../../creator-tools/youtube-keyword-generator/) expands a topic into the specific phrases people type.
 
-## Why "where does my video rank" has no single answer
+## Why is there no single YouTube ranking position?
 
-YouTube's Help Center says search ranks videos on relevance, engagement and quality, and then adds a personal layer: the system "may also consider your search and watch history; if you have it turned on", which is "why your search results might differ from another user's search results for the same query."
+There is no single YouTube ranking position because YouTube personalizes search results with each viewer's search and watch history, so the same keyword shows different results to different people. YouTube's Help Center says search ranks videos on relevance, engagement and quality, and then adds a personal layer: the system "may also consider your search and watch history; if you have it turned on", which is "why your search results might differ from another user's search results for the same query."
 
 That has three practical consequences:
 
@@ -29,7 +30,7 @@ So the right question is not "what position am I?" but "which searches send me v
 
 ## Method 1: the YouTube search report in Studio (best)
 
-This report shows real searches from real viewers, so it is free from the personalization problem.
+The YouTube search report in Studio, under Analytics > Reach, is the best way to check ranking because it shows real searches from real viewers, so it is free from the personalization problem.
 
 1. Open **YouTube Studio** on a computer.
 2. Go to **Content** and click the video.
@@ -58,7 +59,7 @@ Run the same check for each video you made for a specific keyword. Over a few mo
 
 ## Method 2: search it yourself, properly
 
-A manual check is still useful: it shows the competition, and it works for videos that do not have enough traffic yet to show up in reports. Do it in a way that reduces your own bias.
+To check a YouTube ranking manually, search the exact keyword in a private window, count down to your video and log the position. A manual check is still useful: it shows the competition, and it works for videos that do not have enough traffic yet to show up in reports. Do it in a way that reduces your own bias.
 
 1. Open a **private or incognito window**, so you are signed out and your watch history is not applied.
 2. Go to youtube.com and type the exact keyword.
@@ -85,9 +86,9 @@ Keep in mind what any tracker can and cannot know:
 
 A tracker that shows your video rising from position 15 to position 5 is useful. If the Studio search report does not show more search views at the same time, the higher position is not reaching viewers, perhaps because few people search that phrase.
 
-## Keep a simple ranking log
+## How do you track YouTube rankings over time?
 
-You do not need software to track a handful of keywords. A spreadsheet with these columns is enough:
+Track YouTube rankings over time in a simple spreadsheet log, with no software needed for a handful of keywords: date, video, keyword, position in a private window, search views in the last 7 days, and a note on what you changed:
 
 | Date | Video | Keyword | Position (private window) | Search views, last 7 days (Studio) | Note |
 |---|---|---|---|---|---|
@@ -103,9 +104,9 @@ These numbers are a made-up example. The useful habits it shows:
 3. **Write down every change you make.** Otherwise you cannot tell what moved the position.
 4. **Add keywords you find in the search report.** They are searches YouTube already matches you to.
 
-## Rank checks for tags, hashtags and channels
+## How do you check rankings for tags, hashtags and channels?
 
-People search for checkers for several things that are not quite the same as video rank.
+Tag and hashtag rank checks are manual searches done once per tag or hashtag, while "channel rank" usually means ranking channels by subscribers or views, not search position. People search for checkers for these three things, and none is quite the same as video rank.
 
 ### Tag rank checkers
 
@@ -119,9 +120,9 @@ Clicking a hashtag on YouTube opens a results page of videos that use it. To see
 
 A "channel rank checker" usually means ranking channels by subscribers or views, not search position. For that, look up the channel's public numbers with the [YouTube Subscriber Count Checker](../../creator-tools/youtube-subscriber-count-checker/), compare it with the [most subscribed YouTube channels](../../creator-tools/youtube-most-subscribed-channels/) list, or follow day-by-day changes. [How to check any YouTube channel's stats](../how-to-check-any-youtube-channel-stats/) covers what public data can and cannot show.
 
-## If your video is not ranking
+## What should you do if your video is not ranking?
 
-When a video has no YouTube search traffic after two or three weeks, work through this list in order. It is our suggested order, from the most common cause.
+If a video has no YouTube search traffic after two or three weeks, check in order whether anyone searches the phrase, whether the competition is beatable, whether the title and description match the search, whether the video answers fast, and whether it is the format searchers want. The order is Passive Array's suggestion, from the most common cause.
 
 1. **Does anyone search the phrase?** Type it into YouTube and check whether autocomplete suggests it. If not, the video may be well optimized for a search nobody makes. [Free YouTube keyword research](../free-youtube-keyword-research/) shows how to check demand without modelled numbers.
 2. **Is the competition beatable?** If the top ten are all large channels with recent, exact-match videos, the phrase may be too competitive for now. Target a narrower phrase with the next video.
@@ -132,7 +133,9 @@ When a video has no YouTube search traffic after two or three weeks, work throug
 
 If you change something, change one thing, log the date, and wait at least a week before judging. Studio's Test & compare can test up to three titles and thumbnails on long-form videos and picks the one with the highest watch time; it does not work for Shorts.
 
-## What not to do
+## What should you not do when checking YouTube rankings?
+
+When checking YouTube rankings, do not click your own video repeatedly, buy ranking boosts, rewrite a title that is working or judge rank on day one:
 
 - **Do not search and click your own video repeatedly.** It does not raise your ranking for anyone else, and it adds noise to your analytics.
 - **Do not buy views or use "ranking boost" services.** YouTube's fake engagement policy says artificial traffic "will not be counted on YouTube and can lead to strikes on your account."

@@ -2,6 +2,7 @@
 title: How Twitch streamers make money in 2026
 description: How Twitch streamers earn in 2026: subs, gift subs, Bits, ads and sponsorships, plus Affiliate and Partner rules, revenue splits and a worked example.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how do creators make money on twitch
 category: Earnings
 tools: twitch-follower-count-checker, twitch-follower-tracker, twitch-channel-comparison
@@ -13,7 +14,9 @@ Twitch streamers make money from five main sources: **subscriptions** (including
 
 Followers do not pay anything directly, but they are the first milestone and the audience every other income stream draws from. You can check any streamer's follower count, live status and recent VOD views for free with the [Twitch follower count checker](../../creator-tools/twitch-follower-count-checker/). This guide covers each income stream, what Twitch pays for it, who qualifies, and what the public numbers can and cannot tell you about a streamer's income.
 
-## The ways Twitch streamers earn, at a glance
+## What are the ways Twitch streamers earn?
+
+Twitch streamers earn from subscriptions, Bits, ad revenue, sponsorships and income off Twitch; the first three need Affiliate or Partner status to pay out. The table shows who pays and what the streamer gets for each:
 
 | Income stream | Who pays | What the streamer gets | Who can earn it |
 |---|---|---|---|
@@ -113,16 +116,16 @@ The FTC's guide for influencers says that in a livestream, "the disclosure shoul
 
 ## Step 6: income off Twitch
 
-The most stable streamers do not rely on Twitch alone:
+Income off Twitch comes from YouTube, merchandise and digital products, affiliate links and other live platforms, and the most stable streamers do not rely on Twitch alone:
 
 - **YouTube.** Edited highlights and VODs earn ad revenue for years, and they bring new viewers back to the stream. Our guide on [getting more views on YouTube Live](../how-to-get-more-views-on-youtube-live/) covers streaming there too, and [how to grow a gaming YouTube channel](../how-to-grow-a-gaming-youtube-channel/) covers the clip side.
 - **Merchandise and digital products.** Emote packs for other streamers, overlays, guides, coaching.
 - **Affiliate links.** Commission on the gear, games or software you use on stream.
 - **Other live platforms.** Some streamers multistream or move. Our comparison of [YouTube alternatives and how each one pays](../youtube-alternatives-for-creators/) includes Twitch and Kick side by side.
 
-## Twitch Partner: what changes
+## What changes when you become a Twitch Partner?
 
-Partner is the higher tier. You apply for it after completing the **Path to Partner** achievement in your Creator Dashboard, which is built around streaming regularly with an average of at least 75 viewers per qualifying stream, or by showing a large, engaged audience elsewhere. Twitch says completing the achievement "is not a guarantee of Partnership." Applicants who complete it can expect a reply within 7 business days, and others may wait 2 to 4 weeks.
+A Twitch Partner gets more emotes, longer VOD storage, faster support, a longer broadcast delay and extra free subscriptions than an Affiliate. Partner is the higher tier. You apply for it after completing the **Path to Partner** achievement in your Creator Dashboard, which is built around streaming regularly with an average of at least 75 viewers per qualifying stream, or by showing a large, engaged audience elsewhere. Twitch says completing the achievement "is not a guarantee of Partnership." Applicants who complete it can expect a reply within 7 business days, and others may wait 2 to 4 weeks.
 
 Per Twitch's Partner page, Partners get:
 
@@ -134,13 +137,13 @@ Per Twitch's Partner page, Partners get:
 
 Partner does not automatically raise the subscription split. The higher splits come from the Plus Program, which Affiliates can also reach.
 
-## Getting paid
+## When do Twitch streamers get paid?
 
-Twitch's payout threshold is **$50**. Its May 2026 post says you "automatically receive a payout when you reach the $50 minimum payout threshold if you're eligible." Before your first payout, set up your payout and tax details in the Creator Dashboard, because missing tax information delays payments.
+Twitch pays streamers automatically once their balance reaches the **$50** payout threshold, provided payout and tax details are set up. Twitch's May 2026 post says you "automatically receive a payout when you reach the $50 minimum payout threshold if you're eligible." Before your first payout, set up your payout and tax details in the Creator Dashboard, because missing tax information delays payments.
 
-## A worked example
+## Worked example: a Twitch Affiliate with 40 subscribers
 
-Say a streamer is an Affiliate with 40 Tier 1 subscribers, 10,000 Bits cheered a month and ads at 3 minutes an hour. This is an example, not a real channel, and it uses gross US prices, so the real payout will be lower after taxes and fees.
+This worked example follows a made-up Twitch Affiliate with 40 Tier 1 subscribers, 10,000 Bits cheered a month and ads at 3 minutes an hour. This is an example, not a real channel, and it uses gross US prices, so the real payout will be lower after taxes and fees.
 
 1. **Subscriptions.** 40 x $5.99 = $239.60 gross. At the standard 50/50 split, up to about $120 before deductions.
 2. **Bits.** 10,000 x $0.01 = $100.
@@ -153,9 +156,9 @@ Now say the same streamer reaches 100 Plus Points for three months in a row. The
 
 One sponsored stream at a fair rate can be worth more than the whole month above. That is the pattern for most mid-sized streamers: Twitch income covers the basics, sponsorships and off-platform income grow it.
 
-## What public Twitch stats can tell you about a streamer's income
+## What can public Twitch stats tell you about a streamer's income?
 
-Many people search for "twitch stats money" or "twitch stats subs" hoping to see what a streamer earns. Here is what is public and what is not:
+Public Twitch stats show followers, live viewers, VOD views and Partner or Affiliate status, but not subscriber counts, Bits or ad revenue, so they cannot show what a streamer earns. Many people search for "twitch stats money" or "twitch stats subs" hoping to see what a streamer earns. Here is what is public and what is not:
 
 | Number | Public? | What it says about income |
 |---|---|---|
@@ -172,10 +175,12 @@ What you can do with public data is compare growth. The [Twitch follower tracker
 
 ![Twitch channel comparison of shroud, pokimane and LIRIK on followers, live viewers, average VOD views and followers per year](twitch-channel-comparison.webp "Public numbers from the free Twitch channel comparison. Subscriber counts and income are not public.")
 
-## Mistakes that hold Twitch income back
+## What mistakes hold Twitch income back?
+
+The mistakes that hold Twitch income back are chasing followers over viewers, buying followers or view bots, running too few or too many ads, ignoring the Plus Program, underpricing sponsorships and not showing goals on screen:
 
 - **Chasing followers over viewers.** Followers get you to Affiliate, but average viewers drive subs, Bits, ads and sponsorships.
-- **Buying followers or using view bots.** fake accounts can drop out of totals, and inflated numbers fall apart the moment a brand looks at chat activity.
+- **Buying followers or using view bots.** Fake accounts can drop out of totals, and inflated numbers fall apart the moment a brand looks at chat activity.
 - **Running no ads, or far too many.** Below 3 minutes an hour you lose the 55% share, and too many breaks push viewers away. Use the density slider and test.
 - **Ignoring the Plus Program.** Tier 2 and Tier 3 subs count for more points. A small push on higher tiers can move you up a split level.
 - **Underpricing sponsorships.** Quote on average viewers and include clips, overlays and usage rights as separate items.

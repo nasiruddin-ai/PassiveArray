@@ -23,7 +23,7 @@ module.exports = [
     intent: "estimate",
     buttonLabel: "Calculate",
     short: "Work out CPM, ad cost or impressions from the other two, plus playback-based CPM and the creator's 55% share.",
-    intro: "Pick what you want to find and fill in the other two numbers. The calculator gives the CPM, what the ads cost or how many impressions a budget buys, and, for ads on a long YouTube video, what the creator receives at YouTube's 55% share.",
+    intro: "Work out YouTube CPM with CPM = ad cost / ad impressions x 1,000, or turn the formula around to find what impressions cost or how many a budget buys. Add monetized playbacks for playback-based CPM; the creator's 55% long-form share is shown as an upper estimate.",
     inputs: [
       MODE("mode", "What do you want to find?", [["cpm", "CPM, from ad cost and impressions"], ["cost", "Ad cost, from CPM and impressions"], ["impressions", "Impressions, from budget and CPM"]], "cpm"),
       { id: "cost", label: "Ad cost or budget ($)", type: "number", value: 7, min: 0, optional: true, hint: "Not needed when you are finding the cost" },
@@ -45,7 +45,7 @@ module.exports = [
     intent: "estimate",
     buttonLabel: "Calculate",
     short: "Work out your YouTube RPM from revenue and views, your earnings from an RPM, or the views you need for a target income.",
-    intro: "Pick what you want to find and fill in the other two numbers from YouTube Studio. You get your RPM, what you earn per view and per thousand, million and more views, or how many views a month a target income needs.",
+    intro: "Work out your YouTube RPM with RPM = revenue / views x 1,000, or turn the formula around to project earnings from an RPM or the views a target income needs. Pick what you want to find and fill in the other two numbers from YouTube Studio.",
     inputs: [
       MODE("mode", "What do you want to find?", [["rpm", "RPM, from revenue and views"], ["earnings", "Earnings, from RPM and views"], ["views", "Views needed, from a target and RPM"]], "rpm"),
       { id: "revenue", label: "Revenue or target income ($)", type: "number", min: 0, optional: true, value: 250, hint: "Your estimated revenue in YouTube Studio, or the income you are aiming for" },
@@ -66,7 +66,7 @@ module.exports = [
     intent: "rank",
     buttonLabel: "Check chapters",
     short: "Paste a description or timestamp list and see whether YouTube will turn it into chapters, with each problem pointed out.",
-    intro: "Paste your video description, or just the list of timestamps and titles. The checker applies YouTube's chapter rules, lists every chapter with its length, flags anything that would stop chapters from showing, and gives you a clean list to copy back.",
+    intro: "Check whether a YouTube description's timestamps will become chapters. Paste the description or just the timestamps and titles: the free checker tests YouTube Help's rules (first timestamp 00:00, at least three in ascending order, every chapter 10 seconds or longer), lists every chapter with its length, flags anything that would stop chapters from showing and gives you a clean list to copy back.",
     inputs: [
       { id: "text", label: "Description or timestamps", type: "textarea", rows: 9, placeholder: "00:00 Intro\n01:10 Flights\n04:30 Where to sleep\n09:05 Food" },
       { id: "length", label: "Video length", type: "text", placeholder: "Optional, e.g. 12:40", optional: true, hint: "Lets the checker measure the last chapter and catch times past the end" },
@@ -128,7 +128,7 @@ module.exports = [
     intent: "check",
     buttonLabel: "Calculate",
     short: "Find the aspect ratio of any size, resize it without stretching, and see which YouTube, Shorts and Instagram formats it fits.",
-    intro: "Enter a width and height to get the aspect ratio. Add a new width or a new height to get the matching other side, so an image or video scales without stretching. The result shows the standard sizes for that ratio and where it fits on YouTube and Instagram.",
+    intro: "Free aspect ratio calculator for images and video, no sign-up. Enter a width and height to get the aspect ratio. Add a new width or a new height to get the matching other side, so an image or video scales without stretching. The result shows the standard sizes for that ratio and where it fits on YouTube and Instagram.",
     inputs: [
       { id: "w", label: "Width (pixels)", type: "number", value: 1920, min: 1 },
       { id: "h", label: "Height (pixels)", type: "number", value: 1080, min: 1 },
@@ -149,7 +149,7 @@ module.exports = [
     intent: "create",
     buttonLabel: "Generate usernames",
     short: "Thirty Instagram username ideas from your name and topic, using only letters, numbers, periods and underscores.",
-    intro: "Type your name or brand and, if you like, what you post about. You get thirty username ideas built only from the characters Instagram usernames use, short enough to fit TikTok's rules too, so you can try to claim the same name on both.",
+    intro: "Free Instagram username generator, no sign-up. Type your name or brand and, if you like, what you post about. You get thirty username ideas built only from the characters Instagram usernames use, short enough to fit TikTok's rules too, so you can try to claim the same name on both.",
     inputs: USERNAME_INPUTS,
     how: [
       "Ideas use only letters, numbers, periods and underscores. Instagram Help suggests adding periods, numbers, underscores or abbreviations when the name you want is taken.",
@@ -165,7 +165,7 @@ module.exports = [
     intent: "create",
     buttonLabel: "Generate usernames",
     short: "Thirty TikTok username ideas that meet TikTok's rules: 2 to 24 characters, letters, numbers, underscores and periods.",
-    intro: "Type your name or brand and, if you like, what you post about. You get thirty TikTok username ideas, each checked against the rules TikTok Support publishes, ready to copy.",
+    intro: "Free TikTok username generator, no sign-up. Type your name or brand and, if you like, what you post about, and get up to 30 username ideas that meet TikTok's rules: 2 to 24 characters, only letters, numbers, underscores and periods, and no period at the end. Each idea links to its TikTok profile address, so you can check whether it is taken.",
     inputs: USERNAME_INPUTS,
     how: [
       "TikTok Support: a username must contain 2 to 24 characters, can only contain letters, numbers, underscores and periods, and periods cannot be added to the end.",

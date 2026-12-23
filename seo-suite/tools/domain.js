@@ -279,7 +279,7 @@
   PA.add("domain", [
     {
       slug: "whois-lookup", name: "WHOIS Lookup", kind: "A", button: "Look up domain",
-      lead: "See the public registration record of a domain: registrar, creation and expiry dates, status codes, nameservers and DNSSEC.",
+      lead: "See the public registration record of a domain: registrar, creation and expiry dates, status codes, nameservers and DNSSEC. Free, no sign-up.",
       fields: [{ id: "domain", label: "Domain", type: "text", placeholder: "example.com" }],
       test: { domain: TEST_DOMAIN },
       run: function (v, ctx) {
@@ -305,9 +305,9 @@
       guideUpdated: "December 2026 against ICANN's RDAP pages and Registration Data Policy, RFC 3912 (WHOIS), RFC 9083 (RDAP responses), RFC 5731, RFC 3915 and RFC 8056 (domain status values), and the RDAP.org service documentation",
       guide: {
         about: [
-          "A WHOIS lookup answers three questions about a domain: which registrar manages it, when the current registration began and when it runs out. Type a domain and this tool fetches its public registration record, then shows the registrar with its IANA ID, the registered, expiry and last changed dates, the nameservers, whether DNSSEC is signed, the registrar's abuse contact when the record carries one, and every status code with a plain English meaning.",
-          "Under the hood it uses RDAP, the Registration Data Access Protocol, which ICANN describes as the replacement for the WHOIS protocol. Old WHOIS sent free text with no fixed layout (RFC 3912), so every registry's output looked different. RDAP returns structured JSON over HTTPS (RFC 9083). ICANN states that since 28 January 2025 registries and registrars for generic extensions, apart from a few named exceptions, are no longer required to run the old WHOIS service.",
-          "The query goes through RDAP.org, which redirects it to the RDAP server registered with IANA for that extension, normally the registry's own. Only the registrable domain has a record, so blog.example.com is looked up as example.com and a note says so. The tool finds that domain by keeping the last two labels, or three for endings such as co.uk and com.au, so a rare suffix outside those patterns can be cut in the wrong place.",
+          "A WHOIS lookup answers three questions about a domain: which registrar manages it, when the current registration began and when it runs out. Type a domain and the Passive Array WHOIS Lookup, free and with no sign-up, fetches its public registration record, then shows the registrar with its IANA ID, the registered, expiry and last changed dates, the nameservers, whether DNSSEC is signed, the registrar's abuse contact when the record carries one, and every status code with a plain English meaning.",
+          "Under the hood the WHOIS Lookup uses RDAP, the Registration Data Access Protocol, which ICANN describes as the replacement for the WHOIS protocol. Old WHOIS sent free text with no fixed layout (RFC 3912), so every registry's output looked different. RDAP returns structured JSON over HTTPS (RFC 9083). ICANN states that since 28 January 2025 registries and registrars for generic extensions, apart from a few named exceptions, are no longer required to run the old WHOIS service.",
+          "The query goes through RDAP.org, which redirects it to the RDAP server registered with IANA for that extension, normally the registry's own. Only the registrable domain has a record, so blog.example.com is looked up as example.com and a note says so.",
         ],
         how: [
           "Type the domain into the Domain box. A full address such as https://www.example.com/page also works: the tool keeps only the host name.",
@@ -318,16 +318,16 @@
         ],
         sections: [
           {
-            h: "Reading the registration record",
+            h: "What does each field in a WHOIS record mean?",
             p: [
-              "Registered on is the creation date of the current registration, not of the name's first ever use. If a domain lapsed and someone registered it again, the clock restarted, so this date can be far younger than the site that once lived there. Expires on is the end of the period paid for so far, and an automatic renewal moves it forward, sometimes only shortly before or after the old date. Last changed records the latest edit to the registry entry, such as a renewal or a nameserver update.",
-              "Registrant and Registrant country appear only when the registry publishes them, which for most domains it does not. The tool reads the registry's record and does not follow the link onward to the registrar's own RDAP service, where some registrars publish extra fields. Registrar abuse contact is the address for reporting spam, phishing or malware hosted on the domain.",
+              "In a WHOIS record, Registered on is the creation date of the current registration, not of the name's first ever use. If a domain lapsed and someone registered it again, the clock restarted, so this date can be far younger than the site that once lived there. Expires on is the end of the period paid for so far, and an automatic renewal moves it forward, sometimes only shortly before or after the old date. Last changed records the latest edit to the registry entry, such as a renewal or a nameserver update.",
+              "Registrant and Registrant country appear only when the registry publishes them, which for most domains it does not. Registrar abuse contact is the address for reporting spam, phishing or malware hosted on the domain.",
               "Nameservers should match the company that hosts your DNS. A mismatch after a move means the change was never made at the registrar or has not been accepted yet. DNSSEC reads Signed when the registry record says the delegation is signed. If you plan to switch DNS hosts while it is signed, turn DNSSEC off at the registrar or move the keys first, or the domain can stop resolving for anyone whose resolver validates signatures.",
             ],
           },
           {
-            h: "What the status codes mean and when to act",
-            p: ["Status values come from EPP, the protocol registrars use to talk to registries (RFC 5731, with the grace period codes added by RFC 3915). RDAP spells them as separate words (RFC 8056), so clientTransferProhibited appears as client transfer prohibited. Codes that start with client are set by the registrar, and codes that start with server are set by the registry. The ones that matter most:"],
+            h: "What do WHOIS status codes mean, and when should you act?",
+            p: ["WHOIS status codes show what the registrar and the registry allow or block for a domain: most are routine locks and grace periods that need no action, while hold, redemption period and pending delete need action at once. Status values come from EPP, the protocol registrars use to talk to registries (RFC 5731, with the grace period codes added by RFC 3915). RDAP spells them as separate words (RFC 8056), so clientTransferProhibited appears as client transfer prohibited. Codes that start with client are set by the registrar, and codes that start with server are set by the registry. The ones that matter most:"],
             list: [
               "client transfer prohibited: the normal lock against unauthorised transfers. Leave it on, and ask your registrar to lift it only while you are moving the domain.",
               "client hold or server hold: the domain is suspended and does not resolve. Contact the registrar; unpaid fees, unverified contact details and legal disputes are among the reasons a hold is set.",
@@ -338,25 +338,33 @@
             ],
           },
           {
-            h: "WHOIS lookup or domain history check?",
+            h: "Should you use a WHOIS lookup or a domain history check, and what can the WHOIS Lookup not show?",
             p: [
-              "A registration record describes the current registration only. It cannot tell you how long a website has existed, whether the name was dropped and picked up by someone else, or what it used to host. For that, run the Domain History Checker, which compares the Wayback Machine's first capture of the domain with the registration date from this same RDAP record and flags years with no archived copies.",
+              "Use a WHOIS lookup for the current registration and a domain history check for the domain's past. A registration record describes the current registration only. It cannot tell you how long a website has existed, whether the name was dropped and picked up by someone else, or what it used to host. For that, run the Domain History Checker, which compares the Wayback Machine's first capture of the domain with the registration date from this same RDAP record and flags years with no archived copies.",
               "To watch renewal dates for a portfolio, the Domain Expiry Checker takes up to 20 domains and sorts them by days left. To see what the nameservers actually answer, as opposed to which nameservers the registry lists, use the DNS Record Lookup.",
+              "The WHOIS Lookup shows only what the registry publishes through RDAP, so some answers are missing or delayed:",
+            ],
+            list: [
+              "Owner details: names, street addresses and phone numbers are redacted for most domains, so the record rarely shows who owns a domain. The first question in the FAQ explains where to go instead.",
+              "Registry record only: the tool reads the registry's record and does not follow the link onward to the registrar's own RDAP service, where some registrars publish extra fields.",
+              "Extensions without RDAP: a country extension with no RDAP service registered with IANA returns No record, even when the domain exists.",
+              "Registrable domain guess: the tool keeps the last two labels of the name, or three for endings such as co.uk and com.au, so a rare suffix outside those patterns can be cut in the wrong place.",
+              "Cached results: a lookup is kept for up to an hour, so a renewal or nameserver change made minutes ago may not show yet.",
             ],
           },
         ],
         faq: [
-          ["Can I find out who owns a domain?", "Usually not from the public record. ICANN's Registration Data Policy, in force since 21 August 2025, requires registrars and registries to redact personal data such as the registrant's name, street address and phone number where the law requires it, and allows them to redact it for other reasons as well. Where the email is redacted, the registrar must publish an email address or a web form for reaching the registrant, so start on the registrar's website."],
+          ["Can I find out who owns a domain?", "Usually not from the public record. ICANN's Registration Data Policy, in force since 21 August 2025, requires registrars and registries to redact personal data such as the registrant's name, street address and phone number where the law requires it, and allows them to redact it for other reasons as well. Where the email is redacted, the registrar must publish an email address or a web form for reaching the registrant, so start on the registrar's website. People with a legitimate interest, such as law enforcement, intellectual property and cybersecurity professionals, can ask for non-public data through ICANN's Registration Data Request Service (RDRS), which passes the request to registrars that take part."],
           ["Why does it say No record for a domain that works?", "RDAP.org only knows the RDAP services registered with IANA, and some country extensions have none, so the lookup comes back empty even though the domain exists. Check that country's registry website directly. An unregistered name gives the same result."],
           ["What is the difference between WHOIS and RDAP?", "Both publish registration data. WHOIS is an older text protocol whose output format was never standardised. RDAP returns structured JSON over HTTPS with defined field names, and ICANN calls it the replacement for WHOIS."],
           ["Why is the expiry date in the past when the site still works?", "The registry may be holding the domain in a grace period after the date, or an automatic renewal has not been recorded yet. If it is your domain, check with the registrar the same day. A result can also be up to an hour old, because lookups are cached for that long."],
-          ["Why do these nameservers differ from the NS records in a DNS lookup?", "This list is the delegation held at the registry, which tells resolvers where to go. The NS records in DNS are published by those nameservers themselves. The two should agree. When they do not, update whichever is out of date, which after a change of DNS host is usually the registrar side."],
+          ["Why do these nameservers differ from the NS records in a DNS lookup?", "The nameserver list in the WHOIS Lookup is the delegation held at the registry, which tells resolvers where to go. The NS records in DNS are published by those nameservers themselves. The two should agree. When they do not, update whichever is out of date, which after a change of DNS host is usually the registrar side."],
         ],
       },
     },
     {
       slug: "domain-expiry-checker", name: "Domain Expiry Checker", kind: "A", button: "Check expiry dates",
-      lead: "Check when up to 20 domains expire, sorted by the days left, so none of them lapses by accident.",
+      lead: "Check when up to 20 domains expire, straight from each registry's RDAP record, sorted by days left so none of them lapses by accident.",
       fields: [{ id: "domains", label: "Domains", hint: "one per line, up to 20", type: "textarea", rows: 6, placeholder: "example.com\nexample.org" }],
       test: { domains: TEST_DOMAIN + "\nwordpress.org" },
       run: function (v, ctx) {
@@ -379,21 +387,81 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against ICANN's Expired Registration Recovery Policy, ICANN's registrant FAQ on domain name renewals and expiration, and the grace and pending period terms in ICANN's gTLD registry agreements",
       guide: {
         about: [
-          "A domain that expires takes the website and the email with it, and a lapsed name can be bought by someone else. This tool looks up the registry record for up to 20 domains at once and sorts them by days left, with anything under 30 days marked in red and anything under 90 in amber.",
-          "It reads the expiry date the registry publishes through RDAP. Some country extensions do not publish an expiry date, or have no RDAP service, and those rows say so instead of guessing.",
+          "The Domain Expiry Checker is a free Passive Array tool, with no sign-up, that shows when up to 20 domains expire and sorts them by the days left. For each domain it reads the expiry date and the registrar from the registry's public registration record, then marks anything under 30 days in red, anything under 90 days in amber and everything else as OK. A domain that expires takes its website and its email down with it, and once the registry deletes the name, anyone can register it.",
+          "The dates come from RDAP, the Registration Data Access Protocol, which ICANN describes as the replacement for WHOIS. Each lookup goes through RDAP.org, which forwards it to the RDAP server listed with IANA for the domain's extension, normally the registry's own. Up to 4 domains are looked up at the same time, and a progress line counts them off.",
+          "Only the registrable domain has an expiry date, so a subdomain such as shop.example.com is checked as example.com, and duplicates are removed before the lookup. The result shows four figures (domains checked, expiring within 30 days, expiring within 90 days, and the soonest expiry date with its domain) and an Expiry dates table with one row per domain, which can be downloaded as domain-expiry.csv.",
+        ],
+        how: [
+          "Type or paste the domains into the Domains box, one per line, up to 20. Full addresses such as https://www.example.com/page work too, because the tool keeps only the host name. Only the first item on each line is read, so put comma separated lists on separate lines.",
+          "Press Check expiry dates and wait for the progress line to reach the last domain.",
+          "Read the four figures first: Expiring within 30 days and Expiring within 90 days show at a glance whether anything needs attention.",
+          "Go down the Expiry dates table, which lists the soonest expiry first and puts domains with no known date at the bottom. The last column names the registrar.",
+          "Renew every red or amber domain at its registrar, or confirm that auto renew is on, then download the CSV to keep a record or to set calendar reminders.",
+        ],
+        sections: [
+          {
+            h: "What does each status in the Domain Expiry Checker mean?",
+            p: [
+              "The Domain Expiry Checker gives every domain one of seven statuses, based on the whole days left between now and the expiry date in the registry record. The Expiring within 30 days and Expiring within 90 days figures include domains that have already expired, and Soonest expiry shows the earliest date among the domains that have one.",
+            ],
+            list: [
+              "OK (green): 90 days or more are left.",
+              "Under 90 days (amber): 30 to 89 days are left. Check that auto renew is on and that the payment card at the registrar is still valid.",
+              "Under 30 days (red): fewer than 30 days are left. Renew now.",
+              "Expired (red): the expiry date has passed. The domain may keep working for a few days, but the registrar can switch it off at any time.",
+              "No expiry date published (amber): the registry has a record for the domain but shows no expiry date, which happens with some country extensions.",
+              "No record (amber): the registry has no public record. The domain is not registered, or its extension has no RDAP service listed with IANA.",
+              "Lookup failed (amber): the RDAP service did not answer or returned an error. Run the check again later.",
+            ],
+          },
+          {
+            h: "What happens when a domain expires?",
+            p: [
+              "An expired domain on a generic extension such as .com, .net or .org does not disappear on the expiry date. ICANN's Expired Registration Recovery Policy and the grace periods in ICANN's registry agreements set the minimum steps, and each registrar adds its own deadlines and fees on top. Country code extensions such as .uk or .de follow their own registry's rules, so check the registrar's terms for those.",
+            ],
+            list: [
+              "Before expiry: the registrar must send renewal reminders about one month and about one week before the expiry date.",
+              "Just after expiry: the registrar must send another notice within five days. Where the registry allows it, the registrar must also interrupt the domain's DNS for at least the last eight days in which the owner can still renew, so the website and email stop working.",
+              "Auto renew grace period: at the registry, an expired name is renewed for a year automatically, and the registrar has up to 45 days to keep or delete it. Registrars set their own, often shorter, deadline for renewing at the normal price.",
+              "Redemption grace period: once the registrar deletes the name, the registry holds it for 30 days with DNS switched off. The previous owner can still restore it through the registrar, usually for a restore fee.",
+              "Pending delete: if nobody restores the name, it stays in pending delete for 5 days and is then released for anyone to register.",
+            ],
+          },
+          {
+            h: "Why does an expiry date jump a year ahead, or stay in the past while the site still works?",
+            p: [
+              "The expiry date in the registry record does not always match what the owner has paid for. When a registry renews names automatically at expiry, the date can move forward a year on the expiry day even though the owner has not paid the registrar, because the registrar can still delete the name during the 45 day auto renew grace period. A date that moved forward is a good sign, not proof that the domain is safe: the registrar account shows the real state.",
+              "The opposite also happens: a date in the past for a domain that still works. The registry may be holding the name in a grace period, or a renewal has not been recorded yet. Lookups are cached for up to an hour, so a renewal made a few minutes ago may not show either. If it is your domain, check the registrar account the same day.",
+            ],
+          },
+          {
+            h: "What can the Domain Expiry Checker not tell you?",
+            p: ["The Domain Expiry Checker reads one public date per domain, so some questions stay open:"],
+            list: [
+              "Auto renew and payment: the registry record does not show whether auto renew is on or whether the card on file will work. Check both in the registrar account.",
+              "Extensions without RDAP: a country extension with no RDAP service listed with IANA returns No record even when the domain exists. Check that country's registry website instead.",
+              "Registrable domain guess: the tool keeps the last two labels of a name, or three for endings such as co.uk and com.au, so a rare suffix outside those patterns can be cut in the wrong place.",
+              "20 domains per check: a longer list is refused with a message, so split it into batches of 20.",
+              "No alerts: the tool checks dates only when you press the button and sends no reminders. Keep the CSV and set calendar reminders, and watch for the registrar's renewal notices.",
+              "SSL certificates: a certificate has its own end date, unrelated to the domain's. Check it with the SSL Certificate Checker.",
+            ],
+          },
         ],
         faq: [
-          ["What happens when a domain expires?", "For most generic extensions the site and email stop working within days, then there is a grace period in which the owner can renew at the normal price, followed by a redemption period with a restore fee. After that the name is released."],
-          ["Why is a date in the past shown for a domain that still works?", "Registries often keep a domain live for a while after the date, and auto renewal can be recorded a little late. Check with the registrar straight away if it is your domain."],
-          ["Can I check subdomains?", "Expiry belongs to the registrable domain. If you enter a subdomain, the tool checks the domain it sits under."],
+          ["How do I check when a domain expires?", "Enter the domain in the Domain Expiry Checker and press Check expiry dates. The tool reads the expiry date from the registry's RDAP record and shows it with the days left and the registrar. For one domain with its full record, including status codes and nameservers, the WHOIS Lookup shows the same date alongside the other fields."],
+          ["Can I check subdomains?", "Expiry belongs to the registrable domain, not to its subdomains. If you enter blog.example.com, the Domain Expiry Checker checks example.com, and two subdomains of the same domain are checked once."],
+          ["How long after expiry can I still renew a domain?", "It depends on the registrar and the extension. For generic extensions, ICANN's Expired Registration Recovery Policy lets the owner renew from the expiry date through the period in which the registrar has switched off the domain's DNS, and registrars publish their own deadlines on top of that. After the registrar deletes the name, it can usually still be restored during the 30 day redemption grace period, for a restore fee."],
+          ["Does an expired domain hurt SEO?", "An expired domain hurts SEO once the website stops loading. After expiry the registrar interrupts the domain's DNS, so visitors and search engine crawlers cannot reach the site, and pages that stay unreachable can drop out of search results. If the name is released and someone else registers it, the new owner gets the traffic from every link that still points to it."],
+          ["Is my list of domains stored?", "No. The Domain Expiry Checker sends each domain to the RDAP lookup and shows the result in your browser, and nothing is stored. Lookups can be cached for up to an hour, so the same domain checked twice in that time gives the same answer."],
         ],
       },
     },
     {
       slug: "dns-record-lookup", name: "DNS Record Lookup", kind: "A", button: "Look up records", live: true,
-      lead: "Look up the A, AAAA, CNAME, MX, TXT, NS, SOA and CAA records of any domain or subdomain, with TTLs.",
+      lead: "Look up the A, AAAA, CNAME, MX, TXT, NS, SOA and CAA records of any domain or subdomain, with TTLs. Free, no sign-up.",
       fields: [
         { id: "name", label: "Domain or subdomain", type: "text", placeholder: "example.com" },
         { id: "type", label: "Record type", type: "select", half: true, value: "ALL", options: [["ALL", "All common types"], "A", "AAAA", "CNAME", "MX", "TXT", "NS", "SOA", "CAA"] },
@@ -425,7 +493,7 @@
       guideUpdated: "December 2026 against RFC 1034 and RFC 1035 (the DNS), RFC 2181, RFC 2308 (negative caching), RFC 3596 (AAAA), RFC 4035 (DNSSEC validation), RFC 5321 (MX), RFC 7208 (SPF) and RFC 8659 (CAA)",
       guide: {
         about: [
-          "A DNS record lookup shows what a domain publishes in DNS right now: where its website lives, which servers accept its email, which text records prove ownership and which nameservers are in charge. Type a domain or subdomain and this tool asks a public resolver for eight record types, A, AAAA, CNAME, MX, TXT, NS, SOA and CAA, then lists every answer in one table with its type, the name it belongs to, its value and its time to live.",
+          "A DNS record lookup shows what a domain publishes in DNS right now: where its website lives, which servers accept its email, which text records prove ownership and which nameservers are in charge. Type a domain or subdomain and the Passive Array DNS Record Lookup, free and with no sign-up, asks a public resolver for eight record types, A, AAAA, CNAME, MX, TXT, NS, SOA and CAA, then lists every answer in one table with its type, the name it belongs to, its value and its time to live.",
           "The questions travel over HTTPS to the resolver you pick: Cloudflare, Google, Quad9, AliDNS or AdGuard DNS. A recursive resolver answers from its cache when it can and asks the domain's own nameservers when it cannot, so the table shows what people using that resolver are being told, which can trail an edit you made a few minutes ago. Each answer is also kept for up to a minute after a lookup, so an instant repeat returns the same result.",
           "You can paste a full URL: the scheme, path and port are stripped, and a name written in another script is converted to its ASCII form before the query is sent.",
         ],
@@ -438,8 +506,8 @@
         ],
         sections: [
           {
-            h: "How to read each record type",
-            p: ["Every row is one answer. The Name column normally repeats what you typed, but when the name is an alias you also get rows for the alias target, because the resolver follows the CNAME and returns the records found at its end. TTL appears in seconds, minutes, hours or days."],
+            h: "What does each DNS record type mean?",
+            p: ["Each DNS record type answers one question about a name: A and AAAA give its IP addresses, CNAME makes it an alias, MX names its mail servers, TXT holds text such as SPF and verification strings, NS and SOA describe the zone, and CAA limits which certificate authorities may issue for it. In the DNS Record Lookup table every row is one answer. The Name column normally repeats what you typed, but when the name is an alias you also get rows for the alias target, because the resolver follows the CNAME and returns the records found at its end. TTL appears in seconds, minutes, hours or days."],
             list: [
               "A and AAAA: the IPv4 and IPv6 addresses of the server (RFC 1035 and RFC 3596). Several A rows for one name are normal for load balanced or proxied sites.",
               "CNAME: this name is an alias for another name. RFC 1034 and RFC 2181 forbid any other data at a name that holds a CNAME, which is why the bare domain, home to the SOA and NS records, cannot be one.",
@@ -451,26 +519,34 @@
             ],
           },
           {
-            h: "When the answer is not what you expected",
+            h: "Why does a DNS lookup show no records or the wrong value?",
             p: [
-              "No such name means the resolver returned NXDOMAIN: nothing at all exists at that name. Check the spelling, then check that the record was created in the zone your domain really uses. If you moved DNS hosts, the NS rows tell you which provider is answering, and edits made at the old provider have no effect.",
+              "A DNS lookup shows no records or an old value when the name was never created, the record sits in a zone your domain no longer uses, a resolver still holds a cached answer, or DNSSEC validation fails. In the DNS Record Lookup, No such name means the resolver returned NXDOMAIN: nothing at all exists at that name. Check the spelling, then check that the record was created in the zone your domain really uses. If you moved DNS hosts, the NS rows tell you which provider is answering, and edits made at the old provider have no effect.",
               "No records means the name exists but holds none of the types you asked for. That is expected for a subdomain asked for MX or NS. It can also hide a fault: a resolver that validates DNSSEC refuses to pass on answers whose signatures fail and reports a server failure instead (RFC 4035), which this tool shows as an empty result. If a name you know has records comes back empty from every resolver, check whether DNSSEC was left switched on at the registrar after a move to new nameservers.",
-              "A value that differs from your DNS dashboard usually has one of three causes. The resolver still holds the old answer until the TTL in the table runs down. A proxy service is answering with its own addresses in front of your server. Or your DNS host is publishing an alias at the bare domain as plain A records, a workaround some hosts offer for the CNAME rule above.",
+              "A value that differs from your DNS dashboard usually has one of three causes. The resolver still holds the old answer until the TTL in the table runs down. A proxy service is answering with its own addresses in front of your server. Or your DNS host is publishing an alias at the bare domain as plain A records, a workaround some hosts offer because a bare domain cannot hold a CNAME record.",
               "When the resolver fails to answer for some types, a note under the table names them; run the lookup again to fill the gaps. When it does not answer at all, pick another resolver.",
             ],
           },
           {
-            h: "DNS record lookup or DNS propagation checker?",
+            h: "Should you use a DNS record lookup or a DNS propagation checker, and what can the DNS Record Lookup not show?",
             p: [
-              "This tool asks one resolver about many record types, so it answers the question of what a name publishes. The DNS Propagation Checker works the other way round: it asks Cloudflare, Google, Quad9, AliDNS and AdGuard for one record type at the same moment and lines their answers up, with an optional expected value that marks each resolver as matching or not. Reach for it straight after an edit, when what you need to know is whether the new value has reached the big public resolvers.",
+              "Use a DNS record lookup to see everything one name publishes, and a DNS propagation checker to see whether one changed record has reached the big public resolvers. The DNS Record Lookup asks one resolver about many record types, so it answers the question of what a name publishes. The DNS Propagation Checker works the other way round: it asks Cloudflare, Google, Quad9, AliDNS and AdGuard for one record type at the same moment and lines their answers up, with an optional expected value that marks each resolver as matching or not. Reach for it straight after an edit, when what you need to know is whether the new value has reached the big public resolvers.",
               "Mail records have narrower tools of their own. The MX Lookup names the email provider behind the mail servers, and the SPF, DKIM and DMARC checkers read those TXT records and explain each part, which this table does not attempt.",
+              "The DNS Record Lookup reports what one public resolver says about one name, so some records never appear:",
+            ],
+            list: [
+              "Eight record types only: A, AAAA, CNAME, MX, TXT, NS, SOA and CAA. SRV, PTR, DS, DNSKEY and HTTPS records are not queried.",
+              "One name per lookup: the tool does not list a domain's subdomains or transfer a whole zone. The Subdomain Finder lists subdomains that appear in public certificate transparency logs.",
+              "Public view only: the query goes to a public resolver, so names that exist only inside a company network are not visible.",
+              "Cached answers: the resolver may still hold an older answer until its TTL runs out, and each answer is also kept on our side for up to a minute.",
+              "Failures shown as empty: a server failure, such as a DNSSEC validation error, comes back as No records rather than as a separate error.",
             ],
           },
         ],
         faq: [
-          ["Why are there no NS or MX records on a subdomain?", "Those records normally live on the main domain. A subdomain usually has only an A, AAAA or CNAME record unless it has been delegated or set up to receive mail."],
-          ["What does the TTL column show?", "Time to live is the number of seconds a resolver may keep an answer before asking again (RFC 1035). Because this tool reads from a resolver's cache, the figure is the time remaining on that cached copy, so it counts down between lookups and is often lower than the value set in your zone."],
-          ["Which resolver should I pick?", "For a general check the default is fine. Switch to compare caches after a change, or when one provider times out. If two resolvers disagree, the old answer will disappear from each one once its remaining TTL reaches zero."],
+          ["Why are there no NS or MX records on a subdomain?", "NS and MX records normally live on the main domain. A subdomain usually has only an A, AAAA or CNAME record unless it has been delegated or set up to receive mail."],
+          ["What does the TTL column show?", "Time to live is the number of seconds a resolver may keep an answer before asking again (RFC 1035). Because the DNS Record Lookup reads from a resolver's cache, the figure is the time remaining on that cached copy, so it counts down between lookups and is often lower than the value set in your zone."],
+          ["Which resolver should I pick?", "For a general check the default, Cloudflare, is fine. Switch to compare caches after a change, or when one provider times out. If two resolvers disagree, the old answer will disappear from each one once its remaining TTL reaches zero."],
           ["How do I look up a DMARC or DKIM record?", "Type the full name where the record lives: _dmarc.example.com for DMARC, or selector._domainkey.example.com for DKIM, where selector is the label your mail provider gave you. Set Record type to TXT. The DMARC and DKIM checkers in this toolkit build those names from the domain, the DKIM one trying common selectors if you have none, and explain what the record says."],
           ["Can I see every record in a zone?", "Not with ordinary queries. Each DNS question names one host and one type, so a lookup only finds what you ask for. Records on other subdomains, or of types outside the eight listed here, will not appear. Your DNS host's dashboard or zone export is the place to see everything."],
         ],
@@ -514,15 +590,92 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against RFC 1034 and RFC 1035 (the DNS and TTL), RFC 2308 (negative caching) and the cache flush pages of Google Public DNS and Cloudflare 1.1.1.1",
       guide: {
         about: [
-          "After you change a DNS record, resolvers around the world keep serving the old answer until their cached copy expires. This tool asks Cloudflare, Google, Quad9, AliDNS and AdGuard for the same record at the same moment and shows each answer side by side, so you can see whether the new value has arrived. Add the value you expect and each resolver is marked as matching or not.",
-          "The result shows the cache state at those five providers. That is a strong indication, since a large share of lookups go through them, but it is not every network: an internet provider's own resolver may lag until the old record's TTL runs out. If one resolver fails to answer it is shown as unavailable and left out of the verdict.",
+          "A DNS propagation checker shows whether a changed DNS record has reached the resolvers people use. A DNS change does not travel outwards: the new value is live on the domain's authoritative nameservers as soon as it is saved, but each recursive resolver keeps serving its cached copy of the old answer until that copy's time to live (TTL) runs out. The Passive Array DNS Propagation Checker, free and with no sign-up, asks five large public resolvers, Cloudflare (1.1.1.1), Google (8.8.8.8), Quad9 (9.9.9.9), AliDNS (223.5.5.5) and AdGuard DNS, for the same record at the same moment over DNS over HTTPS, and lines up their answers.",
+          "Add the value you expect, such as a new IP address, and each resolver is marked as Matches or Different, with a verdict on whether the change has reached all, some or none of them. Without an expected value, the DNS Propagation Checker tells you whether the five answers agree.",
+          "Six record types can be checked: A, AAAA, CNAME, MX, TXT and NS. A subdomain such as www.example.com or _dmarc.example.com works as well as a bare domain, a pasted URL is cut down to its host name, and a name in another script is converted to its ASCII form. Each answer is kept for up to a minute, so an instant repeat returns the same result.",
+        ],
+        how: [
+          "Type the name in Domain or subdomain exactly as it is set up at your DNS host, for example example.com or www.example.com.",
+          "Pick the Record type you changed: A, AAAA, CNAME, MX, TXT or NS. A is the default.",
+          "Optionally, type the new value in Expected value, for example 203.0.113.10.",
+          "Press Check propagation.",
+          "Read the verdict and the table. For any resolver that still shows the old answer, check again once its TTL left has run down.",
+        ],
+        sections: [
+          {
+            h: "What do the DNS Propagation Checker results mean?",
+            p: [
+              "The DNS Propagation Checker result starts with a verdict, then three figures and a table with one row per resolver. Resolvers marked Unavailable are left out of the verdict, and when none answers at all the check stops with an error.",
+              "A resolver counts as matching when one of its answers contains the expected text, compared in lower case with any final dot removed. Part of a TXT record or the host name of an MX record is therefore enough, but 203.0.113.1 also matches 203.0.113.10, so type the full value.",
+              "What each part of the result shows:",
+            ],
+            list: [
+              "Verdict with an expected value: Propagated when every resolver that answered returns it, Partly propagated with a count such as 3 of 5, or Not seen yet when none does.",
+              "Verdict without an expected value: Consistent when every resolver that answered returns the same record, or Answers differ with the number of different answers.",
+              "No record: no resolver returned a record of the chosen type for the name.",
+              "Figures: Resolvers answering (out of 5), Different answers, and Matching expected or, without an expected value, the record type.",
+              "Result column: Found, Matches or Different when the resolver returned the record, NXDOMAIN when the name does not exist, No record when it holds no record of that type, and Unavailable when the resolver did not answer.",
+              "Answer column: the values returned, one per line, or the DNS response code, such as Server failure, when there are none.",
+              "TTL left: the smallest remaining TTL among the resolver's answers, the time until it asks the authoritative nameservers again.",
+            ],
+          },
+          {
+            h: "How long does DNS propagation take?",
+            p: [
+              "DNS propagation takes up to the TTL of the old record, counted from the moment each resolver last fetched it. TTL is the number of seconds a resolver may keep an answer (RFC 1035), so a record with a TTL of 3600 has reached every resolver no more than an hour after the change, plus any delay at your DNS host in publishing it. The TTL left column shows how long each resolver still has to wait.",
+              "Nameserver changes are slower, because the delegation records in the parent zone carry their own TTL: the .com registry publishes them with a TTL of 172800 seconds, which is 48 hours, and the registrar must first send the change to the registry. A brand-new name can also be held back by negative caching: if a resolver looked the name up before it existed, RFC 2308 lets it keep the no such name answer for the smaller of the zone's SOA minimum field and the SOA record's own TTL.",
+              "Example: on 23 December 2026 the DNS Propagation Checker asked for the A record of passivearray.com. Cloudflare, Google, AliDNS and AdGuard DNS all returned 216.198.79.1 with 30 minutes of TTL left, Quad9 did not answer and was left out, and the verdict was Consistent.",
+            ],
+          },
+          {
+            h: "Why do the resolvers show different answers when nothing changed?",
+            p: [
+              "Resolvers show different answers for an unchanged record when the domain answers by location or rotates its addresses. Sites behind content delivery networks, load balancers and geographic DNS services give each resolver the addresses closest to where the question came from, so two resolvers can hold different, equally correct answers. The DNS Propagation Checker compares the full sorted set of answers from each resolver, so it reports Answers differ in that case even though no change is pending. For those domains, set an expected value and check that every resolver returns it.",
+            ],
+          },
+          {
+            h: "How can you speed up DNS propagation?",
+            p: [
+              "You speed up DNS propagation by lowering the record's TTL before the change, not after it. Lower the TTL, for example to 300 seconds, at least one full old TTL before the planned change, so every cached copy expires quickly when you switch, then raise the TTL again once the new value has reached every resolver.",
+              "After a change, you cannot make an internet provider's resolver drop its cached answer early. Two of the five resolvers in this tool offer a manual reset: Google Public DNS has a Flush Cache page and Cloudflare has a Purge Cache page for 1.1.1.1, each of which clears one name and record type from that resolver's cache. Your own computer and browser keep a DNS cache too, which you can clear with ipconfig /flushdns on Windows.",
+            ],
+          },
+          {
+            h: "Why does a resolver show NXDOMAIN, No record or Unavailable?",
+            p: [
+              "NXDOMAIN means the resolver was told the name does not exist at all, No record means the name exists but holds no record of the type you chose, and Unavailable means the resolver did not answer our request. NXDOMAIN on a new subdomain usually means the record was created under a different name, in a zone your domain no longer uses, or that the resolver is still holding a negative answer from before the record existed.",
+              "No record is expected when you ask for a type the name does not use, such as MX on www. The same badge also appears for a server failure, for example when DNSSEC validation fails or the domain's nameservers do not reply, and the Answer column then reads Server failure. Unavailable means the resolver gave no reply within 6 seconds; the DNS Propagation Checker leaves it out of the verdict, and a second check usually fills the gap.",
+            ],
+          },
+          {
+            h: "Should you use the DNS Propagation Checker or the DNS Record Lookup?",
+            p: [
+              "Use the DNS Propagation Checker to see whether one changed record has reached five public resolvers, and the DNS Record Lookup to see everything one name publishes. The DNS Record Lookup asks a single resolver for eight record types at once, including SOA and CAA. For mail records, the MX Lookup names the email provider, and the SPF, DKIM and DMARC checkers read those TXT records and explain each part.",
+            ],
+          },
+          {
+            h: "What can the DNS Propagation Checker not tell you?",
+            p: [
+              "The DNS Propagation Checker samples five public resolvers from one place, so it has limits:",
+            ],
+            list: [
+              "Five resolvers, not every network: an internet provider's or company's own resolver can hold the old answer until its cached copy expires.",
+              "One location: the questions are sent from our server, and resolvers such as Cloudflare and Google answer from their site nearest to it, so domains that answer by location show the answer for that region only.",
+              "Six record types: A, AAAA, CNAME, MX, TXT and NS. SOA, CAA and SRV records are not checked here.",
+              "Contains matching: an expected value matches any answer that contains it, so a short value can match more than intended.",
+              "Failures shown as No record: a server failure gets the same badge as a missing record; read the Answer column to tell them apart.",
+              "One-minute cache: each answer is kept on our side for up to a minute, so a check repeated within that time returns the same result.",
+            ],
+          },
         ],
         faq: [
-          ["How long does DNS propagation take?", "As long as the TTL of the old record, counted from the last time each resolver looked it up. With a TTL of one hour most resolvers update within the hour. Nameserver changes can take a day or two because registry TTLs are long."],
-          ["Why do the resolvers give different IP addresses when nothing changed?", "Sites on content delivery networks and load balancers answer with different addresses depending on where the question comes from. That is normal and does not mean a change is pending."],
-          ["Can I speed propagation up?", "Not after the fact. Before a planned change, lower the record's TTL a day ahead so caches expire quickly, then raise it again afterwards."],
+          ["Why does my website still show the old site after a DNS change?", "Your device, your browser or your internet provider's resolver is still holding the old answer. Check the name in the DNS Propagation Checker: if the five public resolvers already return the new value, clear your computer's DNS cache, restart the browser, or wait for your provider's cached copy to expire."],
+          ["Why is the TTL left different at each resolver?", "Each resolver fetched the record at a different time, and its copy counts down from the record's full TTL from that moment. A resolver with a low TTL left will ask the authoritative nameservers again soon; one with a high value will keep its current answer for longer."],
+          ["Can I check email records with the DNS Propagation Checker?", "Yes. Choose MX to check mail servers, or TXT to check an SPF record on the domain, a DMARC record on _dmarc.example.com or a DKIM key on selector._domainkey.example.com. Put a distinctive part of the new value, such as include:_spf.google.com, in Expected value to see which resolvers have it."],
+          ["Does DNS propagation affect SEO?", "DNS propagation affects SEO only during a server move, when some visitors and crawlers still reach the old server. Keep the old server serving the same pages until the DNS Propagation Checker shows the new value at every resolver and the old TTL has passed, so no visitor or crawler meets an error page during the switch."],
         ],
       },
     },
@@ -555,15 +708,66 @@
           });
         });
       },
+      guideUpdated: "December 2026 against RFC 5321 (SMTP, locating the mail server), RFC 7505 (null MX), RFC 2181 (MX targets must not be aliases) and Google Workspace's MX record setup pages",
       guide: {
         about: [
-          "MX records name the servers that accept email for a domain. Each has a priority number, and sending servers try the lowest number first, moving to the next only when it cannot be reached. This tool lists the MX records in that order, resolves each mail server to its IP address and recognises common providers such as Google Workspace and Microsoft 365 from the host names.",
-          "Use it to confirm a mail migration, to find out why mail to a domain bounces, or to see which provider a company uses. It checks that the records exist and resolve. It does not connect to the mail servers or send a test message.",
+          "The MX Lookup is a free Passive Array tool, with no sign-up, that lists the mail servers of a domain in the order other servers use them, resolves each one to its IP address and names the email provider when it recognises the host names. MX (mail exchanger) records are the DNS records that tell sending mail servers where to deliver email for a domain. Each record has a priority number and a host name, and senders try the lowest number first, moving on only when that server cannot be reached.",
+          "The records are fetched live through Cloudflare's 1.1.1.1 resolver over DNS over HTTPS. The MX Lookup then looks up the IPv4 address of up to 8 mail servers, 4 at a time, and matches the host names against 22 known email and filtering services, among them Google Workspace or Gmail, Microsoft 365, Zoho Mail, Proton Mail, Fastmail, Proofpoint, Mimecast and Namecheap email.",
+          "The result shows three figures (the number of mail servers, the email provider and the lowest priority value, which is tried first), a table of every MX record with its priority, mail server, IP addresses, provider and TTL, which can be downloaded as mx-records.csv, and a list of checks. Use it to confirm a mail migration, to find out why mail to a domain bounces, or to see which provider a company uses.",
+        ],
+        how: [
+          "Type the domain into the Domain box, such as example.com. An email address works too: everything up to the @ is removed.",
+          "Press Look up mail servers.",
+          "Check the Email provider figure to see who handles the domain's mail, and the table to see the mail servers in priority order.",
+          "Read the checks: every mail server should resolve to an IP address, and every MX record should point to a host name.",
+          "After you change MX records, run the lookup again. If the old servers still show, wait for the time in the TTL column to pass and check once more.",
+        ],
+        sections: [
+          {
+            h: "What do the MX Lookup results and checks mean?",
+            p: [
+              "The MX Lookup shows a single warning in place of the table when a domain cannot receive mail normally: No such domain when the domain does not exist in DNS, No MX records when the domain exists but publishes none, and Mail refused when the domain publishes a null MX record. Otherwise it lists the records and runs these checks:",
+            ],
+            list: [
+              "Every mail server resolves to an IP address (pass), or a named server did not resolve to an IPv4 address (fail). A mail server with no address cannot receive mail, which often means an old record was left behind after a change of provider.",
+              "One mail server (info) or several (pass). A single record is normal with hosted providers: Google Workspace's current setup, for example, is one record, smtp.google.com, with priority 1.",
+              "All MX records point to host names (pass), or one points to an IP address (fail). RFC 5321 requires the MX record to contain a domain name that has its own A or AAAA record.",
+              "Servers share a priority value (info): RFC 5321 tells senders to pick among them at random to spread the load.",
+            ],
+          },
+          {
+            h: "What does MX priority mean?",
+            p: [
+              "MX priority, also called preference, sets the order in which sending servers try a domain's mail servers. RFC 5321 says lower numbers are more preferred than higher ones, so the lowest value is tried first, and servers with the same value share the load. Only the order matters, not the size of the numbers: priorities 1 and 5 behave the same as 10 and 50.",
+              "Google Workspace's older setup shows the pattern. ASPMX.L.GOOGLE.COM has priority 1, two ALT servers have priority 5 and two more have priority 10, so mail goes to the first server and falls back to the others only when it cannot be reached. Google says domains that use those five records and receive mail normally need not change them, while new setups use the single smtp.google.com record.",
+            ],
+          },
+          {
+            h: "What happens when a domain has no MX records?",
+            p: [
+              "A domain with no MX records falls back to its own address. RFC 5321 tells senders to treat the domain as if it had an implicit MX record pointing to itself, so mail goes to the server in the domain's A or AAAA record. Few websites run a mail server on that address, so in practice senders keep retrying, typically for about a week according to RFC 7505, and the mail then bounces. The MX Lookup reports such a domain as No MX records.",
+              "A domain that should never receive email can say so with a null MX record, defined in RFC 7505: a single MX record with priority 0 and a single dot as the host name, with no other MX records beside it. Senders then fail at once instead of retrying. The MX Lookup reports such a domain as Mail refused.",
+            ],
+          },
+          {
+            h: "What can the MX Lookup not check?",
+            p: ["The MX Lookup checks that MX records exist and resolve. It does not test delivery, so some problems stay hidden:"],
+            list: [
+              "No connection to the mail servers: the tool does not open an SMTP connection or send a test message, so a server that resolves but refuses connections still passes.",
+              "IPv4 only: mail servers are resolved by their A record, so a server reachable only over IPv6 is reported as not resolving.",
+              "Up to 8 servers resolved: a domain with more than 8 MX records shows Not checked for the rest.",
+              "No alias check: RFC 2181 says the host name in an MX record must not be an alias (CNAME). The tool follows an alias to its address without flagging it.",
+              "Failed lookups: when the DNS resolver returns a server failure instead of an answer, the tool can show No MX records. Run the check again, or compare the result in the DNS Record Lookup.",
+              "Sending side: MX records cover incoming mail only. Whether your outgoing mail is trusted depends on SPF, DKIM and DMARC, which the SPF Record Checker, DKIM Record Checker and DMARC Record Checker test.",
+            ],
+          },
         ],
         faq: [
-          ["What does MX priority mean?", "It sets the order in which servers are tried. Lower numbers come first. Equal numbers share the load between servers."],
-          ["Can a domain work without MX records?", "Mail standards let senders fall back to the domain's A record, but few domains run a mail server there, so in practice mail fails. Set MX records for any domain that should receive email."],
-          ["How long do MX changes take to apply?", "Until the old records' TTL expires at each resolver, often an hour to a day. Keep the old mailbox running during that period so nothing is lost."],
+          ["How do I find the mail server of a domain?", "Enter the domain in the MX Lookup. The mail servers are the host names in the domain's MX records, listed from the lowest priority value, which is tried first. The Email provider figure names the company behind them when the host names match a known service, such as smtp.google.com for Google Workspace."],
+          ["Can a domain receive email without MX records?", "Only in theory. RFC 5321 lets senders fall back to the domain's A or AAAA record, but few domains run a mail server there, so mail fails in practice. Set MX records for any domain that should receive email, and a null MX record for any domain that should not."],
+          ["How long do MX record changes take to apply?", "Until the old records' TTL runs out at each resolver that cached them. The TTL column in the MX Lookup shows how long each record may be cached. Google says new Google Workspace MX records can take up to 72 hours to be recognised, so keep the old mailbox running during the switch so nothing is lost."],
+          ["Can an MX record point to an IP address or a CNAME?", "No. RFC 5321 requires an MX record to contain a domain name with its own A or AAAA record, and RFC 2181 says that name must not be an alias (CNAME). The MX Lookup fails a record that points to an IP address."],
+          ["Why does the MX Lookup show a different provider from the one I use?", "The provider is worked out from the MX host names only. A domain that filters mail through a security service such as Proofpoint, Mimecast or Barracuda shows that service, because its servers receive the mail first and pass it on to the mailbox provider. A host name the tool does not know shows Not recognised."],
         ],
       },
     },
@@ -608,15 +812,82 @@
           });
         });
       },
+      guideUpdated: "December 2026 against RFC 7208 (the SPF standard), Google's Email sender guidelines and Yahoo's Sender Hub best practices",
       guide: {
         about: [
-          "An SPF record is a TXT record that lists the servers allowed to send email for a domain. This tool fetches the record, explains each mechanism in plain words, follows the includes to count how many DNS lookups a receiver must make, and flags the faults that break SPF: more than one record, more than 10 lookups, a +all that allows everyone, a missing all, and the discouraged ptr mechanism.",
-          "The lookup limit matters because include, a, mx, exists, redirect and ptr each cost a lookup, and so does every such term inside an included record. Go past 10 and receivers return a permanent error, which counts as an SPF failure. The tool follows nested includes up to a fixed number of queries, and says so when it could not follow them all.",
+          "The SPF Record Checker is a free Passive Array tool, with no sign-up, that fetches a domain's SPF record, explains each part in plain words and counts the DNS lookups it needs against the limit of 10. SPF (Sender Policy Framework), defined in RFC 7208, is a TXT record starting with v=spf1 that lists the servers allowed to send email for a domain. Receiving mail servers compare the sending server with that list.",
+          "The SPF Record Checker looks up the domain's TXT records through Cloudflare's DNS over HTTPS resolver and keeps the ones that start with v=spf1. It reads the first of them, then follows every include and redirect to the records they point to, up to 14 extra lookups and 5 levels deep, so it can count the lookups hidden inside included records. Include, a, mx, exists, ptr and redirect each count as one lookup, as section 4.6.4 of RFC 7208 sets out; ip4, ip6 and all cost nothing.",
+          "The result shows a verdict (Valid, Valid with warnings or Problems found), four figures (DNS lookups, Mechanisms, Includes followed and Policy for other servers), the record itself, a list of checks, a What each part means table that explains each term with its lookup cost, and a table of the nested records that were followed.",
+        ],
+        how: [
+          "Enter the domain that sends the email, such as example.com. A full email address or a URL also works, because the SPF Record Checker keeps only the domain. A subdomain such as mail.example.com is checked as written, since each sending subdomain needs its own SPF record.",
+          "Press Check SPF.",
+          "Read the verdict and the DNS lookups figure. The record must stay within 10 lookups, counting the lookups inside included records.",
+          "Work through the Checks list. Each failed check or warning says what to change.",
+          "Use the What each part means table to see which include uses the most lookups, then remove services that no longer send mail for the domain.",
+          "Publish the corrected record at your DNS host and run the check again. A change can take up to the old record's TTL to show.",
+        ],
+        sections: [
+          {
+            h: "What does the SPF Record Checker test?",
+            p: ["The SPF Record Checker runs these checks, based on RFC 7208, the SPF standard the IETF published in April 2014:"],
+            list: [
+              "One record. More than one TXT record starting with v=spf1 fails, because section 4.5 of RFC 7208 says the check then returns a permanent error (permerror). Merge them into one record.",
+              "Lookup limit. More than 10 lookups fails, because receivers must stop at 10 and return a permanent error. 9 or 10 lookups get a warning, because one more service would push the record over.",
+              "Policy for other servers. -all (fail) and ~all (soft fail) pass. ?all (neutral) gets a warning because it protects nothing, and +all fails because it authorises every server on the internet to send as the domain. A record with no all and no redirect gets a warning, because unlisted servers then get a neutral result.",
+              "Order. Terms after all are never evaluated, so the checker warns when all is not the last mechanism.",
+              "ptr. The ptr mechanism gets a warning, because section 5.5 of RFC 7208 says it should not be published.",
+              "Syntax. A term that is not a valid mechanism fails, because a syntax error makes the whole record fail. An unknown modifier is listed as ignored by receivers.",
+              "Broken includes. An include that points to a domain with no SPF record fails, because section 5.2 of RFC 7208 turns that into a permanent error for the whole check. An include that appears more than once gets a warning.",
+              "Length. A record over 450 characters gets a warning. Section 3.4 of RFC 7208 asks for SPF answers small enough to fit in a 512 octet DNS message and suggests keeping the message to 450 octets.",
+            ],
+          },
+          {
+            h: "What do the SPF Record Checker's results mean?",
+            p: ["The verdict and the four figures summarise the checks:"],
+            list: [
+              "Valid: no check failed or warned. The record is well formed and inside the lookup limit.",
+              "Valid with warnings: the record works, but at least one check points to a safer setup, for example after ?all or at 9 lookups.",
+              "Problems found: at least one check failed, and that error can make SPF fail for every message.",
+              "No SPF record: the domain has no TXT record starting with v=spf1. The checker suggests v=spf1 -all, which states that the domain sends no email. A domain that does send mail should list its sending services instead, and the SPF and DMARC Record Generator builds that record.",
+              "No such domain: the domain does not exist in DNS.",
+              "Figures: DNS lookups shows the count out of 10. Mechanisms counts every term in the record, modifiers included. Includes followed counts the nested records the checker fetched. Policy for other servers shows the all term, redirect, or none set.",
+              "Partial count: when an include uses a macro (a term with a % sign), or the checker reaches 14 extra lookups or 5 levels, it says that the real lookup count may be higher than the figure shown.",
+            ],
+          },
+          {
+            h: "Example: what does the SPF Record Checker report for microsoft.com?",
+            p: ["On December 23, 2026, the SPF record of microsoft.com was v=spf1 include:_spf-a.microsoft.com include:_spf-b.microsoft.com include:_spf-ssg-a.msft.net include:_spf1-meo.microsoft.com -all. The SPF Record Checker reported:"],
+            list: [
+              "Verdict: Valid.",
+              "DNS lookups: 6 of 10. The four includes cost one lookup each, and two of them include one more record each: _spf-a.microsoft.com includes spf.protection.outlook.com, and _spf-b.microsoft.com includes _spf-mdm.microsoft.com.",
+              "Mechanisms: 5. Includes followed: 6.",
+              "Policy for other servers: -all, so mail from servers not on the list fails SPF.",
+            ],
+          },
+          {
+            h: "How many DNS lookups can an SPF record have?",
+            p: [
+              "An SPF record can trigger at most 10 DNS lookups. Section 4.6.4 of RFC 7208 limits the include, a, mx, ptr and exists mechanisms and the redirect modifier to 10 in total, counting those inside included records, and a check that goes over ends in a permanent error, so the message cannot pass SPF.",
+              "The same section sets two more limits that the SPF Record Checker does not count. An mx mechanism whose domain has more than 10 mail servers causes a permanent error, and receivers should allow no more than two void lookups, which are lookups that return no answer or a domain that does not exist. A record that passes the checker can still hit those limits, for example when its a or mx terms point to host names that no longer exist.",
+              "To get under 10 lookups, remove services that no longer send mail for the domain, move a sending service to a subdomain with its own SPF record, or replace an include with the provider's ip4 and ip6 ranges only when the provider publishes fixed ranges, because ranges copied into the record do not update when the provider changes them.",
+            ],
+          },
+          {
+            h: "Do Gmail and Yahoo require an SPF record?",
+            p: [
+              "Gmail has required every sender to set up SPF or DKIM since February 1, 2024, according to Google's Email sender guidelines. Senders of more than 5,000 messages a day to Gmail accounts must set up SPF and DKIM and a DMARC record, where a policy of p=none is enough, and the domain in the From header must align with either the SPF domain or the DKIM domain.",
+              "Yahoo's Sender Hub sets the same baseline: all senders need SPF or DKIM at a minimum, and bulk senders need both, plus a DMARC policy of at least p=none that passes, with the From domain aligned to the SPF or DKIM domain. Yahoo does not publish a volume threshold for bulk senders.",
+              "The SPF Record Checker tests the SPF part only. The DKIM Record Checker and the DMARC Record Checker test the other two records. Alignment depends on the domains inside each message, which no DNS check can see.",
+            ],
+          },
         ],
         faq: [
-          ["What is the SPF 10 lookup limit?", "A receiving server will make at most 10 DNS lookups while evaluating one SPF record, including lookups inside included records. ip4, ip6 and all cost nothing. Over the limit, the result is a permanent error."],
-          ["Should I use ~all or -all?", "Both tell receivers that unlisted servers are not authorised. -all is stricter. Many domains use ~all together with a DMARC policy, which lets DMARC make the final decision. Never use +all."],
-          ["Can I have two SPF records?", "No. A domain must have exactly one TXT record that starts with v=spf1. Combine all your sending services into that one record."],
+          ["What is the SPF 10 lookup limit?", "The SPF 10 lookup limit is the maximum number of DNS lookups a receiver makes while checking one SPF record, set by section 4.6.4 of RFC 7208. The include, a, mx, ptr and exists mechanisms and the redirect modifier each count one, including those inside included records; ip4, ip6 and all count nothing. Over 10, the result is a permanent error."],
+          ["Should I use ~all or -all?", "Both say that servers not on the list are not authorised. -all asks for a fail result and ~all for a soft fail, which RFC 7208 says receivers should not reject a message on by itself. Many domains use ~all together with a DMARC policy, which makes the final decision. Never use +all, which authorises every server."],
+          ["Can a domain have two SPF records?", "No. A domain must have exactly one TXT record that starts with v=spf1. With two or more, section 4.5 of RFC 7208 says the check returns a permanent error, so no message can pass SPF. Combine all sending services into one record."],
+          ["Why does an include count as more than one lookup?", "An include costs one lookup to fetch the included record, plus every lookup inside that record. The SPF Record Checker's What each part means table shows this as, for example, 2 (1 plus 1 nested). Large email services often nest several records, so a single include can use several of the 10 lookups."],
+          ["Does SPF protect the From address people see?", "Not on its own. SPF checks the envelope sender domain (the return path) or the HELO name, not the From address shown in the email client. DMARC links the two by requiring the From domain to align with the SPF or DKIM domain."],
         ],
       },
     },
@@ -666,15 +937,92 @@
           return out;
         });
       },
+      guideUpdated: "December 2026 against RFC 6376 (DKIM), RFC 8301 (DKIM key sizes), RFC 2308 (negative caching), Gmail's email sender guidelines and the DKIM setup and troubleshooting pages of Google Workspace and Microsoft 365",
       guide: {
         about: [
-          "DKIM lets a mail server sign outgoing messages with a private key. The matching public key is published in DNS at selector._domainkey.yourdomain, where the selector is a label chosen by the sending service. This tool looks up that record, shows the key type and its approximate length, and flags a revoked key, a key that is too short, a testing flag left on and duplicate records.",
-          "You need the selector to find the record. Pick one from the list, type your own, or let the tool try eight common names: google, selector1, selector2, default, k1, s1, mail and dkim. A miss on those proves nothing, because providers use many other names. The reliable source is the s= value in the DKIM-Signature header of a message the domain sent.",
+          "A DKIM record checker confirms that a domain publishes the public key receivers need to verify its email signatures. DKIM (DomainKeys Identified Mail, RFC 6376) lets a sending server sign each message with a private key, and the matching public key sits in a DNS TXT record at selector._domainkey.domain, where the selector is a label chosen by the sending service. The Passive Array DKIM Record Checker, free and with no sign-up, looks up that record through Cloudflare's public DNS resolver, reads its tags, estimates the key length and flags a missing or revoked key, a short key, a testing flag and duplicate records.",
+          "Without a selector, the DKIM Record Checker tries eight common ones at once: google, selector1, selector2, default, k1, s1, mail and dkim. Google Workspace uses google as its default selector, and Microsoft 365 uses selector1 and selector2 so it can rotate keys. A miss on all eight proves nothing, because a selector can be any label, such as 20251104, a selector gmail.com had published on 23 December 2026.",
+          "You can enter a domain or a full email address: the part before the @ is dropped. In the selector box, anything from ._domainkey onwards is removed, so a pasted DNS name also works. Each DNS answer is kept for up to a minute, so an instant repeat returns the same result.",
+        ],
+        how: [
+          "Enter the domain in Domain, for example example.com. An email address such as name@example.com also works.",
+          "Leave Selector on Try the common selectors, pick one of the eight names, or type your own in Or type a selector, which overrides the list.",
+          "Press Check DKIM.",
+          "Read the verdict, then the key type, key length and checks shown for each selector that has a record.",
+          "If nothing is found, read the s= value in the DKIM-Signature header of a message the domain sent, and check again with that selector.",
+        ],
+        sections: [
+          {
+            h: "What do the DKIM Record Checker results mean?",
+            p: [
+              "The DKIM Record Checker result starts with a verdict: DKIM record found, with the selectors that have one, or Not found, with a table of every selector tried, its DNS name and the result (No DKIM record, or No answer when the resolver did not reply). A TXT record counts as a DKIM record when it holds a p= tag or v=DKIM1. For each selector found, the result shows:",
+            ],
+            list: [
+              "Key type: RSA, unless the record sets k=ed25519. RFC 6376 makes RSA the default when the k= tag is missing.",
+              "Key length: estimated from the size of the published key and rounded to the nearest standard size, 512, 768, 1024, 2048, 3072 or 4096 bits. An Ed25519 key is shown as 256 bits.",
+              "Public key check: a fail when the p= tag is missing, when it is empty (a revoked key) or when the key is not valid base64. Spaces inside the key are ignored, as RFC 6376 allows.",
+              "Key length check: a fail for an RSA key under 1024 bits, a warning from 1024 up to 2048 bits, and a pass from 2048 bits. An Ed25519 key passes, with a note that some receivers still verify only RSA.",
+              "Version check: a fail when v= is set to anything but DKIM1, and an information note when the optional v=DKIM1 tag is missing.",
+              "Testing flag: a warning when the t= tag contains y.",
+              "Duplicates: a fail when more than one TXT record sits at the selector.",
+              "CNAME: an information note when the selector is an alias, which means the email provider hosts and rotates the key.",
+              "Record: the full TXT record, with a key split over several strings shown joined into one.",
+            ],
+          },
+          {
+            h: "What DKIM key length should you use?",
+            p: [
+              "A 2048-bit RSA key is the recommended DKIM key length. RFC 8301 (January 2018) says signers must use RSA keys of at least 1024 bits and should use keys of at least 2048 bits, and that verifiers must not treat signatures made with RSA keys under 1024 bits as valid. The DKIM Record Checker follows those lines: under 1024 bits fails, 1024 bits gets a warning, and 2048 bits or more passes.",
+              "Gmail's email sender guidelines (as of December 2026) say that sending to personal Gmail accounts requires a DKIM key of 1024 bits or longer, and recommend 2048 bits where the email provider supports it. Google Workspace offers both sizes and tells administrators to pick 1024 bits only when their DNS host cannot store a 2048-bit key. Keys up to 4096 bits are valid too, since RFC 8301 requires verifiers to handle 1024 to 4096 bits, but a longer key means a longer DNS record.",
+            ],
+          },
+          {
+            h: "Why is a 2048-bit DKIM key split into several strings?",
+            p: [
+              "A 2048-bit DKIM key is split because a single string in a DNS TXT record holds at most 255 characters, and a 2048-bit RSA public key written in base64 is about 392 characters long. Google's DKIM troubleshooting page says a 2048-bit key cannot be entered as a single string within that limit and that the key can be truncated or published out of order. The fix is to enter the key as several quoted strings in one TXT record, or to ask the DNS host whether it accepts longer values.",
+              "Receivers join the strings back together, and the DKIM Record Checker shows the joined record. Quote marks or other stray characters pasted into the key make the base64 check fail, and a key that was cut short shows up as a smaller key length than expected.",
+            ],
+          },
+          {
+            h: "How do you find a domain's DKIM selector?",
+            p: [
+              "A domain's DKIM selector is the s= value in the DKIM-Signature header of a message the domain sent. In Gmail, open the message, choose Show original, and find the DKIM-Signature line: s= gives the selector and d= gives the signing domain, under which the key is published.",
+              "Check the selector on the d= domain, which is not always the domain in the From address. Many email services sign with their own domain until you set up DKIM for yours, and a signature from another domain does not count towards DMARC for your domain. The email service's DNS setup instructions also name the selector it uses.",
+            ],
+          },
+          {
+            h: "What do a revoked key, t=y and a CNAME selector mean?",
+            p: [
+              "A revoked DKIM key is a record whose p= tag is empty. RFC 6376 defines an empty p= as a revoked key, so mail signed with the matching private key fails DKIM. Providers revoke keys this way after a rotation, and an empty key on a selector that is still signing mail is a fault.",
+              "The t=y flag marks a domain that is testing DKIM. RFC 6376 tells verifiers not to treat messages from a domain in testing mode differently from unsigned mail, even when the signature fails, so remove t=y once signing works. The DKIM Record Checker flags t=y and does not report the other flag, t=s.",
+              "A selector set up as a CNAME points to a key hosted by the email provider. Microsoft 365 works this way with selector1 and selector2, which lets the provider rotate keys without changes to your DNS. The DKIM Record Checker follows the alias and checks the key at its end.",
+            ],
+          },
+          {
+            h: "Does a valid DKIM record mean DKIM passes?",
+            p: [
+              "No. A valid DKIM record only shows that the public key is published. DKIM passes when the sending service signs each message with the matching private key and the message arrives unchanged, which you confirm in the Authentication-Results header of a delivered message. For DMARC, the d= domain of the signature must also match the From domain, exactly or, with the default relaxed alignment, by sharing the same organizational domain. The DMARC Record Checker and the SPF Record Checker cover the other two parts of email authentication.",
+            ],
+          },
+          {
+            h: "What can the DKIM Record Checker not check?",
+            p: [
+              "The DKIM Record Checker reads DNS records only, so it has limits:",
+            ],
+            list: [
+              "Selectors must be known or guessed: only the selector you enter, or the eight common names, are looked up. A domain can use other selectors that this tool cannot discover.",
+              "No message test: no signature is verified and no email is sent or received.",
+              "Estimated key length: the length is worked out from the size of the published key, not read from the key itself.",
+              "Not every tag: the h= (hash algorithms), s= (service type) and t=s tags are shown in the record but not checked.",
+              "One resolver: lookups go to Cloudflare's resolver, which can hold an older answer until its cached copy expires, and each answer is kept on our side for up to a minute.",
+            ],
+          },
         ],
         faq: [
-          ["How do I find my DKIM selector?", "Send yourself an email from the domain, open the full headers and find the DKIM-Signature line. The value after s= is the selector and the value after d= is the signing domain."],
-          ["What DKIM key length should I use?", "2048 bit RSA is the usual recommendation. 1024 bit keys still verify but are considered weak, and anything shorter is rejected by large mailbox providers."],
-          ["Does a valid DKIM record mean my mail is signed?", "No. It means the public key is in place. The sending service must also be set up to sign with the matching private key, which you can confirm by reading the headers of a delivered message."],
+          ["Can a domain have more than one DKIM selector?", "Yes. A domain usually has one selector for each service that signs its mail, such as google for Google Workspace and another for a newsletter service. When several of the common selectors have records, the DKIM Record Checker shows each one. Each selector itself may hold only one TXT record: RFC 6376 says the results are undefined when there are more."],
+          ["Is DKIM required to send email to Gmail?", "Gmail's email sender guidelines, in force since 1 February 2024, ask every sender to set up SPF or DKIM, and senders of more than 5,000 messages a day to Gmail accounts to set up SPF, DKIM and DMARC. Sending to personal Gmail accounts also requires a DKIM key of at least 1024 bits."],
+          ["What is the difference between DKIM, SPF and DMARC?", "DKIM signs each message so receivers can check it came from the signing domain unchanged. SPF lists the servers allowed to send mail for a domain. DMARC tells receivers what to do when a message passes neither check with a domain that matches the From address, and where to send reports."],
+          ["How long does a new DKIM record take to work?", "A new DKIM record works as soon as your DNS host publishes it and a resolver looks it up for the first time. If the selector was looked up before the record existed, a resolver can keep the cached no such name answer for the negative caching time, which RFC 2308 sets as the smaller of the zone's SOA minimum field and the SOA record's own TTL."],
         ],
       },
     },
@@ -717,21 +1065,114 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against RFC 9989 (DMARC, May 2026), RFC 9990 (DMARC aggregate reporting, May 2026) and Gmail's email sender guidelines",
       guide: {
         about: [
-          "DMARC tells receiving mail servers what to do when a message claiming to be from your domain fails both SPF and DKIM alignment: deliver it anyway (none), send it to spam (quarantine) or refuse it (reject). It also asks receivers to send you reports. This tool reads the TXT record at _dmarc.yourdomain, explains each tag, including the defaults you did not set, and points out what weakens the policy.",
-          "A subdomain without its own record inherits the record of the main domain, so the tool checks there too. DMARC only passes when SPF or DKIM passes and the domain used matches the From address, which is called alignment. The record itself cannot show whether your mail is aligned: the aggregate reports do.",
+          "A DMARC record checker reads the DMARC policy a domain publishes and explains what it asks receiving mail servers to do. DMARC (Domain-based Message Authentication, Reporting and Conformance) is a DNS TXT record at _dmarc.domain. It tells receivers how to treat mail whose From domain is not backed by an aligned SPF or DKIM pass: none (deliver it and only report), quarantine (treat it as suspicious, usually the spam folder) or reject (refuse it). It also says where to send reports. The Passive Array DMARC Record Checker, free and with no sign-up, looks up that record through Cloudflare's public DNS resolver, explains every tag, including the defaults you did not set, and flags what weakens the policy.",
+          "The current DMARC standard is RFC 9989, published in May 2026, which replaced RFC 7489 together with RFC 9990 (aggregate reports) and RFC 9991 (failure reports). RFC 9989 removed the pct, rf and ri tags, added t (testing), np (policy for subdomains that do not exist) and psd (public suffix domains), and replaced the Public Suffix List with a DNS tree walk for finding the policy that applies to a subdomain.",
+          "You can enter a domain, a subdomain or an email address: the part before the @ and a leading _dmarc. are removed. When a subdomain has no record of its own, the DMARC Record Checker also looks at the main domain and shows the policy the subdomain inherits. Each DNS answer is kept for up to a minute, so an instant repeat returns the same result.",
+        ],
+        how: [
+          "Enter the domain in Domain, for example example.com. A subdomain such as mail.example.com or an email address also works.",
+          "Press Check DMARC.",
+          "Read the verdict: Enforced: reject, Enforced: quarantine, Monitoring only, Invalid policy or No DMARC record.",
+          "Read the four figures and the Checks list, then the table What each tag means.",
+          "If there is no record, copy the starting record shown, change the report address to a mailbox you read, and publish it as a TXT record on the host _dmarc.",
+        ],
+        sections: [
+          {
+            h: "What do the DMARC Record Checker results mean?",
+            p: [
+              "The DMARC Record Checker result starts with a verdict on the policy, then four figures, the record itself, a list of checks and a table explaining each tag. A TXT record counts only when it starts with v=DMARC1, because RFC 9989 requires the version tag to come first. What each part shows:",
+            ],
+            list: [
+              "Verdict: Enforced: reject (failing mail is refused), Enforced: quarantine (failing mail is sent to spam), Monitoring only (p=none), Invalid policy (no valid p= tag) or No DMARC record.",
+              "Policy and Subdomain policy: the p= value, and the sp= value or, when sp is not set, the p= value that subdomains follow.",
+              "Applied to: the pct= value, or 100% when pct is not set.",
+              "Reports: On when the record has a rua address, Off when it has none.",
+              "Inherited note: shown when a subdomain has no record and the main domain's record applies, with the policy that results.",
+              "Record checks: a fail for more than one DMARC record, a fail for a missing or invalid p= value, a warning for p=none, and a pass for quarantine or reject.",
+              "Report checks: a pass when aggregate reports have an address, a warning when there is no rua tag, a fail when the rua value does not start with mailto:, and a note when reports go to another domain.",
+              "Weakening checks: a warning when sp=none leaves subdomains open under a stricter main policy, and a note when pct is below 100.",
+              "What each tag means: every tag in the record in plain words, plus the defaults for sp, adkim, aspf and pct when they are not set.",
+              "No DMARC record: the verdict comes with a starting record, v=DMARC1; p=none; rua=mailto:dmarc@ followed by the domain, to publish on the host _dmarc.",
+            ],
+          },
+          {
+            h: "What do the DMARC policies none, quarantine and reject do?",
+            p: [
+              "The DMARC policy tells receivers what to do with mail that fails DMARC: p=none asks them to deliver it and only report, p=quarantine asks them to treat it as suspicious, usually by sending it to the spam folder, and p=reject asks them to refuse it. Only quarantine and reject stop mail that spoofs the domain. The usual path is to start at none with a report address, fix every legitimate sender the reports show, then move to quarantine and finally reject.",
+              "RFC 9989 adds the t= tag for that transition. With t=y, receivers apply the policy one level below the one stated, so p=reject is treated as quarantine and p=quarantine as none. The tag has no effect on p=none or on reports.",
+              "Example: on 23 December 2026 the DMARC Record Checker read v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com at _dmarc.google.com. The verdict was Enforced: reject, the subdomain policy was reject because no sp= tag is set, Applied to showed 100% and Reports showed On.",
+            ],
+          },
+          {
+            h: "What changed in DMARC with RFC 9989?",
+            p: [
+              "RFC 9989, published in May 2026, is the DMARC standard that replaced RFC 7489. The changes that affect how a record is read:",
+            ],
+            list: [
+              "pct removed: RFC 9989 dropped the pct tag because, it says, the tag was usually applied accurately only at 0 or 100. The t= tag replaces it, with t=y meant to work like pct=0 and t=n like pct=100.",
+              "rf and ri removed: the failure report format and the requested report interval are no longer tags.",
+              "np and psd added: np sets the policy for subdomains that do not exist, and psd marks a public suffix domain, used by registries.",
+              "p recommended, not required: a record with no valid p= tag but at least one valid rua address is treated as p=none.",
+              "Tree walk: the policy for a subdomain is found by walking up the DNS tree instead of using the Public Suffix List.",
+              "Duplicate records: when more than one DMARC record is found at a name, all of them are discarded.",
+            ],
+          },
+          {
+            h: "How does the DMARC Record Checker handle the RFC 9989 changes?",
+            p: [
+              "The DMARC Record Checker explains the t, np and psd tags in its tag table and fails a domain with more than one DMARC record, in line with RFC 9989. It still reads a pct tag, shows its value under Applied to and adds a note when it is below 100, following the old RFC 7489 rule, so treat that note as historical. It also reports a record with no valid p= tag as Invalid policy, even when an RFC 9989 receiver would treat it as p=none because the record has a rua address.",
+            ],
+          },
+          {
+            h: "How does a subdomain get its DMARC policy?",
+            p: [
+              "A subdomain uses its own DMARC record when it has one, and otherwise the record found higher up the domain tree. Under RFC 9989 a receiver first looks for _dmarc.subdomain, then walks up through the parent domains, with no more than eight DNS queries in total. From the record it finds, the sp= tag applies to subdomains that exist, the np= tag to subdomains that do not exist, and the p= tag when neither is set.",
+              "The DMARC Record Checker looks for the subdomain's own record and then goes straight to the main domain, taken as the last two labels of the name, or three for names such as example.co.uk. It shows the inherited policy from sp=, or from p= when sp is not set. It does not check the levels in between, such as _dmarc.mail.example.com for news.mail.example.com, and it does not apply np. If a subdomain sends mail and you are unsure which record covers it, publish a record on that subdomain.",
+            ],
+          },
+          {
+            h: "Why does DMARC fail when SPF or DKIM passes?",
+            p: [
+              "DMARC passes only when SPF or DKIM passes for a domain that is aligned with the domain in the From address. With the default relaxed alignment, adkim=r and aspf=r, a domain aligns when it shares the From domain's organizational domain, so mail.example.com aligns with example.com. With strict alignment, adkim=s or aspf=s, the domains must match exactly.",
+              "The common failure is an email service that sends with its own return path and signs with its own DKIM domain, so SPF and DKIM pass for the service's domain but not for yours. A DMARC record cannot show whether your mail is aligned; the aggregate reports do. The SPF Record Checker and the DKIM Record Checker check the other two records involved.",
+            ],
+          },
+          {
+            h: "What are DMARC aggregate and failure reports?",
+            p: [
+              "DMARC aggregate reports, requested with rua=, are summaries that receivers send of the mail they saw using your domain, grouped by sending source with the SPF, DKIM and DMARC results. RFC 9990 says a reporting period typically covers one UTC day. Failure reports, requested with ruf=, are copies or extracts of single failing messages, and few receivers send them.",
+              "A report address on another domain, such as a DMARC reporting service, needs that domain's permission. RFC 9990, section 4, has the other domain publish a TXT record starting with v=DMARC1 at yourdomain._report._dmarc.reportdomain. The DMARC Record Checker notes when reports go to another domain but does not look up that permission record.",
+            ],
+          },
+          {
+            h: "What can the DMARC Record Checker not check?",
+            p: [
+              "The DMARC Record Checker reads one DNS record and explains it, so it has limits:",
+            ],
+            list: [
+              "No mail test: the DMARC Record Checker does not check whether your mail passes SPF, DKIM or alignment, and does not read reports.",
+              "Simplified inheritance: only the subdomain and the main domain are checked, not the levels in between, and np is not applied.",
+              "Old pct rule: a pct value below 100 is explained under RFC 7489, which RFC 9989 replaced.",
+              "Report permissions: the record that authorises reports to another domain is not looked up.",
+              "One resolver: lookups go to Cloudflare's resolver, which can hold an older answer until its cached copy expires, and each answer is kept on our side for up to a minute. A DNS server failure is shown as No DMARC record, so run the check again before acting on that result.",
+            ],
+          },
         ],
         faq: [
-          ["What DMARC policy should I start with?", "Start with p=none and a rua address, read the reports for a few weeks to find every service that sends as your domain, fix their SPF and DKIM, then move to quarantine and finally reject."],
-          ["Is p=none enough?", "It satisfies the minimum that large mailbox providers ask of bulk senders, but it does not stop anyone spoofing your domain. Only quarantine and reject do that."],
-          ["What are rua and ruf?", "rua is where receivers send daily aggregate reports, which are summaries by sending source. ruf asks for copies of individual failing messages, which most providers no longer send for privacy reasons."],
+          ["What DMARC policy should I start with?", "Start with p=none and a rua address. Read the aggregate reports for a few weeks to find every service that sends as your domain, fix their SPF and DKIM so they align, then move to p=quarantine and finally p=reject."],
+          ["Is p=none enough?", "p=none meets the minimum that Gmail's email sender guidelines set for senders of more than 5,000 messages a day, in force since 1 February 2024, which say the DMARC policy can be set to none. It does not stop anyone spoofing your domain. Only quarantine and reject do that."],
+          ["Should I still use the pct tag?", "No. RFC 9989 removed the pct tag in May 2026, so receivers that follow the new standard may ignore it. To trial a policy, use t=y, which asks receivers to apply the next weaker policy, then remove it once the reports look clean."],
+          ["Can a domain have two DMARC records?", "No. RFC 9989 says that when more than one DMARC record is found at a name, all of them are discarded, so the policy the domain meant to publish is lost. The DMARC Record Checker marks this as a fail. Merge the tags into one record."],
+          ["Where do I publish a DMARC record?", "Publish the DMARC record as a TXT record on the host _dmarc of the domain, so the full name is _dmarc.example.com. Many DNS hosts add the domain to the host name for you, so enter only _dmarc in the host field."],
         ],
       },
     },
     {
       slug: "spf-dmarc-record-generator", name: "SPF and DMARC Record Generator", kind: "C",
-      lead: "Build an SPF record and a DMARC record for your domain from the email services you use, ready to paste into DNS.",
+      lead: "Build an SPF record and a DMARC record for your domain from the email services you use, ready to paste into DNS. Free, no sign-up.",
       fields: [
         { id: "domain", label: "Your domain", type: "text", value: "example.com", placeholder: "example.com" },
         { id: "google", label: "Google Workspace", type: "checkbox", value: true },
@@ -785,22 +1226,82 @@
           { note: "If the domain already has an SPF record, edit that record: a domain may have only one. Include values change from time to time, so confirm them on each provider's setup page." },
         ];
       },
+      guideUpdated: "December 2026 against RFC 7208 (SPF), RFC 9989 and RFC 9990 (DMARC, May 2026), Gmail's email sender guidelines, and the SPF setup pages of Google Workspace, Microsoft 365, SendGrid, Mailgun and Proton Mail",
       guide: {
         about: [
-          "SPF and DMARC are two TXT records that protect a domain from being used in forged email. The SPF record lists the services allowed to send for the domain. The DMARC record tells receivers what to do with mail that fails and where to send reports. Tick the services you send through, add any others, choose a policy and the tool writes both records with the host name each one belongs on.",
-          "The include values for the listed services are the ones those providers publish, but providers do change them, so check the setup page of each service before you publish. The generator counts only the lookups it can see. After publishing, run the SPF checker, which follows the includes and gives the true count.",
+          "The SPF and DMARC Record Generator is a free tool, with no sign-up, that writes the two DNS TXT records that stop other people sending email in your domain's name: an SPF record and a DMARC record. Tick the services that send mail for you, add any other include domains and your own server IPs, choose a DMARC policy and a report address, and the generator returns each record with the host it belongs on, followed by checks on DNS lookups, record length and report setup. It runs in your browser, so nothing you type is sent anywhere.",
+          "SPF (Sender Policy Framework, RFC 7208) is a TXT record on the domain itself. It lists the servers allowed to send mail for the domain and ends with an all term that says how to treat every other server. DMARC (Domain-based Message Authentication, Reporting and Conformance) is a TXT record on the host _dmarc. It tells receiving servers what to do with mail whose visible From domain is not backed by an aligned SPF or DKIM pass, and where to send reports. The current DMARC standard is RFC 9989, published in May 2026, which replaced RFC 7489.",
+          "With the default settings, a domain that sends only through Google Workspace gets v=spf1 include:_spf.google.com ~all on the host @ and v=DMARC1; p=none; rua=mailto:dmarc@example.com on the host _dmarc, with your own domain and report address in place of the examples.",
         ],
-        how: ["Tick every service that sends email as your domain, including newsletters and invoicing tools.", "Start with DMARC policy none and a report address you will read.", "Add both TXT records at your DNS host, then check them with the SPF and DMARC checkers."],
+        how: [
+          "Type your domain in Your domain. A pasted URL is trimmed to its host name.",
+          "Tick every service that sends email as your domain: Google Workspace, Microsoft 365, SendGrid, Mailgun or Proton Mail. Tick The servers in my MX records also send mail only if they really do.",
+          "Add the include domains of any other sending service, such as a newsletter, CRM or invoicing tool, from that service's setup page, and the IPv4 or IPv6 addresses of your own mail servers.",
+          "Choose Soft fail (~all) or Hard fail (-all), keep DMARC policy on none for a first record, and enter a report address you will read.",
+          "Read the Checks, then add each value as a TXT record at your DNS host on the host shown. Confirm both with the SPF Record Checker and the DMARC Record Checker once they are live.",
+        ],
+        sections: [
+          {
+            h: "Which SPF include does each email service use?",
+            p: ["Each email service publishes its own SPF include, and the generator adds these five values (checked against the providers' setup pages in December 2026):"],
+            list: [
+              "Google Workspace: include:_spf.google.com. Google's SPF setup page gives v=spf1 include:_spf.google.com ~all for a domain that sends only through Google Workspace.",
+              "Microsoft 365: include:spf.protection.outlook.com. Microsoft's DNS records page gives v=spf1 include:spf.protection.outlook.com -all for a domain that sends through Exchange Online.",
+              "SendGrid: include:sendgrid.net, but only when SendGrid's automated security is switched off. With automated security on, which is SendGrid's default, SendGrid gives you CNAME records to publish instead and manages SPF for you.",
+              "Mailgun: include:mailgun.org. Mailgun's documentation lists v=spf1 include:mailgun.org ~all and notes that the value in your control panel may differ.",
+              "Proton Mail: include:_spf.protonmail.ch, which Proton describes as allowing Proton Mail servers to send on behalf of your domain.",
+              "Any other service: copy the include from its domain setup page into Other include domains. Some services send from a subdomain of yours and ask for the SPF record on that subdomain, so use the host name their setup page gives. Providers change these values from time to time, so check each setup page before you publish.",
+            ],
+          },
+          {
+            h: "Should an SPF record end in ~all or -all?",
+            p: [
+              "Both endings are valid SPF. ~all (soft fail) tells receivers that mail from unlisted servers is probably not authorised, and -all (hard fail) states that it is not authorised (RFC 7208). The big providers disagree on which to use: Google's SPF setup page tells Google Workspace domains to use ~all and warns that -all can be overly restrictive and cause delivery problems for legitimate mail, while Microsoft's example record for Microsoft 365 ends in -all.",
+              "The SPF and DMARC Record Generator defaults to ~all. That is the safer choice while you are still finding every service that sends for you, and the DMARC policy is where you set how strictly failing mail is treated. A domain with no sending service ticked always gets v=spf1 -all, which states that the domain sends no mail at all.",
+            ],
+          },
+          {
+            h: "Which DMARC policy should you start with?",
+            p: [
+              "Start with a DMARC policy of none. A p=none policy blocks nothing and asks receivers to send daily aggregate reports to your rua address, so you can see every service sending as your domain before you enforce anything. Move to p=quarantine, which asks receivers to treat failing mail as spam, and then to p=reject, which asks them to refuse it, once the reports show all your legitimate mail passing SPF or DKIM in alignment with your From domain.",
+              "p=none also meets Gmail's rules. Gmail's email sender guidelines require SPF, DKIM and a DMARC record from bulk senders, meaning those that send close to 5,000 or more messages in 24 hours to personal Gmail accounts, and accept a DMARC policy of none. Senders of every size need SPF or DKIM.",
+              "Strict alignment adds adkim=s and aspf=s, so only your exact domain counts. Leave it unticked unless all your mail is sent with exactly that domain: the relaxed default also accepts a subdomain such as mail.example.com.",
+              "The Apply policy to (%) field writes a pct tag when it is set below 100, as RFC 7489 allowed. RFC 9989 removed the pct tag and added a testing tag, t=y, for trying a policy before it is applied, so receivers that follow the new standard may ignore pct. Leave the field at 100 and step from none to quarantine to reject instead.",
+              "A report address on another domain, such as a DMARC reporting service, needs that domain's permission. The other domain must publish a TXT record at yourdomain._report._dmarc.reportdomain with the value v=DMARC1 (RFC 9990, section 4), and the generator names the exact host when this applies.",
+            ],
+          },
+          {
+            h: "What is the SPF 10-lookup limit?",
+            p: [
+              "An SPF check may make at most 10 DNS lookups. Every include, a, mx, ptr and exists term and the redirect modifier counts, including those inside the records an include points to, while ip4 and ip6 terms cost nothing (RFC 7208, section 4.6.4). A record that needs more than 10 returns a permanent error, which is not a pass, so SPF stops counting towards DMARC for all your mail.",
+              "The SPF and DMARC Record Generator counts only the lookups it can see: one for the MX option and one for each include. Each include can contain further lookups of its own, so run the SPF Record Checker after publishing; it follows every include and gives the real total. If the total goes over 10, remove services that no longer send for you, or move bulk mail to a subdomain with its own SPF record.",
+              "A single string in a TXT record holds at most 255 characters. The generator warns when the SPF record is longer, and your DNS host must then store it as several strings, which receivers join back together without spaces (RFC 7208, section 3.3).",
+            ],
+          },
+          {
+            h: "What are the limits of the SPF and DMARC Record Generator?",
+            p: ["The SPF and DMARC Record Generator writes two records from what you tick and type. It does not cover:"],
+            list: [
+              "DKIM. DKIM keys are created inside each sending service, which gives you the record to publish, so no generator can make them for you.",
+              "Records you already have. A domain may publish only one SPF record, and two make the check return a permanent error (RFC 7208, section 4.5). If you already have one, merge the new terms into it.",
+              "Your live DNS. The generator neither reads nor publishes records. The SPF Record Checker and the DMARC Record Checker read what is actually live.",
+              "Other providers' include values. It knows five services and checks any other include domain for format only, not for whether it exists or has an SPF record.",
+            ],
+          },
+        ],
         faq: [
           ["Where do I add these records?", "In the DNS settings of your domain, at the registrar or DNS host. SPF is a TXT record on the root of the domain, usually entered as @. DMARC is a TXT record on the host _dmarc."],
-          ["Do I also need DKIM?", "Yes for reliable delivery. DKIM keys are created inside each sending service, which gives you the record to publish, so a generator cannot make them for you."],
+          ["Do I also need DKIM?", "Yes for reliable delivery, and Gmail requires it from bulk senders. DKIM keys are created inside each sending service, which gives you the record to publish, so a generator cannot make them for you."],
           ["What should I pick for a domain that sends no email?", "Untick everything. The tool then gives v=spf1 -all, and you can pair it with a DMARC policy of reject so nobody can send as that domain."],
+          ["Can a domain have two SPF records?", "No. A domain with more than one SPF record fails the SPF check with a permanent error (RFC 7208, section 4.5). Put every sending service into one record, and edit the existing record when you add a service."],
+          ["Why does SPF fail for forwarded email?", "SPF checks the server that delivers the message, and a forwarding server is not in your SPF record, so forwarded mail often fails SPF. Proton's help page on SPF notes the same. DKIM signatures usually survive forwarding, which is one reason to set up DKIM as well as SPF."],
+          ["How long until the new records work?", "Google's SPF setup page says it can take up to 48 hours for SPF authentication to start working after you add the record. Check the records with the SPF Record Checker and the DMARC Record Checker in the meantime to rule out typing errors."],
         ],
       },
     },
     {
       slug: "website-hosting-lookup", name: "Website IP and Hosting Lookup", kind: "A", button: "Find the host",
-      lead: "Find the IP address of a website, the company that hosts it, the network it sits on and where the server is located.",
+      lead: "Find a website's IP address, the company and network (ASN) behind it, its reverse DNS name and location, and whether a CDN or proxy hides the real host.",
       fields: [{ id: "host", label: "Domain or IP address", type: "text", placeholder: "example.com" }],
       test: { host: TEST_DOMAIN },
       run: function (v, ctx) {
@@ -816,21 +1317,84 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the ipwhois.io API documentation, Vercel's guide to A records and Google's guide to managing multi-regional sites",
       guide: {
         about: [
-          "Every website is served from an IP address, and every IP address belongs to a network run by a hosting company, a cloud provider or a content delivery network. This tool resolves a domain to its address and looks up who operates that network, its network number, the reverse DNS name and the estimated location.",
-          "The answer is the network that answers for the site, which is not always where the site is built. Sites behind Cloudflare, Fastly, Akamai and similar services show that service, because it stands between visitors and the origin server. The tool tells you when that is the case.",
+          "The Website IP and Hosting Lookup is a free Passive Array tool, with no sign-up, that finds the IP address a website is served from and the company whose network that address belongs to. Type a domain and the Passive Array server resolves it, takes the first IPv4 address, or the first address of any kind when there is no IPv4 one, and looks that address up in the free ipwho.is service run by ipwhois.io. The server also asks DNS for the address's reverse DNS (PTR) name.",
+          "The result names the organisation and the internet provider registered for the address, its autonomous system number (ASN), the network's domain, and the estimated city, region, country, coordinates and time zone. An ASN identifies a network that announces its own blocks of addresses on the internet, such as AS16509 for Amazon. Hosting companies, cloud platforms and content delivery networks each run one or more, so the ASN and the organisation usually point to the company operating the server, or to the network in front of it.",
+          "The Website IP and Hosting Lookup also accepts an IPv4 or IPv6 address in place of a domain. Private addresses such as 192.168.1.10 are refused, because they have no public owner. Answers are cached for one hour.",
+        ],
+        how: [
+          "Enter a domain, such as example.com, or an IP address. A subdomain such as shop.example.com is looked up as entered, because it can point to a different host.",
+          "Press Find the host.",
+          "Read the four figures: IP address, Hosted by, Location and ASN.",
+          "If an amber Behind a proxy or CDN notice appears, the company shown runs the network in front of the site, not the origin server.",
+          "Check the Hosting details table for the reverse DNS name, the network's domain and, when the name has several, all addresses for the name.",
+        ],
+        sections: [
+          {
+            h: "What does each result in the Website IP and Hosting Lookup mean?",
+            p: ["Every row in the Hosting details table comes from ipwho.is, except the IP addresses and the reverse DNS name, which the Passive Array server looks up itself. Rows with no data are left out:"],
+            list: [
+              "IP address and IP version: the address checked and whether it is IPv4 or IPv6.",
+              "Hosting company or network: the organisation registered for the address, or the internet provider when no organisation is listed. Hosted by in the figures shows the same value.",
+              "Internet provider: the network operator for the address, often the same company.",
+              "Network number (ASN): the autonomous system that announces the address, written as AS followed by the number.",
+              "Network's domain: the website of the network operator, such as amazon.com.",
+              "Reverse DNS (PTR): the host name the address points back to, when one is set. A name such as server12.examplehost.net often reveals the host when the organisation name is generic.",
+              "Location, coordinates and time zone: where the database places the address. ipwhois.io describes the accuracy of its free data as standard and its coordinates as approximate.",
+              "All addresses for the name: every address the domain resolved to. Only the first was looked up.",
+            ],
+          },
+          {
+            h: "Why does the Website IP and Hosting Lookup show Cloudflare or Amazon instead of my host?",
+            p: [
+              "The Website IP and Hosting Lookup reports the network that answers for the domain, and on many sites that network sits in front of the real server. A site behind Cloudflare, Fastly, Akamai, Amazon CloudFront, Imperva, Sucuri, Bunny, StackPath or CDN77 resolves to that network's addresses, so the lookup names the network and shows the amber Behind a proxy or CDN notice. The origin server, and the company hosting it, stay hidden.",
+              "Hosting platforms can hide the host without the notice. passivearray.com is served by Vercel, and a lookup on 23 December 2026 returned 216.198.79.1, an address Vercel's own guide to A records gives as an example from its pool, registered to Amazon.com, Inc., AS16509, in Los Angeles, with no proxy notice, because the notice only matches the network names listed above. When the result names a large cloud company, the site may run on a platform built on that cloud.",
+            ],
+          },
+          {
+            h: "How can you find the real host behind a CDN?",
+            p: ["No lookup of the public address reveals an origin server that a CDN hides on purpose, but other records often give the host away:"],
+            list: [
+              "Nameservers: the DNS Record Lookup shows the NS records, which often belong to the hosting company or the registrar.",
+              "Mail servers: the MX Lookup names the email provider, which is sometimes the web host as well.",
+              "Response headers: the CDN Detector and the HTTP Header Checker read headers such as server and x-powered-by, which can name the platform behind the CDN.",
+              "Platform fingerprints: the CMS Detector recognises hosted builders such as Shopify, Squarespace and Wix, which host the sites built with them.",
+              "Subdomains: names found with the Subdomain Finder, such as mail or cpanel, may resolve straight to the origin server, and the Website IP and Hosting Lookup can then check each one.",
+            ],
+          },
+          {
+            h: "Does server location affect SEO?",
+            p: [
+              "Server location is a weak signal at most. Google's guide to managing multi-regional sites says the server location is often physically near your users and can be a signal about a site's intended audience, but that it is not a definitive signal, because some websites use content delivery networks or are hosted in a country with better web server infrastructure. Locale-specific URLs, such as country-code domains, and hreflang annotations are the main ways to tell Google which country or language a page targets.",
+              "Location matters more for speed, because distance adds time to every request. A CDN serves visitors from nearby edges and evens that out. The Server Response Time Checker measures how long a server takes to start answering, timed from the Passive Array server.",
+            ],
+          },
+          {
+            h: "What are the limits of the Website IP and Hosting Lookup?",
+            p: ["The Website IP and Hosting Lookup checks one address against one database, so some questions stay open:"],
+            list: [
+              "One address per lookup: a domain with several addresses is checked by its first IPv4 address, and the others are only listed.",
+              "Shared hosting: one address often serves many sites, and the lookup does not list the other sites on it.",
+              "Estimated location: IP location databases map address ranges to places, and networks that serve from many cities report one location.",
+              "One resolver: the domain is resolved by the Passive Array server in Washington, D.C., so a DNS service that answers by location can return a different address to visitors elsewhere.",
+              "Data source limits: the free ipwho.is endpoint allows 1,000 requests a day per client address and has no uptime guarantee. If it fails, try again later.",
+            ],
+          },
         ],
         faq: [
-          ["How do I find out who hosts a website?", "Look up its IP address and see which company owns the network. If the owner is a CDN or proxy, the true host is hidden, and the nameservers or the site's footer may give a further hint."],
-          ["Does server location affect SEO?", "Very little today. Search engines use other signals for country targeting, such as country domains, hreflang and content. Location matters for speed, which a CDN evens out."],
-          ["Why does the location look wrong?", "IP location data is an estimate based on registration records. Large networks announce the same address from many cities, so one fixed location is shown."],
+          ["How do I find out who hosts a website?", "Look up the website's IP address and see which company owns the network, which the Website IP and Hosting Lookup does in one step. If the owner is a CDN or proxy such as Cloudflare, the true host is hidden, and the nameservers, mail servers, response headers or the site's footer may give a further hint."],
+          ["Is the hosting company the same as the domain registrar?", "Not necessarily. The registrar is the company where the domain name is registered, and the host is the company whose servers deliver the website. Many sites register a domain with one company and host it with another. The WHOIS Lookup shows the registrar, and the Website IP and Hosting Lookup shows the network serving the site."],
+          ["Why does the location look wrong?", "IP location data is an estimate based on registration records and routing. Large networks announce the same addresses from many cities, so one fixed location is shown, often far from the server that answers you. The Website IP and Hosting Lookup shows where the ipwho.is database places the address, not a verified data centre."],
+          ["Can I find every website hosted on the same IP address?", "Not with the Website IP and Hosting Lookup. It goes from a domain to its address and network, not from an address to the domains on it. A reverse IP lookup needs a large database of resolved domains, and on shared hosting or a CDN the list can run to thousands of unrelated sites."],
+          ["What is a PTR record?", "A PTR record is the reverse DNS entry that maps an IP address back to a host name. The network that owns the address sets it, not the website owner, so on cloud and CDN addresses it usually names the provider. Receiving mail servers often check PTR records, so they matter more for email than for websites."],
         ],
       },
     },
     {
       slug: "what-is-my-ip", name: "What Is My IP Address", kind: "A",
-      lead: "See your public IP address, whether it is IPv4 or IPv6, and the approximate location your connection appears to come from.",
+      lead: "See the public IP address your connection shows to websites, with its version (IPv4 on this site) and the approximate city, region and country linked to it.",
       fields: [{ id: "details", label: "Show browser and language details", type: "checkbox", value: true }],
       privacy: "Your address is read from this one request to show it to you. It is not saved.",
       run: function (v, ctx) {
@@ -847,21 +1411,73 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Vercel's request headers documentation, RFC 1918 (private addresses) and RFC 6598 (shared address space for carrier-grade NAT)",
       guide: {
         about: [
-          "Your public IP address is the address the rest of the internet sees when you connect, assigned by your internet provider, mobile network or VPN. This page reads it from your request as it loads and shows it with its version, IPv4 or IPv6, and the city, region and country that location databases associate with it.",
-          "The location is approximate. It describes where the address is registered or routed, not where you are sitting, and it can be a different city altogether. Nothing here reveals your street address, and the address is not stored.",
+          "The What Is My IP Address tool is a free Passive Array page, with no sign-up, that shows the public IP address your connection presents to websites. Your public IP address is assigned by your internet provider, mobile network or VPN, and every device behind the same router shares it. When the page opens, it sends one request to the Passive Array server, which reads the address from that request and sends it straight back with its version and an approximate location.",
+          "The address comes from the x-real-ip header that Vercel, the platform hosting passivearray.com, adds to every request, with the first entry of the x-forwarded-for header as a fallback. Vercel's documentation says both carry the public IP address of the client and that Vercel overwrites any x-forwarded-for value a visitor sends, to prevent spoofing. The city, region, country, coordinates and time zone come from Vercel's geolocation headers, which estimate a location for the address, so no outside IP database is called.",
+          "With Show browser and language details ticked, the table also lists your browser's user agent string and its Accept-Language header, the languages your browser asks websites for. Your browser sends both with every request, and the box only controls whether they are shown.",
+        ],
+        how: [
+          "Open the page. Your address appears in the result as soon as the page has loaded, with no button to press.",
+          "Read the three figures: Your IP address, Version and Location.",
+          "Copy the address from the Your address box when a support team, a firewall rule or an allowlist asks for it.",
+          "Untick Show browser and language details to hide the user agent and language rows, for example before sharing a screenshot. The result reloads when the box changes.",
+          "Turn a VPN on or off and reload the page to see which address websites see in each case.",
+        ],
+        sections: [
+          {
+            h: "What does the What Is My IP Address result show?",
+            p: ["The What Is My IP Address result has three figures, a copy box and a Connection details table. Rows with no data are left out:"],
+            list: [
+              "IP address: the public address the Passive Array server saw for this request.",
+              "Version: IPv4 or IPv6, worked out from the address itself.",
+              "City, region and country: Vercel's estimate for the address. The region is the code of the first-level subdivision, such as CA for California, and the country is a two-letter code such as US.",
+              "Coordinates and time zone: the estimated latitude and longitude for the address, and its time zone name, such as America/Chicago.",
+              "Browser (user agent) and Languages: shown when the details box is ticked. The user agent is cut to 300 characters and the language list to 100.",
+            ],
+          },
+          {
+            h: "Why does What Is My IP Address show IPv4 and not IPv6?",
+            p: [
+              "The What Is My IP Address tool shows the address your browser used to reach passivearray.com, and passivearray.com is reachable over IPv4 only. When we checked on 23 December 2026, the domain had an A record, for IPv4, and no AAAA record, for IPv6, so every browser connects over IPv4 and the result shows an IPv4 address even when your connection also has an IPv6 address.",
+              "On an IPv6-only mobile network, the request reaches the site through the carrier's translation gateway, so the result shows the carrier's shared IPv4 address. To see your IPv6 address, use a test page that is served over IPv6, or look in your device's network settings, where the IPv6 address is listed with the others.",
+            ],
+          },
+          {
+            h: "Why is the location wrong?",
+            p: [
+              "IP location is an estimate for the address, not a reading of where you are. Databases that map address ranges to places are usually right about the country and less reliable about the city. Mobile networks route many customers through a few gateways, so a phone can appear in a city hundreds of kilometres away, and a VPN shows the location of its server.",
+              "The Website IP and Hosting Lookup uses a different database, ipwho.is, so the two Passive Array tools can place the same address in different cities. Neither one reveals a street address.",
+            ],
+          },
+          {
+            h: "What is the difference between a public and a private IP address?",
+            p: [
+              "A private IP address is used only inside a local network, and a public IP address is the one the internet sees. RFC 1918 reserves three IPv4 ranges for private networks: 10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255 and 192.168.0.0 to 192.168.255.255. A home router gives each device a private address such as 192.168.1.20 and shares one public address among them, and the public address is the one What Is My IP Address shows.",
+              "If your router's settings show an internet address between 100.64.0.0 and 100.127.255.255, your provider uses carrier-grade NAT. That range is the shared address space set aside by RFC 6598, and many customers share one public address behind it, so the address on this page will differ from the one in the router.",
+            ],
+          },
+          {
+            h: "Does What Is My IP Address store your address?",
+            p: [
+              "The What Is My IP Address tool does not save your address with the result. The server reads the address from the request and returns it to your browser with a no-store caching header, and the tool's code writes it to no database or file.",
+              "As on every page of the site, two things still touch the address. Every request to the Passive Array tools counts toward an hourly rate limit kept per IP address, a counter that expires after one hour. And every website you visit, this one included, receives your IP address as part of the connection.",
+            ],
+          },
         ],
         faq: [
-          ["What is the difference between a public and a private IP address?", "A private address, such as 192.168.1.20, is used inside your home or office network. The public address is the one your router or provider presents to the internet, and it is the one shown here."],
-          ["Why does my IP address change?", "Most providers assign addresses dynamically, so it can change when your router reconnects. Mobile networks and VPNs change it far more often."],
-          ["Why is the location wrong?", "Location comes from databases that map address ranges to places. They are often accurate to the country and less so to the city, and a VPN shows the location of its server."],
+          ["Why does my IP address change?", "Most internet providers assign public addresses dynamically, so the address can change when the router reconnects or the provider renews the assignment. Mobile networks and VPNs change it far more often, and a VPN gives you a different address each time you pick another server."],
+          ["Can someone find my home address from my IP address?", "Not from the address alone. A website sees the same kind of estimate What Is My IP Address shows: a city or region and the provider's name. Only your internet provider can link an address to a subscriber account, and it does not publish that link."],
+          ["How do I hide my IP address?", "Use a VPN, a proxy or the Tor Browser. Websites then see the address of that service instead of yours, and What Is My IP Address shows the service's address and location. Your internet provider can still see that you connect to the service."],
+          ["What do websites use my IP address for?", "Websites need your public IP address to send their replies back to you. Many also use it to estimate your country for language, prices or content rights, to limit how many requests one connection can make and to block abuse. Office networks, servers and admin panels are often protected by allowlists of public IP addresses."],
+          ["Do all devices in my home have the same IP address?", "They share one public IP address, while each device has its own private address inside the network. A phone on mobile data has a different public address, assigned by the mobile network."],
         ],
       },
     },
     {
       slug: "ip-blacklist-checker", name: "IP Blacklist Checker", kind: "A", button: "Check blocklists",
-      lead: "Test an IP address or a domain's server against 12 DNS blocklists used by mail servers to filter spam.",
+      lead: "Check whether an IPv4 address, or the server behind a domain, is listed on 12 DNS blocklists that mail servers use to filter spam.",
       fields: [{ id: "target", label: "IPv4 address or domain", type: "text", placeholder: "203.0.113.10 or example.com" }],
       test: { target: TEST_DOMAIN },
       run: function (v, ctx) {
@@ -885,21 +1501,71 @@
           });
         });
       },
+      guideUpdated: "December 2026 against RFC 5782 (DNS blacklists and whitelists), the Spamhaus notices on public mirror queries through public resolvers, and SpamCop's delisting FAQ",
       guide: {
         about: [
-          "DNS blocklists are public lists of IP addresses that have been seen sending spam or that sit in ranges not meant to send mail. Many mail servers consult them before accepting a message. This tool queries 12 of them for one IPv4 address, including SpamCop, Barracuda, PSBL, UCEPROTECT level 1, Mailspike and DroneBL, and shows which list it and which did not answer. Enter a domain and the tool checks the address of its A record.",
-          "A listing matters for the address your mail is sent from, which is often your email provider's server and not your website's. Spamhaus, the most widely used list, is left out on purpose because it refuses queries that come through shared resolvers, so any answer relayed here could be wrong. Lists that do not answer are shown as such and are not counted as clean.",
+          "The IP Blacklist Checker is a free Passive Array tool, with no sign-up, that tells you whether an IPv4 address is listed on 12 DNS blocklists that mail servers use to filter spam. A DNS blocklist, also called a DNSBL or RBL, is a published list of IP addresses that have sent spam or that sit in ranges not expected to send mail. Many receiving mail servers check the sending address against one or more lists and reject the message, or send it to spam, when the address is listed.",
+          "The IP Blacklist Checker queries each list the way a mail server does, following RFC 5782: it reverses the address, so 203.0.113.10 becomes 10.113.0.203, adds the list's zone and asks DNS for that name. An answer, conventionally 127.0.0.2 or another address in the 127.0.0.0/8 range, means the address is listed. No such name means it is not listed. All 12 lists are queried at the same time on every check, and results are not cached.",
+          "The 12 zones are bl.spamcop.net, b.barracudacentral.org, psbl.surriel.com, dnsbl-1.uceprotect.net, dnsbl.dronebl.org, all.s5h.net, bl.0spam.org, spam.dnsbl.anonmails.de, bl.mailspike.net, z.mailspike.net, dnsbl.spfbl.net and rbl.interserver.net. Spamhaus, the most widely used list, is left out on purpose: Spamhaus blocks queries that arrive through public and cloud resolvers and answers them with an error code instead of data, so a result relayed from here would be unreliable.",
+        ],
+        how: [
+          "Enter an IPv4 address, such as 203.0.113.10, or a domain, such as example.com. For a domain, the tool looks up its A record and checks the first IPv4 address.",
+          "To test the address your email leaves from, take it from the Received lines in the headers of a message you sent, or from your email provider's documentation, and enter that address rather than your website's domain.",
+          "Press Check blocklists.",
+          "Read the verdict, Listed or Not listed, then the four figures: the IP address checked, Listed on, Clean on and No answer.",
+          "Go through the Blocklist results table, where listed zones come first with their return code. Download it as blocklist-check.csv to send to your host or email provider.",
+        ],
+        sections: [
+          {
+            h: "What do the IP Blacklist Checker results mean?",
+            p: [
+              "The IP Blacklist Checker shows Listed as the verdict when at least one list returns a listing, and Not listed when none does. Not listed is counted only over the lists that answered, so a check in which several lists show No answer is incomplete. Each list in the results table gets one of four results:",
+            ],
+            list: [
+              "Listed (red): the list returned an address, shown as the return code, so the IP address is on that list. Mail servers that use the list may refuse or filter mail from it.",
+              "Not listed (green): the list has no entry for the address.",
+              "No answer (amber): the list did not respond or returned an error. It is not counted as clean.",
+              "Query refused (amber): the list answered with a code starting 127.255, which lists use to refuse a query rather than to report a listing. It is counted under No answer.",
+            ],
+          },
+          {
+            h: "Should you check your website's IP address or your mail server's?",
+            p: [
+              "Check the address your mail is sent from, because DNS blocklists judge the sending server. When you enter a domain, the IP Blacklist Checker tests the web server's address from the domain's A record, and the result notes that your outgoing mail may leave from a different address. Businesses that use Google Workspace, Microsoft 365 or another hosted email service send from that provider's servers, so a listing of their website's address does not touch their mail.",
+              "A listing of a web server that sends no email has no practical effect on delivery. Some lists include whole ranges of hosting or home broadband addresses that are not expected to send mail directly, so a web server can show Listed without any spam ever having been sent from it.",
+            ],
+          },
+          {
+            h: "How do you get an IP address removed from a blocklist?",
+            p: [
+              "Fix the cause first, then follow the removal steps on each list's own website. Common causes are a hacked website form or script that sends mail, a compromised mailbox or device, a misconfigured server that relays mail for anyone, or a previous user of a recycled address. An address that keeps sending spam is listed again soon after removal.",
+              "Each list handles removal its own way. SpamCop, for example, removes an address automatically once 24 hours pass with no new spam reports, asks administrators not to request early removal, and says a removal can take up to 4 hours to reach its mirrors. Other lists offer a removal form or let listings expire after a quiet period. Run the IP Blacklist Checker again afterwards to confirm the address is clean.",
+            ],
+          },
+          {
+            h: "What can the IP Blacklist Checker not check?",
+            p: ["The IP Blacklist Checker covers one IPv4 address and 12 lists per check, so some things are outside it:"],
+            list: [
+              "Spamhaus: not queried, because Spamhaus refuses queries from public and cloud resolvers. Check an address on Spamhaus's own website.",
+              "IPv6: only IPv4 addresses are accepted. A domain is checked by its first A record, and any further addresses are counted in a note but not checked.",
+              "Private addresses: addresses such as 192.168.1.10 are refused, because blocklists only list public addresses.",
+              "Domain reputation: domain blocklists, which list domain names found in spam, and the sender reputation that large mailbox providers keep internally are not part of this check.",
+              "Website safety: a site flagged for malware or phishing by browsers is a separate matter, and a DNS blocklist result says nothing about it.",
+            ],
+          },
         ],
         faq: [
-          ["Why is my IP address on a blocklist?", "Usually because spam was sent from it: a hacked website or mailbox, a compromised device on the network, or a previous user of a shared or recycled address. Some lists also include whole ranges of home broadband addresses."],
-          ["How do I get delisted?", "Find and fix the source first. Then use the lookup page on the blocklist's own website, where most lists either remove addresses automatically after a quiet period or offer a removal request."],
-          ["Does a blocklist listing affect SEO?", "Not directly. These lists are used for email filtering. A site flagged for malware by browser safe browsing services is a different matter and is not what this checks."],
+          ["Why is my IP address on a blocklist?", "Usually because spam was sent from it: a hacked website or mailbox, a compromised device on the network, or a previous user of a shared or recycled address. Some lists also include whole ranges of home broadband or hosting addresses that are not expected to send mail directly."],
+          ["What is the difference between a blacklist and a blocklist?", "There is none. Blacklist, blocklist, DNSBL and RBL all name the same thing: a list of IP addresses, published through DNS, that mail servers check before accepting a message. Many list operators, including Spamhaus and SpamCop, use the word blocklist."],
+          ["What does a return code such as 127.0.0.2 mean?", "A return code is the address a blocklist answers with when an IP address is listed. RFC 5782 says the value is conventionally 127.0.0.2 and should be in the 127.0.0.0/8 range, and some lists use other values in that range to say why an address is listed, which each list explains on its website. Codes starting 127.255 usually mean the list refused the query, and the IP Blacklist Checker shows those as Query refused."],
+          ["Why does the IP Blacklist Checker not include Spamhaus?", "Spamhaus refuses DNSBL queries that come through public or cloud resolvers, such as Cloudflare's 1.1.1.1 and Google's 8.8.8.8, and answers them with the error code 127.255.255.254 instead of data. A result relayed that way would be unreliable, so the IP Blacklist Checker leaves Spamhaus out. Check an address on Spamhaus's own website instead."],
+          ["Does a blocklist listing affect SEO?", "Not directly. DNS blocklists are used for email filtering, not for ranking websites. A site flagged for malware by a browser's safe browsing service is a different matter, and it is not what the IP Blacklist Checker tests."],
         ],
       },
     },
     {
       slug: "subdomain-finder", name: "Subdomain Finder", kind: "A", button: "Find subdomains",
-      lead: "List the subdomains of a domain that appear in public certificate transparency logs, with the date of the latest certificate.",
+      lead: "List the subdomains of a domain that appear in public certificate transparency logs, searched through crt.sh, with the date of each name's latest certificate.",
       fields: [{ id: "domain", label: "Domain", type: "text", placeholder: "example.com" }],
       test: { domain: TEST_DOMAIN },
       run: function (v, ctx) {
@@ -918,21 +1584,72 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against RFC 6962 (Certificate Transparency), Chrome's Certificate Transparency policy and Sectigo's crt.sh status posts",
       guide: {
         about: [
-          "Every publicly trusted HTTPS certificate is recorded in certificate transparency logs, and each record names the host it was issued for. Searching those logs for a domain reveals the subdomains that have had certificates: staging sites, old campaign pages, help centres, shops and forgotten test servers. This tool runs that search through crt.sh and lists each name with the date of its most recent certificate.",
-          "It is a passive lookup: nothing is sent to the domain itself. It is not a complete inventory. Subdomains covered only by a wildcard certificate, internal names and hosts without HTTPS never appear, and an old name may no longer exist. The source is a free public service that is often slow or briefly offline, in which case the tool asks you to try again.",
+          "The Subdomain Finder is a free Passive Array tool, with no sign-up, that lists the subdomains of a domain found in public certificate transparency logs. Certificate transparency (CT), defined in RFC 6962, is a system of public, append-only logs that record TLS certificates as certificate authorities issue them. Chrome requires every publicly trusted TLS certificate issued after April 30, 2018 to be logged, so nearly every subdomain that has served HTTPS with a public certificate since then has a record, and each record names the hosts the certificate covers.",
+          "The Subdomain Finder does not read the logs one by one. It searches crt.sh, a free certificate search service run by Sectigo that indexes the logs, for every name ending in the domain, waits up to 25 seconds for the answer, and keeps each name that belongs to the domain together with the issue date, the not before date, of its newest certificate. A leading *. is removed, so a wildcard certificate for *.shop.example.com lists shop.example.com, and email addresses found in certificates are skipped.",
+          "The search is passive. Nothing is sent to the domain or to the hosts it names, and the Subdomain Finder uses no word list and makes no DNS guesses, so every name in the result comes from a certificate record. The registrable domain is searched: shop.example.com or https://www.example.com/page searches example.com, and the domain itself is left out of the results. The search counts toward an hourly limit of 40 heavy lookups per connection, shared with the site's other slow tools.",
+        ],
+        how: [
+          "Enter a domain, such as example.com. A full URL or a subdomain is trimmed to the registrable domain.",
+          "Press Find subdomains and wait. The crt.sh search can take up to 25 seconds.",
+          "Read the four figures: Subdomains found, Certificates on record, Latest certificate and Seen since last year, shown as Seen since 2025 during 2026.",
+          "Work through the Subdomains table, newest certificate first. Each name links to its https address, so you can open it and see whether it still answers.",
+          "Download the table as subdomains.csv, or the Plain list as subdomains.txt, to check the names with other tools.",
+        ],
+        sections: [
+          {
+            h: "What do the Subdomain Finder results mean?",
+            p: ["The Subdomain Finder reports four figures and two lists, each built only from the certificate records crt.sh returned:"],
+            list: [
+              "Subdomains found: the number of distinct names under the domain, after the domain itself is removed.",
+              "Certificates on record: the number of certificate records crt.sh returned for the search. One certificate can name many subdomains, so the two counts differ.",
+              "Latest certificate: the issue date of the newest certificate found for any subdomain, as year, month and day.",
+              "Seen since: how many subdomains had a certificate issued in the current or the previous calendar year. A name whose newest certificate is older is more likely to be retired.",
+              "Subdomains table: up to 1,000 names, newest certificate first, each with the date its latest certificate was issued. It downloads as subdomains.csv.",
+              "Plain list: every name found, one per line, ready to download as subdomains.txt. The server returns at most 2,000 names, in alphabetical order.",
+            ],
+          },
+          {
+            h: "Why is a subdomain missing from the Subdomain Finder, or why does a listed one not load?",
+            p: ["A certificate log shows which names have had public certificates, not which hosts exist today. The common reasons for a gap or a dead link:"],
+            list: [
+              "Wildcard certificates: a certificate for *.example.com covers every first-level subdomain without naming them, so subdomains served only under that wildcard never appear.",
+              "No public HTTPS: hosts that serve only HTTP, internal names and hosts with certificates from a private or company authority are not in the public logs.",
+              "Older certificates: certificates issued before Chrome's requirement began on April 30, 2018 may never have been logged.",
+              "Retired names: a name stays in the logs after the host is shut down, because the logs are append-only. A listed subdomain may no longer resolve, or may point somewhere else. The DNS Record Lookup shows whether a name still resolves.",
+              "Very large domains: the server returns only the first 2,000 names in alphabetical order, and the table shows the newest 1,000 of them.",
+              "Shared platform domains: the registrable domain is worked out from the last two labels, or the last three for endings such as co.uk and com.au, so a site at name.blogspot.com is searched as blogspot.com.",
+            ],
+          },
+          {
+            h: "What happens when crt.sh is slow or down?",
+            p: [
+              "When crt.sh does not answer within 25 seconds, or answers with an error, the Subdomain Finder shows Source not answering with the error crt.sh reported. Nothing is wrong with the domain in that case. Sectigo, which runs crt.sh, said in May 2026 that the service had been struggling for some time with HTTP 50x errors, connection failures and slow responses, and announced changes to its search index.",
+              "An empty result is not proof either. In testing on 23 December 2026, one search for passivearray.com returned no records, a direct query to crt.sh minutes later returned one Let's Encrypt certificate for www.passivearray.com, and later requests failed with 502 Bad Gateway. If None found looks wrong, wait a few minutes and search again in a private window, because your browser can keep an answer for up to 30 minutes.",
+            ],
+          },
+          {
+            h: "How do you use a subdomain list for SEO?",
+            p: [
+              "A subdomain list shows parts of a site that search engines can crawl separately from the main site. Staging and development copies such as staging.example.com can end up indexed and compete with the live pages when they are open to the public. Old campaign sites, help centres and shops on separate subdomains can hold links and traffic, or broken pages.",
+              "Check each name that matters with other Passive Array tools: the HTTP Status Code Checker for whether it still answers, the Indexability Checker for noindex and robots rules, and the DNS Record Lookup for where it points. For a competitor, the Subdomain Finder maps the blog, shop, help and app subdomains they run.",
+            ],
+          },
         ],
         faq: [
-          ["Why would I look for subdomains for SEO?", "To find sections of a site that compete with the main pages or should not be indexed, such as staging or development copies, and to map a competitor's blog, shop, help and app subdomains."],
-          ["Is it legal to look up subdomains this way?", "The logs are public by design, so anyone can read them, and this tool only reads the logs. What you do with a discovered host is subject to the usual rules: do not probe systems you have no permission to test."],
-          ["Why is a subdomain I know about missing?", "It is probably covered by a wildcard certificate, which is logged as a single entry for all subdomains, or it has never been served over HTTPS with a public certificate."],
+          ["Is it legal to look up subdomains this way?", "Certificate transparency logs are public by design, so that anyone can audit which certificates exist, and the Subdomain Finder only reads them through crt.sh. It sends nothing to the domain. Probing or scanning a host you discover is a different matter: only test systems you own or have permission to test."],
+          ["Can I hide a subdomain from certificate transparency logs?", "Not once a public certificate has been issued for it, because the logs are append-only and entries are not removed. To keep future names out of the logs, serve them under a wildcard certificate, which names only *.example.com, or use a certificate from a private authority for internal hosts. A hidden name is not a security control: protect staging sites with a login or an IP allowlist."],
+          ["Does the Subdomain Finder check whether each subdomain is live?", "No. The Subdomain Finder lists names from certificate records and does not resolve them or request their pages. Open a name from the table, or check a batch with the HTTP Status Code Checker, to see which still answer."],
+          ["How is the Subdomain Finder different from a DNS brute force tool?", "A DNS brute force tool guesses names from a word list, such as mail, dev and shop, and asks DNS whether each exists, so it can find names that never had a certificate, but only names on its list. The Subdomain Finder makes no guesses: it lists names that certificate records show existed, including unusual ones no word list would contain. Each method misses names the other finds."],
+          ["Is the date shown the certificate's expiry date?", "No. The date is when the newest certificate for that name was issued, its not before date. To see the certificate a live subdomain serves now and when it expires, check the subdomain with the SSL Certificate Checker."],
         ],
       },
     },
     {
       slug: "ssl-certificate-checker", name: "SSL Certificate Checker", kind: "F", button: "Check certificate",
-      lead: "Check a site's SSL certificate: who issued it, when it expires, which names it covers, the chain and the TLS version.",
+      lead: "Check a site's SSL certificate: who issued it, when it expires, which names it covers, the chain and the TLS version. Free, no sign-up.",
       fields: [{ id: "host", label: "Domain", type: "text", placeholder: "example.com" }],
       test: { host: TEST_DOMAIN },
       run: function (v, ctx) {
@@ -964,9 +1681,9 @@
       guideUpdated: "December 2026 against the CA/Browser Forum Baseline Requirements (version 2.3.2), RFC 9525 (service identity in TLS), RFC 6066 (server name indication), RFC 7301 (ALPN), RFC 8996 (retiring TLS 1.0 and 1.1), RFC 8555 (ACME), RFC 8659 (CAA), the Node.js TLS documentation and Google Search Central's announcement of HTTPS as a ranking signal",
       guide: {
         about: [
-          "An SSL certificate checker tells you whether the certificate a site presents will be accepted, which names it covers and when it runs out. Type a domain and this tool opens a TLS connection to it on port 443, reads the certificate the server hands over, and reports the issuer, the validity dates, every host name listed on it, the chain of certificates above it, the TLS version, the cipher and whether HTTP/2 was agreed.",
-          "SSL is the old name; the protocol in use today is TLS, though nearly everyone still says SSL certificate. During the handshake the tool sends the host name you typed, using the server name indication extension (RFC 6066), so a server that hosts many sites returns the certificate meant for that name and not some default.",
-          "The connection is made by our server, not your browser, and trust is judged against the root authorities that server software carries, the Mozilla list bundled with Node.js. It negotiates only TLS 1.2 or 1.3, so a server limited to older versions produces a connection error in place of a report. Results are cached for five minutes, so wait that long before checking a certificate you have just installed.",
+          "An SSL certificate checker tells you whether the certificate a site presents will be accepted, which names it covers and when it runs out. Type a domain and the Passive Array SSL Certificate Checker, free and with no sign-up, opens a TLS connection to it on port 443, reads the certificate the server hands over, and reports the issuer, the validity dates, every host name listed on it, the chain of certificates above it, the TLS version, the cipher and whether HTTP/2 was agreed.",
+          "SSL is the old name; the protocol in use today is TLS, though nearly everyone still says SSL certificate. During the handshake the SSL Certificate Checker sends the host name you typed, using the server name indication extension (RFC 6066), so a server that hosts many sites returns the certificate meant for that name and not some default.",
+          "The connection is made by our server, not your browser, and trust is judged against the root authorities that server software carries, the Mozilla list bundled with Node.js. The checker negotiates only TLS 1.2 or 1.3, so a server limited to older versions produces a connection error in place of a report. Results are cached for five minutes, so wait that long before checking a certificate you have just installed.",
         ],
         how: [
           "Type the host name into the Domain box, for example example.com or www.example.com. A pasted URL is trimmed to its host, and port 443 is always used.",
@@ -977,8 +1694,8 @@
         ],
         sections: [
           {
-            h: "How to read the checks",
-            p: ["The Checks card holds up to six lines. Each one passes, warns, fails or is shown for information on its own. Any failed line turns the verdict to Problem found."],
+            h: "What does each check in the SSL Certificate Checker mean?",
+            p: ["The SSL Certificate Checker runs up to six checks: chain trust, name match, expiry, TLS version, HTTP/2 and key size. The Checks card holds one line for each. Each one passes, warns, fails or is shown for information on its own. Any failed line turns the verdict to Problem found."],
             list: [
               "Chain: the certificate leads up to a root authority our server trusts. When it does not, the line gives the reason, such as an expired certificate, a self-signed one or a missing intermediate.",
               "Name: the host you typed appears among the names on the certificate. A wildcard such as *.example.com covers exactly one label, so it matches www.example.com but neither example.com itself nor a.b.example.com, as RFC 9525 describes.",
@@ -989,8 +1706,12 @@
             ],
           },
           {
-            h: "Fixing the common certificate errors",
-            p: ["Match the message in the checks to one of these causes:"],
+            h: "How long is an SSL certificate valid in 2026, and how do you fix common SSL certificate errors?",
+            p: [
+              "A publicly trusted SSL certificate issued on or after 15 March 2026 is valid for at most 200 days. The cap comes from the CA/Browser Forum's Baseline Requirements, the rules publicly trusted authorities work under, as changed by Ballot SC-081 in 2025. The same document schedules further cuts, to 100 days from 15 March 2027 and 47 days from 15 March 2029. A certificate issued before March 2026 under the older 398-day limit can still be in date.",
+              "At 200 days, and later 100 and 47, a renewal date kept in a calendar is easy to miss. Let your host or an ACME client renew automatically, then use the SSL Certificate Checker to confirm the renewed certificate is the one actually being served. The Lifetime row in Certificate details shows the exact span your authority issued, and the Certificate chain table lists the site certificate first, each issuer above it next, and labels a final self-issued entry as the Root.",
+              "Most SSL certificate errors come from an expired certificate, a certificate that does not list the host name, or a missing intermediate certificate, and each has its own fix. Match the message in the checks to one of these causes:",
+            ],
             list: [
               "Expired: renew, install the new files, then find out why renewal stopped. ACME clients usually prove control again when renewing, and the HTTP challenge in RFC 8555 is fetched on port 80, so a firewall rule that closes port 80 can quietly break renewals.",
               "Name not covered: the certificate was issued for other names. Reissue it with every host you serve, both the bare domain and www, or point the domain at the server that holds the right certificate.",
@@ -1001,10 +1722,16 @@
             ],
           },
           {
-            h: "How long certificates last now",
-            p: [
-              "The CA/Browser Forum's Baseline Requirements, the rules publicly trusted authorities work under, cap a server certificate issued on or after 15 March 2026 at 200 days. The same document schedules further cuts, to 100 days from 15 March 2027 and 47 days from 15 March 2029. A certificate issued before March 2026 under the older, longer limit can still be in date.",
-              "At that pace a renewal date kept in a calendar is easy to miss. Let your host or an ACME client renew automatically, then use this checker to confirm the renewed certificate is the one actually being served. The Lifetime row in Certificate details shows the exact span your authority issued, and the Certificate chain table lists the site certificate first, each issuer above it next, and labels a final self-issued entry as the Root.",
+            h: "What are the limits of the SSL Certificate Checker?",
+            p: ["The SSL Certificate Checker makes one TLS connection from our server and reports what that connection saw, so some questions stay open:"],
+            list: [
+              "Port 443 only: certificates on mail servers or other ports are not checked.",
+              "One connection, one location: a site behind several load balancers or a CDN can serve a different certificate elsewhere, so a single result does not prove every edge is up to date.",
+              "TLS 1.2 and 1.3 only: a server that offers nothing newer than TLS 1.1 returns a connection error, not a report.",
+              "No revocation check: the checker does not ask the authority whether the certificate was revoked.",
+              "No configuration scan: it reports the one protocol and cipher agreed, not every version and cipher the server accepts.",
+              "Long name lists: Names covered counts every name, but the Names on the certificate box lists the first 100.",
+              "Cached results: a result is kept for five minutes.",
             ],
           },
         ],
@@ -1013,13 +1740,13 @@
           ["How long is an SSL certificate valid?", "Up to 200 days for a publicly trusted certificate issued since 15 March 2026, under the CA/Browser Forum Baseline Requirements, dropping to 100 days for certificates issued from 15 March 2027. Some authorities issue shorter ones by default. Lifetime in the details table shows the span of the certificate you have."],
           ["What does an incomplete chain mean?", "The server sent its own certificate but not the intermediate certificate that links it to a trusted root. Our check does not go looking for the missing piece, so it reports the chain as untrusted. Install the full chain file from your certificate provider and run the check again."],
           ["Why does it still show the old certificate after I renewed?", "The server is still sending it. Reload or restart the web server or proxy so it reads the new files, and make sure any CDN or load balancer in front of it received the new certificate too. Remember that results are cached for five minutes."],
-          ["Does it test for weak ciphers or vulnerabilities?", "No. It reports the single protocol version and cipher our server agreed with yours, not everything your server would accept. Use a dedicated TLS scanner for a full configuration audit, and the Security Headers Checker for HSTS and the other protective response headers."],
+          ["Does it test for weak ciphers or vulnerabilities?", "No. The SSL Certificate Checker reports the single protocol version and cipher our server agreed with yours, not everything your server would accept. Use a dedicated TLS scanner for a full configuration audit, and the Security Headers Checker for HSTS and the other protective response headers."],
         ],
       },
     },
     {
       slug: "website-down-checker", name: "Website Down Checker", kind: "F", button: "Check website",
-      lead: "Check whether a website is down for everyone or just for you, by loading it from our server and reporting the response.",
+      lead: "Check if a website is down or just not loading for you: our server near Washington, DC loads it and reports the status code, response time and redirects.",
       fields: [{ id: "url", label: "Website address", type: "url", placeholder: "https://example.com/" }],
       test: { url: TEST_URL },
       run: function (v, ctx) {
@@ -1054,15 +1781,62 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against RFC 9110 (HTTP semantics) and Google's documentation on how HTTP status codes affect its crawlers",
       guide: {
         about: [
-          "When a site will not load, the first question is whether the site is broken or your connection is. This tool requests the address from our server, outside your network, and reports what came back: the status code, the time it took and any redirects. If our server gets a normal answer, the site is up and the fault is local to you. If the request fails or returns a server error, the site is down for everyone.",
-          "When the site cannot be reached at all, the tool also checks DNS to separate a domain that no longer resolves from a server that is not answering. It tests once from one location, so it cannot detect an outage limited to a region, and some sites block requests from data centres while serving normal visitors.",
+          "The Website Down Checker is a free Passive Array tool, with no sign-up, that tells you whether a website is down or only failing to load on your side. It requests the address once from the Passive Array server, outside your network, and reports what came back: the HTTP status code, the response time, the total time and any redirects. A normal answer means the site is up and the fault lies between you and the site. No answer, or a server error, means the site is down as seen from where the check runs.",
+          "The check runs from one place. The Passive Array server is a Vercel function in Vercel's default region, iad1 in Washington, D.C., because the site sets no other region, so a Down result means down as seen from iad1, not proven down for every visitor. An outage limited to Europe or Asia, or a site that blocks US or data centre traffic, can look different from where you are. For three timed samples of the same address, use the Server Response Time Checker.",
+          "The request is an ordinary GET with a user agent that names PassiveArraySEO. The Website Down Checker follows up to 8 redirects one by one, allows 9 seconds per request and about 12 seconds in total, and only fetches public http and https addresses on the standard ports 80 and 443. The page body is not downloaded, and results are not cached, so every press runs a fresh check.",
+        ],
+        how: [
+          "Enter the website address, such as example.com or https://example.com/page. An address without http or https is checked as https.",
+          "Press Check website.",
+          "Read the verdict: Up, Down, Up but refusing us, or Up with an error.",
+          "Check the figures: Status code, Response time for the final request, Redirects and Total time. The Redirect path table lists every hop when the address redirects.",
+          "If the site is up but will not open for you, work through the If it does not load for you list. If it is down, read What happened to see whether DNS or the server is at fault.",
+        ],
+        sections: [
+          {
+            h: "What do the Website Down Checker verdicts mean?",
+            p: ["The Website Down Checker chooses its verdict from the final HTTP status code, grouped by the status classes in RFC 9110, or from the error when no status came back:"],
+            list: [
+              "Up (green): the final answer was a 2xx or 3xx status, such as 200 OK. The site works from iad1, so if it does not load for you, the cause is local: your browser, network, DNS cache, VPN or internet provider.",
+              "Down after a server error (red): the server answered with a 5xx status, such as 500, 502, 503 or 504. The server is reachable but failing, for every visitor who reaches that server.",
+              "Down with no answer (red): the request failed completely, for example a timeout, a refused or reset connection, a TLS error, a redirect loop or more than 8 redirects. The error text appears under What happened.",
+              "Up, but refusing us (amber): the server answered 401, 403 or 429. The site is online but turned away the automated request, which is common behind bot protection, so it probably works for people.",
+              "Up, with an error (amber): any other 4xx status, such as 404 Not Found or 410 Gone. The server works, but that address does not.",
+            ],
+          },
+          {
+            h: "How does the Website Down Checker tell a DNS problem from a server problem?",
+            p: ["When the request fails, the Website Down Checker asks Cloudflare's public DNS resolver, over DNS over HTTPS, for the domain's A records, which hold its IPv4 addresses. One of three findings appears under What happened, and if the DNS check itself fails, the cause is left open:"],
+            list: [
+              "The domain does not exist (NXDOMAIN): the name may be misspelt, or the domain may have expired. Check the registration with the WHOIS Lookup.",
+              "The domain resolves to an address: DNS works, and the server at that address is not answering or refuses the connection. The fault lies with the server or its host.",
+              "The domain exists but has no A record: browsers have no IPv4 server to connect to, so add the A or CNAME record at the DNS host. A site reachable only over IPv6 also shows this, because only A records are checked.",
+            ],
+          },
+          {
+            h: "Is the site down for everyone, or only from one place?",
+            p: [
+              "A Down result from the Website Down Checker means the site failed from one server in iad1, Washington, D.C., at one moment. Sites behind a content delivery network serve each region from a different edge, firewalls can block data centre addresses or whole countries, and DNS changes reach resolvers at different times. Any of these can make a site fail here while it works elsewhere, or the other way round.",
+              "To widen the picture, compare the domain's records across public resolvers with the DNS Propagation Checker, check the certificate with the SSL Certificate Checker, and take timed samples with the Server Response Time Checker. Asking someone on another network to open the site is still the quickest second location.",
+            ],
+          },
+          {
+            h: "Does website downtime hurt SEO?",
+            p: [
+              "A short outage rarely harms rankings, but a long one can. Google's crawler documentation says 5xx and 429 responses make Google's crawlers temporarily slow down, that already indexed URLs are kept at first, and that URLs which persistently return a server error are eventually dropped from the index. Once the server returns 2xx responses again, Google gradually raises the crawl rate.",
+              "For planned maintenance, a 503 Service Unavailable status is the right answer: RFC 9110 defines it as a temporary overload or scheduled maintenance. A 404 instead tells Google the page does not exist, and Google removes an indexed URL that returns it. Google says 4xx codes other than 429 have no effect on crawl rate.",
+            ],
+          },
         ],
         faq: [
-          ["What does a 5xx status code mean?", "The server received the request but failed to handle it. 500 is a general fault, 502 and 504 mean a gateway could not get an answer from the server behind it, and 503 means the service is overloaded or in maintenance."],
-          ["The checker says up, but I cannot open the site. Why?", "Something between you and the site is failing: a stale DNS cache, your internet provider, a firewall, a VPN or a browser extension. Trying another network is the quickest test."],
-          ["Does downtime hurt SEO?", "A short outage rarely does. If a site returns errors for days, search engines slow their crawling and can begin to drop pages. A 503 status during planned maintenance tells crawlers to come back later."],
+          ["What does a 5xx status code mean?", "A 5xx status means the server received the request but failed to complete it. Under RFC 9110, 500 is a general server error, 502 Bad Gateway and 504 Gateway Timeout mean a gateway or proxy got a bad answer or no answer from the server behind it, and 503 Service Unavailable means the server is temporarily overloaded or down for maintenance."],
+          ["The Website Down Checker says Up, but I cannot open the site. Why?", "Something between you and the site is failing: a stale DNS cache, your router, your internet provider, a firewall, a VPN or a browser extension. Try the site on mobile data or another network first. If it opens there, restart the router or switch your device to a public DNS resolver."],
+          ["Why does the Website Down Checker say Down when the site opens in my browser?", "The site may block requests from data centres or from the United States, may serve the check from a different edge, or may have a certificate problem that your browser works around, such as a missing intermediate certificate. Read the error under What happened, and test a certificate error with the SSL Certificate Checker. A failure from one location is not proof of an outage."],
+          ["Is a 403 result a sign the site is down?", "No. A 403 Forbidden, 401 Unauthorized or 429 Too Many Requests answer means the server is online and chose to refuse the request. The Website Down Checker labels these Up, but refusing us, because bot protection often blocks automated checks while serving people normally."],
+          ["Can the Website Down Checker monitor a site and alert me?", "No. The Website Down Checker runs one check each time you press the button, and results are not cached, so each press is a fresh test. For ongoing monitoring with alerts, use an uptime monitoring service that checks from several regions at set intervals."],
         ],
       },
     },
@@ -1093,21 +1867,83 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against web.dev's Time to First Byte guide (updated November 18, 2025), Chrome's Document request latency insight page and Vercel's region list",
       guide: {
         about: [
-          "Time to first byte, or TTFB, is the wait between asking for a page and the first part of the answer arriving. Nothing can render until it does, so a slow server delays every other speed metric. This tool requests the page three times in a row from our server and reports the fastest, median and slowest times, along with any time lost to redirects.",
-          "The figures are measured from our server, in a data centre with a fast connection, so they show how quickly your server responds and leave out your visitors' own networks. Each time covers the DNS lookup, connection, TLS handshake and the server's work, up to the response headers. Lighthouse flags a server response over 600 ms, and Google's guidance for real visitors treats a TTFB under 800 ms as good.",
+          "The Server Response Time Checker is a free Passive Array tool, with no sign-up, that measures how long a web server takes to start answering a request for a page: the time to first byte, or TTFB, as seen from a server. It sends three requests for the address you enter, one after the other, and reports the fastest, median and slowest times, plus any time spent on redirects before the final page.",
+          "Each request is made by Passive Array's server, not by your browser. As of December 2026 that server is a Vercel Function in Vercel's iad1 region in Washington, D.C., USA. The timer starts just before the request is sent and stops when the response headers arrive. Each time can include a DNS lookup, the connection and the TLS handshake as well as the server's own work, and later requests can reuse an open connection, which is why the first request is often the slowest. The request is a plain GET with the user agent PassiveArraySEO/1.0 and no cookies, and the page body is not downloaded.",
+          "The Server Response Time Checker reports four figures: Fastest, Median, Slowest and Redirect time. A Samples chart shows each of the three requests with its HTTP status code, a table lists the redirects on the first request, and a Reading the numbers panel explains the result. Each sample time covers the final address only; time spent on redirects is reported separately, from the first request.",
+        ],
+        how: [
+          "Enter the full address of the page, such as https://example.com/. An address typed without https:// is checked as https.",
+          "Press Measure response time. The checker sends three requests in a row, and the progress line counts Request 1 of 3, 2 of 3 and 3 of 3.",
+          "Read the Median first. It is the middle of the three times, so one unusually slow or fast request does not decide the verdict.",
+          "Check the status code in each Samples bar. Any answer is timed, so a 403, 404 or 500 status means you timed an error page, not the page itself.",
+          "If Redirect time is not None, link to the final address shown in the redirect table and measure that address instead.",
+          "Run the check again after a change, such as turning on page caching, and compare the two medians.",
+        ],
+        sections: [
+          {
+            h: "What do the Server Response Time Checker's results mean?",
+            p: ["The Server Response Time Checker gives a verdict from the median of the requests that got an answer, using four bands set in its code:"],
+            list: [
+              "Fast: a median under 200 ms.",
+              "Good: 200 to 599 ms. The verdict text notes that this is under 600 ms, the point at which Google's Lighthouse flags a slow server response in its Document request latency insight.",
+              "Slow: 600 to 1,499 ms. The Reading the numbers panel then lists the common causes of a slow first byte.",
+              "Very slow: 1,500 ms or more. Nothing else on the page can start loading until the first byte arrives.",
+              "Failed requests: a request that times out or cannot connect is shown as failed in the Samples chart and left out of the figures. With two answered requests, the median is the slower one. When all three fail, the checker shows the error in place of a result. Each request allows up to 9 seconds per hop, 12 seconds in total and 8 redirects.",
+            ],
+          },
+          {
+            h: "Example: what does the Server Response Time Checker report for passivearray.com?",
+            p: [
+              "On December 23, 2026, three requests for https://passivearray.com/ from the checker's server in Vercel's iad1 region took 43 ms, 47 ms and 55 ms, each with status 200 and no redirects. The result was Fastest 43 ms, Median 47 ms, Slowest 55 ms, Redirect time None, and the verdict Fast.",
+              "The times are low partly because passivearray.com is hosted on Vercel, the same network the checker runs on, so each request has only a short way to travel. A server far from Washington, D.C. would show a higher figure for the same amount of server work.",
+            ],
+          },
+          {
+            h: "How does the checker's time compare with Google's TTFB guidance?",
+            p: [
+              "Google's web.dev guide to Time to First Byte, last updated November 18, 2025, says that as a rough guide most sites should aim for a TTFB of 0.8 seconds or less, and that values over 1.8 seconds are poor. The web.dev figures describe real visits measured in browsers, and the web.dev definition of TTFB adds up redirect time, service worker startup, the DNS lookup, the connection and TLS negotiation, and the request until the first byte of the response arrives.",
+              "The Server Response Time Checker measures something narrower. Its sample times come from one data centre with a fast connection, leave out redirects (shown separately as Redirect time) and leave out the visitor's own network, so a real visitor far from the server will usually see a longer TTFB than the checker shows. Add the Redirect time to the median for a closer comparison with the web.dev figure, and treat the result as a measure of the server, not of any one visitor.",
+              "The web.dev guide also says that TTFB is not a Core Web Vitals metric, and that a server rendered site can have a higher TTFB but better First Contentful Paint and Largest Contentful Paint than a site rendered in the browser. A good TTFB is a starting point for a fast page, not proof of one.",
+            ],
+          },
+          {
+            h: "Why is a server response time slow, and how do I reduce it?",
+            p: ["A slow first byte usually means the server builds each page from scratch for every request, or the request travels a long way before it reaches the server. When the median is 600 ms or more, the checker's Reading the numbers panel lists the common causes: no page caching, slow database queries, an overloaded shared host, or a server far from its visitors with no CDN. Fixes that target those causes:"],
+            list: [
+              "Cache whole pages, so the server sends a stored copy instead of running the CMS and database for each visit.",
+              "Put a CDN (content delivery network) in front of the site, so cached pages are served from a location near each visitor. The CDN Detector shows whether a site already has one.",
+              "Remove redirects from internal links and ads. Each redirect adds its own request before the page, as the Redirect time figure shows.",
+              "Find slow database queries and heavy plugins or extensions, then remove or replace them.",
+              "Move to faster hosting when the server itself is overloaded, then run the checker again and compare the medians.",
+            ],
+          },
+          {
+            h: "What can the Server Response Time Checker not measure?",
+            p: ["The Server Response Time Checker measures one address, three times, from one place. Its limits:"],
+            list: [
+              "One location. Every request comes from Vercel's iad1 region in Washington, D.C., so a server in Europe or Asia looks slower from there than it is for visitors near it.",
+              "Three samples. Three requests show the server's state at that moment, not an average over days. Field data from real Chrome users, which the Core Web Vitals Checker shows with TTFB as a supporting metric, covers weeks of visits.",
+              "First byte only. The timer stops when the response headers arrive. Download time, rendering and the page's images and scripts are not measured; the PageSpeed Checker covers the full page load.",
+              "Bot rules. Some sites block or slow down requests from data centres or from unknown user agents. A 403 or 429 status in the Samples chart means the site refused the request, so the time does not describe what visitors get.",
+              "Caches. A CDN or page cache can answer the second and third requests faster than the first, because the first request filled the cache. Compare the first sample with the other two to see the difference.",
+            ],
+          },
         ],
         faq: [
-          ["What is a good server response time?", "Under 200 ms measured from a server is fast, and under 600 ms passes the Lighthouse check. For real visitors, who add their own network delay, Google describes a TTFB of 800 ms or less as good."],
-          ["How do I reduce TTFB?", "Cache whole pages so the server does not rebuild them for each visit, put a CDN in front of the site, remove redirects, and look at slow database queries and heavy plugins. Better hosting helps when the server itself is overloaded."],
-          ["Is TTFB a ranking factor?", "Not by itself. It is part of the chain that leads to Largest Contentful Paint, which is one of the Core Web Vitals, so a slow first byte makes a good score harder to reach."],
+          ["What is a good server response time?", "Google's web.dev guide treats a TTFB of 0.8 seconds or less as good for real visits and over 1.8 seconds as poor. The Server Response Time Checker, which measures from a data centre with no visitor network in the way, calls a median under 200 ms Fast and under 600 ms Good, the point at which Lighthouse flags a slow server response."],
+          ["What is the difference between server response time and TTFB?", "Server response time is the time the server takes to start answering once the request reaches it. TTFB (time to first byte), as web.dev defines it, is longer: it adds redirects, service worker startup, the DNS lookup and the connection setup. The checker's sample times sit between the two, because they include connection setup when it happens but not redirects."],
+          ["Why is the first request slower than the other two?", "The first request usually has to look up the domain, open a connection and complete a TLS handshake. Later requests from the same server can reuse that connection, and a page cache or CDN may have stored the page after the first request. That is why the Server Response Time Checker bases its verdict on the median, not on the first time."],
+          ["Is TTFB a ranking factor?", "TTFB is not a Core Web Vitals metric, as web.dev states. It still affects Largest Contentful Paint, which is one of the Core Web Vitals, because nothing on the page can load before the first byte arrives, so a slow first byte makes a good Largest Contentful Paint harder to reach."],
+          ["Can I measure server response time from another country?", "Not with this tool. The Server Response Time Checker always measures from Vercel's iad1 region in Washington, D.C., USA. For visitors elsewhere, use field data such as the Chrome UX Report, which records TTFB from real Chrome users, or a testing service that lets you choose the test location."],
         ],
       },
     },
     {
       slug: "cms-detector", name: "CMS Detector", kind: "F", button: "Detect platform",
-      lead: "Find out which CMS, website builder, shop platform or framework a website is built with, from its source code and headers.",
+      lead: "Find out which CMS, website builder, shop platform or framework a website is built with, from its source code and headers. Free, no sign-up.",
       fields: [{ id: "url", label: "Website address", type: "url", placeholder: "https://example.com/" }],
       test: [{ url: "https://wordpress.org/" }, { url: TEST_URL }],
       run: function (v, ctx) {
@@ -1129,8 +1965,8 @@
       guideUpdated: "December 2026 against the WHATWG HTML standard (the generator metadata name) and RFC 9110 (the Server header field)",
       guide: {
         about: [
-          "A CMS detector tells you what software a website runs on: a content management system such as WordPress or Drupal, a hosted builder such as Squarespace, Wix or Webflow, a shop platform such as Shopify or BigCommerce, or a framework such as Next.js or Astro. Enter an address and this tool fetches that page from our server, identifying itself with a Chrome browser's user agent, and compares its HTML and response headers with 36 platform and framework fingerprints.",
-          "The clues are the ones platforms leave by default. A generator meta tag, which the HTML standard defines as naming the software used to generate the document. File paths such as /wp-content/ or /_next/static/. Asset hosts such as cdn.shopify.com or static1.squarespace.com. And response headers such as server, x-powered-by or a platform's own custom headers. The tool also notes the CDN or hosting network in front of the site when its headers give it away.",
+          "A CMS detector tells you what software a website runs on: a content management system such as WordPress or Drupal, a hosted builder such as Squarespace, Wix or Webflow, a shop platform such as Shopify or BigCommerce, or a framework such as Next.js or Astro. Enter an address and the Passive Array CMS Detector, free and with no sign-up, fetches that page from our server, identifying itself with a Chrome browser's user agent, and compares its HTML and response headers with 36 platform and framework fingerprints.",
+          "The CMS Detector looks for the clues platforms leave by default. A generator meta tag, which the HTML standard defines as naming the software used to generate the document. File paths such as /wp-content/ or /_next/static/. Asset hosts such as cdn.shopify.com or static1.squarespace.com. And response headers such as server, x-powered-by or a platform's own custom headers. The CMS Detector also notes the CDN or hosting network in front of the site, from 22 network fingerprints, when its headers give it away.",
           "Detection works on the HTML the server returns, before any JavaScript runs, and on that one page only. Not detected is an honest outcome rather than an error: custom built sites, headless setups and sites that remove the usual markers simply leave nothing to match.",
         ],
         how: [
@@ -1142,19 +1978,30 @@
         ],
         sections: [
           {
-            h: "How to weigh the evidence",
-            p: [
-              "Not every clue is equally strong. A generator tag is written by the software itself, so it is good evidence, though a site that changed platform can leave a stale one behind. Asset paths and platform hosts are strong too, because the page really loads those files. A response header is the weakest clue on its own: RFC 9110 advises servers to keep the Server header free of needless detail, so it may be missing, generic or rewritten by a proxy.",
-              "When several technologies turn up, the verdict names a main platform and lists the rest beside it. A WordPress shop may also show WooCommerce, and a Next.js front end may show the image host of a headless CMS. The main platform is the first match that is not a framework, plugin, static site generator or headless content source; when only those were found, the first of them is used, so a plain Next.js site is reported as Next.js.",
-              "Technologies found also counts the CDN and hosting rows, so it can be higher than the number of platforms. Raw clues repeats the exact generator tags and the server, x-powered-by, powered-by and x-generator headers, which is often the quickest way to see a version number or a hosting company.",
+            h: "Which platforms can the CMS Detector recognise?",
+            p: ["The CMS Detector recognises 36 platforms and frameworks, grouped here by the Type it reports:"],
+            list: [
+              "Content management systems: WordPress, Drupal, Joomla, Ghost, TYPO3, Craft CMS and HubSpot CMS.",
+              "Website builders: Squarespace, Wix, Webflow, Weebly, Framer, Duda, GoDaddy Website Builder, Tilda, Showit and Carrd.",
+              "Ecommerce platforms and plugins: Shopify, BigCommerce, Magento (Adobe Commerce), PrestaShop, OpenCart and the WooCommerce plugin for WordPress.",
+              "Blog, newsletter and course platforms: Blogger, Substack and Kajabi.",
+              "Headless CMS: Contentful, Sanity, Storyblok and Prismic, matched together as one entry through their image hosts.",
+              "JavaScript and static site frameworks: Next.js, Gatsby, Nuxt, SvelteKit and Astro.",
+              "Static site generators: Hugo, Jekyll, Docusaurus and Eleventy, found only through their generator meta tag.",
             ],
           },
           {
-            h: "Why detection misses or misleads",
-            p: ["A result can be wrong in either direction. These are the usual reasons:"],
+            h: "How reliable is each CMS detection clue, and why can a CMS detector miss or misidentify a platform?",
+            p: [
+              "A generator meta tag and platform asset paths are the strongest CMS clues, and a response header on its own is the weakest. A generator tag is written by the software itself, so it is good evidence, though a site that changed platform can leave a stale one behind. Asset paths and platform hosts are strong too, because the page really loads those files. A response header is the weakest clue on its own: RFC 9110 advises servers to keep the Server header free of needless detail, so it may be missing, generic or rewritten by a proxy.",
+              "When several technologies turn up, the verdict names a main platform and lists the rest beside it. A WordPress shop may also show WooCommerce, and a Next.js front end may show the image host of a headless CMS. The main platform is the first match that is not a framework, plugin, static site generator or headless content source; when only those were found, the first of them is used, so a plain Next.js site is reported as Next.js.",
+              "Technologies found also counts the CDN and hosting rows, so it can be higher than the number of platforms. Raw clues repeats the exact generator tags and the server, x-powered-by, powered-by and x-generator headers, which is often the quickest way to see a version number or a hosting company.",
+              "A CMS detector misses a platform when the usual markers are absent from the HTML it receives, and misidentifies one when it reads a bot check page or a delivery network instead of the site. These are the usual reasons:",
+            ],
             list: [
               "A bot check answered: when the page returns 403, 429 or 503, a warning appears above the verdict, because what was analysed may be a challenge page and not the site.",
-              "Markers added by JavaScript: the tool reads the HTML as delivered and does not run scripts, so traces that only appear after the page renders in a browser are not seen.",
+              "Markers added by JavaScript: the CMS Detector reads the HTML as delivered and does not run scripts, so traces that only appear after the page renders in a browser are not seen.",
+              "Very large pages: only the first 1.5 MB of HTML is read, so a marker near the end of a heavier page can be missed.",
               "Markers removed: security plugins, custom themes and reverse proxies can strip generator tags and rename paths.",
               "Headless and static sites: the content system may sit behind an API and leave nothing in the HTML. The framework, or the host that serves the images, is often all that shows.",
               "Mixed setups: a blog on one platform and a shop on another, under the same domain, give different answers on different pages. Test the page you actually care about.",
@@ -1162,15 +2009,15 @@
             ],
           },
           {
-            h: "CMS detector or theme detector?",
+            h: "Should you use a CMS detector or a theme detector?",
             p: [
-              "This tool answers the question of which platform. Once you know, the platform specific detectors go a level deeper. The WordPress Theme and Plugin Detector reads theme and plugin names from the asset paths in the page. The Shopify Theme Detector names a store's theme and its version, and the Squarespace Template Detector reports whether a site runs Squarespace 7.0 or 7.1 and its template ID. The CDN Detector looks only at delivery: the network in front of the site, its cache headers and the hosts serving its scripts, styles and images.",
+              "Use a CMS detector first to learn which platform a site runs on, then a theme detector for that platform to learn which theme or template it uses. The CMS Detector answers the question of which platform. Once you know, the platform specific detectors go a level deeper. The WordPress Theme and Plugin Detector reads theme and plugin names from the asset paths in the page. The Shopify Theme Detector names a store's theme and its version, and the Squarespace Template Detector reports whether a site runs Squarespace 7.0 or 7.1 and its template ID. The CDN Detector looks only at delivery: the network in front of the site, its cache headers and the hosts serving its scripts, styles and images.",
               "Before you plan a migration or quote for work on someone else's site, confirm the platform with the owner. A fingerprint is evidence, not proof, and the evidence column exists so you can show your reasoning.",
             ],
           },
         ],
         faq: [
-          ["How can I tell what CMS a website uses by hand?", "Open the page source and search for generator, for platform paths such as wp-content, and for asset hosts in script and image addresses. Then look at the response headers in your browser's developer tools. This tool runs those searches against its whole fingerprint list in one go."],
+          ["How can I tell what CMS a website uses by hand?", "Open the page source and search for generator, for platform paths such as wp-content, and for asset hosts in script and image addresses. Then look at the response headers in your browser's developer tools. The CMS Detector runs those searches against all 36 platform fingerprints in one go."],
           ["Why does it show a framework and not a CMS?", "Sites built with Next.js, Gatsby or similar often pull content from a headless CMS that leaves no trace in the HTML. The framework is visible. The content system behind it usually is not."],
           ["Can a site hide its CMS?", "Yes. Security plugins, proxies and custom themes can remove the generator tag and rename paths. Fingerprint detection then fails, which is why a Not detected result is never proof that a site is custom built."],
           ["Does it detect the WordPress version?", "Only when the page's generator meta tag includes it, which some sites remove. The Version tile then shows the number; otherwise it reads Not shown. Other platforms' versions are not reported, though a header in Raw clues sometimes reveals one."],
@@ -1180,7 +2027,7 @@
     },
     {
       slug: "wordpress-theme-detector", name: "WordPress Theme and Plugin Detector", kind: "F", button: "Detect theme and plugins",
-      lead: "See which WordPress theme a site uses and which plugins load on the page, read from the asset paths in its source code.",
+      lead: "See which WordPress theme a site uses, whether it is a child theme and which plugins load on the page, read from its asset paths and theme stylesheet.",
       fields: [{ id: "url", label: "Page URL", type: "url", placeholder: "https://example.com/" }],
       test: [{ url: "https://wordpress.org/" }, { url: TEST_URL }],
       run: function (v, ctx) {
@@ -1217,15 +2064,58 @@
           });
         });
       },
+      guideUpdated: "December 2026 against the WordPress theme developer handbook and test runs on six WordPress sites on December 23, 2026",
       guide: {
         about: [
-          "WordPress loads theme files from /wp-content/themes/ followed by the theme's folder name, and plugin files from /wp-content/plugins/ followed by the plugin's folder name. Those paths appear in the page source wherever a stylesheet, script or image is loaded. This tool fetches the page, collects every theme and plugin folder it references, and reads the theme's style.css header for its real name, version, author and parent theme.",
-          "The list is what is visible on the page you enter, not a full inventory. A plugin that adds no file to that page cannot be seen, and optimisation plugins that combine or rename files can hide everything. Try an inner page such as a blog post or product page as well, since different plugins load in different places.",
+          "The WordPress Theme and Plugin Detector is a free Passive Array tool, with no sign-up, that names the theme a WordPress site uses and lists the plugins that load files on one page. WordPress keeps themes in the wp-content/themes folder and plugins in wp-content/plugins, so every stylesheet, script or image that a theme or plugin loads carries that path and its folder name in the page source, for example /wp-content/themes/twentytwentyfour/style.css. The detector collects those folder names, then reads each theme's style.css header for its real name, version, author and parent theme.",
+          "The detector first confirms that the site runs WordPress, using the same WordPress fingerprint as Passive Array's CMS Detector: a path under /wp-content/ or /wp-includes/ in the HTML, a generator meta tag that starts with WordPress, a Link response header that mentions wp-json or api.w.org, or a link tag with rel set to https://api.w.org/. It fetches the page once from Passive Array's server, which as of December 2026 is a Vercel Function in Vercel's iad1 region in Washington, D.C., with a desktop Chrome user agent. It follows up to 8 redirects, reads the first 1,500 KB of HTML and does not run JavaScript.",
+          "The result shows a verdict, four figures (Theme, Theme version, Plugins found and WordPress version), a Themes table and a Plugins loading on this page table. The WordPress version comes from the generator meta tag and reads Hidden when the tag is missing or carries no version number. The plugins table can be downloaded as wordpress-plugins.csv.",
+        ],
+        how: [
+          "Enter the page address, such as https://example.com/. Start with the home page.",
+          "Press Detect theme and plugins.",
+          "Read the verdict and the Theme figure. In the Themes table, a Role of Child theme of, followed by a folder name, means the site customises that parent theme.",
+          "Check the Plugins loading on this page table. Look up opens the plugin's page in the WordPress.org plugin directory, which exists only for free plugins hosted there.",
+          "Run the check again on an inner page, such as a blog post, product page or contact page, because different plugins load on different pages.",
+        ],
+        sections: [
+          {
+            h: "Which page signals does the WordPress Theme and Plugin Detector read?",
+            p: ["The WordPress Theme and Plugin Detector reads four signals, all from the page you enter and the theme's own stylesheet:"],
+            list: [
+              "Theme paths. Every /wp-content/themes/ path in the HTML, on any host, including a CDN host. The folder name after themes/ is the theme's folder. Themes are sorted by how many file references they have, most first.",
+              "Plugin paths. Every /wp-content/plugins/ path, counted per folder, with the first ver= value in a file address shown as the Version in asset URL. The Likely name is the folder name with hyphens and underscores turned into spaces.",
+              "The style.css header. For the first two theme folders, the detector makes a second request for /wp-content/themes/ plus the folder name and style.css on the page's own domain, and reads the first 3,000 characters. From the header comment it takes Theme Name, Author, Version and Template. When the file cannot be read, the table shows the folder name in title case and leaves Version and Author empty.",
+              "The generator meta tag. A content value such as WordPress 7.1.5 gives the WordPress version. Many sites remove the tag, so Hidden is a common result.",
+            ],
+          },
+          {
+            h: "How does the detector tell a child theme from its parent?",
+            p: [
+              "A child theme is a theme that inherits a parent theme's templates and styles and holds the site's own changes. The WordPress theme developer handbook says a child theme's style.css header must contain a Template line whose value is a 100 percent match of the parent theme's folder name in wp-content/themes. The WordPress Theme and Plugin Detector reads that line: a theme with a Template value gets the Role Child theme of followed by the parent folder, and the theme whose folder matches it gets the Role Parent theme.",
+              "When a child theme is found, the verdict and the Theme figure name the child theme, because the child is the active theme. In a test run on December 23, 2026, a large WordPress blog came back as a child theme of Genesis 3.6.2, with both folders in the Themes table and eight plugins loading on its home page.",
+              "Only the first two theme folders get their style.css read. When the stylesheet is blocked or missing, a child theme shows only as two theme folders with the Role Theme, and the Theme figure names the folder with the most file references.",
+            ],
+          },
+          {
+            h: "What happens with headless WordPress, caching plugins, CDNs and WordPress.com?",
+            p: ["The WordPress Theme and Plugin Detector reports only what the page source shows, so these setups change the result:"],
+            list: [
+              "Headless WordPress. When a separate front end, such as a Next.js or Gatsby site, pulls content from WordPress, no WordPress theme renders the page. If images still load from /wp-content/uploads/, the site counts as WordPress and the verdict is Theme not visible. With no WordPress path, generator tag or REST API link at all, the verdict is WordPress not detected.",
+              "Caching and optimisation plugins. Plugins that combine CSS and JavaScript into new files move the code out of the themes and plugins folders, so individual plugins drop out of the list and the theme can show as not visible. Paths rewritten by a security plugin have the same effect.",
+              "CDN rewrites. A CDN address that keeps the path, such as cdn.example.com/wp-content/themes/name/, is still read, because the detector matches the path on any host. A CDN that renames paths hides them. The style.css file is always requested from the page's own domain, so a stylesheet served only from the CDN leaves the theme shown by its folder name.",
+              "Custom folder layouts. A site that renames the wp-content folder hides its theme and plugins. WordPress installed in a subfolder, such as example.com/blog/, still shows its theme folder, but the style.css request misses the file, so the theme name, version and author stay empty.",
+              "WordPress.com. Sites hosted on WordPress.com load themes from a shared folder, /wp-content/themes/pub/ followed by the theme's folder, so in test runs on December 23, 2026 the detector reported pub, or another WordPress.com folder name, as the theme. The real theme is the next folder in the path: open the page source and search for themes/pub/ to read it.",
+              "Bot checks. A page answered with status 403, 429 or 503 is often a firewall page. When WordPress is not detected on such a page, the result says the site may have blocked the check.",
+            ],
+          },
         ],
         faq: [
-          ["How do I find out what WordPress theme a site uses?", "Search the page source for /wp-content/themes/. The folder name after it is the theme. Its style.css file, when readable, states the theme name, author and version, and names the parent if it is a child theme."],
-          ["Why are some plugins not detected?", "They do not load anything on the front end of that page, or a caching plugin has merged their files into one bundle with a neutral name. SEO, backup and security plugins are often invisible for this reason."],
-          ["What is a child theme?", "A small theme that inherits everything from a parent theme and holds the site's own changes, so the parent can be updated safely. When you see two theme folders, one is usually the child and the other its parent."],
+          ["How do I find out what WordPress theme a site uses?", "Search the page source for /wp-content/themes/. The folder name after it is the theme, and that folder's style.css header states the theme name, author and version, plus a Template line when it is a child theme. The WordPress Theme and Plugin Detector runs both steps in one check."],
+          ["Why are some plugins not detected?", "A plugin shows up only when it loads a file on the page you checked. Plugins that work in the admin area, on other pages or only on the server, such as many SEO, backup and security plugins, add nothing to the page source, and caching plugins can merge plugin files into one bundle with a neutral name."],
+          ["Is the version in the asset URL the plugin version?", "Often, but not always. Plugins usually add their own version as the ver= value of the files they load, but some sites replace it with a build number or a hash, and the plugins table shows the value exactly as found."],
+          ["Can the detector find premium or custom themes?", "Yes, when their files load from /wp-content/themes/. The folder name and the style.css header work the same way for free, premium and custom themes. Only the Look up link is limited: it points to the WordPress.org plugin directory, which lists free plugins only."],
+          ["What does Theme not visible mean?", "Theme not visible means the site runs WordPress, but no /wp-content/themes/ path appears in the page source. Common causes are a headless front end, an optimisation or security plugin that rewrites asset paths, or a renamed content folder. Try an inner page, or confirm the platform with the CMS Detector."],
         ],
       },
     },
@@ -1261,15 +2151,76 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Shopify's storefront documentation and test runs on two live Shopify stores on December 23, 2026",
       guide: {
         about: [
-          "Every Shopify store that uses a standard theme prints a small Shopify.theme object in its page source. It holds the name the owner gave their copy, the schema name of the theme it is based on, the theme version and a Theme Store ID. This tool fetches the store page, confirms it is Shopify, and reads that object.",
-          "A Theme Store ID means the theme is sold or offered free in the official Shopify Theme Store. No ID means a custom theme or one bought elsewhere. The schema name is the reliable part: store owners rename their copies freely. Headless stores, which use Shopify only for the checkout and catalogue, have no theme to report, and the tool says so.",
+          "The Shopify Theme Detector is a free Passive Array tool, with no sign-up, that finds which Shopify theme a store uses. It fetches the store page you enter, confirms that the site runs on Shopify, and reads the Shopify.theme object that Shopify prints in the page source of stores built on a Shopify theme. That object holds the store's name for its copy of the theme, the base theme the copy was built from, the theme version and, for themes from the official Shopify Theme Store, a Theme Store ID.",
+          "The Shopify Theme Detector reads only the HTML and response headers of one page, fetched once by Passive Array's server with a desktop Chrome user agent. To decide that a site runs on Shopify, it looks for any one of these signals: cdn.shopify.com, myshopify.com or a Shopify.theme assignment in the HTML, a powered-by header that mentions Shopify, or the x-shopid, x-shopify-stage or x-sorting-hat-shopid response headers. The theme details come only from the Shopify.theme object, which the tool reads as JSON.",
+          "The result shows a verdict, four figures (Base theme, Version, Source and Theme Store ID) and a Theme details table. The table can also list the theme ID inside the store, the theme's role, the store's myshopify.com address and its active currency, language and country, read from the Shopify.shop, Shopify.currency, Shopify.locale and Shopify.country values in the source.",
+        ],
+        how: [
+          "Enter the store's address, such as https://examplestore.com/. The home page works, and a product or collection page normally shows the same published theme.",
+          "Press Detect theme.",
+          "Read the Base theme figure. It shows the schema name, the theme the store's copy was built from, which does not change when the owner renames the copy.",
+          "Read Source. Shopify Theme Store means the theme has a Theme Store ID; Custom or third party means it has none.",
+          "To see the theme's listing and price, search the Shopify Theme Store for the base theme name, as the Reading the result panel suggests.",
+        ],
+        sections: [
+          {
+            h: "What do the Shopify Theme Detector's results mean?",
+            p: ["The Shopify Theme Detector gives one of three verdicts, depending on what the page source contains, and can add a warning above it:"],
+            list: [
+              "Theme: name. The page has a readable Shopify.theme object. The name shown is the base theme (schema name), or the store's own name for its copy when no schema name is set.",
+              "Theme not exposed. The site runs on Shopify, but the page has no Shopify.theme object, or the object could not be read as JSON. Headless stores, which use their own front end in place of a Shopify theme, get this result. The store's myshopify.com address is still shown when the source contains it.",
+              "Shopify not detected. None of the Shopify signals was found. The site runs on another platform, or it is a headless store whose pages do not load anything from Shopify's domains.",
+              "The site may have blocked the check. This warning appears above the result when the page answered 403, 429 or 503, which often means a bot check or firewall page was returned in place of the store.",
+            ],
+          },
+          {
+            h: "What do theme name, schema name and Theme Store ID mean?",
+            p: ["The Shopify.theme object has several fields, and the Shopify Theme Detector shows each one it finds:"],
+            list: [
+              "Theme name set by the store: the label the owner gave this copy in the Shopify admin, such as a date or Copy of Live. Owners rename copies freely, so this name says little about the design.",
+              "Base theme (schema name): the name of the theme the copy was built from, such as Dawn. This is the reliable field for naming the theme.",
+              "Theme version: the version of the base theme, such as 15.0.0. A version far behind the theme's current release can mean the store has not updated its theme.",
+              "Theme Store ID: the theme's number in the Shopify Theme Store, such as 887 for Dawn. No ID means the theme was not installed from the Shopify Theme Store: it was built for the store or bought from another marketplace.",
+              "Theme ID in this store: the internal number of this copy inside the store. Every store has its own theme IDs, so this number does not identify the design.",
+              "Role: main means the theme is the store's published theme.",
+            ],
+          },
+          {
+            h: "Example: what does the Shopify Theme Detector report for a live store?",
+            p: ["On December 23, 2026, the Shopify Theme Detector gave these results for two stores:"],
+            list: [
+              "The Dawn demo store at theme-dawn-demo.myshopify.com: verdict Theme: Dawn, version 15.0.0, Source Shopify Theme Store, Theme Store ID 887, role main, currency CAD.",
+              "Allbirds at www.allbirds.com, the tool's built-in test store: verdict Theme: allbirds-theme, version 1.231.12, Source Custom or third party, Theme Store ID None. The store's own name for its copy was [DNAM Theme July 2026], which shows why the base theme is the field to read.",
+            ],
+          },
+          {
+            h: "What happens on headless or custom Shopify stores?",
+            p: [
+              "A headless Shopify store uses Shopify for products, the cart and checkout, but builds its pages with its own front end, such as Shopify's Hydrogen framework or another framework, in place of a theme. Shopify's storefront documentation describes these as two separate options: a theme of Liquid templates that Shopify renders and hosts, or a custom front end built on Shopify's APIs.",
+              "On a headless store, the Shopify Theme Detector has no theme to read. If the page still loads images or files from cdn.shopify.com, the tool recognises Shopify and reports Theme not exposed. If nothing on the page points to Shopify, it reports Shopify not detected.",
+              "A custom theme is different from a headless store. A custom theme still runs on Shopify's theme system and prints a Shopify.theme object, so the tool reports its name and version, with Source Custom or third party and no Theme Store ID.",
+            ],
+          },
+          {
+            h: "What can the Shopify Theme Detector not tell you?",
+            p: ["The Shopify Theme Detector reports the theme named in the page source, not everything that shapes a store's look. Its limits:"],
+            list: [
+              "Apps and changes are not listed. A store's look also depends on its theme settings, images, fonts, custom code and apps, so two stores on the same theme can look very different.",
+              "Price is not shown. Search the Shopify Theme Store for the base theme to see whether it is free or paid.",
+              "One page, one fetch. Password protected stores, bot checks and firewalls can return a different page from the one visitors see.",
+              "Hidden markers. A store or proxy that removes the Shopify signals from its HTML and headers is reported as Shopify not detected.",
+            ],
+          },
         ],
         faq: [
-          ["How do I find out which Shopify theme a store uses?", "View the page source and search for Shopify.theme. The schema_name value is the base theme and theme_store_id shows whether it comes from the Theme Store. This tool reads both for you."],
-          ["Why is the theme name something like Copy of Live?", "That is the label the store owner gave their working copy. Look at the base theme, the schema name, for the real theme."],
-          ["Can I use the same theme on my store?", "If it has a Theme Store ID, you can get it from the Shopify Theme Store. Custom themes are private to the store. Either way, the look also depends on the store's own settings, images and apps."],
+          ["How do I find out which Shopify theme a store uses?", "Open the store's page source and search for Shopify.theme. The schema_name value is the base theme, schema_version is its version and theme_store_id shows whether it comes from the Shopify Theme Store. The Shopify Theme Detector reads those values for you and shows them as Base theme, Version and Theme Store ID."],
+          ["Why does the theme name look like Copy of Live or a date?", "The theme name is the label the store owner gave their copy in the Shopify admin. Read the Base theme (schema name) for the theme the copy was built from."],
+          ["Can I use the same theme on my store?", "A theme with a Theme Store ID is offered in the Shopify Theme Store, so you can find it there by its base theme name. A theme with no Theme Store ID is custom or sold elsewhere and may not be available to you. The same theme will still look different with your own settings, images and apps."],
+          ["Why does the detector say Shopify not detected for a store I know runs on Shopify?", "The page the Shopify Theme Detector received had none of the Shopify signals it looks for. That happens with headless stores that build pages without Shopify's theme system, with bot checks that return a challenge page, and with proxies that strip Shopify's headers. Try a product page of the same store."],
+          ["Does the Shopify Theme Detector show which apps a store uses?", "No. The Shopify Theme Detector reports the theme and a few store settings from the Shopify values in the page source. It does not list apps. The CMS Detector shows other technologies it can recognise on a page, such as JavaScript frameworks and CDNs."],
         ],
       },
     },
@@ -1299,15 +2250,70 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Squarespace's 7.0 to 7.1 update tool article (updated October 28, 2026) and 14 Squarespace template demo sites checked on December 23, 2026",
       guide: {
         about: [
-          "Squarespace sites carry clear markers: assets served from static1.squarespace.com, a comment reading This is Squarespace, and a context object in the source that states the platform version and a template ID. This tool fetches a page, confirms the platform, and reports the version family, 7.0 or 7.1, together with the template ID, the site identifier and the built-in squarespace.com address when they are present.",
-          "What it can tell you depends on the version. On 7.0, each site belongs to a template family, and the source exposes that family's ID but not its name, so the tool shows the ID and says plainly that the name cannot be read. On 7.1, all sites are built on a single shared template, so there is no template name to find at all: two 7.1 sites that look alike simply chose similar settings.",
+          "The Squarespace Template Detector is a free Passive Array tool, with no sign-up, that checks whether a website is built on Squarespace, which Squarespace version it runs (7.0 or 7.1) and which template ID its page source states. It fetches the page you enter once, with a desktop Chrome user agent, and reads the HTML and response headers that Passive Array's server receives.",
+          "To confirm Squarespace, the Squarespace Template Detector looks for any one of these signals: files served from static1.squarespace.com, the Static.SQUARESPACE_CONTEXT object, the HTML comment This is Squarespace, or a server header that starts with Squarespace. It then reads values from the Squarespace context object in the source: templateVersion (7.1, or 7 for version 7.0), templateId, the site identifier in the comment after This is Squarespace, the built-in squarespace.com address (internalUrl), the site title, the language and the time zone.",
+          "The result shows a verdict, three figures (Platform, Version and Template ID) and a What the source shows table with every value found, followed by a Reading the result panel that explains what the template ID can and cannot tell you.",
+        ],
+        how: [
+          "Enter the website's address, such as https://example.com/. Any public page of the site works.",
+          "Press Detect template.",
+          "Read the Version figure. On 7.1 there is no separate template to find; on 7.0 the Template ID identifies the template family.",
+          "On a 7.0 site, compare the Template ID with a site whose template you know, or with the demo site IDs listed below.",
+          "Read the Built-in address row for the site's own squarespace.com address, taken from internalUrl.",
+        ],
+        sections: [
+          {
+            h: "What do the Squarespace Template Detector's results mean?",
+            p: ["The Squarespace Template Detector gives one of four verdicts:"],
+            list: [
+              "Squarespace 7.1: templateVersion is 7.1. Every 7.1 site shares one template base, so the Template ID is the same on every 7.1 site and does not show which starting design a site came from.",
+              "Squarespace 7.0: templateVersion is 7. The Template ID identifies the site's 7.0 template family, but the source does not name the family.",
+              "Squarespace, version unclear: the site runs on Squarespace, but the page has no templateVersion value the tool can read. Squarespace's own marketing site, squarespace.com, gets this result.",
+              "Squarespace not detected: none of the Squarespace signals was found. A warning above the result appears when the page answered 403, 429 or 503, which often means a bot check or firewall page was returned in place of the site.",
+            ],
+          },
+          {
+            h: "Which Squarespace templates share a template ID?",
+            p: ["On December 23, 2026, Passive Array checked 14 of Squarespace's template demo sites (the addresses that end in -demo.squarespace.com) with the same signals the Squarespace Template Detector reads, and found these template IDs:"],
+            list: [
+              "Version 7.1: Nolan, Hester, Bailard and Altaloma all show 5c5a519771c10ba3470d8101. Every 7.1 demo checked has this same ID.",
+              "Version 7.0: Brine, Hatch, Mojave and Aria all show 55f0aac0e4b0f0a5b7e0b22e.",
+              "Version 7.0: Bedford, Hayden, Anya and Bryant all show 52a74dafe4b073a80cd253c5.",
+              "Version 7.0: Tremont shows 56d9c12107eaa07660adbcad and Wexley shows 4fbff70b84aeca67fb3a3c56.",
+              "A 7.0 site whose ID matches one of these started from the same template base as those demos. Several 7.0 templates share one ID, so the ID names the family, not the exact template.",
+            ],
+          },
+          {
+            h: "What is the difference between Squarespace 7.0 and 7.1?",
+            p: [
+              "Squarespace 7.0 groups its templates into families, and some features exist only in certain families. Squarespace's help article on the 7.0 to 7.1 update tool, updated October 28, 2026, gives examples: info pages exist only on 7.0 sites using the Aviator family, and project pages only on the York family.",
+              "Squarespace 7.1 has no template families. The same article says that all version 7.1 sites share the same features and options, and that there is no template switching in version 7.1. Two 7.1 sites that look different chose different fonts, colours and sections, not different templates.",
+              "A 7.0 site can move to 7.1 with Squarespace's update tool, as of October 2026, when its template is supported, it has 150 pages or fewer and no store page has more than 200 products. The update is permanent once it is published.",
+            ],
+          },
+          {
+            h: "What can the Squarespace Template Detector not tell you?",
+            p: [
+              "The Squarespace Template Detector reads the version and template ID from the page source, so custom code, fonts and colours do not change the result: a heavily styled 7.1 site still reports 7.1 and the shared 7.1 template ID. Template names in Squarespace's gallery are starting designs, and once a site is customised its look no longer needs to match that starting point.",
+              "Its limits:",
+            ],
+            list: [
+              "No family name on 7.0. The source states the template ID only. An ID that matches none of the sites you can compare it with cannot be named by the tool; ask the site owner.",
+              "No starting design on 7.1. All 7.1 sites share one ID, so the design a 7.1 site started from cannot be read from its source.",
+              "One page, one fetch. Password protected and parked sites can return a page without the context object, which gives Squarespace, version unclear.",
+              "Proxies and bot checks. A site served through a proxy that rewrites its HTML and headers, or a bot check that returns a challenge page, may show none of the signals and be reported as Squarespace not detected.",
+            ],
+          },
         ],
         faq: [
-          ["How can I tell which Squarespace template a site uses?", "First find the version. On 7.1 there is one shared template, so the question has no answer beyond the styles used. On 7.0 the source shows a template ID, which identifies the family when you can match it to a known site."],
-          ["What is the difference between Squarespace 7.0 and 7.1?", "7.0 has many template families, each with its own features and style options. 7.1 replaced them with one flexible system where every site has the same features and designs are built from sections."],
-          ["Why does the tool say the version is unclear?", "The context object was missing or incomplete in the HTML our server received. That can happen on password protected or parked sites, and on pages served through an unusual setup."],
+          ["How can I tell which Squarespace template a site uses?", "Find the version first. On 7.1 there is one shared template, so no template name exists beyond the site's own styles and sections. On 7.0 the page source shows a template ID, which names the template family when you can match it to a known site, such as 55f0aac0e4b0f0a5b7e0b22e, the ID of the Brine demo."],
+          ["How do I check if a website uses Squarespace?", "Look in the page source for static1.squarespace.com, Static.SQUARESPACE_CONTEXT or the comment This is Squarespace, or check for a server header that starts with Squarespace. The Squarespace Template Detector checks all four and reports Squarespace not detected when none is present."],
+          ["Can I switch templates on Squarespace 7.1?", "No. Squarespace's help center says there is no template switching in version 7.1, because all 7.1 sites share the same features and options. To change the look of a 7.1 site, change its fonts, colours and sections."],
+          ["Why does the tool say the version is unclear?", "The page Passive Array's server received had no templateVersion value in the Squarespace context object. That happens on Squarespace's own marketing pages, and can happen on password protected or parked sites and on pages served through a proxy."],
+          ["Can a Squarespace 7.0 site be upgraded to 7.1?", "Yes, with Squarespace's update tool, as of October 2026, when the template is supported, the site has 150 pages or fewer and no store page has more than 200 products. The update is permanent once it is published, so the site cannot go back to 7.0."],
         ],
       },
     },
@@ -1336,15 +2342,92 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Cloudflare's cache response documentation, Vercel's response header documentation, RFC 9111 (HTTP caching) and Google Search Central's post on CDNs and crawling",
       guide: {
         about: [
-          "A content delivery network keeps copies of a site on servers around the world, so each visitor is served from one nearby. CDNs mark their responses with headers of their own: cf-ray for Cloudflare, x-served-by for Fastly, x-amz-cf-id for Amazon CloudFront, x-vercel-id for Vercel, x-nf-request-id for Netlify, and distinctive server names for Akamai, Bunny and KeyCDN. This tool requests the page, reads those headers and names the network, with the evidence.",
-          "It also shows the cache headers, which tell you whether the HTML itself was served from the CDN's cache, and lists the other hosts that scripts, styles and images load from. A result of no CDN detected means no known signature was present. Some networks can be configured to strip their headers, so it is not proof that none is used.",
+          "A CDN detector tells you which content delivery network delivers a website. A content delivery network (CDN) keeps copies of a site on servers in many locations and answers each visitor from a nearby one. The Passive Array CDN Detector, free and with no sign-up, requests the page from our server with a Chrome browser user agent, reads the HTTP response headers that come back, matches them against the signatures of 22 networks and hosting platforms, and names each one it finds together with the header that gave it away.",
+          "Most networks stamp their responses with headers of their own: cf-ray or cf-cache-status for Cloudflare, x-amz-cf-id or x-amz-cf-pop for Amazon CloudFront, x-fastly-request-id or an x-served-by value naming a cache node for Fastly, x-vercel-id for Vercel, x-nf-request-id for Netlify, and server names such as AkamaiGHost, BunnyCDN and keycdn-engine for Akamai, Bunny CDN and KeyCDN. Squarespace and Wix deliver sites through their own networks, and the CDN Detector names those as well.",
+          "The CDN Detector also reads the page's HTML for the addresses of scripts, stylesheets and images, counts the files that load from other hosts, such as cdn.jsdelivr.net, fonts.googleapis.com or cdn.shopify.com, and recognises 20 public and platform CDNs by name. Redirects are followed first, up to 8 of them, so the result describes the final address. Each fetched page is kept for up to a minute, so an instant repeat returns the same result.",
+        ],
+        how: [
+          "Enter the page in Website address, for example https://example.com/. A bare domain such as example.com also works; https:// is added for you.",
+          "Press Detect CDN.",
+          "Read the verdict: the name of the network, two names joined with a plus sign when the site sits behind more than one, or No CDN detected.",
+          "Open the Evidence table to see which header matched each network, then the Cache and server headers table to see whether the HTML itself came from the CDN's cache.",
+          "Scroll to Where scripts, styles and images load from to see the third-party hosts, and download the list as asset-hosts.csv.",
+        ],
+        sections: [
+          {
+            h: "What do the CDN Detector results mean?",
+            p: [
+              "The CDN Detector result starts with a verdict that names the network serving the page, then four figures and up to four tables. What each part shows:",
+            ],
+            list: [
+              "Verdict: the network or networks found, or No CDN detected when no known header is present. When the page answers with status 403, 429 or 503, a warning comes first, because a bot check or firewall page was probably returned in place of the real site and the result describes that page.",
+              "CDN: the first network matched, in the order of the tool's signature list, which starts with Cloudflare, Fastly and Amazon CloudFront.",
+              "HTML cache status: the value of the cf-cache-status, x-vercel-cache or x-cache header, or Not stated when none of the three was sent.",
+              "External asset hosts: the number of other host names that scripts, stylesheets and images in the HTML load from.",
+              "Response time: how long our server waited for the final response, including any redirects. It is measured from our server, not from your visitors' locations.",
+              "Evidence: each network found and the headers that matched it.",
+              "Cache and server headers: the cache related headers that were sent, out of cf-cache-status, x-cache, x-vercel-cache, x-cache-status, x-proxy-cache, x-kinsta-cache, x-sucuri-cache, cdn-cache, x-served-by, x-cache-hits, age, cache-control, via and server.",
+              "Where scripts, styles and images load from: up to 40 hosts with their file counts. Known CDNs are named, and hosts on the site's own root domain are marked Own subdomain.",
+            ],
+          },
+          {
+            h: "What do cache status values such as HIT, MISS and DYNAMIC mean?",
+            p: [
+              "A cache status of HIT means the CDN answered from its stored copy without contacting the origin server, and MISS means it had to fetch the page from the origin first. The CDN Detector shows a pass when the HTML cache status contains HIT, and an information note when it contains MISS, BYPASS, DYNAMIC or EXPIRED, because pages that are the same for every visitor load faster when the HTML is cached at the edge. Other values are shown as they are.",
+              "Cloudflare's documentation (as of December 2026) defines the main values. DYNAMIC means the request was not eligible for caching and went to the origin without a cache lookup. BYPASS means the origin's response was marked as not cacheable. EXPIRED means a cached copy was found but had expired. STALE and UPDATING mean an expired copy was served while Cloudflare could not reach the origin or was refreshing it in the background. Cloudflare does not cache HTML by default, so DYNAMIC is a normal result for HTML on Cloudflare unless a Cache Rule says otherwise.",
+              "Vercel's x-vercel-cache header uses HIT, MISS, STALE, PRERENDER (served from static storage), REVALIDATED and BYPASS. The age header, defined in RFC 9111, gives a cache's estimate of the seconds since the response was generated or last validated by the origin server.",
+              "Example: on 23 December 2026 the CDN Detector reported passivearray.com as served through Vercel, from the x-vercel-id and server: Vercel headers. The HTML cache status was HIT, the age header was 194931 seconds, about two and a quarter days, and the response time from our server was 196 ms. The cache-control value public, max-age=0, must-revalidate is what Vercel's documentation says Vercel sends to browsers when the CDN has been told to cache a page, so browsers check back every time while the CDN keeps its copy.",
+            ],
+          },
+          {
+            h: "Why does the CDN Detector show two networks, or a host that is not a CDN?",
+            p: [
+              "The CDN Detector shows two networks when a site's traffic passes through two layers that both leave headers, for example a WordPress host behind Cloudflare, or a platform such as Shopify behind its own CDN. The verdict then joins the names with a plus sign, and the Evidence table lists the headers for each.",
+              "Not every name on the signature list is a CDN in the narrow sense. Kinsta, WP Engine, Pantheon, GitHub Pages and Fly.io are hosting platforms whose response headers are distinctive enough to identify, and Squarespace's own network and Wix's own network are the delivery systems of those website builders. Each of them still tells you where the page is served from.",
+            ],
+          },
+          {
+            h: "Why does the CDN Detector say No CDN detected?",
+            p: [
+              "The CDN Detector says No CDN detected when none of the 22 signatures appears in the response headers. To confirm the result another way, the Website IP and Hosting Lookup shows which network owns the IP address the domain points to, and the DNS Record Lookup shows whether the domain is a CNAME alias of a CDN host name.",
+              "There are three usual reasons for No CDN detected:",
+            ],
+            list: [
+              "The page is served straight from its origin server, with no CDN in front.",
+              "The site uses a CDN that removes or renames its identifying headers, or a smaller network that is not on the list.",
+              "The DNS record is not routed through the CDN. On Cloudflare, for example, a DNS only record sends visitors straight to the origin, so no cf-ray header is added.",
+            ],
+          },
+          {
+            h: "Does a CDN help SEO?",
+            p: [
+              "A CDN helps SEO indirectly, through speed and crawling, not as a ranking factor of its own. Pages served from a nearby edge server usually respond faster, which helps Core Web Vitals. Google's Search Central post on CDNs and crawling (24 December 2024) says Google's crawling infrastructure is designed to allow higher crawl rates on sites backed by a CDN.",
+              "The same post warns about overprotective CDNs. Bot protection or firewall rules can block Googlebot, and Google asks for a 503 or 429 status code for temporary blocks and bot checks. A challenge page served with status 200 is particularly bad, because the pages may be dropped from search or treated as duplicates. If the CDN Detector shows the warning for status 403, 429 or 503, check that the same rules do not block search engine crawlers.",
+            ],
+          },
+          {
+            h: "What can the CDN Detector not tell you?",
+            p: [
+              "The CDN Detector identifies a network from one response to one request, so its view has limits:",
+            ],
+            list: [
+              "One location: the page is fetched from our server only. CDNs can answer differently by region, and a cache status of MISS in one location says nothing about another.",
+              "Headers only: the network is identified from response headers, not from DNS records, IP ownership or the TLS certificate issuer.",
+              "Shared signatures: a via: varnish header alone is counted as Fastly, but a site can run its own Varnish cache, so check the other Fastly headers in the Evidence table before relying on it.",
+              "22 signatures: networks outside the list, and networks that hide their headers, are reported as No CDN detected.",
+              "Assets in the HTML only: scripts, stylesheets and images added later by JavaScript, and fonts or images referenced from CSS files, are not counted.",
+              "HTML pages only: an address that returns an image, a PDF or another file type stops with an error, because there is no HTML to read.",
+            ],
+          },
         ],
         faq: [
-          ["Does a CDN help SEO?", "Indirectly. It usually lowers response times, especially for visitors far from the origin server, and faster pages do better on Core Web Vitals. It does not change rankings by simply being present."],
-          ["What does cache status HIT or MISS mean?", "HIT means the CDN answered from its stored copy without asking your server. MISS means it had to fetch the page from the origin. DYNAMIC or BYPASS mean the page is set not to be cached."],
-          ["Why are two networks shown?", "Layers are common: a platform such as Shopify or a host such as Pantheon runs behind a CDN like Cloudflare or Fastly, and both leave headers."],
+          ["How can I check which CDN a site uses without a tool?", "Open the browser's developer tools, select the Network tab, reload the page and click the first request, the HTML document. Its response headers show the same signatures the CDN Detector looks for, such as cf-ray, x-amz-cf-id, x-served-by or x-vercel-id. On the command line, curl -I followed by the address prints the same headers."],
+          ["Why does a site on Cloudflare show No CDN detected?", "A site on Cloudflare shows No CDN detected when its DNS record is set to DNS only rather than proxied. Visitors then connect straight to the origin server, Cloudflare adds no cf-ray header, and the page gets none of Cloudflare's caching."],
+          ["What does a high age value mean?", "The age header gives a cache's estimate of the seconds since the response was generated or last validated by the origin server (RFC 9111). A high age together with a HIT status shows that the CDN has served the same copy of the HTML for that long without fetching a new one from the origin."],
+          ["Do third-party asset hosts slow a page down?", "Each extra host can cost a new connection before its files start to download, so a page that loads from many hosts can start rendering later. Google's post on CDNs and crawling makes the same trade-off for static file hosts. Use the list under Where scripts, styles and images load from to spot hosts you no longer need."],
         ],
       },
     },
@@ -1378,15 +2461,64 @@
           { note: "Letters are lower-cased and normalised before encoding. The full IDNA rules, which also reject certain symbols, are applied by registries and browsers and are not checked here." },
         ];
       },
+      guideUpdated: "December 2026 against RFC 3492 (Punycode), RFC 5890 (IDNA2008 definitions), RFC 1035 (the 63 character label limit) and Chromium's IDN display policy",
       guide: {
         about: [
-          "The domain name system only carries ASCII letters, digits and hyphens. A name with other characters, such as münchen.de, is stored in an ASCII form called Punycode, which starts with xn--. Browsers show the readable form and send the encoded one. This converter translates in both directions, one domain per line, using the algorithm from RFC 3492, and it runs entirely in your browser.",
-          "You need the Punycode form when adding an international domain to DNS records, server configuration, certificates or tools that do not accept Unicode. Decoding is useful in the other direction: a link that starts with xn-- can hide a name that imitates a well known brand with letters from another alphabet. The converter flags labels that mix Latin with Cyrillic or Greek letters for that reason.",
+          "The Punycode Converter is a free Passive Array tool, with no sign-up, that converts international domain names to their Punycode form, which starts with xn--, and decodes Punycode back to readable Unicode. It handles up to 200 domains at once, one per line, in either direction, and runs entirely in your browser, so nothing you type is sent anywhere.",
+          "Punycode exists because the domain name system only carries ASCII letters, digits and hyphens. A domain with other characters, such as münchen.de, is an internationalized domain name (IDN), and DNS stores each non-ASCII label in an ASCII form: the prefix xn-- followed by the label encoded with the Punycode algorithm from RFC 3492 (March 2003). IDNA2008 (RFC 5890) calls the encoded label an A-label. So münchen.de is stored as xn--mnchen-3ya.de, and browsers show the readable form in the address bar when their safety rules allow it.",
+          "The Punycode Converter works label by label, so in bücher.example only the first label changes. Before encoding, it lower-cases the text and applies Unicode NFC normalization, so the same name typed in two ways gives one result. It also flags labels that mix Latin letters with Cyrillic or Greek letters, a common sign of a lookalike domain.",
+        ],
+        how: [
+          "Type or paste the domains into the Domains box, one per line. Each line can be Unicode, such as bücher.example, or Punycode, such as xn--bcher-kva.example. The box opens with four examples.",
+          "Full addresses and email addresses work too: in https://münchen.de/karte or name@münchen.de only the host name is converted, and the rest of the line is kept as it is.",
+          "Read the Conversions table, which updates as you type, with no button to press. Each row shows the input, the Unicode form, the Punycode form and the direction.",
+          "Copy all results at once from the Punycode box or the Unicode box under the table, or download the table as punycode.csv.",
+          "If a Lookalike warning appears, check that name closely before you trust a link or register a domain.",
+        ],
+        sections: [
+          {
+            h: "What do the Punycode Converter results mean?",
+            p: [
+              "The Punycode Converter shows four figures: Domains (lines read), Converted (lines that changed in either direction), Errors and Mixed alphabet labels. Each row of the Conversions table gets one of four directions:",
+            ],
+            list: [
+              "Unicode to Punycode: the line had non-ASCII characters and was encoded, for example münchen.de to xn--mnchen-3ya.de.",
+              "Punycode to Unicode: the line had a label starting with xn-- and was decoded, for example xn--bcher-kva.example to bücher.example.",
+              "Plain ASCII, no change: the line was already plain ASCII with no xn-- label, such as example.com.",
+              "Error: the line could not be converted, with the reason, for example a label longer than 63 characters once encoded, which is the DNS limit set in RFC 1035, or an xn-- label that is not valid Punycode.",
+            ],
+          },
+          {
+            h: "How does the Punycode Converter spot lookalike domains?",
+            p: [
+              "The Punycode Converter warns when one label mixes Latin letters with Cyrillic or Greek letters, because many Cyrillic and Greek letters look identical to Latin ones. Domains built this way to imitate a well known name are known as IDN homograph attacks. One of the converter's built-in examples, раураl.com, looks like paypal.com but is written with Cyrillic letters and a Latin l, and it encodes to xn--l-7sba6dbr.com.",
+              "Browsers apply similar rules. Chromium's IDN display policy, used by Google Chrome, shows a label as Punycode instead of Unicode when it mixes Latin, Cyrillic and Greek with each other, and also when every letter is a Cyrillic lookalike of Latin letters under a top-level domain such as .com, among other checks. Seeing xn-- in an address bar where you expected a readable name is a reason to decode it here and look closer.",
+            ],
+          },
+          {
+            h: "When do you need the Punycode form of a domain?",
+            p: [
+              "Use the Punycode form wherever software expects plain ASCII host names: DNS zone files and records, web server and mail server configuration, SSL certificate requests, redirect rules, and forms or tools that reject Unicode. SSL certificates, for example, list international names in their xn-- form.",
+              "Use the Unicode form for people, on business cards, in marketing and in visible link text. For SEO, keep one form of each URL in canonical tags, sitemaps and internal links, so the same page is not listed under two spellings.",
+            ],
+          },
+          {
+            h: "What does the Punycode Converter not check?",
+            p: ["The Punycode Converter applies the Punycode algorithm and a few basic rules. It does not apply the full IDNA rules that registries and browsers use, so a result can still be refused elsewhere:"],
+            list: [
+              "IDNA rules: symbols and other characters that IDNA2008 or Unicode's UTS 46 processing disallow are encoded anyway, and a registry or browser may reject the result.",
+              "Registry rules: each registry decides which characters it accepts under its extension, so a valid encoding does not mean the name can be registered.",
+              "Lookalike check: only labels that mix Latin with Cyrillic or Greek are flagged, and only unaccented Latin letters count as Latin. A label made entirely of lookalike Cyrillic letters, or one that mixes other alphabets, gets no warning.",
+              "200 lines: lines after the first 200 are ignored.",
+            ],
+          },
         ],
         faq: [
-          ["What is Punycode?", "An encoding that represents Unicode text using only the letters, digits and hyphens allowed in domain names. Each encoded label is prefixed with xn-- so software knows to decode it for display."],
-          ["Do international domain names work for SEO?", "Yes. Search engines index and rank them like any other domain, and show the readable form to users whose browser supports it. Use one form consistently in links and canonicals."],
-          ["What is a homograph attack?", "Registering a domain that looks like another by swapping in similar letters from a different alphabet, for example a Cyrillic a for a Latin a. Decoding the Punycode and checking for mixed alphabets exposes it."],
+          ["What is Punycode?", "Punycode is an encoding, defined in RFC 3492, that writes Unicode text using only the ASCII letters, digits and hyphens allowed in domain names. In a domain, each encoded label starts with xn--, so software knows to decode it for display: bücher becomes xn--bcher-kva."],
+          ["What does xn-- mean in a domain name?", "The xn-- prefix marks a domain label as Punycode encoded. A name such as xn--mnchen-3ya.de is the stored form of münchen.de. Paste it into the Punycode Converter to see the readable form."],
+          ["Do international domain names work for SEO?", "Yes. Search engines index and rank international domain names like any other domain and can show the readable form in results. Use one form of each URL consistently in links, canonical tags and sitemaps."],
+          ["What is a homograph attack?", "An IDN homograph attack uses a domain that looks like another by swapping in lookalike letters from a different alphabet, for example a Cyrillic а for a Latin a. Decoding the Punycode and checking for mixed alphabets, as the Punycode Converter does, exposes many of them."],
+          ["Can I convert an email address or a full URL?", "Yes. The Punycode Converter converts only the host name and keeps the scheme, the path and the part before the @ as they are. Characters before the @ are never converted, because Punycode applies only to domain names."],
         ],
       },
     },

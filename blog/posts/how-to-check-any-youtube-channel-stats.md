@@ -1,80 +1,102 @@
 ---
 title: How to Check Any YouTube Channel's Public Stats for Free
-description: Which numbers are genuinely available for any channel, which are rounded or hidden, and how to read a channel you do not own.
+description: Check any YouTube channel's stats free: exact views and video counts, subscribers rounded to 3 figures, and what only the owner sees in YouTube Studio.
 date: 2026-09-20
-updated: 2026-10-10
+updated: 2026-12-22
 keyword: how to check youtube channel stats
 category: Growth
 tools: youtube-subscriber-count-checker, youtube-channel-quality-checker, youtube-channel-comparison
 image: How to check any YouTube channel's stats, with the free YouTube Subscriber Count Checker showing YouTube Creators
 ---
 
-You can learn a great deal about any YouTube channel without owning it. You can also be misled, because some of the most quoted numbers are rounded, estimated or simply invented by the site showing them. Here is the line between the two, and a [YouTube subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/) that stays on the right side of it.
+You can check any YouTube channel's public stats for free by pasting its link or @handle into a tool that reads the official YouTube Data API, such as the Passive Array [YouTube subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/). The API returns exact total views, the number of public videos, the channel creation date and per-video views, likes and comments for every channel. The subscriber count is rounded down to three significant figures, and watch time, traffic sources, demographics and revenue stay private in the owner's YouTube Studio.
 
-## What is genuinely public
+## What YouTube channel stats can anyone check?
 
-YouTube's official Data API exposes these for every channel, and they are exact unless noted:
+The YouTube Data API v3 returns the following numbers for any public channel, as documented by Google in December 2026:
 
-| Number | Exact? | Notes |
+| Number | Exact? | What the YouTube Data API says |
 |---|---|---|
-| Subscribers | No | Rounded by YouTube to three significant figures |
-| Total channel views | Yes | Lifetime, all videos |
-| Video count | Yes | Public videos only |
-| Channel creation date | Yes | |
+| Subscribers | No | "Rounded down to three significant figures" |
+| Total channel views | Yes | "The sum of the number of times all the videos in all formats have been viewed" |
+| Video count | Yes | Public videos only: "Private and unlisted videos aren't included" |
+| Channel creation date | Yes | The date and time the channel was created |
 | Country | Sometimes | Only if the creator set it |
-| Per-video views, likes, comments | Yes | For each public video |
-| Video length, publish date, tags | Yes | |
+| Channel keywords and topic categories | Yes | Keywords the creator added, and Wikipedia topics YouTube assigns |
+| Per-video views, likes and comments | Yes | For each public video. Dislikes have been private since December 13, 2021 |
+| Video length, publish date and tags | Yes | For each public video |
 
-Everything our subscriber count checker and [quality checker](../../creator-tools/youtube-channel-quality-checker/) show is built from this list, plus arithmetic on top of it.
+Every figure the Passive Array subscriber count checker and [YouTube channel quality checker](../../creator-tools/youtube-channel-quality-checker/) show is built from this list, plus arithmetic on top of it.
 
-## Why the subscriber count never quite matches
+## Why does a YouTube subscriber count never match exactly?
 
-YouTube rounds subscriber counts in its public API to three significant figures. A channel with 1,234,567 subscribers reports as 1.23M to [every third-party tool](../social-blade-alternatives/) in existence, including ours.
+A YouTube subscriber count never matches exactly because the YouTube Data API rounds it down to three significant figures. A channel with 1,234,567 subscribers reports as 1,230,000 (1.23M) to [every third-party tool](../social-blade-alternatives/), including Passive Array's. Only the channel owner sees the exact number, in YouTube Studio. Total views and video counts are not rounded.
 
-So if a site shows you a [live subscriber count ticking up digit by digit](../youtube-live-subscriber-count/), it is animating between rounded values. The precision is decorative. Views and video counts, by contrast, are exact.
+A site that shows a [live subscriber count ticking up digit by digit](../youtube-live-subscriber-count/) is animating between rounded values, so the extra precision is decorative.
 
-YouTube removed the option to [hide a subscriber count](../how-to-hide-youtube-subscriber-count/) in July 2022. If the API ever reports a count as hidden, our tools say "hidden" rather than guessing.
+YouTube removed the option to [hide a subscriber count](../how-to-hide-youtube-subscriber-count/) in July 2022 to reduce impersonation in comments. The API still has a field that marks a count as hidden. When a channel reports its count as hidden, the Passive Array tools show "Hidden" instead of guessing.
 
-## What the public data cannot show
+## Which YouTube channel stats are private?
 
-These exist only in the creator's own YouTube Studio:
+The YouTube channel stats that drive ranking and revenue are private: they exist only in the channel owner's YouTube Studio and no outside tool can read them.
 
-- **Watch time and average view duration.** The single most important ranking and revenue factor is invisible from outside.
-- **Click-through rate on thumbnails.**
-- **Traffic sources.** Whether views came from search, suggested, browse or an external link.
-- **Audience demographics.** Age, gender, country breakdown.
-- **Actual RPM and revenue.** Any earnings figure you see anywhere else, ours included, is an estimate from views. See [how much YouTube pays per view](../how-much-does-youtube-pay-per-view/).
+- **Watch time and average view duration.** The most important ranking and revenue factor is invisible from outside.
+- **Impressions click-through rate.** How often a thumbnail shown to viewers gets clicked.
+- **Traffic sources.** Whether views came from search, suggested videos, browse features or an external link.
+- **Audience demographics.** Age, gender and country breakdown.
+- **Actual RPM and revenue.** Any earnings figure for someone else's channel, Passive Array's included, is an estimate from views. See [how much YouTube pays per view](../how-much-does-youtube-pay-per-view/).
 - **Returning versus new viewers.**
+- **Dislike counts.** The YouTube Data API made them private on December 13, 2021.
 
-Any site claiming to show a channel's real earnings, watch time or demographics is modelling them, not reading them. The honest ones say so.
+A site that claims to show another channel's real earnings, watch time or demographics is modelling them, not reading them. [YouTube Analytics explained](../youtube-analytics-explained/) covers what the owner sees in Studio.
 
 ![Two cards comparing public channel data from the YouTube Data API with data only the owner sees in YouTube Studio](public-vs-private-channel-data.webp "What anyone can check, and what stays inside the owner's Studio.")
 
-## How to read a channel from the outside
+## How do you check a YouTube channel's stats in under a minute?
 
-With the public numbers you can still [answer the questions that matter](../how-to-audit-a-youtube-channel/):
+Check a YouTube channel's stats in under a minute with the free Passive Array subscriber count checker:
 
-**Is it growing or coasting?** Compare average views on the last ten uploads with the lifetime average views per video. Recent well above lifetime means momentum. Recent well below means the catalogue is carrying the channel.
-
-**Do the subscribers actually watch?** Divide average views by subscribers. [Views per subscriber](../views-per-subscriber/) explains what the result means at each size.
-
-**Is it consistent?** Uploads per month over recent videos tells you whether this is an active channel or a dormant one with a big number attached.
-
-**Is the audience awake?** Engagement rate on recent uploads, graded against [the benchmarks](../youtube-engagement-rate-benchmarks/).
-
-**What is it actually about?** Channel keywords and topic categories are public, and they often reveal positioning [the channel name](../youtube-channel-name-ideas/) does not.
-
-## Checking a channel in under a minute
-
-1. Open the [subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/) and paste the channel link, handle or name.
-2. Read average views on recent uploads before you read subscribers. It is the number that predicts everything else.
+1. Open the [YouTube subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/) and paste the channel link, @handle or name.
+2. Read average views on the last 10 uploads before you read subscribers. Average views predict sponsorship value and earnings better than the subscriber count does.
 3. Check views per subscriber and uploads per month underneath.
-4. If you are comparing several channels, use the [channel comparison tool](../../creator-tools/youtube-channel-comparison/), which puts two or three side by side and marks the leader on every row.
+4. To compare several channels, use the [YouTube channel comparison tool](../../creator-tools/youtube-channel-comparison/), which puts two or three channels side by side and marks the leader on every row.
 
 ![YouTube Subscriber Count Checker results for YouTube Creators, showing subscribers, total views, average views on the last 10 uploads, views per subscriber and recent videos](subscriber-count-checker-youtube-creators.webp "Real output from the free subscriber count checker for @YouTubeCreators.")
 
-## A note on sites that show "estimated earnings"
+## How do you read a YouTube channel's stats from the outside?
 
-Every one of them is running views through [an assumed revenue-per-thousand figure](../is-social-blade-accurate/), exactly as we do. The difference is whether they tell you. A site that presents a single confident dollar figure with no range and no formula is not better informed than one showing a range. It is just less honest about the same arithmetic.
+Public YouTube stats still [answer the questions that matter in a channel audit](../how-to-audit-a-youtube-channel/), as long as you use ratios instead of totals:
 
-When you see an earnings number for someone else's channel, including on this site, read it as a bracket produced by public view counts, and nothing more.
+| Question | Public numbers to use | How to read the result |
+|---|---|---|
+| Is the channel growing or coasting? | Average views on the last 10 uploads vs lifetime views per video (total views / video count) | Recent well above lifetime means momentum. Recent well below means the older catalogue carries the channel |
+| Do the subscribers actually watch? | Average views / subscribers | A channel with 200,000 subscribers averaging 20,000 views has 10% [views per subscriber](../views-per-subscriber/) |
+| Is the channel still active? | Uploads per month on recent videos | Separates an active channel from a dormant one with a big subscriber number |
+| Is the audience engaged? | Likes and comments / views on recent uploads | Grade the result against the [YouTube engagement rate benchmarks](../youtube-engagement-rate-benchmarks/) |
+| What is the channel about? | Channel keywords and topic categories | Often reveal positioning that [the channel name](../youtube-channel-name-ideas/) does not |
+
+The limit of an outside read: public numbers show what happened, not why. A drop in average views can come from fewer impressions or a lower click-through rate, and only the owner can tell which.
+
+## Are "estimated earnings" for a YouTube channel accurate?
+
+Estimated earnings for someone else's YouTube channel are a range, not a measurement: every site that shows them runs public view counts through [an assumed revenue per 1,000 views](../is-social-blade-accurate/), exactly as Passive Array does. A site that presents one confident dollar figure with no range and no formula is not better informed than one showing a range. It is less open about the same arithmetic.
+
+Real RPM depends on the channel's niche, audience countries, video length and Shorts share, none of which the earnings estimate can see. Read any earnings number for another channel, including on this site, as a bracket built from public view counts.
+
+## Frequently asked questions
+
+### How do I check my own YouTube channel stats?
+
+Open YouTube Studio, choose Analytics in the left menu, and start on the Overview tab, which shows views, watch time and subscribers for the selected period. Your own channel's exact subscriber count, watch time, traffic sources and revenue appear only there, not in any public tool.
+
+### Can you see how much a YouTube channel earns?
+
+No. YouTube does not publish any channel's revenue or RPM. Earnings figures on third-party sites, including Passive Array, are estimates from public view counts multiplied by an assumed rate per 1,000 views.
+
+### Can you see who watches someone else's YouTube channel?
+
+No. Audience age, gender, country and returning-viewer data are visible only to the channel owner in YouTube Studio. The YouTube Data API returns none of them.
+
+### Is Social Blade accurate for YouTube subscriber counts?
+
+Social Blade reads the same public YouTube Data API as other tools, so its subscriber counts carry the same rounding to three significant figures. Its earnings figures are estimates from views. [Is Social Blade accurate?](../is-social-blade-accurate/) goes through each number.
