@@ -459,7 +459,7 @@ test("Bulk URL opener resumes from the first tab the pop-up blocker stopped", ()
 // lib/api-seo.js statusOne returns content-length as the raw header string ("307200"), not a number.
 const sizeCtx = (html, sizes, headers) => ({
   page: (u) => Promise.resolve({ status: 200, url: u, type: "text/html", doc: htmlDoc(html), headers: headers || {}, bytes: 0, chain: [] }),
-  statuses: (urls) => Promise.resolve(urls.map((u) => ({ url: u, status: 200, finalUrl: u, type: sizes[u][0], length: sizes[u][1] }))),
+  statuses: (urls) => Promise.resolve(urls.map((u) => ({ url: u, status: 200, finalUrl: u, type: (sizes[u] || [""])[0], length: (sizes[u] || ["", ""])[1] }))),
   progress: noop,
 });
 
@@ -503,4 +503,23 @@ test("carbon calculator estimates compressed HTML below its decoded size", async
   const out = await tool("website-carbon-calculator").run({ url: "https://a.example/", views: "1000" }, ctx);
   const calc = out.filter((b) => b && b.table)[0].table.rows[0][1];
   assert.ok(calc.includes("0.000100"), calc); // 400,000 decoded bytes / 4 = 100,000 bytes transferred
+});
+
+test("statuses asks the server to count sizes only when a tool asks for them", async () => {
+  const bodies = [];
+  const ctx = PA.makeCtx({ call: (a, p, body) => { bodies.push(body); return Promise.resolve({ ok: true, results: body.urls.map((u) => ({ url: u, status: 200 })) }); }, progress: noop });
+  await ctx.statuses(["https://a.example/x.js"]);
+  await ctx.statuses(["https://a.example/x.js"], { sizes: true });
+  assert.equal(bodies[0].sizes, undefined);
+  assert.equal(bodies[1].sizes, true);
+});
+
+test("carbon calculator uses the counted HTML size when the page has no content-length", async () => {
+  const ctx = sizeCtx("<p>hi</p>", { "https://a.example/": ["text/html", "50000"] });
+  ctx.page = (u) => Promise.resolve({ status: 200, url: u, type: "text/html", doc: htmlDoc("<p>hi</p>"), headers: { "content-encoding": "br" }, bytes: 400000, chain: [] });
+  const out = await tool("website-carbon-calculator").run({ url: "https://a.example/", views: "1000" }, ctx);
+  const calc = out.filter((b) => b && b.table)[0].table.rows[0][1];
+  assert.ok(calc.includes("0.000050"), calc); // the counted 50,000 bytes, not 400,000 / 4
+  const note = out.filter((b) => b && b.note).map((b) => b.note).join(" ");
+  assert.ok(note.includes("0 of 0"), note); // the page itself is not counted as an asset
 });

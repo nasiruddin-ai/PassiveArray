@@ -328,14 +328,15 @@
           return d;
         });
       },
-      /* Status and redirect chain for many URLs. Resolves to [{ url, status, finalUrl, hops, chain, ms, type, robots, error }] in input order. */
+      /* Status and redirect chain for many URLs. Resolves to [{ url, status, finalUrl, hops, chain, ms, type, robots, length, error }] in input order.
+         length is the content-length header text; with opts.sizes the server counts the bytes sent when that header is missing. */
       statuses: function (urls, opts) {
         opts = opts || {};
         var groups = [];
         for (var i = 0; i < urls.length; i += 10) groups.push(urls.slice(i, i + 10));
         var done = 0;
         return PA.pool(groups, 2, function (gp) {
-          return env.call("status", {}, { urls: gp, ua: opts.ua || "" }).then(function (d) {
+          return env.call("status", {}, opts.sizes ? { urls: gp, ua: opts.ua || "", sizes: true } : { urls: gp, ua: opts.ua || "" }).then(function (d) {
             done += gp.length;
             if (urls.length > 10) ctx.progress("Checked " + Math.min(done, urls.length) + " of " + urls.length + " URLs");
             if (!d || !d.ok) return gp.map(function (u) { return { url: u, error: (d && d.error) || "Check failed." }; });
