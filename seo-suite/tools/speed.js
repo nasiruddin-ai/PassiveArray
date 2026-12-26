@@ -5,6 +5,8 @@
   var URLF = { id: "url", label: "Page URL", type: "url", placeholder: "https://example.com/" };
   var STRAT = { id: "strategy", label: "Device", type: "select", half: true, value: "mobile", options: [["mobile", "Mobile"], ["desktop", "Desktop"]] };
   var num = function (s, d) { var n = parseFloat(String(s === undefined || s === null ? "" : s).replace(/,/g, "")); return isNaN(n) ? d : n; };
+  // Status results carry content-length as the raw header text ("47164"), so parse it; no header or 0 means unknown.
+  var sizeOf = function (s) { var n = s ? Number(s.length) : NaN; return isFinite(n) && n > 0 ? n : null; };
   var kb = function (n) { return n === null || n === undefined || isNaN(n) ? "Unknown" : PA.bytes(Math.round(n)); };
   var needUrl = function (raw) { var u = PA.url(raw); if (!u) throw new Error(String(raw || "").trim() ? "That does not look like a web address." : "Enter a page address first, for example example.com."); return u; };
 
@@ -877,7 +879,7 @@
           return ctx.statuses(list.map(function (i) { return i.src; })).then(function (st) {
             var total = 0, heavy = 0, old = 0, nodim = 0, broken = 0;
             var rows = list.map(function (im, i) {
-              var s = st[i] || {}, len = typeof s.length === "number" && s.length > 0 ? s.length : null, f = imgFormat(s.type, s.finalUrl || im.src), notes = [];
+              var s = st[i] || {}, len = sizeOf(s), f = imgFormat(s.type, s.finalUrl || im.src), notes = [];
               if (s.error || s.status >= 400) { broken++; notes.push("Does not load (" + (s.error || s.status) + ")"); }
               if (len) total += len;
               if (len && len > 200 * 1024) { heavy++; notes.push("Over 200 KB"); }
@@ -2146,7 +2148,7 @@
         };
         if (manual > 0) return result(manual * 1024, "Based on the page weight you entered.");
         return PA.getPage(ctx, v.url).then(function (pg) {
-          var d = pg.doc, html = parseInt(pg.headers["content-length"], 10) || Math.round((pg.bytes || 0) / ((pg.headers["content-encoding"] || "") ? 1 : 4)) || 0, assets = [];
+          var d = pg.doc, html = parseInt(pg.headers["content-length"], 10) || Math.round((pg.bytes || 0) / (pg.headers["content-encoding"] ? 4 : 1)) || 0, assets = [];
           P.scripts(d, pg.url).forEach(function (s) { if (s.src) assets.push([s.src, "JavaScript"]); });
           P.styles(d, pg.url).forEach(function (s) { if (s.href) assets.push([s.href, "CSS"]); });
           P.images(d, pg.url).forEach(function (i) { if (i.src && /^https?:/i.test(i.src)) assets.push([i.src, "Images"]); });
@@ -2154,7 +2156,7 @@
           var total = assets.length; assets = assets.slice(0, 60);
           return (assets.length ? ctx.statuses(assets.map(function (a) { return a[0]; })) : Promise.resolve([])).then(function (st) {
             var by = { HTML: html, JavaScript: 0, CSS: 0, Images: 0 }, unknown = 0;
-            st.forEach(function (s, i) { if (s && typeof s.length === "number" && s.length > 0) by[assets[i][1]] += s.length; else unknown++; });
+            st.forEach(function (s, i) { var n = sizeOf(s); if (n) by[assets[i][1]] += n; else unknown++; });
             var bytes = by.HTML + by.JavaScript + by.CSS + by.Images;
             if (!bytes) return [{ verdict: ["warn", "Could not measure", "The server did not report file sizes for this page. Enter the page weight by hand; the page weight breakdown tool gives the figure."] }];
             return result(bytes, "Page weight is the HTML plus " + (assets.length - unknown) + " of " + total + " scripts, stylesheets and images found in it, by the size the server reports." + (unknown || total > assets.length ? " " + (unknown + total - assets.length) + " file(s) could not be sized, and fonts, video and files loaded by scripts are not counted, so the true figure is higher. Enter the weight from the page weight breakdown tool for a fuller estimate." : ""), Object.keys(by).filter(function (k) { return by[k]; }).map(function (k) { return [k, by[k], kb(by[k])]; }));
