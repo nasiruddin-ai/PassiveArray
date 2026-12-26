@@ -455,3 +455,71 @@ test("Bulk URL opener resumes from the first tab the pop-up blocker stopped", ()
   btn.click();
   assert.deepEqual(opened, ["https://example.com/a", "https://example.com/b", "https://example.com/c", "https://example.com/d"]);
 });
+
+// lib/api-seo.js statusOne returns content-length as the raw header string ("307200"), not a number.
+const sizeCtx = (html, sizes, headers) => ({
+  page: (u) => Promise.resolve({ status: 200, url: u, type: "text/html", doc: htmlDoc(html), headers: headers || {}, bytes: 0, chain: [] }),
+  statuses: (urls) => Promise.resolve(urls.map((u) => ({ url: u, status: 200, finalUrl: u, type: (sizes[u] || [""])[0], length: (sizes[u] || ["", ""])[1] }))),
+  progress: noop,
+});
+
+test("image audit reads file sizes sent as header strings", async () => {
+  const big = "https://a.example/big.jpg", small = "https://a.example/small.webp";
+  const out = await tool("page-image-audit").run({ url: "https://a.example/" }, sizeCtx(
+    '<img src="' + big + '" width="10" height="10"><img src="' + small + '" width="10" height="10">',
+    { [big]: ["image/jpeg", "307200"], [small]: ["image/webp", "10240"] }));
+  const stats = Object.fromEntries(out.filter((b) => b && b.stats)[0].stats);
+  assert.equal(stats["Over 200 KB"], 1);
+  assert.equal(stats["Older formats"], 1);
+  assert.notEqual(stats["Total size"], "0 B");
+  const rows = out.filter((b) => b && b.table)[0].table.rows;
+  assert.ok(!rows.some((r) => r[2] === "Unknown"), JSON.stringify(rows));
+  assert.equal(verdictOf(out)[1], "Heavy images");
+});
+
+test("image audit still shows Unknown when no size is sent", async () => {
+  const img = "https://a.example/x.png";
+  const out = await tool("page-image-audit").run({ url: "https://a.example/" }, sizeCtx('<img src="' + img + '">', { [img]: ["image/png", ""] }));
+  assert.equal(out.filter((b) => b && b.table)[0].table.rows[0][2], "Unknown");
+});
+
+test("carbon calculator adds asset sizes sent as header strings", async () => {
+  const js = "https://a.example/app.js", css = "https://a.example/site.css";
+  const out = await tool("website-carbon-calculator").run({ url: "https://a.example/", views: "1000" }, sizeCtx(
+    '<link rel="stylesheet" href="' + css + '"><script src="' + js + '"></script>',
+    { [js]: ["text/javascript", "102400"], [css]: ["text/css", "20480"] },
+    { "content-length": "10240" }));
+  const bars = out.filter((b) => b && b.bars)[0].bars;
+  const note = out.filter((b) => b && b.note).map((b) => b.note).join(" ");
+  assert.ok(note.includes("2 of 2"), note);
+  const calc = out.filter((b) => b && b.table)[0].table.rows[0][1];
+  assert.ok(calc.includes("130.0 KB"), calc); // 10 KB HTML + 100 KB script + 20 KB stylesheet = 133,120 bytes
+  assert.ok(bars.length >= 3, JSON.stringify(bars));
+});
+
+test("carbon calculator estimates compressed HTML below its decoded size", async () => {
+  const ctx = sizeCtx("<p>hi</p>", {}, { "content-encoding": "br" });
+  ctx.page = (u) => Promise.resolve({ status: 200, url: u, type: "text/html", doc: htmlDoc("<p>hi</p>"), headers: { "content-encoding": "br" }, bytes: 400000, chain: [] });
+  const out = await tool("website-carbon-calculator").run({ url: "https://a.example/", views: "1000" }, ctx);
+  const calc = out.filter((b) => b && b.table)[0].table.rows[0][1];
+  assert.ok(calc.includes("0.000100"), calc); // 400,000 decoded bytes / 4 = 100,000 bytes transferred
+});
+
+test("statuses asks the server to count sizes only when a tool asks for them", async () => {
+  const bodies = [];
+  const ctx = PA.makeCtx({ call: (a, p, body) => { bodies.push(body); return Promise.resolve({ ok: true, results: body.urls.map((u) => ({ url: u, status: 200 })) }); }, progress: noop });
+  await ctx.statuses(["https://a.example/x.js"]);
+  await ctx.statuses(["https://a.example/x.js"], { sizes: true });
+  assert.equal(bodies[0].sizes, undefined);
+  assert.equal(bodies[1].sizes, true);
+});
+
+test("carbon calculator uses the counted HTML size when the page has no content-length", async () => {
+  const ctx = sizeCtx("<p>hi</p>", { "https://a.example/": ["text/html", "50000"] });
+  ctx.page = (u) => Promise.resolve({ status: 200, url: u, type: "text/html", doc: htmlDoc("<p>hi</p>"), headers: { "content-encoding": "br" }, bytes: 400000, chain: [] });
+  const out = await tool("website-carbon-calculator").run({ url: "https://a.example/", views: "1000" }, ctx);
+  const calc = out.filter((b) => b && b.table)[0].table.rows[0][1];
+  assert.ok(calc.includes("0.000050"), calc); // the counted 50,000 bytes, not 400,000 / 4
+  const note = out.filter((b) => b && b.note).map((b) => b.note).join(" ");
+  assert.ok(note.includes("0 of 0"), note); // the page itself is not counted as an asset
+});

@@ -5,6 +5,8 @@
   var URLF = { id: "url", label: "Page URL", type: "url", placeholder: "https://example.com/" };
   var STRAT = { id: "strategy", label: "Device", type: "select", half: true, value: "mobile", options: [["mobile", "Mobile"], ["desktop", "Desktop"]] };
   var num = function (s, d) { var n = parseFloat(String(s === undefined || s === null ? "" : s).replace(/,/g, "")); return isNaN(n) ? d : n; };
+  // Status results carry content-length as the raw header text ("47164"), so parse it; no header or 0 means unknown.
+  var sizeOf = function (s) { var n = s ? Number(s.length) : NaN; return isFinite(n) && n > 0 ? n : null; };
   var kb = function (n) { return n === null || n === undefined || isNaN(n) ? "Unknown" : PA.bytes(Math.round(n)); };
   var needUrl = function (raw) { var u = PA.url(raw); if (!u) throw new Error(String(raw || "").trim() ? "That does not look like a web address." : "Enter a page address first, for example example.com."); return u; };
 
@@ -874,10 +876,10 @@
           var inline = P.images(pg.doc, pg.url).filter(function (i) { return /^data:/i.test(i.src); }).length;
           if (!list.length) return [{ verdict: ["ok", "No images", "No image files were found in the page's HTML" + (inline ? ", apart from " + inline + " embedded as data URIs." : ".")] }];
           var capped = list.length > 40; list = list.slice(0, 40);
-          return ctx.statuses(list.map(function (i) { return i.src; })).then(function (st) {
+          return ctx.statuses(list.map(function (i) { return i.src; }), { sizes: true }).then(function (st) {
             var total = 0, heavy = 0, old = 0, nodim = 0, broken = 0;
             var rows = list.map(function (im, i) {
-              var s = st[i] || {}, len = typeof s.length === "number" && s.length > 0 ? s.length : null, f = imgFormat(s.type, s.finalUrl || im.src), notes = [];
+              var s = st[i] || {}, len = sizeOf(s), f = imgFormat(s.type, s.finalUrl || im.src), notes = [];
               if (s.error || s.status >= 400) { broken++; notes.push("Does not load (" + (s.error || s.status) + ")"); }
               if (len) total += len;
               if (len && len > 200 * 1024) { heavy++; notes.push("Over 200 KB"); }
@@ -890,7 +892,7 @@
               { verdict: broken ? ["bad", "Broken images", broken + " image(s) do not load."] : heavy ? ["warn", "Heavy images", heavy + " image(s) are over 200 KB. Resize and compress them first."] : old ? ["warn", "Older formats", old + " larger image(s) are JPEG, PNG or GIF and would shrink as WebP or AVIF."] : ["ok", "Good", "No oversized images were found."] },
               { title: "Images, largest first", csv: "image-audit.csv", table: { head: ["Image", "Format", "File size", "HTML width x height", "Notes"], rows: rows } },
               nodim ? { note: nodim + " image(s) have no width and height attributes, which lets the layout jump as they load and hurts Cumulative Layout Shift." } : null,
-              { note: "Dimensions are the width and height attributes in the HTML, not the pixel size of the file. File sizes come from the server's content-length header and show as unknown when it is not sent." + (capped ? " Only the first 40 images were checked." : "") + " CSS background images are not included." },
+              { note: "Dimensions are the width and height attributes in the HTML, not the pixel size of the file. File sizes come from the server's content-length header. A compressed file sent without one is downloaded and its bytes counted; a size shows as unknown when neither works." + (capped ? " Only the first 40 images were checked." : "") + " CSS background images are not included." },
             ];
           });
         });
@@ -940,7 +942,7 @@
             p: ["The Page Image Audit reads one fetch of the page's HTML and the response headers of each image file:"],
             list: [
               "Only one address per image is checked: the src attribute, or data-src or data-lazy-src when there is no src. Larger candidates in srcset, source elements inside a picture element, CSS background images and images added by JavaScript are not checked.",
-              "File size comes from the content-length header the image server sends. When the size cannot be read, it shows as Unknown, and the image is left out of the Total size figure and the 200 KB and older format checks.",
+              "File size comes from the content-length header the image server sends. When the server compresses a file and sends no content-length, which is common for SVG images, the tool downloads the file and counts the compressed bytes. When the size still cannot be read, it shows as Unknown, and the image is left out of the Total size figure and the 200 KB and older format checks.",
               "Dimensions are the width and height attributes in the HTML, not the pixel size of the file, so the audit cannot tell whether a file is larger than its display size.",
               "Up to 40 images. A repeated address is checked once, images embedded as data URIs are mentioned only when the page has no other images, and on a page with more than 40 image files only the first 40 in the HTML are checked.",
               "One page per check. A server that blocks automated requests can make images look broken, so open a flagged image in a browser before replacing it.",
@@ -949,7 +951,7 @@
         ],
         faq: [
           ["What is a good file size for website images?", "There is no single limit. Size each file to the largest dimensions it is shown at and compress it. The Page Image Audit flags files over 200 KB, and JPEG, PNG, GIF or BMP files over 50 KB as candidates for WebP or AVIF. For context, the 2025 Web Almanac puts the images on the median mobile home page at 911 KB in total."],
-          ["Why does the Page Image Audit show a file size as Unknown?", "The Page Image Audit reads each file's size from the content-length header in the image server's response, without downloading the whole image. When the size cannot be read from that header, the file size shows as Unknown and the image does not count toward Total size. The Network panel in Chrome DevTools shows the real size of every image a browser downloads."],
+          ["Why does the Page Image Audit show a file size as Unknown?", "The Page Image Audit reads each file's size from the content-length header in the image server's response. When a compressed file arrives without that header, the tool downloads it and counts the compressed bytes, up to 8 MB. When neither works, for example because the server refuses the request or takes longer than 8 seconds, the file size shows as Unknown and the image does not count toward Total size. The Network panel in Chrome DevTools shows the real size of every image a browser downloads."],
           ["Do images without width and height attributes hurt SEO?", "Not directly, but they affect Cumulative Layout Shift (CLS), one of the Core Web Vitals. web.dev's Optimize CLS guide lists images without dimensions as one of the most common causes of a poor CLS and recommends width and height attributes on every image, which modern browsers use to reserve space at the right aspect ratio. A good CLS is 0.1 or less."],
           ["Does the Page Image Audit check alt text?", "No. The Page Image Audit checks image files for speed: format, file size, broken files and dimensions. Alt text is an accessibility and image search question; the Image Alt Text Checker on Passive Array lists the alt text of every image on a page."],
           ["How is the Page Image Audit different from the Page Weight Breakdown?", "The Page Image Audit checks each image in the page's HTML one file at a time, from response headers. The Page Weight Breakdown loads the whole page in Lighthouse and measures the bytes actually transferred for every request, images included, grouped by type. Use the Page Weight Breakdown to see how much images weigh against scripts and CSS, and the Page Image Audit to find which image files to fix."],
@@ -2146,18 +2148,22 @@
         };
         if (manual > 0) return result(manual * 1024, "Based on the page weight you entered.");
         return PA.getPage(ctx, v.url).then(function (pg) {
-          var d = pg.doc, html = parseInt(pg.headers["content-length"], 10) || Math.round((pg.bytes || 0) / ((pg.headers["content-encoding"] || "") ? 1 : 4)) || 0, assets = [];
+          // With no content-length the HTML is counted along with the assets; the decoded size (a quarter of it when compressed) is the fallback.
+          var d = pg.doc, htmlHeader = parseInt(pg.headers["content-length"], 10) > 0, html = htmlHeader ? parseInt(pg.headers["content-length"], 10) : Math.round((pg.bytes || 0) / (pg.headers["content-encoding"] ? 4 : 1)) || 0, assets = [];
           P.scripts(d, pg.url).forEach(function (s) { if (s.src) assets.push([s.src, "JavaScript"]); });
           P.styles(d, pg.url).forEach(function (s) { if (s.href) assets.push([s.href, "CSS"]); });
           P.images(d, pg.url).forEach(function (i) { if (i.src && /^https?:/i.test(i.src)) assets.push([i.src, "Images"]); });
           var seen = {}; assets = assets.filter(function (a) { if (seen[a[0]]) return false; seen[a[0]] = 1; return true; });
           var total = assets.length; assets = assets.slice(0, 60);
-          return (assets.length ? ctx.statuses(assets.map(function (a) { return a[0]; })) : Promise.resolve([])).then(function (st) {
-            var by = { HTML: html, JavaScript: 0, CSS: 0, Images: 0 }, unknown = 0;
-            st.forEach(function (s, i) { if (s && typeof s.length === "number" && s.length > 0) by[assets[i][1]] += s.length; else unknown++; });
+          var urls = assets.map(function (a) { return a[0]; }).concat(htmlHeader ? [] : [pg.url]);
+          return (urls.length ? ctx.statuses(urls, { sizes: true }) : Promise.resolve([])).then(function (st) {
+            st = st.slice();
+            var counted = htmlHeader ? null : sizeOf(st.splice(assets.length, 1)[0]);
+            var by = { HTML: counted || html, JavaScript: 0, CSS: 0, Images: 0 }, unknown = 0;
+            st.forEach(function (s, i) { var n = sizeOf(s); if (n) by[assets[i][1]] += n; else unknown++; });
             var bytes = by.HTML + by.JavaScript + by.CSS + by.Images;
             if (!bytes) return [{ verdict: ["warn", "Could not measure", "The server did not report file sizes for this page. Enter the page weight by hand; the page weight breakdown tool gives the figure."] }];
-            return result(bytes, "Page weight is the HTML plus " + (assets.length - unknown) + " of " + total + " scripts, stylesheets and images found in it, by the size the server reports." + (unknown || total > assets.length ? " " + (unknown + total - assets.length) + " file(s) could not be sized, and fonts, video and files loaded by scripts are not counted, so the true figure is higher. Enter the weight from the page weight breakdown tool for a fuller estimate." : ""), Object.keys(by).filter(function (k) { return by[k]; }).map(function (k) { return [k, by[k], kb(by[k])]; }));
+            return result(bytes, "Page weight is the HTML plus " + (assets.length - unknown) + " of " + total + " scripts, stylesheets and images found in it, by the bytes the server sends for each (compressed, where the server compresses the file)." + (unknown || total > assets.length ? " " + (unknown + total - assets.length) + " file(s) could not be sized, and fonts, video and files loaded by scripts are not counted, so the true figure is higher. Enter the weight from the page weight breakdown tool for a fuller estimate." : ""), Object.keys(by).filter(function (k) { return by[k]; }).map(function (k) { return [k, by[k], kb(by[k])]; }));
           });
         });
       },
