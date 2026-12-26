@@ -14,3 +14,6 @@ Thumbs.db
 
 # Raw tool captures for blog images (re-capture with scripts/blog-images/shots.js)
 scripts/blog-images/shots/
+
+# GEO working notes: private site reports and page reports (repo is public)
+geo-projects/

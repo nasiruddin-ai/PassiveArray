@@ -2,6 +2,7 @@
 title: How to add a Twitch follower count to OBS
 description: Add a live Twitch follower count or goal to OBS Studio with a Browser Source, step by step for Streamlabs and StreamElements, plus fixes for wrong counts.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to add twitch follower count on obs
 category: Growth
 tools: twitch-follower-count-checker, twitch-follower-tracker
@@ -13,7 +14,9 @@ To add a Twitch follower count to OBS Studio, create a follower widget with an o
 
 Before you set it up, check the number you expect to see. The [Twitch follower count checker](../../creator-tools/twitch-follower-count-checker/) shows any channel's exact follower total from Twitch's official API, free and without signing in, so you can confirm the overlay matches. The rest of this guide covers both services step by step, the Browser Source settings that matter, and what to do when the count looks wrong.
 
-## The three ways to show Twitch followers on stream
+## What are the ways to show Twitch followers on stream?
+
+There are three ways to show Twitch followers on stream in OBS: a Streamlabs follower goal, a StreamElements follower goal inside an overlay, or a plain text label with the number.
 
 | Method | What viewers see | Best for |
 |---|---|---|
@@ -25,7 +28,9 @@ All three end in the same place: a web page that OBS displays through a Browser 
 
 ![Three steps to show a Twitch follower count in OBS: create a widget, copy its URL, add it as a Browser Source](twitch-follower-count-obs-browser-source.webp "Every method ends in an OBS Browser Source.")
 
-## What you need
+## What do you need to add a Twitch follower count to OBS?
+
+To add a Twitch follower count to OBS you need:
 
 - **OBS Studio**, installed on Windows, macOS or Linux.
 - **An account with an overlay service** such as Streamlabs or StreamElements, signed in with your Twitch account so it can read your follower data.
@@ -35,7 +40,7 @@ The widget URL is private. Anyone with it can load your widget, so do not show i
 
 ## Method 1: Streamlabs follower goal in OBS Studio
 
-These steps follow Streamlabs' own follower goal guide.
+To add a Streamlabs follower goal to OBS Studio, set up the widget in the Streamlabs Dashboard, copy its URL and add it as a Browser Source. These steps follow Streamlabs' own follower goal guide.
 
 ### Set up the widget
 
@@ -93,13 +98,13 @@ If you use StreamElements' own streaming app, SE.Live, the steps are different, 
 
 ## Method 3: a plain text label
 
-Some streamers prefer a small number in the corner to a progress bar. Streamlabs offers **Stream Labels**, which it describes as creating "text sources for use in tools like OBS", with labels such as recent followers, donations, cheers and subscribers. Its own page highlights recent and latest followers rather than a total follower count, so check the label list in your Streamlabs account before you rely on it for a total.
+A plain text label shows the follower count as a small number in the corner instead of a progress bar, which some streamers prefer. Streamlabs offers **Stream Labels**, which it describes as creating "text sources for use in tools like OBS", with labels such as recent followers, donations, cheers and subscribers. Its own page highlights recent and latest followers rather than a total follower count, so check the label list in your Streamlabs account before you rely on it for a total.
 
 For a total count as text, the simplest route is a follower goal widget styled to show only the number, or a custom widget.
 
-## Browser Source settings that matter
+## Which OBS Browser Source settings matter for a follower count?
 
-These are the OBS Browser Source properties, as described in OBS's own knowledge base, and when to use them:
+The OBS Browser Source settings that matter for a follower widget are the URL, width and height, custom CSS, and the options to refresh or shut down the source when it is not visible. These are the OBS Browser Source properties, as described in OBS's own knowledge base, and when to use them:
 
 | Setting | What it does | When to use it |
 |---|---|---|
@@ -112,9 +117,9 @@ These are the OBS Browser Source properties, as described in OBS's own knowledge
 
 If the widget looks blurry, the Width and Height are probably smaller than the widget's design size and OBS is scaling it up. Set the real size in the properties instead of stretching the source in the preview.
 
-## Show your follower count in a dock, not on stream
+## How do you see your follower count in OBS without showing viewers?
 
-Sometimes you want to see the number yourself without showing viewers. OBS can open web pages in **Custom Browser Docks**, panels inside the OBS window. They live in the **Docks** menu (View, then Docks, in older versions of OBS). Give the dock a name and paste a URL, such as a widget URL or a stats page you use while live. This is what people usually mean by a "Twitch stats dock" in OBS. On some Linux setups running Wayland, browser docks may be unavailable.
+To see your follower count in OBS without showing viewers, open the widget URL in a Custom Browser Dock, a panel inside the OBS window. OBS can open web pages in **Custom Browser Docks**, panels inside the OBS window. They live in the **Docks** menu (View, then Docks, in older versions of OBS). Give the dock a name and paste a URL, such as a widget URL or a stats page you use while live. This is what people usually mean by a "Twitch stats dock" in OBS. On some Linux setups running Wayland, browser docks may be unavailable.
 
 ## Why is my Twitch follower count wrong or not updating?
 
@@ -132,9 +137,9 @@ To check what Twitch actually reports, look your channel up in the follower coun
 
 If the number on your Creator Dashboard looks off for Affiliate progress, the cause is usually the same: removed accounts, unfollows or a delay in the dashboard. Our guide on [how Twitch streamers make money](../how-do-twitch-streamers-make-money/) covers the Affiliate requirements and why follower counts sometimes do not count toward them.
 
-## Make the follower count do some work
+## How can a follower goal help your stream?
 
-A number on screen does nothing on its own. A goal does, because it gives viewers a shared target. A few ideas that work with a follower goal widget:
+A follower goal helps a stream because it gives viewers a shared target, while a bare number on screen does nothing on its own. A goal does, because it gives viewers a shared target. A few ideas that work with a follower goal widget:
 
 1. **Set a near goal.** 25 more followers is something viewers can help you reach tonight. 10,000 is not.
 2. **Tie the goal to an event.** "At 500 followers we play the community's pick" turns a number into a reason to follow.
@@ -142,17 +147,17 @@ A number on screen does nothing on its own. A goal does, because it gives viewer
 4. **Do not beg.** One mention per hour is plenty. Constant asks push viewers away.
 5. **Never buy followers.** Fake follows can drop out of totals, which makes your goal bar go backwards on stream, and they do nothing for live viewers.
 
-## Track your follower growth over time
+## How do you track Twitch follower growth over time?
 
-An overlay shows today's total. It does not show whether last month's schedule change or a raid helped. The [Twitch follower tracker](../../creator-tools/twitch-follower-tracker/) records a channel's follower total every day, with gains per day and 7, 30 and 90-day change, and lets you download the history as a CSV. Follower history starts from the day a channel is first tracked; nothing earlier is estimated.
+Track Twitch follower growth over time by recording the follower total every day, because an overlay only shows today's total. It does not show whether last month's schedule change or a raid helped. The [Twitch follower tracker](../../creator-tools/twitch-follower-tracker/) records a channel's follower total every day, with gains per day and 7, 30 and 90-day change, and lets you download the history as a CSV. Follower history starts from the day a channel is first tracked; nothing earlier is estimated.
 
 ![Twitch Follower Tracker result with a daily follower chart and followers gained per day](twitch-follower-tracker-daily-history.webp "Real output from the free Twitch follower tracker.")
 
 To see how you compare with streamers of a similar size in your category, the [Twitch channel comparison](../../creator-tools/twitch-channel-comparison/) puts two or three channels side by side on followers, live viewers, average VOD views and followers per year.
 
-## Streaming on YouTube too?
+## Does this work for a YouTube subscriber counter?
 
-The same Browser Source method works for a YouTube subscriber counter, with one big difference: YouTube's public subscriber counts are rounded, so a YouTube counter will not move with every new subscriber. Our guide to the [YouTube live subscriber count](../youtube-live-subscriber-count/) explains why, and [how to get more views on YouTube Live](../how-to-get-more-views-on-youtube-live/) covers growing a stream there. If you are deciding where to stream, our comparison of [YouTube alternatives for creators](../youtube-alternatives-for-creators/) sets Twitch, Kick and the others side by side.
+Yes: the same Browser Source method works for a YouTube subscriber counter, with one big difference: YouTube's public subscriber counts are rounded, so a YouTube counter will not move with every new subscriber. Our guide to the [YouTube live subscriber count](../youtube-live-subscriber-count/) explains why, and [how to get more views on YouTube Live](../how-to-get-more-views-on-youtube-live/) covers growing a stream there. If you are deciding where to stream, our comparison of [YouTube alternatives for creators](../youtube-alternatives-for-creators/) sets Twitch, Kick and the others side by side.
 
 Stats sites for other platforms often estimate between real updates. Twitch is easier, because its follower totals are exact, but the same caution from our look at [whether Social Blade is accurate](../is-social-blade-accurate/) applies to any site claiming numbers that platforms do not publish, such as subscriber counts.
 

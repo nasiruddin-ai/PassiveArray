@@ -1,122 +1,153 @@
 ---
 title: Why is my YouTube RPM low? Nine reasons, and how to check each one
-description: What RPM measures, where to find it in Studio, the nine things that push it down, from audience country to Shorts share to video length, and which of them you can actually change.
+description: YouTube RPM is low mainly because of audience country, niche, Shorts share and views with no ad. The nine causes, how to check each and what to change.
 date: 2026-10-26
+updated: 2026-12-22
 keyword: why youtube rpm is low
 category: Earnings
 tools: youtube-money-calculator, youtube-channel-quality-checker, youtube-engagement-rate-calculator
 image: The usual long-form YouTube RPM range, from $0.50 at the low end to $4.00 at the high end per 1,000 views
 ---
 
-A low YouTube RPM almost always comes down to four things: **where your viewers are**, **what your videos are about**, **how much of your viewing is Shorts**, and **how many of your views carried no ad at all**. For most long-form channels RPM lands between **$0.50 and $4.00**, so a figure in the lower half of that is not a fault, it is a position. This guide walks through the nine reasons, how to check each in your own analytics, and which ones you can move.
+A low YouTube RPM usually comes from four things: where your viewers are, what your videos are about, how much of your viewing is Shorts, and how many of your views showed no ad. RPM is what a creator earns per 1,000 views after YouTube's revenue share, so it falls whenever views grow faster than revenue. The Passive Array [YouTube money calculator](../../creator-tools/youtube-money-calculator/) uses $0.50 to $4.00 per 1,000 views as its default range for long-form videos, and an RPM in the lower half of that range is usually a matter of audience and topic, not a fault. This guide lists the nine causes, where to check each one in YouTube Studio, and which of them you can change.
 
-If you want to see what a given RPM means in money, the [YouTube money calculator](../../creator-tools/youtube-money-calculator/) runs the formula on any channel.
+## What does YouTube RPM measure?
 
-## What RPM measures
+YouTube RPM (revenue per mille) is the money a creator earned for every 1,000 video views, after YouTube's revenue share. YouTube Help's "Understand ad revenue insights" page counts revenue from "ads, channel memberships, YouTube Premium revenue, Super Chat, and Super Stickers" in RPM, and says RPM "includes all views, including ones that weren't monetized." For Shorts, RPM counts all engaged views.
 
-YouTube defines **RPM** as the revenue you earned per 1,000 views, **after** YouTube's share, from ads, channel memberships, Premium revenue, Super Chat and Super Stickers combined. It divides by every view, including the ones that showed no ad.
+Because RPM divides total revenue by every view, a viral video that reached a lower-paying audience, or a run of Shorts, lowers RPM even when total earnings went up.
 
-**CPM** is different. It is what advertisers paid per 1,000 ad impressions, before YouTube's cut, counting only the views that showed an ad. That is why your CPM is always higher than your RPM, and why "YouTube pays $X" headlines that quote CPM overstate what reaches you. Our guide to [how much YouTube pays per view](../how-much-does-youtube-pay-per-view/) covers the two numbers in detail.
+## Why is YouTube RPM lower than CPM?
+
+YouTube RPM is always lower than CPM because the two numbers measure different things. YouTube Help defines CPM as "the cost per 1000 ad impressions before YouTube revenue share": what advertisers paid, counting only the views that showed an ad. RPM is the creator's total revenue after the revenue share, divided by every view. YouTube's partner earnings overview says long-form partners receive 55% of net revenue from ads on their public videos, and 45% of the revenue allocated to them for Shorts.
+
+Headlines that say "YouTube pays $X" and quote CPM overstate what reaches the creator. [What CPM on YouTube means](../what-is-cpm-on-youtube/) and [how much YouTube pays per view](../how-much-does-youtube-pay-per-view/) cover the two numbers in detail.
 
 ![Three-step diagram of why RPM is lower than CPM: advertisers' CPM, minus YouTube's share, divided by every view including those with no ad](cpm-to-rpm.webp "How CPM becomes RPM.")
 
-The practical result: RPM goes down whenever views grow faster than revenue. A viral video that reached a cheap audience, or a run of Shorts, lowers RPM even if your total earnings went up.
+## How do you check your RPM in YouTube Studio?
 
-## How to check your RPM in YouTube Studio
+YouTube Studio shows RPM on the Revenue tab of Insights, the page YouTube called Analytics until its 2026 redesign:
 
-Open **YouTube Studio**, choose **Analytics**, then the **Revenue** tab. RPM is one of the headline cards next to estimated revenue and playback-based CPM. Change the date range to compare months, and use **Advanced mode** to break revenue down by video, by country and by traffic source. Those three breakdowns answer most of the questions below.
+1. Sign in to YouTube Studio and click **Insights** in the left menu.
+2. Open the **Revenue** tab, which shows estimated revenue and RPM.
+3. Change the date range to compare months.
+4. Open **Advanced Mode** to break revenue down by video, by geography and by traffic source. Those three breakdowns answer most of the checks below.
 
-RPM only appears once a channel is monetized and has earned something, so a channel approved last week may see nothing yet.
+RPM appears only once a channel is in the YouTube Partner Program and has recorded revenue, so a channel approved last week may see no figure yet. To work out RPM by hand from revenue and views, use the [YouTube RPM calculator](../../creator-tools/youtube-rpm-calculator/).
 
-## The nine reasons RPM is low
+## The nine reasons YouTube RPM is low
 
-### 1. Your viewers are in low-paying advertising markets
+The nine causes of a low YouTube RPM, where to check each one, and how much control a creator has:
 
-Advertising budgets are concentrated in a handful of countries. The same video with the same watch time earns several times more from viewers in the United States, the United Kingdom, Canada, Australia and northern Europe than from South Asia, Southeast Asia or Africa. This is the single biggest reason two channels with identical content report completely different RPMs, and both are telling the truth.
+| # | Reason | Where to check in YouTube Studio | Can you change it? |
+|---|---|---|---|
+| 1 | Viewers in lower-paying ad markets | Insights, Advanced Mode, Geography | Slowly, through the audience your content attracts |
+| 2 | A niche with lower ad bids | RPM of your own videos, compared by topic | Partly, through topic choice |
+| 3 | A large share of Shorts views | Insights, Content, Shorts compared with Videos | Yes, through your content mix |
+| 4 | Videos under 8 minutes, so no mid-roll ads | RPM of videos over and under 8 minutes | Yes, where the content supports the length |
+| 5 | Videos with limited ads (yellow icon) | Content, Monetization column | Partly: edit, or request a human review |
+| 6 | Time of year | RPM line over the last 12 months | No |
+| 7 | Views that showed no ad | RPM compared with playback-based CPM | Only at the margin |
+| 8 | Videos set as made for kids | Audience setting on each video | Only if the setting is wrong |
+| 9 | A newly monetized channel | RPM after one to two months of data | No; the figure settles with volume |
 
-**Check:** Analytics, Advanced mode, Geography. If most of your views come from countries where advertisers pay little, that is your RPM.
+### 1. Your viewers are in lower-paying advertising markets
 
-### 2. Your niche attracts cheap ads
+Audience country is the biggest single reason two channels with similar content report very different YouTube RPMs. YouTube Help says "Different locations will have different levels of competition in the ad market, so CPMs will vary by geography," and a lower CPM feeds straight into a lower RPM. More advertisers compete for viewers in markets such as the United States, the United Kingdom, Canada and Australia than for viewers in much of South Asia, Southeast Asia or Africa, so the same watch time earns more from the first group.
 
-Advertisers bid more to reach someone watching a video about software, insurance, investing or business than someone watching gaming clips, music or entertainment. Finance and B2B channels regularly run well above the top of the typical range. Kids' content, music and prank or reaction formats sit near the bottom.
+**Check:** Insights, Advanced Mode, Geography. If most of your views come from countries where advertisers pay little, that explains your RPM.
 
-**Check:** Compare your RPM against videos in your own catalogue that covered a more commercial topic. If those run higher, the niche is doing the work.
+### 2. Your niche attracts lower ad bids
+
+A niche lowers YouTube RPM when advertisers bid less to reach the viewers that topic attracts. Advertisers pay more to reach someone watching a video about software, insurance, investing or business than someone watching gaming clips, music or entertainment, because those viewers are closer to expensive purchases. Kids' content, music and reaction formats sit near the low end. [YouTube CPM by niche](../youtube-cpm-by-niche/) explains how to compare rates across your own topics.
+
+**Check:** compare RPM on videos in your own catalogue that covered a more commercial topic. If those run higher, the niche is doing the work.
 
 ### 3. A large share of your views are Shorts
 
-Shorts are paid from a shared pool after music costs, at a 45% share, divided by every engaged view in the country. The per-view figure is a small fraction of long-form. A channel whose views are mostly Shorts will have a channel-level RPM near the bottom of any range even if its long-form videos earn well. [How Shorts monetization works](../can-youtube-shorts-be-monetized/) explains the pool.
+Shorts lower a channel's RPM because a Shorts view earns a small fraction of a long-form view. YouTube pays Shorts from a Creator Pool: ad revenue from the Shorts Feed is added together each month, the part linked to licensed music goes to music partners, and monetizing creators keep 45% of the revenue allocated to them by their share of engaged views, according to YouTube's Shorts monetization policies. Long-form partners keep 55% of net ad revenue on their own videos. A channel whose views are mostly Shorts has a channel-level RPM near the bottom of any range, even when its long-form videos earn well.
 
-**Check:** Analytics, Content, filter by Shorts versus Videos and compare RPM for each.
+From February 1, 2027, a channel needs 10 million qualified Shorts views in 90 days to earn a share of Shorts ad revenue. A channel below that line earns no Shorts ad revenue, so its Shorts views pull a mixed channel's RPM down further. [How Shorts monetization works](../can-youtube-shorts-be-monetized/) and [how much YouTube pays for Shorts](../how-much-does-youtube-pay-for-shorts/) explain the pool.
 
-### 4. Your videos are under eight minutes
+**Check:** Insights, Content tab. Compare RPM for Shorts and for Videos.
 
-Videos of eight minutes or more can carry mid-roll ads, which means more ad impressions per view. A six-minute video gets a pre-roll and perhaps a post-roll; a twelve-minute video can carry several more. This is the easiest structural lever on RPM, but only when the content genuinely supports the length. Padding a video to cross eight minutes lowers retention, and lower retention costs more than the extra ad gains.
+### 4. Your videos are under 8 minutes
 
-**Check:** Compare RPM on your videos over and under eight minutes.
+Videos under 8 minutes carry no mid-roll ads, so they serve fewer ad impressions per view and earn a lower RPM. YouTube Help says mid-roll ads are available on monetized videos that are 8 minutes or longer. A 6-minute video gets ads before and perhaps after it; a 12-minute video can carry several more breaks. Video length is the easiest structural lever on RPM, but only when the content genuinely supports the length: padding a video lowers retention, and a viewer who leaves before a mid-roll never sees it.
+
+**Check:** compare RPM on your videos over and under 8 minutes, and confirm mid-rolls are switched on for the longer ones.
 
 ### 5. Videos are getting limited ads
 
-The yellow icon in Studio means a video was judged not fully advertiser-friendly: strong language early on, sensitive topics, violence, or content a reviewer flagged. Those videos still run some ads but at a much lower rate. A few of these among your top performers drags the channel average down.
+A yellow dollar icon in YouTube Studio means a video has "limited or no ads": YouTube's systems or policy specialists judged that it does not fully meet the advertiser-friendly content guidelines. YouTube Help warns "You may earn less revenue on this content," because fewer advertisers will run on it. Strong language early in the video, sensitive topics and violence are common causes. A few yellow icons among your best-performing videos drag the channel average down.
 
-**Check:** Content tab, Monetization column. Green is full ads, yellow is limited. You can request a human review on a yellow icon.
+**Check:** Content tab, Monetization column. Green means full ads, yellow limited ads and red no ads. You can request a human review of a yellow icon. [YouTube demonetization](../youtube-demonetization/) covers the review and appeal steps.
 
 ### 6. The time of year
 
-Advertisers spend most in the last three months of the year and least in January. RPM commonly falls after New Year and climbs through the autumn. A January drop is seasonal, not a sign something broke.
+YouTube RPM moves with the advertising calendar. YouTube Help says "Advertisers tend to bid higher or lower depending on the time of year," and that "many advertisers bid higher just before holidays." RPM therefore commonly peaks in the run-up to the year-end holidays and falls in January. YouTube does not publish the size of the seasonal swing, so compare a month with the same month a year earlier rather than with the month before.
 
-**Check:** Set the date range to the last 12 months and look at the RPM line month by month.
+**Check:** set the date range to the last 12 months and read the RPM line month by month.
 
-### 7. Many views carried no ad
+### 7. Many views showed no ad
 
-RPM divides by all views, including those where no ad was served: ad blockers, viewers in regions with little ad inventory, viewers who left before the ad, and playbacks where YouTube chose not to show one. The more of those you have, the lower RPM is, even if the ads that did run paid well.
+YouTube RPM divides by every view, including the ones where no ad was served, so a channel with many unmonetized views has a lower RPM even when the ads that did run paid well. YouTube Help says RPM "includes all views, including ones that weren't monetized." Views go unmonetized for reasons such as ad blockers, a viewer leaving before the ad, little ad demand in the viewer's location, or YouTube choosing not to show an ad on that playback.
 
-**Check:** Compare RPM with playback-based CPM. A large gap means a large share of unmonetized views.
+**Check:** compare RPM with playback-based CPM, which YouTube defines as "the cost an advertiser pays for 1,000 video playbacks where an ad is displayed." A wide gap between the two means a large share of views carried no ad.
 
-### 8. Your audience is young or the content is made for kids
+### 8. Your videos are made for kids
 
-Videos marked made for kids cannot show personalised ads, which pay far more than contextual ones, and several ad formats are switched off entirely. Channels with a very young audience see the same effect even on videos not marked that way, because less personalised advertising is served.
+Videos set as made for kids earn a lower YouTube RPM because personalized ads are switched off on them. YouTube Help says "Personalized ads, remarketing, and other personalized targeting features are prohibited on YouTube for supervised accounts and content set as made for kids"; contextual ads, based on the video itself, can still run. Features that also count toward RPM, such as Super Chat and channel memberships, are switched off on made-for-kids content too.
 
-**Check:** Analytics, Audience, age breakdown; and the made-for-kids setting on your videos.
+**Check:** the audience setting on each video in YouTube Studio. Change it only if the video really is not made for kids; YouTube can override a wrong setting.
 
 ### 9. The channel is newly monetized
 
-RPM needs volume to settle. In the first weeks after approval, a handful of videos and a few countries dominate the number, and it swings widely. Give it a month or two of data before reading anything into it.
+A newly monetized channel's RPM swings widely, because a handful of videos and a few countries dominate the number in the first weeks after approval. Our suggestion: give it one to two months of revenue data before reading anything into it.
 
-## What you can actually change
+**Check:** compare RPM over a full month once the channel has been monetized for at least that long.
 
-Of the nine, you have real control over four:
+## Which RPM causes can you actually change?
+
+Of the nine causes, a creator controls five directly:
 
 - **Topic selection** within your niche, toward subjects advertisers value
-- **Video length**, where the content supports eight minutes or more
-- **Advertiser-friendliness**, especially in the first minute
-- **Original audio on Shorts**, which keeps more of the pool
+- **Video length**, at 8 minutes or more with mid-rolls switched on, where the content supports it
+- **Advertiser-friendliness**, especially in the first minute of each video
+- **The mix of Shorts and long-form**, because channel RPM is a blend and long-form views earn more
+- **Memberships, Super Chat and Super Stickers**, which YouTube counts in RPM alongside ad revenue
 
-![The four RPM levers a creator controls: topic selection, video length, advertiser-friendliness and original audio on Shorts](rpm-what-you-can-change.webp "The four RPM levers you can actually move.")
+Audience geography moves slowly, and only by making content that audience wants. The season cannot be changed. Unmonetized views can only be reduced at the margin.
 
-Audience geography moves slowly and only by making content that audience wants. Season you cannot change. Unmonetized views you can only reduce at the margin.
+Using original audio instead of licensed music in Shorts does not raise your own share of the Creator Pool. YouTube's Shorts monetization policies say using music "won't affect a creator's allocation from the Creator Pool or their revenue share rate."
 
-## What a "good" RPM is
+## What is a good YouTube RPM?
 
-There is no single good number. A $1.50 RPM is excellent for a music channel with a South Asian audience and poor for a finance channel with an American one. Judge your RPM against your own history, your niche and your geography, not against a figure someone quoted on a forum. The [YouTube money calculator](../../creator-tools/youtube-money-calculator/) lets you set your own RPM range so the estimate reflects your channel rather than an average of everyone's.
+No single YouTube RPM counts as good for every channel. A $1.50 RPM is a strong result for a music channel with a mostly South Asian audience and a weak one for a finance channel with a mostly American audience. Judge your RPM against your own history, your niche and your audience geography, not against a figure quoted on a forum. The $0.50 to $4.00 default in the [YouTube money calculator](../../creator-tools/youtube-money-calculator/) is a Passive Array estimate for long-form videos, not a YouTube figure, so set the calculator's RPM range to what your own Revenue tab shows.
 
 ## Frequently asked questions
 
 ### Is RPM the same as CPM?
 
-No. CPM is what advertisers pay per 1,000 ad impressions before YouTube's share, counting only views that showed an ad. RPM is what you receive per 1,000 total views after the share, from all revenue sources. RPM is always the lower of the two.
+No. YouTube CPM is what advertisers pay per 1,000 ad impressions before YouTube's revenue share, counting only views that showed an ad. YouTube RPM is what the creator receives per 1,000 views after the revenue share, from all revenue sources and across every view. RPM is always the lower of the two.
 
-### Why did my RPM drop in January?
+### Why did my YouTube RPM drop in January?
 
-Advertising budgets reset after the year-end peak, so rates fall across YouTube in January and recover through the year. If your views and content did not change, the drop is seasonal.
+YouTube RPM usually drops in January because advertisers bid less after the holiday season. YouTube Help says advertisers "bid higher just before holidays," so rates fall back once the holidays end. If your views, audience and content did not change, the drop is seasonal.
 
-### Why is my RPM not showing?
+### Why is my YouTube RPM not showing?
 
-RPM appears in the Revenue tab only once the channel is in the Partner Program and has recorded revenue. New channels, and channels whose monetization is paused, see no figure.
+YouTube RPM appears on the Revenue tab only once the channel is in the YouTube Partner Program and has recorded revenue. New channels, and channels whose monetization is paused, see no figure.
 
-### Does RPM increase over time?
+### Does YouTube RPM increase over time?
 
-Often, but not by itself. It rises when the audience shifts toward higher-paying countries, when videos get longer or more commercial, or when memberships and Super Chat grow. It does not rise simply because the channel is older.
+YouTube RPM often rises, but not because the channel gets older. RPM rises when the audience shifts toward higher-paying countries, when videos get longer or cover more commercial topics, or when memberships and Super Chat grow.
 
-### Which niches have the highest RPM?
+### Which YouTube niches have the highest RPM?
 
-Finance, investing, insurance, software, business and some education topics, because advertisers in those fields pay the most to reach viewers. Entertainment, music, gaming and kids' content sit at the low end.
+Finance, investing, insurance, software, business and some education topics have the highest YouTube RPMs, because advertisers in those fields pay the most to reach viewers. Entertainment, music, gaming and kids' content sit at the low end.
+
+### Does using music in Shorts lower my RPM?
+
+Using licensed music in a Short does not lower your own Shorts revenue share. YouTube says music use "won't affect a creator's allocation from the Creator Pool or their revenue share rate," and creators keep 45% of their allocated revenue whether or not music was used.

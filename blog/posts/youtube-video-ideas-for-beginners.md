@@ -2,6 +2,7 @@
 title: YouTube video ideas for beginners, and how to find your own
 description: Six free ways to find YouTube video ideas people want, from search suggestions to comments and outlier videos, plus 60 beginner ideas sorted by type.
 date: 2026-11-01
+updated: 2026-12-23
 keyword: youtube video ideas for beginners
 category: Growth
 tools: youtube-video-ideas-generator, youtube-keyword-generator, youtube-niche-finder
@@ -13,9 +14,9 @@ The best YouTube video ideas for beginners answer a specific question that peopl
 
 The [YouTube video ideas generator](../../creator-tools/youtube-video-ideas-generator/) gives twelve specific ideas for your niche, each with a hook and a format, which is a quick way to break a blank page. But the ideas that grow a channel usually come from research: what people type, what they ask in comments, and which videos are beating their channel's normal numbers. This guide shows six free ways to find those ideas, how to judge them, and then a list of beginner ideas sorted by type.
 
-## What makes a good video idea for a beginner
+## What makes a good YouTube video idea for a beginner?
 
-A new channel has no audience yet, so YouTube has little to go on when deciding who to show your videos to. That changes what a "good idea" is. Use this checklist before you film anything. It is our checklist, not a YouTube rule.
+A good YouTube video idea for a beginner is one that people already look for, is specific, can be filmed well with what you have now, suits the same viewer as your other videos, and can grow into a series. A new channel has no audience yet, so YouTube has little to go on when deciding who to show its videos to, and a clear, searched-for idea gives it that signal. Use this checklist before you film anything. It is Passive Array's checklist, not a YouTube rule.
 
 1. **Someone is looking for it.** You can find the topic in YouTube's search suggestions, in comments, or in other channels' popular videos.
 2. **It is specific.** "How to cook rice" is crowded. "How to cook rice without a rice cooker in a small pan" is a clear promise to a clear person.
@@ -25,11 +26,13 @@ A new channel has no audience yet, so YouTube has little to go on when deciding 
 
 If you are still choosing what your channel is about, the [YouTube niche finder](../../creator-tools/youtube-niche-finder/) compares niches on earning potential, competition and how hard they are to film, and [best YouTube niches](../best-youtube-niches/) explains the trade-offs.
 
-## 6 ways to find YouTube video ideas (free)
+## How do you find YouTube video ideas for free?
+
+The six free ways to find YouTube video ideas are YouTube's search suggestions, comments on popular videos, the Research tab in YouTube Studio, outlier videos, similar channels, and your own experience of the topic. Each one shows demand from real viewers rather than a guess.
 
 ### 1. YouTube search suggestions
 
-YouTube's search box suggests what people commonly type. That makes it the most direct free source of real demand.
+YouTube's search box suggests what people commonly type, which makes search suggestions the most direct free source of real demand.
 
 1. Open YouTube in a private or logged-out browser window, so your own history affects the suggestions less.
 2. Type your main topic, like "sourdough".
@@ -51,9 +54,9 @@ Comments are where viewers tell creators what is missing. Look for:
 
 Read the comments on the most popular videos in your niche, not just your own. To go through a lot of them, the [YouTube comment exporter](../../creator-tools/youtube-comment-exporter/) downloads a video's comments to a CSV file you can open in Excel or Google Sheets. Search the sheet for "how", "why", "can you" and "?" to pull out the questions. Each recurring question is a video idea with a built-in audience.
 
-### 3. The Trends tab in YouTube Studio
+### 3. The Research tab in YouTube Studio
 
-YouTube Studio has its own idea research. Sign in to Studio, select **Analytics**, then the **Trends** tab. YouTube says it shows:
+YouTube Studio has its own idea research in the Research tab. Sign in to Studio on a computer, select **Insights** in the left menu, then **Research** in the top menu. YouTube says Research "shows high-performing videos to help you explore content ideas, titles, and thumbnails", with filters for what your audience watched on other channels in the last month and an **Outlier Score** for videos that get far more traffic than their channel's average. Channels not yet on the updated YouTube Studio, which YouTube began rolling out in July 2026, still have the older **Trends** tab under **Analytics**. As of December 2026, YouTube says the Trends tab shows:
 
 - **Top searches** based on your audience and your saved searches over the last 28 days.
 - **Content gaps**, which YouTube defines as searches where "viewers can't find enough quality search results on YouTube".
@@ -84,9 +87,9 @@ The questions you had when you started your hobby or job are the questions begin
 - Tools or products you actually use, and why.
 - Something you are learning right now. Documenting it as a beginner is a valid format.
 
-## How to turn a topic into a video idea
+## How do you turn a topic into a YouTube video idea?
 
-"Coffee" is a topic. "How to make cafe-style coffee at home without a machine" is a video idea. To turn one into the other, add these:
+To turn a topic into a YouTube video idea, add who the video is for, a specific result, a constraint and a format. "Coffee" is a topic. "How to make cafe-style coffee at home without a machine" is a video idea. The four additions:
 
 | Add | Example |
 |---|---|
@@ -99,9 +102,9 @@ The questions you had when you started your hobby or job are the questions begin
 
 Then test the title: could someone type something close to it in search, or would they click it in their feed? Write the title before you film. If you cannot write a clear title, the idea is not ready. When it is, [how to write a YouTube script](../how-to-write-a-youtube-script/) shows how to plan the video around that promise.
 
-## YouTube video ideas for beginners, by type
+## 60 YouTube video ideas for beginners, by type
 
-These are formats that suit new channels, with example ideas you can adapt to your niche. Swap in your topic.
+The 60 YouTube video ideas below are formats that suit new channels, grouped by type, with a placeholder for your niche. Swap in your topic.
 
 ### Tutorials and how-to
 
@@ -198,15 +201,15 @@ Subscribers usually come from videos that make viewers want the next one. These 
 59. A beginner roadmap: "Everything to learn in [niche], in order"
 60. A problem-solving series answering one viewer question per video
 
-## Ideas for young creators
+## Can kids and teens start a YouTube channel?
 
-Many people searching for video ideas are young. YouTube's supervised accounts for children under 13 (or the relevant age in their country) turn off creating a channel, uploading videos, making Shorts and going live, so younger children cannot run their own channel. Teens and adults making videos aimed at children must set their audience as "made for kids" in YouTube Studio. YouTube says it is the creator's "legal responsibility to comply with COPPA and/or other applicable laws and designate your content accurately."
+Children under 13 (or the relevant age in their country) cannot run their own YouTube channel: YouTube's supervised accounts turn off creating a channel, uploading videos, making Shorts and going live. Teens above that age can, and many people searching for video ideas are young. Teens and adults making videos aimed at children must set their audience as "made for kids" in YouTube Studio. YouTube says it is the creator's "legal responsibility to comply with COPPA and/or other applicable laws and designate your content accurately."
 
 For teen creators, the same ideas above work well, especially tutorials for things you are good at, school-friendly study videos, gaming guides and creative projects. Keep personal information, like your school or address, out of your videos.
 
-## How to choose which idea to film first
+## How do you choose which video idea to film first?
 
-When you have a list of 20 to 50 ideas, score each one from 1 to 3 on three things:
+To choose which video idea to film first, score each idea from 1 to 3 on demand, competition and your ability to make it now, and film the highest total first. With a list of 20 to 50 ideas, the scores look like this:
 
 | Question | 1 | 2 | 3 |
 |---|---|---|---|
@@ -214,15 +217,17 @@ When you have a list of 20 to 50 ideas, score each one from 1 to 3 on three thin
 | Competition: can a small channel stand out? | Huge channels own every result | Mixed results | Old, weak or few videos |
 | Ability: can I make this well now? | Need new skills or gear | Need some practice | Can film it this week |
 
-Film the ideas with the highest total first. An example: "how to cook rice without a rice cooker" might score 3 for demand (it appears in search suggestions), 2 for competition, and 3 for ability, for a total of 8. "Ultimate guide to Japanese cuisine" might score 2, 1 and 1. Start with the rice.
+An example: "how to cook rice without a rice cooker" might score 3 for demand (it appears in search suggestions), 2 for competition, and 3 for ability, for a total of 8. "Ultimate guide to Japanese cuisine" might score 2, 1 and 1. Start with the rice.
 
 ![Two example video ideas scored on demand, competition and ability: rice without a rice cooker scores 8, a Japanese cuisine guide scores 4](score-video-ideas-example.webp "Example scores: film the rice video first.")
 
-## Keep an idea bank
+## How do you keep track of YouTube video ideas?
 
-Ideas arrive at bad times. Keep one list, in a notes app or spreadsheet, with columns for the idea, the source (search, comments, outlier, life), the score, and the status. Add ideas every week, not just when you need one. After each upload, check which ideas got the most views and search traffic in YouTube Studio, and add more ideas in that direction.
+Keep track of YouTube video ideas in one idea bank, because ideas arrive at bad times. Keep one list, in a notes app or spreadsheet, with columns for the idea, the source (search, comments, outlier, life), the score, and the status. Add ideas every week, not just when you need one. After each upload, check which ideas got the most views and search traffic in YouTube Studio, and add more ideas in that direction.
 
-## What to avoid
+## What YouTube video ideas should beginners avoid?
+
+Beginners should avoid copied videos, reuploaded clips, trends outside their niche, ideas nobody is looking for, and clickbait titles:
 
 - **Copying a video shot for shot.** Take the question, not the video.
 - **Reuploading other people's clips.** It breaks YouTube's reused content rules for monetization and often draws copyright claims.
@@ -234,6 +239,7 @@ Once you have your first ideas, [how to grow a YouTube channel](../how-to-grow-a
 
 ## Sources
 
+- YouTube Help: [Research content & find trends (Research tab)](https://support.google.com/youtube/answer/17232321)
 - YouTube Help: [Explore trends on YouTube (Trends tab)](https://support.google.com/youtube/answer/11962757)
 - YouTube Help: [Explore Inspiration tab on YouTube](https://support.google.com/youtube/answer/15575509)
 - YouTube Help: [YouTube channel monetization policies (reused content)](https://support.google.com/youtube/answer/1311392)
@@ -248,7 +254,7 @@ Tutorials for a specific problem, honest reviews, comparisons, "I tried it for 7
 
 ### How do I find YouTube video ideas?
 
-Use YouTube's search suggestions, read comments on popular videos in your niche, check the Trends tab in YouTube Studio, study outlier videos that beat their channel's usual views, and look at similar channels. Your own questions from when you started are also strong ideas.
+Use YouTube's search suggestions, read comments on popular videos in your niche, check the Research tab in YouTube Studio (Insights, then Research), study outlier videos that beat their channel's usual views, and look at similar channels. Your own questions from when you started are also strong ideas.
 
 ### What can I make videos about without showing my face?
 

@@ -2,6 +2,7 @@
 title: How to hide your YouTube subscriber count (and should you?)
 description: YouTube removed the option to hide subscriber counts in July 2022. What you can still make private, why a count might not show, and what to do instead.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to hide youtube subscriber count
 category: Growth
 tools: youtube-subscriber-count-checker, youtube-channel-growth-tracker
@@ -13,9 +14,9 @@ You cannot hide your YouTube subscriber count any more. YouTube removed the opti
 
 Tutorials that show a "hide subscriber count" checkbox in YouTube Studio were written before that change. If you want to see exactly what viewers see on your channel, our free [YouTube subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/) reads the public count from the official YouTube Data API. This guide covers what YouTube changed and why, what you can still keep private, why a channel's count sometimes does not show, and whether hiding the number would even help.
 
-## What YouTube changed, in its own words
+## When did YouTube remove the option to hide subscriber counts?
 
-On 30 June 2022 the Team YouTube account posted "Updates to reduce comment spam and impersonation on YouTube" in the YouTube Help Community. The first item read:
+YouTube removed the option to hide subscriber counts on 29 July 2022, after announcing the change on 30 June 2022 to reduce impersonation. On 30 June 2022 the Team YouTube account posted "Updates to reduce comment spam and impersonation on YouTube" in the YouTube Help Community. The first item read:
 
 > No longer allowing channels to 'hide' subscriber counts: To make it harder for people to impersonate other creators, YouTube channels will no longer be able to hide their subscriber counts as of July 29, 2022.
 
@@ -27,15 +28,15 @@ So the change was not about small channels. A hidden count made it easy for a fa
 
 The same post announced a stricter comment moderation option, which matters later in this guide if your reason for hiding the count was unwanted attention.
 
-## Why old tutorials still show a hide option
+## Why do old tutorials still show a hide option?
 
-Search results and videos about hiding a subscriber count are full of instructions from before July 2022. They describe a checkbox in YouTube Studio's channel settings that made the count private. That checkbox no longer exists, which is why searches like "YouTube Studio subscriber count option not showing" are so common. Nothing is wrong with your account. The option was removed for every channel.
+Old tutorials still show a hide option because they were made before July 2022, when YouTube Studio still had the checkbox. They describe a checkbox in YouTube Studio's channel settings that made the count private. That checkbox no longer exists, which is why searches like "YouTube Studio subscriber count option not showing" are so common. Nothing is wrong with your account. The option was removed for every channel.
 
 If a guide was published or updated after mid-2022 and still tells you to tick that box, it was not checked against the current product. YouTube's current Help page on subscriber counts describes only how the public count is shortened and how to see your exact count in Studio. It has no hide option.
 
-## What you can and cannot make private on YouTube
+## What can you still make private on YouTube?
 
-Here is what is still under your control, based on YouTube's current Help pages:
+On YouTube you can still make private the list of channels you subscribe to (private by default) and your whole channel, but not your channel's subscriber count on its own. Based on YouTube's current Help pages:
 
 | What | Can you hide it? | How |
 |---|---|---|
@@ -49,9 +50,9 @@ Here is what is still under your control, based on YouTube's current Help pages:
 
 The second row surprises many creators. Above 1,000 subscribers, the public number is already rounded. YouTube's Help page says "Your audience can view a shortened version of your subscriber count," which moves in steps of 10 between 1,000 and 9,999, 100 between 10,000 and 99,999, and so on. Below 1,000, the count is shown exactly. Our guide to the [YouTube live subscriber count](../youtube-live-subscriber-count/) has the full table of steps.
 
-## How to hide your whole channel (and what it costs)
+## How do you hide your whole YouTube channel, and what does it cost?
 
-Hiding the channel is the only way left to make the subscriber count private. YouTube's Help page describes it as a way to "hide content from your YouTube channel and choose to re-enable it later." It is a big step, so read what happens before you do it.
+Hiding the whole channel, in YouTube Studio under Settings, Channel, Advanced settings, is the only way left to make the subscriber count private. YouTube's Help page describes it as a way to "hide content from your YouTube channel and choose to re-enable it later." It is a big step, so read what happens before you do it.
 
 ### What hiding the channel does
 
@@ -73,9 +74,9 @@ Choose the option to **hide** the channel, not the option to permanently delete 
 
 Hiding the whole channel makes sense if you need to step away completely, for example during a rebrand, a legal question or a personal safety concern. It does not make sense as a way to grow quietly, because a hidden channel cannot be found, watched or recommended.
 
-## How to keep your own subscriptions private
+## How do you keep your own YouTube subscriptions private?
 
-Many people searching "how to hide subscribers on YouTube" actually want the opposite: to hide which channels **they** subscribe to. That is still possible, and it is the default.
+Keep your own YouTube subscriptions private with the Keep all my subscriptions private setting under YouTube Settings, Privacy, which is on by default. Many people searching "how to hide subscribers on YouTube" actually want the opposite: to hide which channels **they** subscribe to. That is still possible, and it is the default.
 
 1. Sign in to YouTube on a computer.
 2. Click your profile picture in the top right.
@@ -88,9 +89,9 @@ There is one exception. YouTube says private subscriptions can become visible if
 
 This setting also explains something creators notice from the other side: the **Recent subscribers** card in Studio only lists people who made their subscriptions public and subscribed in the last 28 days. Most of your subscribers will never appear there, and that is normal.
 
-## Why a YouTube subscriber count is not showing
+## Why is a YouTube subscriber count not showing?
 
-If you cannot see a channel's subscriber count, or your own, one of these is usually the cause.
+A YouTube subscriber count usually does not show because the channel is hidden or removed, you are on a page that does not display it, a tool is reading a leftover API field, or the app has a display problem.
 
 ### The channel is hidden
 
@@ -114,7 +115,7 @@ If your own Studio dashboard shows your subscribers but the YouTube app does not
 
 ## Did YouTube hide subscriber counts?
 
-Partly, and this causes a lot of confusion. YouTube did not hide counts, but it **shortened** them. The YouTube Data API revision history records that from 10 September 2019, subscriber counts returned by the API "are rounded down to three significant figures". The public display follows the same steps. So since 2019 nobody outside a channel has seen its exact count above 1,000, and live counter sites estimate the last digits. Then in 2022 YouTube went the other way and removed the creator's option to hide the count completely.
+No: YouTube did not hide subscriber counts, but it **shortened** them, which causes a lot of confusion. The YouTube Data API revision history records that from 10 September 2019, subscriber counts returned by the API "are rounded down to three significant figures". The public display follows the same steps. So since 2019 nobody outside a channel has seen its exact count above 1,000, and live counter sites estimate the last digits. Then in 2022 YouTube went the other way and removed the creator's option to hide the count completely.
 
 The result in 2026: every public channel shows a count, and above 1,000 subscribers that count is approximate.
 
@@ -122,7 +123,7 @@ The result in 2026: every public channel shows a count, and above 1,000 subscrib
 
 ## Should you hide your subscriber count, even if you could?
 
-Most creators who want to hide the number have one of four reasons. None of them is solved by hiding it, and each has a better answer.
+No: hiding the subscriber count would not solve any of the four usual reasons creators want to, and each has a better answer.
 
 ### "A small number looks bad"
 
@@ -140,9 +141,9 @@ They will compare whatever is public. If you are pitching brands, give them bett
 
 If the count draws harassment or spam, use the moderation tools instead. The same 2022 announcement that removed the hide option added an optional setting to **increase strictness** in the "Held for review" tab of comment moderation in YouTube Studio, available to all creators. If the situation is serious, hiding the whole channel is still available as a temporary step.
 
-## What to watch instead of the subscriber count
+## What should you watch instead of the subscriber count?
 
-If the number bothers you, stop checking it daily. The figures that tell you more about your channel are mostly private to you or more precise than subscribers.
+Instead of the public subscriber count, watch the exact count in Studio weekly, returning viewers, average views on your last 10 videos, and your videos against your own channel median. If the number bothers you, stop checking it daily. The figures that tell you more about your channel are mostly private to you or more precise than subscribers.
 
 | Instead of | Watch | Why |
 |---|---|---|
@@ -155,9 +156,9 @@ If your count has fallen and that is what made you want to hide it, read [why yo
 
 And if you are working towards a milestone, [YouTube play button levels](../youtube-play-button-levels/) lists every award and the subscribers each one needs.
 
-## What Passive Array's tools show for subscriber counts
+## What do Passive Array's tools show for subscriber counts?
 
-Our YouTube tools use the official YouTube Data API, so they see exactly what the public sees and nothing more.
+Passive Array's YouTube tools use the official YouTube Data API, so they see exactly what the public sees and nothing more.
 
 - **The subscriber count checker** shows the public count as YouTube publishes it, rounded for channels above 1,000 subscribers, alongside exact total views and video count. If the API reports a channel's count as not publicly visible, it shows "Hidden by channel" instead of a guess.
 - **The growth tracker** records the public count, total views and video count once a day. For a channel whose count the API marks as hidden, the subscriber chart stays empty while views and uploads are still tracked.

@@ -2,6 +2,7 @@
 title: YouTube Shorts SEO: how Shorts get found in 2026
 description: How Shorts are found in the feed and in search, what YouTube says helps, and a step-by-step routine for titles, hashtags, keywords and related video links.
 date: 2026-11-01
+updated: 2026-12-23
 keyword: youtube shorts seo
 category: YouTube SEO
 tools: youtube-title-generator, youtube-hashtag-generator, youtube-keyword-generator
@@ -13,9 +14,9 @@ YouTube Shorts SEO is about two places at once. Most Shorts are watched in the S
 
 The metadata part takes five minutes per Short if you have a routine. The [YouTube Title Generator](../../creator-tools/youtube-title-generator/) drafts ten title angles with a character count each, and the steps below cover the rest: keywords, hashtags, the related video link, and how to read Studio to see whether search is working. This guide stays on Shorts; for long-form search, start with [how YouTube SEO works](../how-youtube-seo-works/).
 
-## How Shorts get found
+## Where do YouTube Shorts get found?
 
-YouTube's Help Center lists where Shorts can appear: in the Shorts feed, "in search results across YouTube", on the YouTube homepage, on your channel homepage, in Subscriptions and in notifications. In YouTube Studio, views from the swipe feed are reported as the **Shorts** traffic source, described as "traffic from the Shorts vertical viewing experience". There is also a **Sound pages** source for the shared audio results page.
+YouTube Shorts get found mostly in the Shorts feed, and also in YouTube search, on the homepage, on channel pages, in Subscriptions and in notifications. YouTube's Help Center lists where Shorts can appear: in the Shorts feed, "in search results across YouTube", on the YouTube homepage, on your channel homepage, in Subscriptions and in notifications. In YouTube Studio, views from the swipe feed are reported as the **Shorts** traffic source, described as "traffic from the Shorts vertical viewing experience". There is also a **Sound pages** source for the shared audio results page.
 
 | Where | Is there a query? | What decides if your Short shows |
 |---|---|---|
@@ -30,13 +31,13 @@ YouTube's 2025 getting-started guide for Shorts says plainly that Shorts "are mo
 
 ![Two cards comparing the Shorts feed, where there is no query, with YouTube search, where titles, descriptions and hashtags tell YouTube the topic](shorts-feed-vs-search.webp "The feed brings most Shorts views; search is the smaller door metadata can open.")
 
-## What counts as a Short
+## What counts as a YouTube Short?
 
-Before optimizing anything, make sure YouTube treats the upload as a Short. YouTube's upload help says a Short can be up to 3 minutes long and should have a square or vertical aspect ratio. You can upload Shorts at a maximum resolution of 1080p. A horizontal video under 3 minutes is a regular video, not a Short, and competes in long-form search instead.
+YouTube counts an upload as a Short when it is up to 3 minutes long and square or vertical, so check both before optimizing anything. YouTube's upload help says a Short can be up to 3 minutes long and should have a square or vertical aspect ratio. You can upload Shorts at a maximum resolution of 1080p. A horizontal video under 3 minutes is a regular video, not a Short, and competes in long-form search instead.
 
-## Does Shorts SEO work?
+## Does YouTube Shorts SEO work?
 
-For the feed, only indirectly. Nothing in YouTube's Help Center says titles or hashtags place a Short in someone's feed. The feed is personalized from what each viewer watches, and the general recommendation signals YouTube lists include watch history, likes, dislikes, "Not interested" feedback and satisfaction surveys. A Short that viewers swipe past quickly gives the system little reason to show it more. [The YouTube algorithm, explained](../youtube-algorithm-explained/) covers those signals in YouTube's own words.
+YouTube Shorts SEO works directly in YouTube search and only indirectly in the Shorts feed. Nothing in YouTube's Help Center says titles or hashtags place a Short in someone's feed. The feed is personalized from what each viewer watches, and the general recommendation signals YouTube lists include watch history, likes, dislikes, "Not interested" feedback and satisfaction surveys. A Short that viewers swipe past quickly gives the system little reason to show it more. [The YouTube algorithm, explained](../youtube-algorithm-explained/) covers those signals in YouTube's own words.
 
 For search, yes. A Short with a clear, specific title can be found for that query, either among regular results or under the Shorts filter. This matters most for:
 
@@ -44,9 +45,11 @@ For search, yes. A Short with a clear, specific title can be found for that quer
 - **Tips and demos:** a single technique shown in under a minute.
 - **Searches where long videos feel too long:** people who want the answer in 30 seconds.
 
-YouTube itself points at this gap. In **YouTube Studio > Analytics > Trends**, the content gaps for Shorts card "shows search terms for Shorts" where, in YouTube's words, "viewers can't find enough quality search results on YouTube for a specific search." That is YouTube telling you which searches want a Short that does not exist yet. YouTube notes some of these insights are limited to certain countries, languages and devices.
+YouTube itself points at this gap. In **YouTube Studio > Analytics > Trends**, the content gaps for Shorts card "shows search terms for Shorts" where, in YouTube's words, "viewers can't find enough quality search results on YouTube for a specific search." That is YouTube telling you which searches want a Short that does not exist yet. YouTube notes some of these insights are limited to certain countries, languages and devices. On the updated YouTube Studio, rolling out since July 2026, YouTube Help points to **Insights > Research** for idea and trend research.
 
-## How to do YouTube Shorts SEO, step by step
+## How do you do YouTube Shorts SEO, step by step?
+
+YouTube Shorts SEO takes seven steps: pick a searched topic, make the first second show the payoff, write a title for the searcher, add a short description, add two or three specific hashtags, link a related video, and use trending audio only where it fits.
 
 ### Step 1: start from a search, not just a trend
 
@@ -110,9 +113,9 @@ YouTube says this requires advanced feature access, and the linked video must be
 
 YouTube's Shorts guide says "using trending audio will increase the likelihood of your shorts being shown to a wider audience." Audio also brings Sound pages traffic. Two cautions: trending audio does not make a search-targeted Short more relevant to its query, and copyrighted material can lead to a Content ID claim, as YouTube's upload page notes.
 
-## A worked example
+## Worked example: Shorts SEO for a knife-skills Short
 
-Say a home-cooking channel with 12,000 subscribers has a long video on knife skills. This is a made-up example.
+This made-up worked example follows a home-cooking channel with 12,000 subscribers that has a long video on knife skills.
 
 1. **Search:** the content gaps for Shorts card shows "how to cut an onion without crying". Filtered Shorts results for it are mostly two years old.
 2. **Short:** 35 seconds. The first frame shows a fully diced onion and the text "No tears, one trick".
@@ -121,9 +124,9 @@ Say a home-cooking channel with 12,000 subscribers has a long video on knife ski
 5. **Related video:** the 14-minute knife skills video.
 6. **After two weeks:** in the Short's Reach tab, YouTube search is a small share of views next to the Shorts feed, but it is still growing after the feed views have flattened. The YouTube search card shows "cut onion without crying" and "onion trick". The creator makes a second Short on the next most-searched knife question.
 
-## How to check whether Shorts SEO is working
+## How do you check whether Shorts SEO is working?
 
-Open the Short in **YouTube Studio > Analytics > Reach**. Look at the traffic sources:
+Check whether Shorts SEO is working in the Short's traffic sources: open the Short in **YouTube Studio > Analytics > Reach** and look at these sources:
 
 - **Shorts** traffic is the feed.
 - **YouTube search** traffic is search. Open its card to see the terms viewers searched.
@@ -134,7 +137,9 @@ Feed traffic often comes in a burst, while search traffic, when a Short has it, 
 
 For the engagement side, compare stayed-to-watch rates between your own Shorts rather than against other channels. [YouTube Shorts engagement rate](../youtube-shorts-engagement-rate/) explains what the numbers mean.
 
-## Shorts SEO myths
+## What are the common YouTube Shorts SEO myths?
+
+The common YouTube Shorts SEO myths concern the #Shorts hashtag, posting time, hashtag counts, tags, title tests and re-uploading. What YouTube actually says about each:
 
 | Belief | What is actually known |
 |---|---|
@@ -145,7 +150,9 @@ For the engagement side, compare stayed-to-watch rates between your own Shorts r
 | "A/B test Shorts titles in Studio." | YouTube's Test & compare does not support Shorts at this time |
 | "Delete and re-upload a Short that flopped." | A re-upload starts again with no views, likes or comments. A better Short on the same search is usually a better use of the time |
 
-## Mistakes that keep Shorts out of search
+## What mistakes keep Shorts out of YouTube search?
+
+The mistakes that keep Shorts out of YouTube search are titles with no searched words, several topics in one Short, a buried answer, irrelevant hashtags and bought views:
 
 - **Titles with no words people search.** "Wait for it" ranks for nothing.
 - **Covering three topics in one Short.** A Short that answers one question can match one search.
@@ -159,6 +166,7 @@ For the engagement side, compare stayed-to-watch rates between your own Shorts r
 - YouTube Help: [Upload YouTube Shorts](https://support.google.com/youtube/answer/12779649)
 - YouTube Help: [Add a related video to your YouTube Shorts](https://support.google.com/youtube/answer/14075157)
 - YouTube Help: [Explore trends on YouTube (content gaps for Shorts)](https://support.google.com/youtube/answer/11962757)
+- YouTube Help: [Research content & find trends (Research tab)](https://support.google.com/youtube/answer/17232321)
 - YouTube Help: [Understand your content performance (engaged views, stayed to watch, traffic sources)](https://support.google.com/youtube/answer/12220281)
 - YouTube Help: [How YouTube search works](https://support.google.com/youtube/answer/16090438)
 - YouTube Help: [How YouTube recommendations work](https://support.google.com/youtube/answer/16089387)

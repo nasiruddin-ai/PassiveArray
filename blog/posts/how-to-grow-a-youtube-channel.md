@@ -2,6 +2,7 @@
 title: How to grow a YouTube channel in 2026: subscribers, not just views
 description: How to turn one-time viewers into subscribers and regulars: positioning, series, playlists, community, the first 100 and 1,000 subscribers, honest timelines.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to grow youtube channel
 category: Growth
 tools: youtube-channel-growth-tracker, youtube-video-ideas-generator, youtube-niche-finder
@@ -15,9 +16,9 @@ This guide is about building that audience. If your problem is that individual v
 
 One rule before anything else: **do not buy subscribers or join sub-for-sub groups.** YouTube's fake engagement policy lists "offering to subscribe to another creator's channel only if they subscribe to your channel" as fake engagement, and says traffic found to be artificial "will not be counted" and "can lead to strikes on your account". People who subscribe for a favour never watch, and an audience that never watches is worse than a small one.
 
-## Views, subscribers and regular viewers are different numbers
+## What is the difference between views, subscribers and regular viewers?
 
-Creators often treat subscribers as the goal. YouTube does not. Its performance FAQ says your subscriber count "reflects how many viewers have subscribed", and that the count "doesn't represent the number of viewers who watch your videos". It adds that "it's also common for viewers to be subscribed to channels they no longer watch."
+Views count plays, subscribers count people who pressed Subscribe, and regular viewers are the people who keep coming back to watch; YouTube treats regular viewers, not the subscriber count, as the audience that matters. Creators often treat subscribers as the goal. YouTube does not. Its performance FAQ says your subscriber count "reflects how many viewers have subscribed", and that the count "doesn't represent the number of viewers who watch your videos". It adds that "it's also common for viewers to be subscribed to channels they no longer watch."
 
 The number that shows a healthy channel is how many people come back. YouTube Studio groups your monthly audience (unique viewers in the last 28 days) into three segments:
 
@@ -125,7 +126,7 @@ Shorts reach people who have never heard of you. They can grow a channel, but Yo
 
 Use Shorts as a door into your long-form or your series. Link each Short to a related video from your channel (YouTube Studio > **Content** > the Short > **Related video**), and make Shorts that ask a question your long videos answer. [How to grow a YouTube channel with Shorts](../how-to-grow-youtube-channel-with-shorts/) covers this in detail.
 
-## Your first 100 and first 1,000 subscribers
+## How long does it take to get your first 100 and 1,000 subscribers?
 
 There is no official timeline, and anyone who promises one is guessing. YouTube judges each video on its own: its recommendation help says the system "uses fresh performance data for each individual video, rather than relying on past results." So a small channel can get a strong video at any point, and a channel can also stay flat for months. What follows is our suggested plan, not a YouTube rule.
 
@@ -161,15 +162,17 @@ The 1,000 mark matters because it is part of the YouTube Partner Program thresho
 
 ![Checkpoints at 10, 25 and 50 videos and at 12 months, each with one question to ask about the channel](youtube-channel-growth-checkpoints.webp "Our suggested checkpoints, not a YouTube rule.")
 
-## How to track channel growth properly
+## How do you track YouTube channel growth properly?
 
-Do not judge growth by one video or one day. Compare monthly.
+Track YouTube channel growth monthly, not by one video or one day, in YouTube Studio's Audience tab and with a public growth tracker:
 
 - **In YouTube Studio:** Analytics > Audience shows returning and new viewers, subscribers gained and lost, and the monthly audience split into new, casual and regular viewers.
 - **Publicly:** Add your channel, and two or three channels a little ahead of you, to the growth tracker. It records public subscribers and views daily, so you can see trend lines instead of guessing. Remember that public subscriber counts are rounded by YouTube.
 - **Find what is breaking out in your niche:** The [outliers feed](../../research/outliers/) lists long-form videos getting many times their channel's usual views. Small channels show up there often, and their titles and formats show what viewers want right now.
 
-## What does not grow a channel
+## What does not grow a YouTube channel?
+
+Bought subscribers, sub-for-sub groups, daily uploads for their own sake, trend-chasing, deleting old videos and worrying about tags or upload time do not grow a YouTube channel:
 
 - **Buying subscribers or views.** Against YouTube's fake engagement policy. Fake subscribers never watch, so your views per subscriber collapse.
 - **Sub-for-sub and comment groups.** Named by YouTube as fake engagement, and the people involved are not your audience.

@@ -2,6 +2,7 @@
 title: How to grow a YouTube channel with Shorts in 2026
 description: How Shorts views are counted, the Shorts metrics that matter, how to write hooks, titles and hashtags, and how to turn Shorts viewers into subscribers who stay.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to grow youtube channel with shorts
 category: Growth
 tools: youtube-title-generator, youtube-hashtag-generator, youtube-channel-growth-tracker
@@ -13,7 +14,7 @@ To grow a YouTube channel with Shorts, make each Short hold viewers past the fir
 
 This guide covers how Shorts views are counted in 2026, the metrics in YouTube Studio that tell you whether a Short is working, how to plan and make Shorts that hold attention, and how to convert Shorts viewers into subscribers. For the channel-wide plan (positioning, series, community), read the hub guide on [how to grow a YouTube channel](../how-to-grow-a-youtube-channel/).
 
-## What counts as a Short
+## What counts as a YouTube Short?
 
 YouTube treats a video as a Short if it is **up to three minutes long** and **square or taller** in aspect ratio. YouTube's Shorts help page says you can create "short-form videos that are up to 3 minutes long" and upload vertical videos at a maximum resolution of 1080p.
 
@@ -23,7 +24,7 @@ That definition has consequences:
 - **Test & compare** (A/B testing titles and thumbnails) does not work on Shorts. YouTube says "A/B testing is not available for Shorts."
 - Shorts cannot be Premieres.
 
-## How Shorts views are counted
+## How are YouTube Shorts views counted?
 
 Since **31 March 2025**, YouTube counts a Shorts view every time a Short starts to play or replays. In YouTube's words, views "count the number of times a Short starts to play or replay, with no minimum watch time requirement."
 
@@ -37,9 +38,9 @@ The older, stricter number still exists. YouTube renamed it **engaged views** an
 
 If you compare a Short from 2024 with one from 2026, use engaged views, because the public count rules changed in between. [How YouTube counts views](../how-youtube-counts-views/) explains the counting rules for every format.
 
-## The Shorts metrics that tell you what to fix
+## Which Shorts metrics tell you what to fix?
 
-Open **YouTube Studio > Analytics > Content**, then the **Shorts** tab. It shows a key metrics card (views, likes, subscribers), how viewers find your Shorts, how they engaged, and your top Shorts.
+Three Shorts metrics tell you what to fix: stayed to watch (did people stay), retention (did they watch to the end or loop) and subscribers per Short (did anyone subscribe). Find them in **YouTube Studio > Analytics > Content**, on the **Shorts** tab. It shows a key metrics card (views, likes, subscribers), how viewers find your Shorts, how they engaged, and your top Shorts.
 
 Read your last 10 to 20 Shorts with three questions:
 
@@ -58,7 +59,9 @@ YouTube also offers a **Get feedback** button for Shorts, which YouTube says giv
 
 [YouTube Shorts engagement rate](../youtube-shorts-engagement-rate/) shows how to read likes and comments relative to views now that view counts are higher.
 
-## How to make Shorts that hold viewers
+## How do you make Shorts that hold viewers?
+
+Shorts hold viewers when they start on the payoff, cover one idea, carry on-screen text for silent viewing, loop cleanly and use only the length the idea needs.
 
 ### Start with the payoff, not the setup
 
@@ -86,9 +89,9 @@ Because replays count as views and viewers who rewatch are clearly interested, a
 
 Shorts can now run to three minutes, but longer is not automatically better. A 25-second Short that people finish and replay often beats a two-minute one they leave halfway. Use the extra length only for stories or tutorials that genuinely need it, and check the retention graph to see where people leave.
 
-## Titles and hashtags for Shorts
+## Do titles and hashtags matter for Shorts?
 
-In the Shorts feed, viewers see the video before they read the title. Titles and hashtags still matter for search and for how YouTube and viewers understand the topic.
+Titles and hashtags matter for Shorts in YouTube search and for how YouTube and viewers understand the topic, even though viewers in the Shorts feed see the video before they read the title. They matter for search and for how YouTube and viewers understand the topic.
 
 **Titles.** Keep them short and specific, with the main words first. "Fix a slow Android phone in 20 seconds" tells both viewers and YouTube what the Short is. A vague title such as "This changed everything" tells neither. The title generator linked above suggests variations; pick the one that matches what the first second shows.
 
@@ -103,9 +106,9 @@ So use a few relevant hashtags, not a wall of trending ones. The [YouTube Hashta
 
 For search-specific tactics, see [YouTube Shorts SEO](../youtube-shorts-seo/).
 
-## Turn Shorts viewers into subscribers who stay
+## How do you turn Shorts viewers into subscribers who stay?
 
-This is the part most Shorts advice skips. YouTube's own help on audience segments warns that channels posting mostly Shorts can have a regular-viewer share "as low as <1%." Shorts bring reach; they do not automatically bring loyalty.
+To turn Shorts viewers into subscribers who stay, keep the channel about one thing, link every Short to a related video, make Shorts that open a question your long videos answer, build Shorts series and set up the channel page. This is the part most Shorts advice skips. YouTube's own help on audience segments warns that channels posting mostly Shorts can have a regular-viewer share "as low as <1%." Shorts bring reach; they do not automatically bring loyalty.
 
 ![Four steps from a Shorts viewer to a returning subscriber: one topic, a related video link, a series and a channel page](shorts-viewer-to-subscriber-path.webp "Give every Shorts viewer somewhere to go next.")
 
@@ -137,7 +140,7 @@ A numbered series ("Budget recipe #14") gives viewers a reason to check your cha
 
 A viewer who taps your name lands on your channel. Set a channel trailer and a "Start here" playlist so they see your best work, not just your most recent upload.
 
-## Shorts and monetization
+## Do Shorts count toward YouTube monetization?
 
 Shorts can count towards the YouTube Partner Program. YouTube's eligibility page lists **1,000 subscribers with 10 million qualified Shorts views in the last 90 days** as one route, alongside 1,000 subscribers with 4,000 qualified watch hours in 12 months. Two details trip people up:
 
@@ -148,9 +151,9 @@ YouTube also says subscribers gained from Shorts count towards Creator Awards mi
 
 Shorts earn far less per view than long-form. For the numbers, see [can YouTube Shorts be monetized](../can-youtube-shorts-be-monetized/) and [how much YouTube pays for Shorts](../how-much-does-youtube-pay-for-shorts/). Do not chase the 10 million view route with reposted clips: reused content is not eligible for monetization.
 
-## A 30-day Shorts plan
+## What is a good 30-day Shorts plan?
 
-This is our suggested routine, not a YouTube rule.
+A 30-day Shorts plan audits your last 20 Shorts, finds what the best ones share, makes 10 to 15 Shorts that follow that pattern, expands the best into one long video, and compares the results. It is Passive Array's suggested routine, not a YouTube rule.
 
 1. **Days 1 to 3: audit.** List your last 20 Shorts with views, stayed to watch and subscribers gained. Mark the top five on each measure.
 2. **Days 4 to 7: find the pattern.** What do the top five share: topic, first-second style, length, format? Write it down as a rule.
@@ -160,16 +163,18 @@ This is our suggested routine, not a YouTube rule.
 
 ![Timeline of a 30-day Shorts plan: audit, find the pattern, make 10 to 15 Shorts, make one long video, compare](30-day-shorts-plan.webp "Our suggested 30-day routine, not a YouTube rule.")
 
-## Track whether Shorts are growing the channel
+## How do you know if Shorts are growing the channel?
 
-Shorts views can rise while the channel stands still. Watch two things monthly:
+To know if Shorts are growing the channel, check subscribers gained by content type and returning viewers every month, because Shorts views can rise while the channel stands still:
 
 - **Subscribers gained, split by content type.** Studio's Analytics shows subscribers by videos, Shorts and live streams. If Shorts bring most subscribers but long videos bring most watch time, your Shorts are working as a door.
 - **Returning viewers.** If new viewers rise and returning viewers do not, people are passing through.
 
 To see the public trend for your channel and for Shorts channels you want to learn from, add them to the [YouTube Channel Growth Tracker](../../creator-tools/youtube-channel-growth-tracker/), which records public subscribers and views daily.
 
-## What does not work
+## What does not work for growing with Shorts?
+
+Reuploaded clips, duplicate Shorts, hashtag walls, bought views and deleting Shorts that flopped do not grow a channel:
 
 - **Reuploading other people's clips.** It can break copyright rules, and YouTube's reused content monetization policy "applies even if you have permission from the original creator."
 - **Posting the same Short twice.** It splits views and can look like repetitive content.

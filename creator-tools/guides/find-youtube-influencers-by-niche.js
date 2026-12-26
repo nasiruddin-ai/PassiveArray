@@ -1,87 +1,115 @@
 // Guide and FAQ for /creator-tools/find-youtube-influencers-by-niche/. Merged into tools.js by build-tools.js.
 // Matches searchChannels() in lib/youtube.js and COMPUTE["find-youtube-influencers-by-niche"] / channelTable() in
 // public/shared.js: YouTube channel search (50 by relevance, regionCode when a country is set), live stats, filter by
-// declared country and subscriber range, sort by subscribers, return up to 25. Views per video = lifetime views / videos.
+// declared country and subscriber range (a maximum of 0 means no upper limit), sort by subscribers, return up to 25.
+// Views per video = lifetime views / videos, shown with compact(). Search results are cached for 6 hours (CACHE_TTL_MS).
+// Example rows computed with fmt() and compact(). Outside facts: YouTube Data API channels resource (subscriberCount
+// rounded down to three significant figures) and quota cost page (search.list has its own daily call limit), checked December 2026.
 module.exports = {
   seoTitle: "Find YouTube Influencers by Niche: Free Search | Passive Array",
   seoDescription: "Find YouTube influencers in any niche for free. Search by topic, set a subscriber range and country, and get live subscribers, views and video counts.",
-  guideUpdated: "October 2026",
+  guideUpdated: "December 2026",
   guide: [
     {
-      h: "What this YouTube influencer finder returns",
-      p: ["Type a topic and you get up to 25 YouTube channels that match it, with live numbers for each one:"],
-      list: [
-        "<b>Channel</b> name and @handle, linked to the channel on YouTube.",
-        "<b>Country</b>, as the creator declared it in their channel settings. Many leave it blank.",
-        "<b>Subscribers</b> and <b>total views</b> across the channel's lifetime.",
-        "<b>Videos</b>, the number of public uploads.",
-        "<b>Views per video</b>, which is total views divided by videos.",
+      h: "What does the Find YouTube Influencers in Your Niche tool show?",
+      p: [
+        "Find YouTube Influencers in Your Niche is a free Passive Array tool, with no sign-up, that searches YouTube for channels on a topic and returns up to 25 of them with live statistics from the official YouTube Data API. Brands use it to find creators to sponsor, and creators use it to find peers for collaborations.",
       ],
-      after: ["Results are sorted by subscribers, biggest first. The default range is 10,000 to 1,000,000 subscribers. Change either box, or pick a country, to narrow the list. It is useful for brands looking for creators to sponsor and for creators looking for peers to collaborate with or learn from."],
+      table: {
+        head: ["Column", "What it shows"],
+        rows: [
+          ["Channel", "The channel name and @handle, linked to the channel on YouTube"],
+          ["Country", "The country the creator declared in the channel settings; blank when none is set"],
+          ["Subscribers", "The public subscriber count"],
+          ["Total views", "Views across the channel's lifetime"],
+          ["Videos", "The number of public uploads"],
+          ["Views per video", "Total views / videos, a lifetime average"],
+        ],
+      },
+      after: [
+        "Results are sorted by subscribers, biggest first, and the number of channels found is shown above the table. The default subscriber range is 10,000 to 1,000,000. Set the maximum to 0 to remove the upper limit.",
+      ],
     },
     {
-      h: "How the niche search works",
+      h: "How does the YouTube niche search work?",
+      p: ["The niche search runs four steps every time you press <b>Find channels</b>:"],
       ordered: true,
       list: [
-        "It runs your keyword through YouTube's own channel search and takes the 50 most relevant channels. If you picked a country, the search is also told to favour that region.",
-        "It pulls live statistics for every one of those channels from the official YouTube Data API.",
-        "It drops channels outside your subscriber range. If you picked a country, it also drops every channel that has not declared that exact country.",
-        "It sorts what is left by subscribers and shows the top 25.",
+        "The keyword goes through YouTube's own channel search, ordered by relevance, and the 50 most relevant channels are kept. If you pick a country, the search also asks YouTube for results as seen by viewers in that country.",
+        "Live statistics for each of those channels come from the YouTube Data API.",
+        "Channels outside your subscriber range are dropped. If you picked a country, every channel that has not declared that exact country is dropped too.",
+        "What is left is sorted by subscribers, and the top 25 are shown.",
       ],
       after: [
-        "Because filtering happens after the first 50 matches, a tight range or a small country can leave you with only a handful of channels, or none. That is not a sign the niche is empty. It means the most relevant 50 were mostly outside your filters. Try a different phrasing of the keyword. Searches are cached for 6 hours, so repeating one is instant.",
+        "Because the filters run after the first 50 matches, a tight range or a small country can leave only a handful of channels, or none. A short list does not mean the niche is empty: it means most of the 50 most relevant channels sat outside your filters. A search is cached for 6 hours, so repeating it is instant and uses no extra quota.",
       ],
     },
     {
-      h: "How to find YouTube influencers in your niche",
-      p: ["The keyword does most of the work. YouTube matches it against channel names and descriptions, so search the way creators describe themselves, not the way your marketing team describes your product."],
+      h: "How do you find YouTube influencers in your niche?",
+      p: ["To find YouTube influencers in your niche, search the way creators describe their own channels, because YouTube matches the keyword against channel names and descriptions:"],
       table: {
         head: ["Instead of", "Try", "Why"],
         rows: [
           ["skincare brand", "skincare routine, skincare for acne", "Creators describe what they make, not who sponsors them"],
-          ["fitness", "home workout, calisthenics, running coach", "A broad word returns the giants first; a specific one returns the specialists"],
+          ["fitness", "home workout, calisthenics, running coach", "A broad word returns the biggest channels first; a specific one returns the specialists"],
           ["software", "excel tutorial, notion setup", "Narrow topics surface smaller teaching channels with loyal audiences"],
         ],
       },
       after: [
-        "Then set the subscriber range for your goal. A smaller range, say 10,000 to 100,000, usually finds creators who handle their own email and charge less in total. A larger range finds reach but fewer of them. If you are a creator looking for collaborators, set the range close to your own size: channels within a few times your subscriber count tend to be the ones who say yes.",
-        "Run three or four searches with different phrasings and note the channels that keep appearing. Those are the ones YouTube itself sees as central to the topic.",
+        "Then set the subscriber range for your goal. A brand with a small budget can start at 10,000 to 100,000 subscribers, where creators often handle their own email. A brand that needs reach can raise the minimum. A creator looking for collaborators can set the range close to their own size.",
+        "Run three or four searches with different phrasings and note the channels that appear in more than one. Those channels are the ones YouTube's search treats as central to the topic.",
       ],
     },
     {
-      h: "From a search list to a shortlist you can pay",
-      p: ["The search list tells you who exists. It does not tell you who is worth a sponsorship. For brands, this is the order we suggest:"],
+      h: "Example: reading three result rows",
+      p: ["Three channels from a search for a fitness topic, with the default range of 10,000 to 1,000,000 subscribers, would appear like this:"],
+      table: {
+        head: ["Channel", "Subscribers", "Total views", "Videos", "Views per video"],
+        rows: [
+          ["Channel A", "640,000", "212M", "385", "550.6K"],
+          ["Channel B", "250,000", "48M", "600", "80K"],
+          ["Channel C", "90,000", "3.15M", "1,400", "2,250"],
+        ],
+      },
+      after: [
+        "Channel A has the most subscribers and the highest views per video, so it leads on reach. Channel B is smaller but still averages 80,000 views a video. Channel C has posted 1,400 videos for an average of 2,250 views each, which points to a high upload rate with a modest audience per video. Raising the minimum to 100,000 subscribers would drop Channel C from the list. Views per video is a lifetime figure, so check recent uploads before you decide (see the next section).",
+      ],
+    },
+    {
+      h: "How do you turn the search list into a sponsorship shortlist?",
+      p: ["The search list shows who exists in a niche, not who is worth paying. A brand can narrow it down in five steps:"],
       ordered: true,
       list: [
         "Open the five to ten channels whose topic fits best and check that they have posted recently.",
-        "Run each one through the <a href=\"../youtube-channel-quality-checker/\">channel quality checker</a>. It scores engagement, reach and consistency from the last 10 uploads, which the search list does not show.",
-        "Put your top three side by side with <a href=\"../youtube-channel-comparison/\">compare YouTube channels</a>. Look hardest at average views and views per subscriber.",
-        "Work out a fair price range from each channel's average views before you ask for a rate.",
-        "Ask for audience country and age from YouTube Studio. Our guide on <a href=\"../../blog/how-to-vet-an-influencer-before-you-pay/\">vetting an influencer before you pay</a> covers what to request and which red flags to walk away from.",
+        "Run each one through the <a href=\"../youtube-channel-quality-checker/\">YouTube channel quality checker</a>, which scores engagement, reach and consistency from the last 10 uploads.",
+        "Put the top three side by side with <a href=\"../youtube-channel-comparison/\">compare YouTube channels</a>. Look hardest at average views and views per subscriber.",
+        "Work out a fair price range from each channel's average views with the <a href=\"../youtube-sponsorship-price-calculator/\">YouTube sponsorship price calculator</a> before you ask for a rate.",
+        "Ask each creator for audience country and age from YouTube Studio. The guide on <a href=\"../../blog/how-to-vet-an-influencer-before-you-pay/\">vetting an influencer before you pay</a> covers what to request and which red flags to walk away from.",
       ],
-      after: ["If you found one creator you like and want more like them, the <a href=\"../youtube-lookalike-finder/\">lookalike finder</a> starts from that channel instead of a keyword."],
+      after: ["If you already found one creator you like and want more like them, the <a href=\"../youtube-lookalike-finder/\">YouTube lookalike finder</a> starts from that channel instead of a keyword. The guide to <a href=\"../../blog/free-influencer-marketing-tools/\">free influencer marketing tools for small brands</a> shows how the niche search fits with the other free tools in a campaign."],
     },
     {
-      h: "What the niche search cannot tell you",
+      h: "What are the limits of finding YouTube influencers by niche?",
+      p: ["Find YouTube Influencers in Your Niche shows public channel statistics only, so several things a sponsor needs are missing from the list:"],
       list: [
-        "<b>Recent performance.</b> Views per video here is a lifetime average, so one old hit can make a quiet channel look busy. Average views on recent uploads, which is what a sponsor actually buys, comes from the quality checker or the comparison.",
-        "<b>Engagement.</b> Likes and comments are per video, so they are not in the search list.",
-        "<b>Every channel in the niche.</b> YouTube search returns the most relevant matches, not a complete directory.",
-        "<b>Where the audience lives.</b> The country column is where the creator says they are, not where viewers are. Only the creator can see audience geography.",
-        "<b>Contact details.</b> The YouTube API does not provide them. Look on the channel's About page or in video descriptions.",
-        "<b>Hidden subscriber counts.</b> These read as zero, so those channels drop out whenever your minimum is above zero.",
+        "<b>Recent performance.</b> Views per video is a lifetime average, so one old hit can make a quiet channel look busy. Average views on recent uploads, which is what a sponsor actually buys, comes from the quality checker or the comparison.",
+        "<b>Engagement.</b> Likes and comments belong to single videos, so they are not in the search list.",
+        "<b>Every channel in the niche.</b> YouTube search returns the 50 most relevant matches, not a complete directory.",
+        "<b>Exact subscriber counts.</b> As of December 2026, the YouTube Data API rounds public subscriber counts down to three significant figures, so 1,234,567 subscribers is shown as 1,230,000.",
+        "<b>Hidden subscriber counts.</b> A channel that hides its count reads as zero, so it drops out whenever the minimum is above zero.",
+        "<b>Where the audience lives.</b> The Country column is where the creator says they are, not where viewers are. Only the creator can see audience geography in YouTube Studio.",
+        "<b>Contact details.</b> The YouTube Data API does not provide email addresses.",
       ],
-      after: ["If you are researching a niche as a creator rather than looking for people to hire, our <a href=\"../../research/\">keyword research</a> shows how much the top results for a topic are getting viewed per day and how big the channels ranking there are."],
+      after: [
+        "Searches also draw on a smaller daily allowance than single channel lookups: the YouTube Data API gives search calls their own daily limit, and every visitor to Passive Array shares the site's allowance. If the tool reports that the quota is used up, try again after midnight Pacific time, when the quota resets.",
+      ],
     },
   ],
   faq: [
-    ["How do I find YouTube influencers in my niche for free?", "Type the topic into the search box, set the subscriber range you want, and press <b>Find channels</b>. You get up to 25 matching channels with live subscribers, total views, video counts and views per video. No sign-up is needed."],
-    ["Can I filter YouTube influencers by country?", "Yes. Pick a country and the list keeps only channels that declared that country in their settings. Many creators leave it blank, so the list gets shorter. For a country-first search, use <a href=\"../search-youtube-influencers-by-location/\">search YouTube influencers by location</a>."],
-    ["Why did my search return only a few channels?", "The tool looks at the 50 most relevant channels, then removes the ones outside your subscriber range and country. Widen the range, remove the country, or try a different phrasing of the keyword."],
-    ["How many subscribers should an influencer have?", "There is no right number. It depends on budget and goal. Smaller channels often have a more engaged audience and lower prices; larger ones give reach. Judge each by average views on recent uploads, not by subscribers."],
-    ["Does this show engagement rates?", "Not in the search list. Run any channel you shortlist through the <a href=\"../youtube-channel-quality-checker/\">quality checker</a>, which shows engagement on its last 10 uploads."],
-    ["Can I get an influencer's email address?", "No. The YouTube API does not share contact details. Many creators list a business email on their About page or in their video descriptions."],
-    ["Can creators use this too?", "Yes. Set the subscriber range near your own size to find peers for collaborations, or search your topic to see who already serves the audience you want."],
-    ["Is the YouTube influencer finder free?", "Yes. No sign-up and no limit beyond a fair daily quota shared by all visitors. Searches use more of that quota than single lookups, so please search with purpose."],
+    ["How do I find YouTube influencers in my niche for free?", "Type the topic into Find YouTube Influencers in Your Niche, set the subscriber range you want and press <b>Find channels</b>. You get up to 25 matching channels with live subscribers, total views, video counts and views per video. No sign-up is needed."],
+    ["Can I filter YouTube influencers by country?", "Yes. Pick a country and the list keeps only channels that declared that country in their settings. Many creators leave the country blank, so the list gets shorter. For a country-first search, use <a href=\"../search-youtube-influencers-by-location/\">search YouTube influencers by location</a>."],
+    ["Why did my YouTube influencer search return only a few channels?", "The tool takes the 50 most relevant channels for the keyword, then removes the ones outside your subscriber range and country. Widen the range, remove the country, or try a different phrasing of the keyword."],
+    ["How many subscribers should a YouTube influencer have?", "No subscriber count is right for every campaign. Smaller channels often charge less and have a closer audience; larger ones give reach. Judge each channel by average views on recent uploads, not by subscribers."],
+    ["Can I get a YouTube influencer's email address?", "No. The YouTube Data API does not share contact details. Many creators list a business email on their channel's About page or in their video descriptions."],
   ],
 };

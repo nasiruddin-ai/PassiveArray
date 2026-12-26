@@ -1,7 +1,8 @@
 ---
 title: How to write a YouTube script (with a template)
-description: A YouTube script template with timings for every section, a worked example, hooks that hold viewers, and how to script Shorts and AI-assisted videos.
+description: Write a YouTube script in five parts: hook (first 30 seconds), setup, main points, payoff, close. Free template with timings, a worked example and Shorts tips.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to write a youtube script
 category: Growth
 tools: youtube-script-outline-generator, youtube-title-generator
@@ -13,18 +14,20 @@ To write a YouTube script, start from the title and thumbnail promise, then plan
 
 If you want a head start, the [YouTube script outline generator](../../creator-tools/youtube-script-outline-generator/) builds a section-by-section outline with a hook, beats, timings and a close for any topic. This guide gives you the template behind that structure, timings for different video lengths, a fully worked example, and the mistakes that make viewers leave.
 
-## What a YouTube script is (and is not)
+## What is a YouTube script?
 
 A YouTube script is the plan for what you say and show, in order. It can be a word-for-word script you read from a teleprompter, or a bullet outline you talk around. Both work. What matters is that you decided the order, the opening and the ending before you hit record.
 
-A script is not an essay. Viewers cannot reread a sentence they missed, and they can leave at any second. So a good script:
+A YouTube script is not an essay. Viewers cannot reread a sentence they missed, and they can leave at any second. So a good script:
 
 - Uses short sentences and everyday words.
 - Says the important thing first, then explains it.
 - Tells the viewer what is coming next, so there is always a reason to stay.
-- Matches the title and thumbnail, because that is what the viewer clicked for.
+- Matches the title and thumbnail, because the title and thumbnail are what the viewer clicked for.
 
-### Full script or outline?
+### Should you write a full script or an outline?
+
+Write a full word-for-word script for explainers, tutorials and voiceover videos, and a bullet outline for vlogs, gaming and interviews:
 
 | | Full word-for-word script | Bullet outline |
 |---|---|---|
@@ -35,15 +38,15 @@ A script is not an essay. Viewers cannot reread a sentence they missed, and they
 
 Many creators use a mix: a word-for-word hook, intro and close, with bullet points for the middle.
 
-## Why the first 30 seconds matter most
+## Why do the first 30 seconds of a YouTube script matter most?
 
-YouTube Studio has a retention metric called **Intro**, which YouTube describes as "what percentage of your audience still watched your video after the first 30 seconds." YouTube says a high percentage suggests the opening matched the title and thumbnail. Its retention guide also notes that videos generally taper off during playback, and that if your best moments come late, you should consider introducing that content earlier.
+The first 30 seconds decide whether the rest of the video gets watched, and YouTube measures them directly. YouTube Studio has a retention metric called **Intro**, which YouTube describes as "what percentage of your audience still watched your video after the first 30 seconds." YouTube says a high percentage suggests the opening matched the title and thumbnail. YouTube's retention guide also notes that videos generally taper off during playback, and that if your best moments come late, you should consider introducing that content earlier.
 
-That is the whole case for scripting. The opening decides whether the rest of the video gets watched, and it is the part people improvise worst. [How to get more views on YouTube](../how-to-get-more-views-on-youtube/) shows how to find out whether your problem is the click or the first 30 seconds.
+The Intro metric is the whole case for scripting: the opening decides whether the rest of the video gets watched, and the opening is the part people improvise worst. [How to get more views on YouTube](../how-to-get-more-views-on-youtube/) shows how to find out whether your problem is the click or the first 30 seconds.
 
-## The YouTube script template
+## What is a good YouTube script template?
 
-This is a general-purpose template for an educational or explainer video. Adapt the proportions for your format. The timings are our suggestion based on a 10-minute video, not a YouTube rule.
+A good general-purpose YouTube script template has five parts: hook, setup, main points, payoff and close. The template below suits an educational or explainer video; adapt the proportions for your format. The timings are Passive Array's suggestion based on a 10-minute video, not a YouTube rule.
 
 | Part | Job | Share of video | In a 10-minute video |
 |---|---|---|---|
@@ -71,7 +74,7 @@ Copy this into your notes app and fill it in for each video:
 >
 > **5. Close:** One-line recap. Point to the next video that continues the topic. One call to action.
 
-### Timings for other video lengths
+### How do the timings change for 5- and 20-minute videos?
 
 Use the same proportions, but keep the hook short no matter the length. A hook that runs over 30 seconds on a long video is still too long.
 
@@ -81,11 +84,11 @@ Use the same proportions, but keep the hook short no matter the length. A hook t
 | 10 minutes | 0:00 to 0:30 | 0:30 to 1:00 | 1:00 to 8:30 | 8:30 to 9:30 | 9:30 to 10:00 |
 | 20 minutes | 0:00 to 0:30 | 0:30 to 1:30 | 1:30 to 17:30 | 17:30 to 19:15 | 19:15 to 20:00 |
 
-### How many words is that?
+### How many words is a 10-minute YouTube script?
 
-Script length depends on how fast you speak. Time yourself reading 200 words of your own script at your normal pace, then divide. Say you read 200 words in 85 seconds: that is about 140 words a minute, so a 10-minute video needs a script of roughly 1,400 words, less if the video includes demonstrations, B-roll without voiceover or gameplay. Use your own number, not someone else's.
+A 10-minute YouTube script is about 1,400 words at 140 words a minute, but script length depends on how fast you speak. Time yourself reading 200 words of your own script at your normal pace, then divide. If you read 200 words in 85 seconds, you speak at about 140 words a minute, so a 10-minute video needs a script of roughly 1,400 words, less if the video includes demonstrations, B-roll without voiceover or gameplay. Use your own number, not someone else's.
 
-## How to write each part
+## How do you write each part of a YouTube script?
 
 ### 1. The hook
 
@@ -96,18 +99,18 @@ The hook has one job: make the viewer sure they clicked the right video. Four ho
 3. **Start with a surprising fact you can back up.** Only use real, sourced numbers.
 4. **Start in the action.** For vlogs and gaming: open on the most interesting moment, then rewind.
 
-Avoid these openings: "Hey guys, welcome back to the channel", a long logo animation, a sponsor before the viewer knows the video is worth it, and "before we start, smash that subscribe button". They delay the promise.
+Avoid these openings: "Hey guys, welcome back to the channel", a long logo animation, a sponsor before the viewer knows the video is worth it, and "before we start, smash that subscribe button". Each of them delays the promise.
 
 Write the hook last, after you know what the payoff is. The [YouTube title generator](../../creator-tools/youtube-title-generator/) can help you sharpen the title first, so the hook has a clear promise to repeat.
 
 ### 2. The setup
 
-Keep it under 30 seconds on most videos. One sentence on who the video is for, one on what you will cover, and, if the topic needs it, one on why the viewer should trust you ("I've done my own taxes for eight years" or "I tested this on my own channel"; only say what is true).
+Keep the setup under 30 seconds on most videos. One sentence on who the video is for, one on what you will cover, and, if the topic needs it, one on why the viewer should trust you ("I've done my own taxes for eight years" or "I tested this on my own channel"; only say what is true).
 
 ### 3. The main points
 
 - **Order by value, not by logic alone.** Put a strong point first, so the people who stay through the setup are rewarded fast.
-- **One idea per section.** If a point needs two examples, give it two. If it needs five, it is probably two points.
+- **One idea per section.** If a point needs two examples, give it two. If a point needs five, it is probably two points.
 - **Example for every claim.** "Track your spending" is advice; "write down every purchase for seven days, including the $3 coffee" is something people can do.
 - **Open loops.** End sections with a reason to keep watching: "The next step is the one most people skip."
 - **Mark your chapters.** Each main point is a natural chapter. YouTube's rules for manual chapters: list them in the description, start the first at 00:00, have at least three, and make each at least 10 seconds long. The [YouTube description generator](../../creator-tools/youtube-description-generator/) formats timestamps into a ready description.
@@ -120,13 +123,13 @@ Keep one strong point for late in the video: the final result, the before and af
 
 End fast. A recap in one line, a pointer to one specific next video ("if you want the next step, this video shows how to build an emergency fund"), and one call to action. Do not list five things to do. Put the next video on an end screen so viewers can click it.
 
-### Sponsored segments
+### How do you script a sponsored segment?
 
-If your video includes a sponsorship, product placement or endorsement, YouTube requires you to tell it by ticking the paid promotion option in the video details (in Studio: **Show more > Paid promotion > Yes, my video includes branded content**). That adds a disclosure label at the start of the video. Script the sponsor read after the hook and setup, not before, so viewers know the video is worth staying for. [How much to charge for a sponsored YouTube video](../how-much-to-charge-for-a-sponsored-youtube-video/) covers the business side.
+Script the sponsor read after the hook and setup, and tell YouTube about it. If your video includes a sponsorship, product placement or endorsement, YouTube requires you to tell it by ticking the paid promotion option in the video details (in Studio: **Show more > Paid promotion > Yes, my video includes branded content**). The paid promotion setting adds a disclosure label at the start of the video. Placing the sponsor read after the hook and setup, not before, lets viewers see the video is worth staying for first. [How much to charge for a sponsored YouTube video](../how-much-to-charge-for-a-sponsored-youtube-video/) covers the business side.
 
-## A worked example
+## Worked example: a budgeting video script, filled in
 
-Here is the template filled in for an example video: "How to make your first budget (in 20 minutes)", planned at 8 minutes. The numbers in it are made up for the example.
+The template below is filled in for an example video: "How to make your first budget (in 20 minutes)", planned at 8 minutes. The numbers in it are made up for the example.
 
 **Title:** How to make your first budget (in 20 minutes)
 
@@ -165,11 +168,11 @@ Here is the template filled in for an example video: "How to make your first bud
 - 05:15 Step 3: the one rule
 - 06:45 The finished budget
 
-Notice what the example does: the first sentence repeats the title's promise, each section ends with a reason to keep watching, the payoff is near the end, and the close sends viewers to one specific next video.
+The example shows the template at work: the first sentence repeats the title's promise, each section ends with a reason to keep watching, the payoff is near the end, and the close sends viewers to one specific next video.
 
-## Scripting by video type
+## How do you script different types of YouTube video?
 
-The template bends for different formats.
+The five-part template bends for each format: tutorials script exact steps, reviews give the verdict early, and vlogs need only an outline.
 
 | Format | What changes |
 |---|---|
@@ -180,7 +183,7 @@ The template bends for different formats.
 | Gaming or vlog | Outline only. Script the opening line, the beats you must hit, and the close |
 | Faceless or voiceover | Full script, written for the ear. Plan the visuals for every line, because there is no face to look at |
 
-## How to script a YouTube Short
+## How do you write a script for a YouTube Short?
 
 Shorts can be up to three minutes, but most work best when they make one point fast. In the Shorts feed, viewers swipe rather than choose from thumbnails, so the first second does the job a thumbnail does.
 
@@ -192,15 +195,15 @@ Shorts can be up to three minutes, but most work best when they make one point f
 
 A Short script is often 3 to 8 lines. Read it out loud with a timer.
 
-## Using AI to write YouTube scripts
+## Can you use AI to write YouTube scripts?
 
-AI tools can help with outlines, first drafts and rewrites. Use them with care:
+Yes, AI tools can help with outlines, first drafts and rewrites, but three rules apply:
 
 - **Check every fact.** AI drafts often contain confident errors. You are responsible for what you publish.
 - **Add what only you have:** your examples, your opinions, your results. YouTube's monetization policies list "similar or repetitive content with low educational value, commentary, narratives, or minimal variation across videos" as not allowed, and a generic AI script read over stock footage is the easiest way to end up there. [Can AI voice YouTube channels be monetized](../can-ai-voice-youtube-channels-be-monetized/) explains where YouTube draws the line.
 - **Disclose realistic synthetic content.** YouTube requires creators to disclose AI-generated or altered content that "seems realistic", such as making a real person appear to say something they did not, or AI-generated music. You do this in Studio under the **AI use** setting when uploading. Using AI to help write a script does not by itself need disclosure; realistic AI visuals or voices of real people can.
 
-## Script mistakes that make viewers leave
+## What script mistakes make viewers leave?
 
 - **A slow start.** Long intros, channel trailers and housekeeping before the content.
 - **A hook that promises something the video does not deliver.** Viewers leave and are less likely to click your next video.
@@ -209,9 +212,9 @@ AI tools can help with outlines, first drafts and rewrites. Use them with care:
 - **Everything at the same energy.** No sense of build-up toward a payoff.
 - **A long goodbye.** Viewers leave as soon as they sense the end, so they never see your end screen.
 
-## Check your script after you publish
+## How do you check whether a YouTube script worked?
 
-Your script's real test is the retention graph. In YouTube Studio, open the video's analytics, find the audience retention report, and look at:
+A YouTube script's real test is the audience retention graph after you publish. In YouTube Studio, open the video's analytics, find the audience retention report, and look at:
 
 1. **Intro**, the share still watching after 30 seconds. Compare it across your videos.
 2. **Dips**, where viewers left. Check what was said at that moment in your script.
@@ -234,11 +237,11 @@ If you are still deciding what to make, start with [YouTube video ideas for begi
 
 ### What is YouTube script writing?
 
-It is planning what you will say and show in a video, in order, before you record. A script can be word for word or a bullet outline. The goal is a strong opening that matches the title, a clear order of points, and a short close that points to your next video.
+YouTube script writing is planning what you will say and show in a video, in order, before you record. A script can be word for word or a bullet outline. The goal is a strong opening that matches the title, a clear order of points, and a short close that points to your next video.
 
 ### What is the best YouTube script format?
 
-For most educational videos: hook, setup, main points, payoff and close. In a 10-minute video that is roughly 30 seconds of hook, 30 seconds of setup, seven and a half minutes of main points, a minute of payoff and 30 seconds of close. Adjust for your format, but keep the hook short.
+The best YouTube script format for most educational videos is hook, setup, main points, payoff and close. In a 10-minute video that is roughly 30 seconds of hook, 30 seconds of setup, seven and a half minutes of main points, a minute of payoff and 30 seconds of close. Adjust for your format, but keep the hook short.
 
 ### Is there a free YouTube script template?
 
@@ -246,7 +249,7 @@ Yes, the template in this guide is free to copy. For a version built around your
 
 ### How long should a YouTube script be?
 
-It depends on your speaking speed and how much of the video is demonstration. Time yourself reading 200 words aloud and work out your words per minute. For example, at 140 words a minute, a 10-minute talking video needs about 1,400 words.
+YouTube script length depends on your speaking speed and how much of the video is demonstration. Time yourself reading 200 words aloud and work out your words per minute. For example, at 140 words a minute, a 10-minute talking video needs about 1,400 words.
 
 ### Can AI write my YouTube script?
 
@@ -258,4 +261,4 @@ Repeat or prove the title's promise in the first sentence. Show the result, name
 
 ### How do I write a script for a YouTube Short?
 
-Make one point. Put the hook in the first one or two seconds, keep the middle to one tip or reveal, and end with a loop or a pointer to the full video. Most Short scripts are only a few lines long.
+A YouTube Short script makes one point. Put the hook in the first one or two seconds, keep the middle to one tip or reveal, and end with a loop or a pointer to the full video. Most Short scripts are only a few lines long.

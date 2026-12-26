@@ -1,67 +1,104 @@
 ---
 title: How to get the transcript of a YouTube video
-description: The built-in way to open, read and copy any YouTube video's transcript, how creators download captions of their own videos, and what to do when a video has no transcript.
+description: Click Show transcript in a YouTube video's description to read, search and copy its text free. Also covers phones, missing transcripts and caption files.
 date: 2026-10-29
+updated: 2026-12-22
 keyword: youtube transcript
 category: YouTube SEO
 tools: youtube-description-generator, youtube-timestamp-link-generator, youtube-script-outline-generator
 image: How to get any YouTube transcript: Show transcript is built into YouTube, and automatic captions cover roughly 90 languages
 ---
 
-Every YouTube video that has captions also has a transcript, and YouTube shows it for free. On a computer, open the video, expand the description and click **Show transcript**. The full text appears beside the video with a timestamp on each line, and clicking a line jumps the video to that moment. No extension or website needed.
+To get the transcript of a YouTube video, open the video on a computer, expand the description and click **Show transcript**. YouTube shows the full text beside the video for free, with a timestamp on each line, and clicking a line jumps the video to that moment. A transcript exists for any YouTube video that has captions, either uploaded by the creator or generated automatically, and no extension or outside website is needed.
 
-## Open a transcript on desktop
+## How do you open a YouTube transcript on a computer?
+
+YouTube's built-in transcript opens from the video description in five steps:
 
 1. Open the video on youtube.com.
 2. Click **...more** under the title to expand the description.
 3. Scroll to the bottom of the description and click **Show transcript**.
-4. The transcript opens in a panel next to the video. It scrolls along as the video plays.
+4. The transcript opens in a panel next to the video and scrolls along as the video plays.
 5. Click any line to jump to that point in the video.
 
-If there is a language menu at the bottom of the panel, you can switch between the captions available, such as an uploaded English track and an auto-generated one.
+If there is a language menu at the bottom of the transcript panel, you can switch between the caption tracks the video has, such as an uploaded English track and an auto-generated one. YouTube Help confirms the method: "You can see the full transcript of any video that has captions."
 
 ![Four steps to open a YouTube transcript on desktop: open the video, click more, click Show transcript, then click a line to jump to it](open-youtube-transcript-desktop.webp "The built-in transcript, in four clicks.")
 
-## Copy the text
+## How do you copy a YouTube transcript?
 
-Select the text in the transcript panel with your mouse, from the first line to the last, and copy it. Each line comes with its timestamp. To get clean text without times, paste into a document and remove the timestamp lines, or paste into a spreadsheet and delete the time column.
+To copy a YouTube transcript, select the text in the transcript panel with your mouse, from the first line to the last, and copy it. YouTube has no download button for other people's transcripts, so copying from the panel is the built-in way to get the text out.
 
-## On the phone
+Each line comes with its timestamp. To copy clean text without times, open the three-dot menu at the top right of the transcript panel and choose **Toggle timestamps** before you select the text. If that option is not there, paste into a document and delete the timestamp lines, or paste into a spreadsheet and delete the time column.
 
-The YouTube app also shows transcripts for many videos: open the description and look for a **Transcript** section. Where it appears and what it is called has changed between app versions, so if you cannot find it, open the video in a desktop browser instead.
+## Can you see a YouTube transcript on your phone?
 
-## Why some videos have no transcript
+The YouTube app on Android and iPhone shows transcripts for many videos: tap **...more** under the video to open the description, then scroll down to the transcript section. Where the transcript appears and what it is called have changed between app versions, and the app does not let you select and copy the text. To copy a transcript, open the video in a desktop browser instead.
 
-A transcript only exists when the video has captions. YouTube creates automatic captions in roughly 90 languages, but not every video gets them. According to YouTube, automatic captions can fail when:
+## Why does a YouTube video have no transcript?
 
-- the audio is poor, has heavy background noise or several people talking at once,
-- the video is very long,
-- there is a long silence at the start,
-- the language is not one YouTube's speech recognition supports.
+A YouTube video has no transcript when it has no captions. YouTube creates automatic captions for long-form videos and Shorts in 66 languages as of December 2026, but not every video gets them. YouTube Help lists these reasons automatic captions may be missing:
 
-Creators can also turn captions off or remove them. If **Show transcript** is missing, the video has no captions, and there is nothing to show.
+- the captions are not ready yet because the audio is complex,
+- automatic captions do not support the language in the video,
+- the video is too long,
+- the sound quality is poor or YouTube does not recognize the speech,
+- there is a long period of silence at the start of the video,
+- several speakers talk over each other, or several languages are spoken at the same time.
 
-## Download the captions of your own video
+Creators can also turn captions off or remove them. If **Show transcript** is missing from the description, the video has no captions, and YouTube has no transcript to show.
 
-If you own the channel, you can download the caption file itself, which is cleaner than copying from the panel:
+## How accurate are YouTube transcripts?
 
-1. Open **YouTube Studio**.
+An auto-generated YouTube transcript is only as accurate as the automatic captions behind it. YouTube says automatic captions "are generated by machine learning algorithms, so the quality of the captions may vary", and that they "might misrepresent the spoken content due to mispronunciations, accents, dialects, or background noise." Transcripts from captions the creator uploaded or corrected are usually more accurate. Check names, numbers and technical terms against the video before you quote a transcript.
+
+## How do creators download the captions of their own YouTube video?
+
+A channel owner can download the caption file of their own video from YouTube Studio, which gives cleaner text than copying from the transcript panel:
+
+1. Sign in to **YouTube Studio**.
 2. Choose **Subtitles** in the left menu.
 3. Click the video.
 4. Next to the language you want, click **Edit**, then **Options**, then **Download subtitles**.
 
-You get a caption file with timings. Open it in any text editor, or upload it to a subtitle tool to convert it to plain text.
+You get a caption file with timings. Open it in a plain text editor such as Notepad or TextEdit, or upload it to a subtitle tool to convert it to plain text. The same Subtitles page is where creators edit automatic captions that were transcribed wrongly.
 
 ![Three steps to download your own captions: open YouTube Studio, choose Subtitles and the video, then Edit, Options and Download subtitles](download-captions-youtube-studio.webp "For channel owners: the caption file itself, from YouTube Studio.")
 
-## What to do with a transcript
+## What can you do with a YouTube transcript?
+
+A YouTube transcript turns a video into searchable, reusable text:
 
 - **Write your description.** A transcript is the fastest raw material for a description and chapters. The [description generator](../../creator-tools/youtube-description-generator/) turns your notes into a structured description with a timestamps block.
 - **Make chapters and timestamp links.** Find the moment each section starts and list it in the description, or share a link that starts at that line with the [timestamp link generator](../../creator-tools/youtube-timestamp-link-generator/). [How to link to a time in a YouTube video](../youtube-timestamp-link/) covers the chapter rules.
-- **Repurpose a video.** Turn a transcript into a blog post, newsletter or social thread.
+- **Repurpose your own video.** Turn a transcript of your own video into a blog post, newsletter or social thread.
 - **Plan the next video.** Read your best video's transcript to see how its structure held attention, then use the [script outline generator](../../creator-tools/youtube-script-outline-generator/) to build the next one the same way.
 - **Study and take notes.** Search the transcript with Ctrl+F (Cmd+F on a Mac) to find the part of a lecture or tutorial you need.
 
-## Respect the creator
+## Can you reuse someone else's YouTube transcript?
 
-A transcript is the creator's words. Quoting a few lines with a link is fine. Republishing a whole transcript as your own article is copying, and can break copyright law and YouTube's terms. When you use someone's transcript, credit them and link to the video.
+A YouTube transcript is the creator's words, so the creator's copyright still applies to it. Quoting a few lines with credit and a link to the video is common practice. Republishing a whole transcript as your own article is copying, and can break copyright law and YouTube's Terms of Service. When you use someone's transcript, credit the creator and link to the video.
+
+## Sources
+
+- YouTube Help: [View video transcripts](https://support.google.com/youtube/answer/15930243)
+- YouTube Help: [Use automatic captioning](https://support.google.com/youtube/answer/6373554)
+- YouTube Help: [Edit or remove captions](https://support.google.com/youtube/answer/2734705)
+
+## Frequently asked questions
+
+### Is there a free way to get a YouTube transcript?
+
+Yes. YouTube's built-in **Show transcript** button, at the bottom of a video's description, shows the full transcript of any video with captions for free. You can read it, search it with Ctrl+F and copy it from the panel on a computer.
+
+### Can you download a YouTube transcript?
+
+YouTube has no download button for transcripts of other people's videos: copy the text from the transcript panel instead. Channel owners can download the caption file of their own videos in YouTube Studio under Subtitles, then Edit, Options and Download subtitles.
+
+### How do you get a YouTube transcript without timestamps?
+
+On a computer, open the three-dot menu at the top right of the transcript panel and choose Toggle timestamps, then copy the text. If the option is missing, paste the transcript into a spreadsheet and delete the time column.
+
+### Why is "Show transcript" missing on a YouTube video?
+
+The **Show transcript** button is missing when the video has no captions. Automatic captions can fail on poor audio, overlapping speakers, long silences at the start, very long videos and unsupported languages, and creators can turn captions off.

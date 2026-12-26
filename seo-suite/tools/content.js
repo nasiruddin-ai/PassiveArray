@@ -51,7 +51,7 @@
   PA.add("content", [
     {
       slug: "word-counter", name: "Word Counter", kind: "C",
-      lead: "Count words, characters, sentences and paragraphs as you type, with reading time and the most used words.",
+      lead: "Count words, characters, sentences and paragraphs as you type, with reading and speaking time and the most used words. Free, private, no sign-up.",
       fields: [{ id: "text", label: "Your text", type: "textarea", rows: 10, value: SAMPLE, placeholder: "Paste or type your text" }],
       run: function (v) {
         var t = v.text;
@@ -66,55 +66,60 @@
           { note: "Longest words: " + longest.join(", ") + ". Common words such as \"the\" and \"and\" are left out of the most used list. A paragraph is any block of text separated by a line break." },
         ];
       },
-      guideUpdated: "December 2026 against Google Search Central documentation on creating helpful, reliable, people-first content",
+      guideUpdated: "December 2026 against Google Search Central documentation on creating helpful, reliable, people-first content and Brysbaert's 2019 meta-analysis of reading rate",
       guideSources: [
         { name: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
       ],
       guide: {
         about: [
-          "A word counter tells you how long a piece of writing is. Paste or type into the box and this tool counts words, characters with and without spaces, sentences and paragraphs, and the totals update as you type, with no button to press.",
-          "A second row adds unique words, average words per sentence, average word length, and estimates of reading time at 230 words a minute and speaking time at 130 words a minute. Under that, a bar chart ranks up to 12 of your most used words, leaving out everyday words like the, and or of, words of one or two letters, and plain numbers. A closing note names the five longest words in the text.",
-          "Counting happens in your browser, so drafts, client copy and anything under embargo never leave your device.",
+          "The Word Counter is a free Passive Array tool, with no sign-up, that counts the words, characters, sentences and paragraphs in any text you paste or type. The totals update as you type, with no button to press. Counting runs in your browser, so drafts, client copy and anything under embargo never leave your device.",
+          "The first row of results gives the totals most briefs ask for: Words, Characters, Characters without spaces, Sentences and Paragraphs. A second row adds unique words, average words per sentence, average word length, a reading time at 230 words a minute and a speaking time at 130 words a minute, so a 1,000-word text shows 4 min 21 sec to read and 7 min 42 sec to say aloud.",
+          "Under the totals, a bar chart ranks up to 12 of the most used words, leaving out everyday words such as the, and or of, words of one or two letters, and plain numbers. A closing note names the five longest words in the text.",
         ],
         how: [
           "Paste your text into the Your text box or type straight into it. The box opens with sample text so you can see the results; select it all and delete it first.",
-          "Read the first row for the totals most briefs ask for: Words, Characters, Characters without spaces, Sentences and Paragraphs.",
+          "Read the first row for the totals: Words, Characters, Characters without spaces, Sentences and Paragraphs.",
           "Use the second row for pace and rhythm. A high Words per sentence figure suggests some sentences need splitting, and the reading and speaking times tell you whether a script fits its slot.",
           "Scan Most used words for terms you have leaned on too often, or for a key term you meant to use and did not.",
           "Edit in the box, watch the counts change, then copy the text back to your editor once it is the length you need.",
         ],
         sections: [
           {
-            h: "How this tool counts words, sentences and paragraphs",
+            h: "How does the Word Counter count words, sentences and paragraphs?",
             p: [
-              "A word is an unbroken run of letters or digits. Hyphenated words and contractions count once, so well-known and don't are one word each. Numbers count as words too, but a decimal such as 3.5 splits at the point and counts as two, and a web address such as example.com/page counts as three. Letters in any script are recognised, because the tool matches Unicode letters rather than only A to Z. Languages written without spaces between words, such as Chinese and Japanese, are not split into words, though: each unbroken run of characters counts as one.",
-              "Characters are counted by Unicode code point, so spaces, line breaks and punctuation all add to the total. Characters without spaces drops every kind of white space, tabs and line breaks included. Most letters and symbols are a single code point, but some emoji, such as flags, are built from several and add more than one each.",
-              "A new sentence starts after a full stop, question mark, exclamation mark or ellipsis when the next word begins with a capital letter, a digit, a quotation mark or a bracket. An abbreviation such as e.g. followed by a lower-case word therefore does not split a sentence, while Dr. followed by a name does, so the sentence count can run slightly high in text full of titles.",
+              "The Word Counter counts a word as an unbroken run of letters or digits. Hyphenated words and contractions count once, so well-known and don't are one word each. Numbers count as words too, but a decimal such as 3.5 splits at the point and counts as two, and a web address such as example.com/page counts as three. Letters in any script are recognised, because the tool matches Unicode letters rather than only A to Z. Languages written without spaces between words, such as Chinese and Japanese, are not split into words, though: each unbroken run of characters counts as one.",
+              "The Word Counter counts characters by Unicode code point, so spaces, line breaks and punctuation all add to the total. Characters without spaces drops every kind of white space, tabs and line breaks included. Most letters and symbols are a single code point, but some emoji, such as flags, are built from several and add more than one each.",
+              "A new sentence starts after a full stop, question mark, exclamation mark or ellipsis when the next word begins with a capital letter, a digit, a quotation mark or a bracket. An abbreviation such as e.g. followed by a lower-case word therefore does not split a sentence, while Dr. followed by a name does, so the sentence count can run slightly high in text full of titles. Line breaks do not end a sentence, so a heading or list item without a full stop is joined to the sentence after it, and the count runs low in text full of headings.",
               "A paragraph is any line that contains text. Blank lines are ignored, but a single line break starts a new paragraph, so text pasted from a PDF with a break at the end of every line shows far more paragraphs than it really has. Join those lines first if the paragraph count matters.",
             ],
           },
           {
-            h: "Word count targets and SEO",
+            h: "Does word count matter for SEO?",
             p: [
-              "No number of words earns a page a better position in search. Google's guidance on creating helpful content lists writing to a particular word count, because you have heard Google prefers one, among its warning signs, and says plainly that it has no preferred word count. Write until the reader's question is answered, then stop.",
+              "No. Google's Search Central guidance on creating helpful content says Google has no preferred word count, and it lists writing to a particular word count, because you have heard Google prefers one, among the signs of content made for search engines rather than people. No number of words earns a page a better position in search. Write until the reader's question is answered, then stop.",
               "Word limits still matter in plenty of places: essays and coursework, journal abstracts, grant applications, press releases, ad copy and form fields. Check which count a brief means, since some limits are set in characters, with or without spaces, which is why both figures are shown here.",
-              "On your own site, treat the count as a check rather than a goal. A page much shorter than others covering the same topic may be missing something readers need; one much longer may be padded. To compare live pages across a site, the thin content checker counts the main-content words on up to 30 URLs and flags those under a threshold you choose.",
+              "On your own site, treat the count as a check rather than a goal. A page much shorter than others covering the same topic may be missing something readers need; one much longer may be padded. To compare live pages across a site, the Thin Content Checker counts the main-content words on up to 30 URLs and flags those under a threshold you choose.",
             ],
           },
           {
-            h: "Word counter vs character counter and reading time calculator",
+            h: "When should you use another tool instead of the Word Counter?",
             p: [
-              "Use this tool when you want the overall shape of a text: how long it is, how it divides into sentences and paragraphs, and which words dominate. The character counter suits short text that has to fit a limit, since it compares your count with limits for title tags, meta descriptions, ads, social posts and SMS.",
-              "The reading time calculator is the one to use when 230 and 130 words a minute do not suit your audience. It lets you set both speeds yourself and shows the same text timed at slower and faster paces, from careful reading to fast speech.",
+              "Use the Word Counter for the overall shape of a text you can paste: how long it is, how it divides into sentences and paragraphs, and which words dominate. The Word Counter does not estimate a page count, because the words on a page depend on font, size, spacing and margins, and it does not check spelling or grammar.",
+              "Switch to another free Passive Array tool when the job is narrower:",
+            ],
+            list: [
+              "Character Counter, for short text that has to fit a limit. It compares your count with the limits for title tags, meta descriptions, ads, social posts and SMS.",
+              "Reading Time Calculator, when 230 and 130 words a minute do not suit your audience. It lets you set both speeds yourself and times the same text at slower and faster paces, from careful reading to fast speech.",
+              "Web Page Word Counter, for a page that is already live. It counts the words at a URL, with main content and full page totals, so you do not have to copy and paste.",
             ],
           },
         ],
         faq: [
-          ["Do spaces count as characters?", "It depends on who is asking. Both figures are shown: Characters includes spaces and line breaks, and Characters without spaces leaves all white space out."],
-          ["How is reading time worked out?", "The word count is divided by 230 words a minute, a common average for silent reading of plain English. Speaking time uses 130 words a minute. Both are estimates, and the reading time calculator lets you change the speeds."],
+          ["Do spaces count as characters?", "Yes, in the Characters figure, which counts every space and line break. The Word Counter also shows Characters without spaces, which leaves out all white space, for briefs that set a limit that way."],
+          ["How is reading time worked out?", "The Word Counter divides the word count by 230 words a minute for reading time and by 130 words a minute for speaking time. The 230 figure sits just under the 238 words a minute that Marc Brysbaert's 2019 meta-analysis of 190 studies found for adults silently reading English non-fiction, and 260 for fiction. At these speeds, 500 words take about 2 min 10 sec to read and 3 min 51 sec to say, and 2,000 words about 8 min 42 sec and 15 min 23 sec. Both are estimates, and the Reading Time Calculator lets you change the speeds."],
           ["Is there a best word count for SEO?", "No. Google's Search Central guidance on helpful content says Google does not have a preferred word count. The right length is whatever answers the question fully without padding."],
-          ["Why is my count different from my word processor?", "Every program decides for itself what a word is, and the differences usually come from hyphens, slashes, numbers, web addresses and symbols. This tool counts hyphenated words and contractions as one and splits at any other character that is not a letter or digit. When a limit is strict, check with the program the person setting it will use."],
-          ["Why are some words missing from Most used words?", "The list skips common words such as the, and, of and is, words shorter than three letters, and numbers on their own. It shows at most 12 words and counts them in lower case, so Search and search are treated as the same word."],
+          ["Why is my count different from my word processor?", "Every program decides for itself what a word is, and the differences usually come from hyphens, slashes, numbers, web addresses and symbols. The Word Counter counts hyphenated words and contractions as one and splits at any other character that is not a letter or digit, so example.com counts as two words here. When a limit is strict, check with the program the person setting it will use."],
+          ["Why are some words missing from Most used words?", "The Most used words list skips common words such as the, and, of and is, words shorter than three letters, and numbers on their own. It shows at most 12 words and counts them in lower case, so Search and search are treated as the same word."],
         ],
       },
     },
@@ -223,15 +228,76 @@
           { note: "These are estimates. Images, tables, code and unfamiliar terms slow readers down, and pauses add time to speech." },
         ];
       },
+      guideUpdated: "December 2026 against the tool's word count and speeds and Brysbaert's 2019 reading rate meta-analysis",
       guide: {
         about: [
-          "This calculator counts the words in your text and divides by a reading speed to estimate how long it takes to read, and by a speaking speed to estimate how long it takes to deliver aloud. The defaults are 230 words a minute for silent reading and 130 for speech. Change either to match your audience or your own pace.",
-          "Use the reading figure for the \"5 min read\" label on an article, and the speaking figure to check that a video script, podcast intro or talk fits its slot. The table shows the same text at slower and faster paces so you can see the likely range.",
+          "The Reading Time Calculator is a free Passive Array tool, with no sign-up, that estimates how long a text takes to read silently and how long it takes to say out loud. It counts the words in the text you paste and divides the count by a reading speed and by a speaking speed, both in words per minute (wpm). The default speeds are 230 wpm for silent reading and 130 wpm for speech, and you can change both. The calculation runs in your browser, so the text is not uploaded.",
+          "The Reading Time Calculator's formula is: time in seconds equals the word count divided by the speed, times 60, rounded to the nearest second. A 1,000 word article takes 4 min 21 sec to read at 230 wpm and 7 min 42 sec to say aloud at 130 wpm.",
+          "A word is any run of letters or digits, and words joined by an apostrophe or a hyphen count as one, so don't and well-known are one word each. Any other character splits a word, so 3.5, 2,000 and example.com count as two words each.",
+          "The result shows four figures: Words; Reading time, at your reading speed; Speaking time, at your speaking speed; and Label for a blog post, the reading time rounded to the nearest whole minute with a minimum of 1 min read. An At other speeds table then times the same text at six fixed paces: 150, 230 and 350 wpm for reading, and 110, 130 and 160 wpm for speech.",
+        ],
+        how: [
+          "Paste your article, script or speech into the box. The box opens with a 137 word sample text; select it all and delete it first.",
+          "Set the Reading speed, from 50 to 1,000 wpm, and the Speaking speed, from 50 to 400 wpm, or keep the defaults of 230 and 130.",
+          "Read the Reading time and Speaking time figures, which update as you type, and copy the Label for a blog post if your articles show a min read line.",
+          "Check the At other speeds table to see the likely range for slower and faster readers and speakers.",
+        ],
+        sections: [
+          {
+            h: "What reading speed does the Reading Time Calculator use, and where does it come from?",
+            p: [
+              "The Reading Time Calculator's default reading speed is 230 words a minute, a figure the tool chose itself: its code cites no source. The 230 figure sits just under the 238 wpm that Marc Brysbaert's 2019 review in the Journal of Memory and Language found as the average silent reading rate of adults reading non-fiction in English, based on 190 studies with 18,573 participants. The same review found 260 wpm for fiction and 183 wpm for reading aloud.",
+              "The default speaking speed of 130 wpm is also the tool's own choice, with no source in the code. It is slower than the 183 wpm Brysbaert found for reading a text aloud, which leaves room for the pauses of a talk, a video or a podcast. Brysbaert's review also questions the often quoted 300 wpm reading speed and says a target of 300 wpm is unrealistic for the majority of people.",
+            ],
+          },
+          {
+            h: "How long does it take to read 1,000 words?",
+            p: ["At the Reading Time Calculator's default 230 wpm, 1,000 words take 4 min 21 sec to read silently, and 7 min 42 sec to say aloud at 130 wpm. Other common lengths at the default speeds, worked out with the tool's formula, with the blog label in brackets:"],
+            list: [
+              "300 words: 1 min 18 sec to read (1 min read), 2 min 18 sec to say.",
+              "500 words: 2 min 10 sec to read (2 min read), 3 min 51 sec to say.",
+              "1,500 words: 6 min 31 sec to read (7 min read), 11 min 32 sec to say.",
+              "2,000 words: 8 min 42 sec to read (9 min read), 15 min 23 sec to say.",
+              "3,000 words: 13 min 3 sec to read (13 min read), 23 min 5 sec to say.",
+            ],
+          },
+          {
+            h: "What do the six paces in the At other speeds table mean?",
+            p: ["The At other speeds table applies the same word count to six fixed speeds, whatever you enter in the speed fields. The labels and speeds come from the Reading Time Calculator's code and are rough guides, not measured averages:"],
+            list: [
+              "Slow or careful reading, 150 wpm: dense, technical or unfamiliar material, or reading to study.",
+              "Average silent reading, 230 wpm: the default, for general articles.",
+              "Fast reading or skimming, 350 wpm: readers who scan for the main points.",
+              "Slow speech, presentation, 110 wpm: a formal talk with pauses for slides.",
+              "Conversational speech, 130 wpm: the default speaking speed.",
+              "Fast speech, podcast or video, 160 wpm: a brisk, scripted delivery.",
+            ],
+          },
+          {
+            h: "How do I time a speech, video script or podcast?",
+            p: [
+              "Paste the script into the Reading Time Calculator and read the Speaking time figure. At the default 130 wpm, a 60 second video holds about 130 words, a 5 minute slot about 650 words and a 10 minute talk about 1,300 words.",
+              "The most reliable speaking speed is your own. Read one paragraph aloud at your normal pace, count its words, time it, divide the words by the minutes taken, and enter the result as the Speaking speed. Slides, demonstrations and audience questions add time that a word count cannot see.",
+            ],
+          },
+          {
+            h: "What can the Reading Time Calculator not measure?",
+            p: ["The Reading Time Calculator's figures are estimates from the word count alone. Its limits:"],
+            list: [
+              "Images, tables, charts and code take extra time to read, and the tool counts only words.",
+              "Difficulty is ignored. Technical terms, long words and unfamiliar topics slow readers down, so lower the reading speed for them.",
+              "Numbers and web addresses inflate the count, because 2,000 and example.com count as two words each.",
+              "Languages written without spaces, such as Chinese and Japanese, are counted badly, because a run of characters with no space counts as one word. Brysbaert's reading rates are for English.",
+              "Pauses in speech, such as slide changes and audience questions, are not added.",
+            ],
+          },
         ],
         faq: [
-          ["What is the average reading speed?", "Published estimates for adults reading plain English silently mostly fall between 200 and 260 words a minute. Technical material is read more slowly."],
-          ["How many words is a five minute speech?", "At a conversational 130 words a minute, about 650 words. A slower, more formal delivery at 110 words a minute needs about 550."],
-          ["Does reading time affect SEO?", "Not directly. A reading time label is a courtesy to readers. It is not something search engines are known to rank on."],
+          ["What is the average reading speed?", "For adults reading English silently, Marc Brysbaert's 2019 meta-analysis of 190 studies found an average of 238 words a minute for non-fiction and 260 for fiction. The Reading Time Calculator uses 230 wpm by default, and technical material is read more slowly."],
+          ["How many words is a 5 minute speech?", "About 650 words at a conversational 130 words a minute, the Reading Time Calculator's default speaking speed. A slower, formal delivery at 110 wpm needs about 550 words, and a fast 160 wpm about 800."],
+          ["How is the min read label worked out?", "The Reading Time Calculator divides the word count by the reading speed and rounds to the nearest whole minute, with a minimum of 1. At 230 wpm, 600 words shows 3 min read and 100 words shows 1 min read."],
+          ["Does reading time affect SEO?", "No direct effect is known. A min read label is a courtesy to readers, and Google's guidance on creating helpful content says Google does not have a preferred word count. Let the text be as long as the question needs and use the label to set expectations."],
+          ["How is the Reading Time Calculator different from the Word Counter?", "The Word Counter shows reading and speaking time at fixed speeds of 230 and 130 words a minute alongside its other counts. The Reading Time Calculator lets you set both speeds and times the same text at six paces, from careful reading to fast speech."],
         ],
       },
     },
@@ -260,15 +326,67 @@
           longP.length ? { title: "Long paragraphs", table: { head: ["Paragraph", "Words", "Starts with"], rows: longP.map(function (p) { return [p.i, p.n, short(p.text, 110)]; }) } } : null,
         ];
       },
+      guideUpdated: "December 2026 against the tool's sentence rule and the Yoast SEO guideline of 25% of sentences over 20 words",
       guide: {
         about: [
-          "Long sentences are the most common reason text feels hard to read. This checker splits your text into sentences, counts the words in each, and lists every sentence over the limit you set, longest first. It also flags paragraphs that run past a word limit and shows how your sentences are spread across length bands.",
-          "The defaults, 20 words for a sentence and 150 for a paragraph, are widely used readability conventions and not rules from any search engine. Good writing mixes lengths, so the aim is to keep long sentences occasional, not to remove them all.",
+          "The Sentence Length Checker is a free Passive Array tool, with no sign-up, that splits English text into sentences, counts the words in each, and lists every sentence over a word limit you set, longest first. It also flags paragraphs over a second limit, gives the average and the longest sentence length, and shows how the sentences spread across five length bands. The check runs in your browser, so the text you paste is not uploaded.",
+          "The Sentence Length Checker first splits the text into paragraphs at every line break, so each line that is not empty counts as a paragraph. It then splits each paragraph into sentences wherever a full stop, question mark, exclamation mark or ellipsis is followed by a space and then a capital letter, a digit, a quote mark or an opening bracket. A word is a run of letters or digits, and words joined by an apostrophe or a hyphen count as one.",
+          "The result shows five figures: Sentences; Average length, in words; Longest; Over 20 words, or whatever limit you set, with the number and share of sentences above it; and Long paragraphs. A verdict follows, then a Sentences by length chart with five fixed bands (1 to 10, 11 to 20, 21 to 30, 31 to 40 and over 40 words), a Long sentences table that downloads as long-sentences.csv, and, when a paragraph is too long, a Long paragraphs table with each paragraph's number, word count and opening words.",
+        ],
+        how: [
+          "Paste your text into the box. The box opens with a 12 sentence sample about writing good content that ends with one 46 word sentence; select it all and delete it first.",
+          "Set Long sentence is over, from 5 to 100 words with a default of 20, and Long paragraph is over, from 20 to 1,000 words with a default of 150.",
+          "Read the verdict. When more than 25% of sentences are over your limit, it says Many long sentences; otherwise it says Readable.",
+          "Work down the Long sentences table from the top, splitting or trimming the longest sentences first, then check the new share.",
+        ],
+        sections: [
+          {
+            h: "What counts as a long sentence in the Sentence Length Checker?",
+            p: [
+              "A sentence is long in the Sentence Length Checker when it has more words than the Long sentence is over setting, 20 by default, so a sentence of exactly 20 words is not long. A paragraph is long when it has more words than the Long paragraph is over setting, 150 by default. The verdict changes to Many long sentences when long sentences are more than 25% of all sentences, and the 25% figure is fixed in the tool's code.",
+              "The defaults match the readability analysis of the Yoast SEO plugin, which advises shortening when more than 25% of sentences exceed 20 words and says the 25% figure is not absolute and may differ by language and content type. In Yoast's published readability scoring criteria, a paragraph of up to 150 words scores well, 150 to 200 words is borderline, and over 200 words is too long. Both are style conventions, not search engine rules.",
+            ],
+          },
+          {
+            h: "How does the Sentence Length Checker split sentences, and where does it go wrong?",
+            p: ["The Sentence Length Checker splits sentences by rule, not by understanding grammar, and the rule has known false splits and missed splits, tested against its code in December 2026:"],
+            list: [
+              "An abbreviation followed by a capital letter splits a sentence. \"Use a tool, e.g. Google Docs, to check it.\" becomes two sentences after e.g., and \"She moved to the U.S. Army base.\" splits after U.S. The same happens after Dr., Mr. and Mrs. before a name.",
+              "An abbreviation followed by a lower case word does not split, so \"e.g. a word processor\" and \"the U.S. in 2020\" stay in one sentence.",
+              "A full stop inside closing quote marks does not split. In He said \"Stop.\" Then he left, the quote mark sits between the full stop and the space, so the two sentences count as one.",
+              "A sentence that starts with a lower case letter is joined to the one before it, as in \"Is it done? yes it is.\"",
+              "A line with no end punctuation, such as a heading or a list item, counts as a sentence of its own, because every line break starts a new paragraph.",
+              "Decimal numbers do not split a sentence, but they count as two words, so 3.5 is read as 3 and 5.",
+            ],
+          },
+          {
+            h: "How long should a sentence be?",
+            p: [
+              "No single sentence length is correct, but plain English guides commonly aim for an average of about 15 to 20 words a sentence, the range the University of Kent's plain English guide gives. The Yoast SEO plugin adds a cap on the share of long ones: no more than 25% of sentences over 20 words.",
+              "Variety matters as much as the average. A few short sentences add rhythm, and a long sentence is fine when it is a clear list or sequence. The Sentence Length Checker's Sentences by length chart shows whether a text leans too heavily on one band.",
+            ],
+          },
+          {
+            h: "Example: what does the Sentence Length Checker report for its sample text?",
+            p: [
+              "The Sentence Length Checker's sample text has 12 sentences in four paragraphs, with an average of 15.3 words and a longest sentence of 46 words. At the default limit of 20 words, 1 sentence is long, 8.3% of the total, so the verdict is Readable. The bands hold 4 sentences of 1 to 10 words, 7 of 11 to 20 words and 1 of over 40 words, and no paragraph is over 150 words.",
+              "The long sentence is the last one, which starts \"Some writers try to fit every idea they have about a subject into one sentence\". Rewritten as three sentences, \"Some writers try to fit every idea they have about a subject into one sentence. They join clause after clause with commas and conjunctions. By the end, the reader, who only wanted a simple answer, has forgotten how the sentence began.\", the text has 14 sentences, an average of 12.7 words, a longest sentence of 18 words and no long sentences.",
+            ],
+          },
+          {
+            h: "Do long sentences hurt SEO?",
+            p: [
+              "There is no evidence that sentence length is a Google ranking factor, and Google publishes no sentence length rule. The Sentence Length Checker measures readability, not rankings.",
+              "Shorter sentences make a passage easier to follow and easier to quote on its own. Use the share of long sentences as a prompt to split tangled sentences, not as a score to push to zero.",
+            ],
+          },
         ],
         faq: [
-          ["How long should a sentence be?", "An average of 15 to 20 words suits most web writing. Individual sentences can be longer if they are easy to follow, and a few very short ones help the rhythm."],
-          ["How does the tool split sentences?", "It splits at a full stop, question mark or exclamation mark followed by a space and a capital letter or digit. Abbreviations such as \"Dr. Smith\" can cause a false split."],
-          ["Do long sentences hurt rankings?", "There is no known direct effect. Clearer text is easier for readers, and easier for systems that pull short answers out of a page."],
+          ["How many words make a long sentence?", "Most readability tools treat a sentence of more than 20 words as long, and the Sentence Length Checker uses 20 as its default. The Yoast SEO plugin uses the same limit for English and advises shortening when more than 25% of sentences are over it. You can set any limit from 5 to 100 words."],
+          ["Why does the Sentence Length Checker count a different number of sentences from my editor?", "Each tool splits sentences by its own rule. The Sentence Length Checker splits at a full stop, question mark, exclamation mark or ellipsis followed by a space and a capital letter, digit, quote mark or bracket, and starts a new paragraph at every line break, so abbreviations such as e.g. and U.S. before a capital, and headings on their own line, add sentences."],
+          ["How long should a paragraph be?", "The Sentence Length Checker flags paragraphs of more than 150 words by default, the point at which Yoast SEO's published scoring stops rating a paragraph as fine; Yoast treats more than 200 words as too long. Shorter paragraphs are easier to scan, so 150 words is a ceiling, not a target."],
+          ["Does the Sentence Length Checker work in other languages?", "Partly. The splitting rule works for languages that end sentences with a full stop, question mark, exclamation mark or ellipsis and start them with a capital letter, but the 20 and 150 word defaults are English conventions. Languages without capital letters or without spaces between sentences, such as Chinese, Japanese and Arabic, are not split correctly."],
+          ["How is the Sentence Length Checker different from the Passive Voice Checker?", "The Sentence Length Checker measures how long sentences and paragraphs are. The Passive Voice Checker finds passive constructions and uses the same sentence splitting rule, the Transition Word Checker measures linking words, and the Grammar Checker checks spelling and grammar."],
         ],
       },
     },
@@ -372,15 +490,61 @@
           { note: "This check is rule based: it matches each sentence against a list of about 90 English transition words and phrases, and reports the first one it finds. Short words such as \"so\", \"but\" and \"if\" are on the list, so the share can run high. It cannot judge whether a transition is used well." },
         ];
       },
+      guideUpdated: "December 2026 against the tool's word list and the Yoast SEO transition words guideline of 30% of sentences",
       guide: {
         about: [
-          "Transition words show how one idea relates to the next: cause (because, therefore), contrast (however, although), sequence (first, then, finally) and example (for instance). This checker tests every sentence against a list of English transition words and phrases, then reports the share of sentences that contain one and lists each sentence with the transition found.",
-          "Readability tools often suggest that about 30% of sentences should contain a transition. That figure is a convention, not a search engine rule. Use the sentence list to spot runs of unconnected statements, where a linking word would help the reader follow the argument.",
+          "The Transition Word Checker is a free Passive Array tool, with no sign-up, that finds the transition words in English text and reports the share of sentences that contain one. Transition words and phrases show how one idea relates to the next: cause (because, therefore), contrast (however, although), sequence (first of all, then, finally), addition (in addition, moreover) and example (for example, such as). The check runs in your browser, so the text you paste is not uploaded.",
+          "The Transition Word Checker splits the text into sentences at a full stop, question mark, exclamation mark or ellipsis followed by a capital letter, a digit, a quote mark or a bracket. It then looks in each sentence for any of 87 English transition words and phrases: 47 single words and 40 phrases of two or more words. A match must be a whole word or phrase, in any letter case, and the words of a phrase may be separated by any spaces or line breaks. Each sentence counts once, and the transition reported is the first one in the sentence.",
+          "The word list is built into the tool. Besides linking words such as however, therefore, consequently, nevertheless and as a result, it includes short words that often do other jobs, such as so, but, if, since, while, then, yet, also and until. It does not include first, second, next or after on their own, only firstly, secondly, thirdly, first of all and afterwards.",
+          "The result shows four figures: Sentences, With a transition, Share (that number as a percentage of all sentences) and Different transitions. Under them come a verdict, a Transitions used chart of up to 15 transitions with how often each was found, and a Sentence by sentence table that shows the transition found in each sentence, or None, and downloads as transition-words.csv.",
+        ],
+        how: [
+          "Paste your text into the box, replacing the sample text about writing good content.",
+          "Read the Share figure and the verdict, which update as you type. Below 30% the verdict is Few transitions, and 30% or more is Well connected.",
+          "Scan the Sentence by sentence table for runs of None, where several sentences in a row have nothing linking them.",
+          "Add a transition where the relationship between two ideas is unclear, such as because for a cause or however for a contrast, and check that each flagged word really links two ideas.",
+        ],
+        sections: [
+          {
+            h: "Is 30% of sentences the right amount of transition words?",
+            p: [
+              "The Transition Word Checker's 30% threshold matches the green light in the Yoast SEO plugin's transition words check, which asks for at least 30% of sentences to contain a transition word, gives an orange light between 20% and 30% and a red light below 20%. The Transition Word Checker has only two bands: under 30% is Few transitions, and 30% or more is Well connected.",
+              "The 30% figure is a readability heuristic, not a Google signal, and Google publishes no rule about transition words. Treat it as a prompt to look at runs of unconnected sentences, not as a score to push as high as possible.",
+            ],
+          },
+          {
+            h: "What does the Transition Word Checker get wrong?",
+            p: ["The Transition Word Checker matches words, not meaning, so it has known false positives and misses, tested against its code in December 2026:"],
+            list: [
+              "Short words count even when they link nothing. \"It was so big\" counts so, \"ask if you like\" counts if, and \"since 2020 the site grew\" counts since.",
+              "Common sequence words are missed. \"First, open the file\", \"Next, save it\" and \"Second, close it\" count no transition, because first, next and second are not on the list on their own.",
+              "Only the first transition in a sentence is reported, so \"In addition, keep paragraphs short, because a wall of text is hard to read\" is counted once, for in addition.",
+              "Sentence splitting needs a capital letter or a digit after the full stop, so an abbreviation such as Dr. Smith splits a sentence in two, and lines without end punctuation, such as headings and list items, are joined to the next sentence.",
+              "English only. Text in other languages gives meaningless results.",
+              "Quality is not judged. The check cannot tell whether a transition is the right one or whether it is used well.",
+            ],
+          },
+          {
+            h: "Example: what does the Transition Word Checker find in the sample text?",
+            p: [
+              "The Transition Word Checker's sample text has 11 sentences about writing good content. It finds a transition in 6 of them, a share of 54.5%, so the verdict is Well connected. The six transitions, each found once, are because, finally, for example, however, in addition and so.",
+              "The so comes from \"Headings were invented to break a topic into parts, so use them to label each section honestly\", where it does mark a result. The five sentences without a transition include \"Before you write a single line, decide who the page is for\": before is not on the list, only before long.",
+            ],
+          },
+          {
+            h: "Do transition words help SEO?",
+            p: [
+              "There is no evidence that transition words are a ranking factor, and Google publishes no rule about them. The Transition Word Checker measures a readability habit, not rankings.",
+              "Transition words help readers follow an argument, because they say how each sentence relates to the one before, which can make a passage easier to understand and easier to quote on its own. A transition in every sentence reads as stiff, so add them where a link is missing rather than to raise the share.",
+            ],
+          },
         ],
         faq: [
-          ["What counts as a transition word?", "Words and short phrases that link ideas, such as however, because, in addition, for example and as a result. The tool uses a fixed list of about 90, including common short ones such as so, but and if."],
-          ["Do transition words help SEO?", "Not as a ranking signal that anyone can point to. They make text easier to follow, which helps readers stay with it."],
-          ["Can I use too many?", "Yes. A transition in every sentence reads as stiff. Use them where the link between two ideas would otherwise be unclear."],
+          ["What counts as a transition word?", "A word or short phrase that links one idea to the next, such as however, because, in addition, for example and as a result. The Transition Word Checker uses a fixed list of 87 English words and phrases, including short ones such as so, but and if."],
+          ["Can I use too many transition words?", "Yes. A transition at the start of every sentence reads as stiff and mechanical. Use one where the relationship between two ideas would otherwise be unclear; a share of 30% already passes the Transition Word Checker's guideline."],
+          ["Is the Transition Word Checker's list the same as Yoast's?", "No. The Transition Word Checker uses its own list of 87 English words and phrases, and Yoast SEO uses its own word lists, so the two tools can give different shares for the same text. Yoast's help page on transition words shows examples rather than its full list."],
+          ["Does the Transition Word Checker work in other languages?", "No. The Transition Word Checker's list is English only, so it is meant for English text, and text in other languages gives meaningless results."],
+          ["How is the Transition Word Checker different from the Passive Voice Checker and the Sentence Length Checker?", "Each checks one readability habit. The Transition Word Checker measures how often sentences are linked, the Passive Voice Checker finds passive constructions, and the Sentence Length Checker flags long sentences. For spelling and grammar, use the Grammar Checker."],
         ],
       },
     },
@@ -695,15 +859,71 @@
           { note: "The word and item counts are common practice drawn from snippets people have observed, not rules published by Google. A well shaped answer does not earn a snippet on its own: the page normally has to rank on the first page for the query already." },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Central's featured snippets documentation and Ahrefs' July 2025 study of SERP features",
       guide: {
         about: [
-          "A featured snippet is the boxed answer Google shows above the normal results for some searches. It is lifted from a page that already ranks, and it usually takes one of three shapes: a short paragraph, a list or a table. This checker looks at the answer block you paste and tests whether it has the shape that suits its format.",
-          "For a paragraph it checks the length, whether the first sentence answers directly and repeats the subject of the question, and whether the wording is neutral. For a list it checks the number and length of items, and for a table the rows, columns and cell length. The ranges used are common practice from observed snippets. Google publishes no word count, and it decides by itself whether to show a snippet at all.",
+          "The Featured Snippet Checker is a free Passive Array tool, with no sign-up, that tests whether an answer block from your page has the shape Google commonly uses for a paragraph, list or table featured snippet. A featured snippet is a special box in Google Search that reverses the usual result format, showing the descriptive snippet first and the page link after it, according to Google Search Central's featured snippets documentation. The check runs in your browser as you type, so nothing you paste is sent anywhere.",
+          "The Featured Snippet Checker first decides the format. With Format set to Detect automatically, a block of 2 or more lines where at least 60% of the lines contain a | character or a tab is read as a table. A block of 3 or more lines where at least 60% of the lines start with a bullet, a number or Step 1, or where every line is 18 words or fewer, is read as a list. Anything else is read as a paragraph. Choose Paragraph, List or Table in the Format menu to override the detection.",
+          "The result shows four figures for the format found (for a paragraph: words, sentences and characters; for a list: items, the longest item and the average item; for a table: rows, columns and cells), a verdict and a list of checks. Each check is marked as a pass, a warning, a failure or a note, and most warnings and failures come with a suggested fix.",
+        ],
+        how: [
+          "Type the question you want the page to answer in Question you want to answer, the way a searcher would type it, for example how long does it take to learn SEO.",
+          "Paste the passage from your page that answers it into Your answer block: one paragraph, a list with one item per line, or a table with cells separated by | or tabs.",
+          "Leave Format on Detect automatically, or choose Paragraph, List or Table if the detected format is wrong.",
+          "Read the verdict and fix the checks marked with a cross first, then the warnings. The result updates as you edit.",
+          "Copy the improved block back into the page, directly under a heading that states the question.",
+        ],
+        sections: [
+          {
+            h: "What does the Featured Snippet Checker test for each format?",
+            p: ["The Featured Snippet Checker applies a different set of checks to each format. The ranges come from snippets people have observed in Google results, not from rules Google publishes."],
+            list: [
+              "Paragraph length: 40 to 60 words passes, 30 to 75 words gets a warning, and anything shorter or longer fails.",
+              "One paragraph: an answer spread over more than one line or paragraph gets a warning.",
+              "Answer first: a first sentence that opens with a lead-in such as well, basically, in this article, it depends or have you ever fails, because the answer should come first.",
+              "Question words: the first sentence should repeat at least half of the question's key words, which are the words longer than 2 letters that are not common function words such as how, is or the.",
+              "Short opening: a first sentence of 30 words or fewer passes.",
+              "Neutral and self-contained: the words we, our, us, click, buy, sign up, contact us or subscribe anywhere in a paragraph answer get a warning, and so does a first sentence that points to this, above, below or see the, unless it starts with This is or This means.",
+              "Lists: 3 to 8 items passes, more than 8 gets a note because Google commonly shows about 8 items and a more items link, and fewer than 3 fails. Items over 15 words get a warning, and when the question starts with how or contains step, steps, process, install, set up or make, a list that is not numbered gets a warning.",
+              "Tables: a header row plus at least 2 data rows passes, 2 to 4 columns passes, more than 4 columns gets a warning, rows with different numbers of cells get a warning, and data cells over 6 words get a warning.",
+              "Lists and tables also get a warning when none of the question's key words appear anywhere in the block.",
+            ],
+          },
+          {
+            h: "What do the Featured Snippet Checker's verdicts mean?",
+            p: [
+              "The Featured Snippet Checker gives one of three verdicts. Not snippet shaped yet means at least one check failed. Close means nothing failed but at least one check has a warning. Snippet shaped means no check failed or warned; notes, such as the reminder to put the question heading directly above a list, do not change the verdict.",
+              "The tool's own sample, the question What is a featured snippet? with a 54-word, 2-sentence definition, is rated Snippet shaped: the first sentence is 28 words long and repeats both key words of the question. An answer that reads In this article we will explain featured snippets. They are boxes. is rated Not snippet shaped yet. It fails on length, at 11 words, and on the lead-in opening, and it gets warnings for the word we and for the word this in its first sentence.",
+              "Four meta description tips pasted as plain lines under the question How to write a meta description are rated Close, because a how question expects numbered steps. Numbering the same lines 1 to 4 makes the block Snippet shaped.",
+            ],
+          },
+          {
+            h: "Do featured snippets still appear in Google, and how do you win one?",
+            p: [
+              "Featured snippets still appear in Google Search, but on far fewer results pages since AI Overviews spread. Ahrefs' study of 1,000,000 US desktop results pages, published July 22, 2025, found featured snippets on 15.41% of the pages in January 2025 and on 5.53% in June 2025, a fall of 64% that closely tracked the growth of AI Overviews. Shaping an answer block still costs little, but a featured snippet is a smaller prize than it was.",
+              "Google Search Central's documentation says Google's systems determine whether a page would make a good featured snippet for a search and, if so, elevate it, and it offers no way for site owners to mark a page as a featured snippet. The page normally has to rank on the first page for the query already, which is why the Featured Snippet Checker's result note says a well shaped answer does not earn a snippet on its own.",
+              "To give a page its best chance, pick a query where a featured snippet already shows and your page ranks on the first page, match the format of the current snippet, and put a direct answer of the right shape under a heading that restates the question.",
+            ],
+          },
+          {
+            h: "What are the limits of the Featured Snippet Checker?",
+            p: ["The Featured Snippet Checker checks the shape of an answer, not its quality or its rankings. Its limits:"],
+            list: [
+              "No search data. The tool does not look up whether a query shows a featured snippet, which page holds it or where your page ranks.",
+              "Observed ranges, not rules. Google publishes no word count, item count or column count for featured snippets.",
+              "Simple word matching. Question key words are matched by the start of each word, so snippet matches snippets, but a synonym such as box for snippet does not count.",
+              "A blunt promotion check. The words us and click are flagged anywhere in a paragraph answer, so a neutral answer that mentions US prices or click-through rate gets a warning. Ignore that warning when the wording really is neutral.",
+              "Pasted text only. The tool cannot see the page's HTML, so it cannot confirm that a list uses ol or ul markup or that a table uses th header cells.",
+              "Other result types are not checked, including video snippets, People Also Ask answers and AI Overviews.",
+            ],
+          },
         ],
         faq: [
-          ["How long should a featured snippet answer be?", "Paragraph snippets are most often around 40 to 60 words. That is an observation, not a rule from Google, so treat it as a target for a tight, complete answer."],
-          ["How do I get a featured snippet?", "Rank on the first page for the question first. Then place a direct answer under a heading that states the question, in the format the current snippet uses. There is no markup that requests a snippet."],
-          ["Can I stop Google using my text as a snippet?", "Yes. The nosnippet robots directive, the max-snippet directive and the data-nosnippet attribute limit or block snippets. They also affect your normal search listing."],
+          ["How long should a featured snippet answer be?", "A paragraph answer of about 40 to 60 words is the range most often seen in featured snippets, and the Featured Snippet Checker passes answers in that range. Google publishes no word count, so treat the range as a target for a tight, complete answer, not a rule. Lists usually show in full at 3 to 8 short items."],
+          ["How do I get a featured snippet?", "Rank on the first page for the question first, because Google's systems choose featured snippets from pages in the results. Then put a direct answer under a heading that states the question, in the format the current snippet uses. Google Search Central offers no way to mark a page as a featured snippet."],
+          ["Can I stop Google using my text as a featured snippet?", "Yes. The nosnippet rule blocks both featured snippets and regular snippets for a page, and the data-nosnippet attribute keeps the text it marks out of both. Google Search Central says a lower max-snippet value can reduce the chance of a featured snippet while keeping regular snippets, but only nosnippet is guaranteed to stop one."],
+          ["Is there structured data for featured snippets?", "No. Google Search Central's featured snippets documentation names no markup for them. Google takes the passage from the page's visible text, so the wording of the answer and its HTML structure, a paragraph, an ol or ul list, or a table with th header cells, are what you control."],
+          ["Is my text sent anywhere?", "No. The Featured Snippet Checker runs entirely in your browser, and the question and answer you paste are not sent to a server or stored."],
         ],
       },
     },
@@ -760,21 +980,69 @@
           { note: "Green lines marked + were added, red lines marked - were removed. When a line was edited, the words that changed are highlighted inside it. Runs of unchanged lines are folded. The comparison runs in your browser, with a limit of 2,000 lines and 200,000 characters per side to keep it fast." },
         ];
       },
+      guideUpdated: "December 2026 against the tool's line and word comparison code",
       guide: {
         about: [
-          "Paste an original text on the left and a changed version on the right. The tool finds the longest run of lines the two share, then marks everything else as added or removed. When a removed line and an added line are mostly the same, it treats them as one edited line and highlights the individual words that changed.",
-          "It is useful for checking what an editor or client altered, comparing two drafts of a page, or confirming what changed between two copies of a robots.txt file or a block of code. Nothing is uploaded: the comparison runs in your browser. Each side is limited to 2,000 lines and 200,000 characters.",
+          "The Text Diff Checker is a free Passive Array tool, with no sign-up, that compares two versions of a text and shows which lines were added, removed or changed, with the changed words highlighted inside each edited line. It suits checking what an editor or client changed in a draft, or comparing two versions of a page's copy, a robots.txt file or a block of code. The comparison runs in your browser, so neither text is uploaded.",
+          "The Text Diff Checker compares line by line first. It splits both texts into lines, sets aside the lines that match at the start and at the end, and finds the longest common subsequence of the lines in between: the largest set of lines that appear in both texts in the same order. Those lines are unchanged, every other line of the original counts as removed, and every other line of the changed text counts as added. The longest common subsequence is worked out with a full dynamic programming table, the textbook method, not the Myers algorithm that Git uses by default, so on texts with many similar lines the grouping can differ slightly from git diff.",
+          "Removed and added lines that sit together form a block. Within a block, the Text Diff Checker pairs the first removed line with the first added line, the second with the second, and so on, and compares each pair word by word with the same longest common subsequence method, on words split at spaces. If at least 40% of the words are kept, measured against the longer of the two lines, the pair is shown as one changed line, with the removed words struck through in red and the new words highlighted in green. Otherwise the pair is shown as a removed line and an added line. Words are compared whole, with their punctuation attached, so a change from page. to page, marks the whole word; there is no character level comparison.",
+          "The result shows five figures: Lines added, Lines removed, Lines changed, Lines unchanged, and Words, the word count of the original and of the changed text with the difference. The verdict is No differences when the texts match, or Texts differ with the share of lines that are unchanged, out of all unchanged, changed, added and removed lines. The Differences panel marks added lines with a + on green, removed lines with a - on red and unchanged lines with a blank margin, and folds long runs of unchanged lines into a single line such as 12 unchanged lines, keeping up to two lines of context next to each change.",
+        ],
+        how: [
+          "Paste the original text into the Original text box, replacing the sample note about meta descriptions.",
+          "Paste the new version into the Changed text box.",
+          "Leave Ignore differences in spacing ticked to treat lines as equal when they differ only in spaces, tabs or white space at the start or end. Tick Ignore upper and lower case to treat capital and small letters as the same.",
+          "Read the figures and the verdict, which update as you type, then go through the Differences panel from top to bottom.",
+        ],
+        sections: [
+          {
+            h: "Example: what does the Text Diff Checker show for the sample?",
+            p: [
+              "The sample compares two versions of a five-line note on writing meta descriptions. The Text Diff Checker reports 1 line added, 1 removed, 1 changed and 3 unchanged, Words 32 to 40 (+8), and the verdict Texts differ, 50.0% of lines are unchanged.",
+              "The changed line is the second. \"A meta description is a short summary of a page.\" became \"A meta description is a short summary of a page, shown under the title in search results.\" Nine of the original ten words are kept, which is 56% of the sixteen words in the longer line, above the 40% rule, so the line is shown as changed: page. is struck through and the eight new words are highlighted. The line Use the main keyword once. was removed, and End with a reason to click. was added at the end.",
+            ],
+          },
+          {
+            h: "Why is an edited line shown as removed and added?",
+            p: ["The Text Diff Checker shows an edit as a separate removed line and added line in these cases, tested against its code in December 2026:"],
+            list: [
+              "Fewer than 40% of the words were kept, measured against the longer line. A rewritten sentence fails the test, and so does a short line that grew to more than two and a half times its length, even with no words removed.",
+              "Pairing is by position within a block. If a line was deleted just before an edited line, the deleted line is paired with the edited one, the pair fails the test, and the result shows two removed lines and one added line.",
+              "A line was split in two or two lines were joined. The comparison works on lines, so new line breaks count as changes.",
+              "Ignore differences in spacing is off, so an extra space or a tab makes two lines different.",
+            ],
+          },
+          {
+            h: "What are the Text Diff Checker's limits?",
+            p: ["The Text Diff Checker compares plain text in the browser, with these limits:"],
+            list: [
+              "Each text can be up to 2,000 lines and 200,000 characters. A longer text gives an error asking you to compare the document in sections.",
+              "Moved text is not detected. A paragraph moved to another place shows as removed in one place and added in the other.",
+              "Word highlighting reads the first 600 pieces of a line, counting words and the spaces between them separately, which is about 300 words. In a changed line longer than that, the rest of the line is not shown, so split very long paragraphs into sentences before you compare them.",
+              "Formatting such as bold text, links and fonts is not compared. To compare markup, paste the HTML source as text.",
+              "There is no download or share link for the result. Copy what you need from the Differences panel.",
+            ],
+          },
+          {
+            h: "Can the Text Diff Checker compare two web pages?",
+            p: [
+              "Not directly: the Text Diff Checker compares pasted text only. Copy the text or the HTML source of each page into the two boxes to see the exact lines that differ.",
+              "To measure how much wording two live pages share without copying them, use the Page Similarity Checker, which fetches two URLs and gives a similarity score and the longest shared passages. To compare a page with an earlier copy of itself, paste the old version from your editor's revision history or from a saved file.",
+            ],
+          },
         ],
         faq: [
-          ["What do the ignore options do?", "Ignoring spacing treats lines as equal when they differ only in spaces, tabs or trailing white space. Ignoring case treats capital and small letters as the same."],
-          ["Why is a small edit shown as a removed line and an added line?", "The comparison is line based. If fewer than 40% of the words in a line survive the edit, it is shown as a full removal and addition instead of an edited line."],
-          ["Can it compare two web pages?", "Not directly. Paste the text of each page, or use the page similarity checker, which fetches two URLs and measures how much text they share."],
+          ["What does diff mean?", "Diff is short for difference. A diff lists the changes needed to turn one text into another: the lines removed from the original and the lines added in the new version. The name comes from the Unix diff command of the 1970s, and the Text Diff Checker shows its result in the same + and - style."],
+          ["Why does the Text Diff Checker say No differences when I can see a change?", "An ignore option is on. With Ignore differences in spacing ticked, the default, lines that differ only in spaces or tabs count as equal, and with Ignore upper and lower case ticked, Page and page count as equal. Untick both options to compare the texts exactly."],
+          ["Does the Text Diff Checker work for code?", "Yes, for a quick comparison. Code is compared line by line like any text, and Ignore differences in spacing hides changes in indentation. There is no syntax highlighting, and for whole projects a version control tool such as Git is a better fit."],
+          ["How is the Text Diff Checker different from the Duplicate Line Remover?", "The Text Diff Checker compares two texts and shows what changed between them. The Duplicate Line Remover works on one list and removes the lines that repeat inside it."],
+          ["Is my text uploaded?", "No. The Text Diff Checker runs in your browser; neither text is sent to a server or stored."],
         ],
       },
     },
     {
       slug: "page-similarity-checker", name: "Page Similarity Checker", kind: "F", button: "Compare pages",
-      lead: "Fetch two URLs and measure how much of their main text is the same, with the longest passages they share.",
+      lead: "Fetch two URLs and measure how much of their main text is the same, with a Jaccard similarity score and the longest passages they share.",
       fields: [
         { id: "a", label: "First page", type: "url", half: true, placeholder: "https://example.com/page-a/" },
         { id: "b", label: "Second page", type: "url", half: true, placeholder: "https://example.com/page-b/" },
@@ -799,15 +1067,75 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the tool's comparison code, Google Search Central's documentation on duplicate URLs and Google's spam policies",
       guide: {
         about: [
-          "This tool fetches two pages, extracts the main text of each and measures how much they have in common. It breaks both texts into overlapping runs of a few words, called shingles, and reports the Jaccard similarity: the number of runs found on both pages divided by the number found on either. It also shows what share of each page appears on the other, and lists the longest passages they share word for word.",
-          "Use it to check two of your own pages that target similar searches, to compare location or product pages built from one template, or to see how closely another site has copied a page. The percentage is a text measure. It does not tell you how a search engine will treat the pages, although pages that are close to identical are commonly folded into one result.",
+          "The Page Similarity Checker is a free Passive Array tool, with no sign-up, that fetches two web pages, extracts the main text of each and measures how much of that text the two pages share. Passive Array's server fetches both addresses when you press Compare pages and stores nothing. Use it to compare location pages or product pages built from one template, two blog posts that target similar searches, or a page and a suspected copy on another site.",
+          "The Page Similarity Checker compares shingles: overlapping runs of words. With runs of 4 words, the text the quick brown fox jumps gives two shingles, the quick brown fox and quick brown fox jumps. Before comparing, both texts are lower-cased and split into words, so punctuation and spacing are ignored, and each distinct run is counted once. The Similarity score is the Jaccard index: the number of runs found on both pages divided by the number of distinct runs found on either page, as a percentage. It is not cosine similarity and it does not compare meaning, only exact runs of words.",
+          "Main text means the text of the page's main element, or of its article element when there is no main element, or else of the body, with navigation, header, footer, aside, form, script and style elements removed. If 80 characters or fewer are left, the Page Similarity Checker uses the whole body text instead, menus and footer included.",
+          "The result shows four figures: Similarity, the Jaccard score; Of first page found in second and Of second page found in first, the share of each page's runs that also appear on the other page; and Words, the length of each main text. Under them come a verdict, a Pages compared table with each page's final address, title, HTTP status and word count, and up to 12 Longest shared passages: runs of at least 5 words (6 with 6 word runs) that appear on both pages, longest first.",
+        ],
+        how: [
+          "Enter the full address of the First page, such as https://example.com/page-a/.",
+          "Enter the Second page. It can be on the same site or on another site.",
+          "Choose Match on runs of: 3, 4 or 6 words. Leave it at 4 words for a general check.",
+          "Press Compare pages and read the Similarity score, the verdict and the Longest shared passages.",
+          "Rewrite or remove the shared passages that do not need to be on both pages, or choose one page as the canonical version, then compare the pages again.",
+        ],
+        sections: [
+          {
+            h: "What do the Page Similarity Checker's scores mean?",
+            p: [
+              "The Page Similarity Checker gives one of four verdicts from the Similarity score. The bands are the tool's own working guide, not numbers published by Google.",
+              "The two one way figures matter when the pages differ in length. If a short page is copied in full inside a long one, Of first page found in second can be close to 100% while the Similarity score stays low, because the long page has many runs of its own.",
+            ],
+            list: [
+              "80% or more: Near duplicates. The pages share almost all of their main text, and search engines are likely to show only one of them.",
+              "40% to under 80%: Heavy overlap. Check that each page has a distinct purpose, or point one at the other with a canonical tag.",
+              "15% to under 40%: Some overlap, often boilerplate such as intros, calls to action or shared sections.",
+              "Under 15%: Distinct. The pages share little of their main text.",
+            ],
+          },
+          {
+            h: "What percentage of similarity counts as duplicate content for Google?",
+            p: [
+              "Google publishes no duplicate content percentage. Google Search Central's documentation on duplicate URLs says Google decides which pages, if any, are duplicates based on the similarity of their content, and it gives no threshold. The Page Similarity Checker's 15%, 40% and 80% bands are therefore a working guide set by the tool, not Google's numbers.",
+              "Duplicate content is not a penalty in itself. Google's September 2008 Search Central blog post on the duplicate content penalty says duplication is filtered rather than punished unless it is meant to deceive, and Google groups duplicate URLs and shows the one it picks as canonical. The cost is that Google may show a different page from the one you want. Copying from other sites is a separate matter: Google's spam policies count republishing other sites' content without adding original content or value as scraping.",
+            ],
+          },
+          {
+            h: "Which run length should I choose: 3, 4 or 6 words?",
+            p: [
+              "Shorter runs give higher scores. With 3 word runs, common phrases such as one of the match by chance, so two pages on the same subject share more runs. With 6 word runs, only longer copied passages count, so scores fall. In a test with two 73-word location pages that differ only in the city name, the Page Similarity Checker scored 84.4% with 3 word runs, 84.2% with 4 and 83.8% with 6.",
+              "Use 6 word runs to find copied passages, 3 word runs to find pages that reuse the same phrasing, and the default 4 for a general check. Keep the same run length when you compare several pairs of pages, because scores from different run lengths are not comparable.",
+            ],
+          },
+          {
+            h: "Example: how similar are two location pages built from one template?",
+            p: [
+              "In a test, two location pages for a plumber, one for London and one for Leeds, each had a heading and a 73-word main text that differed only in the city name, inside the same menu and footer. With 4 word runs, the Page Similarity Checker reported 84.2% Similarity, 91.4% of each page found in the other, and the verdict Near duplicates. The longest shared passage ran to 67 words. The menu and footer were not counted, because both pages put their content in a main element.",
+              "Swapping the place name is not enough to make pages like these distinct. Give each location page facts that apply only there, such as the areas served, local prices, staff, opening hours or reviews, then compare the pages again.",
+            ],
+          },
+          {
+            h: "What can the Page Similarity Checker not see?",
+            p: ["The Page Similarity Checker measures shared wording in the HTML the server sends. Its limits:"],
+            list: [
+              "Content added by JavaScript. A page that builds its text in the browser can show few words, or the error that one of the pages has almost no text in its HTML.",
+              "Meaning. Two pages that say the same thing in different words score low, because the tool compares exact runs of words, not paraphrases or translations.",
+              "Position. Shingles ignore where a passage sits, so moving paragraphs around does not change the score.",
+              "Boilerplate inside the main content, such as a repeated call to action, is counted, while boilerplate outside it is ignored.",
+              "Titles, meta descriptions, images and structured data are not compared. The title is shown only to confirm which page was fetched.",
+              "One fetch per page. A page that blocks automated requests, needs a login or answers differently by location may fail or return different text, and HTML beyond the first 1,500 KB is not read.",
+            ],
+          },
         ],
         faq: [
-          ["What similarity percentage counts as duplicate content?", "There is no published threshold. As a working guide, above about 80% the pages are near duplicates, and between 40% and 80% they overlap enough to be worth a look."],
-          ["Is duplicate content penalised?", "Google has said there is no penalty for ordinary duplication. It picks one version to show and filters the others, so the cost is that the wrong page may be chosen, or neither ranks well."],
-          ["Why is the score low for two pages that look alike?", "The comparison covers main content only, so shared menus and footers are ignored. If the pages load their text with JavaScript, the tool sees little of it."],
+          ["What similarity percentage counts as duplicate content?", "Google publishes no percentage. The Page Similarity Checker calls pages near duplicates at 80% or more and heavy overlap from 40%, but those bands are the tool's own working guide. Google decides which pages are duplicates from the similarity of their content, with no published threshold."],
+          ["Is duplicate content penalised by Google?", "Not in itself. Google filters duplicates and shows the version it picks as canonical, so the cost is that the wrong page may be shown. Copying other sites' content without adding original content or value can break Google's spam policy on scraping."],
+          ["Why is the score low for two pages that look alike?", "The Page Similarity Checker compares main content only, so shared menus, headers and footers are ignored, and it compares exact runs of words, so reworded text does not match. If the pages load their text with JavaScript, the tool sees little of it."],
+          ["How do I fix two pages that are near duplicates?", "Decide whether both pages need to exist. If they serve the same search, merge them and 301 redirect the weaker address to the stronger one. If both must stay, add a rel=canonical link from the copy to the main page. If they serve different searches, rewrite the shared passages so each page answers its own question."],
+          ["Can I compare two pasted texts instead of two URLs?", "Not in the Page Similarity Checker, which fetches URLs. To compare two pasted texts line by line, use the Text Diff Checker, and to check whether pages have enough main text of their own, use the Thin Content Checker."],
         ],
       },
     },
@@ -843,15 +1171,73 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the tool's word count rules and Google's helpful content guidance",
       guide: {
         about: [
-          "Thin content is a page with too little substance to be useful to the person who lands on it. Word count is a rough first filter for finding such pages. This tool fetches up to 30 URLs, counts the words in the main content of each, leaving out menus and footers, and flags every page under the threshold you choose. Results are sorted shortest first and can be downloaded as a CSV.",
-          "The default threshold of 300 words is a convention, not a rule. A contact page or a product page can be short and perfectly good, while a 1,500 word article can still be thin if it says nothing. Use the flags as a list of pages to look at: improve them, merge them into a stronger page, or leave them alone if they already do their job.",
+          "The Thin Content Checker is a free Passive Array tool, with no sign-up, that fetches up to 30 web pages, counts the words of main content on each and flags every page under a word threshold you set, 300 by default. Word count is only a first filter: it finds the shortest pages on a site so you can review them, but it does not measure whether a page is helpful, and Google publishes no minimum word count.",
+          "The Thin Content Checker's server fetches the URLs 4 at a time, follows up to 8 redirects with a limit of 9 seconds per request, and reads up to the first 1,500 KB of HTML. Main content is the text inside the page's main element, or else its article element, or else the whole body, after removing nav, header, footer, aside and form elements, scripts, styles and embedded frames. If that leaves 80 characters or fewer, the tool counts the whole page's visible text instead. Nothing is stored.",
+          "A word is a run of letters or digits, with apostrophes and hyphens allowed inside it, so don't and e-mail each count as one word and 2026 counts as a word. The Thin Content Checker counts two figures per page: main content words, which are compared with the threshold, and whole page words, which include the menus and footer.",
+          "The result shows five figures: Pages checked, the number of pages under the threshold, Median words, Shortest and Longest. The verdict is None flagged, the number of short pages, or Nothing loaded when no page could be fetched. The Word counts by page table lists each URL with Thin, OK or Error, both word counts, the HTTP status, with noindex added when a robots, googlebot or bingbot meta tag or an X-Robots-Tag header says noindex or none, and the page title. Errors come first, then pages from shortest to longest, and the table downloads as thin-content.csv.",
+        ],
+        how: [
+          "Paste up to 30 page URLs, one per line. Only the first address on each line is read, repeated URLs are removed, and lines that are not valid URLs are skipped.",
+          "Set Flag pages under to the word count you want to check against, from 1 to 10,000. The default is 300.",
+          "Press Check pages and wait for the progress count to finish.",
+          "Open each flagged page and decide whether it does its job as it is, needs more content, should be merged with a stronger page, or should be removed or set to noindex.",
+          "Download the CSV to keep a record, and run the check again after you change the pages.",
+        ],
+        sections: [
+          {
+            h: "How many words does a page need to avoid thin content?",
+            p: [
+              "There is no number. Google's guidance on creating helpful, reliable, people-first content asks whether you are writing to a particular word count because you have heard that Google has a preferred word count, and answers: \"No, we don't.\" Google's Search Console Help describes the manual action Thin content with little or no added value in terms of low-quality or shallow pages, such as thin affiliate pages, scraped content, low-quality guest blog posts and doorways, and gives no word count.",
+              "The Thin Content Checker's default of 300 words is a starting filter chosen by the tool, not a Google rule. A contact page, a product page with a clear photo, price and specification, or a short definition can be complete with far fewer words, while a 1,500 word article that repeats itself can still be thin. Set the threshold to fit the page type: lower for product pages, higher for guides.",
+            ],
+          },
+          {
+            h: "Example: what does the Thin Content Checker report for three pages?",
+            p: [
+              "On 23 December 2026, the Thin Content Checker's own test checked three Passive Array pages, the home page, the Pricing page and the About page, with the default threshold of 300 words. It reported 3 pages checked, 0 under 300 words, a median of 1,141 words, a shortest page of 418 words and a longest of 2,560, and the verdict None flagged.",
+              "The About page had 418 main content words against 671 on the whole page, the Pricing page 1,141 against 1,394, and the home page 2,560 against 2,847. The gap of about 250 to 290 words per page is the menu, header and footer, which the main content count leaves out.",
+            ],
+          },
+          {
+            h: "Why is the word count lower or higher than expected?",
+            p: ["The Thin Content Checker reads the HTML the server sends, with fixed rules, tested against its code in December 2026. The count can be off for these reasons:"],
+            list: [
+              "Content added by JavaScript is not counted. Single page apps and some page builders show very low counts.",
+              "A page with no main or article element is counted from the whole body minus nav, header, footer, aside and form elements, so menus and sidebars built from plain div elements are counted as main content.",
+              "Header elements inside the main content, such as an article header holding the title and byline, are removed too.",
+              "If the main content has 80 characters or fewer, the whole page is counted, so a near-empty page with a large footer can look longer than it is.",
+              "Languages written without spaces between words, such as Chinese, Japanese and Thai, count each unbroken run of characters as one word, so their counts are far too low.",
+              "Text inside images, videos, PDF files and embedded frames is not counted.",
+            ],
+          },
+          {
+            h: "What are the Thin Content Checker's other limits?",
+            p: ["Beyond the word count rules, the Thin Content Checker has these limits:"],
+            list: [
+              "Up to 30 URLs per run. Split longer lists into batches.",
+              "An error page that returns HTML, such as a 404 page, is counted like any other page and shows its status, so check the Status column. An address that returns something other than HTML is shown as an error.",
+              "Some servers block automated requests, need a login or answer differently by location, so a page can fail or return different content.",
+              "HTML beyond the first 1,500 KB is not read.",
+              "Word count says nothing about quality or duplication. To find pages that repeat each other, compare them in the Page Similarity Checker.",
+            ],
+          },
+          {
+            h: "What should I do with a thin page?",
+            p: [
+              "Decide what the page is for before adding words. If the page answers a real need, add what a visitor needs to act, such as prices, steps, examples or answers to common questions. If several short pages cover one topic, merge them into one page and 301 redirect the others to it. If a page has no purpose, remove it or keep it out of search with a noindex tag.",
+              "Adding filler to reach a word count does not make a page more helpful, and Google's guidance treats writing to a word count as a warning sign. Run the Thin Content Checker again after the changes to confirm the new counts.",
+            ],
+          },
         ],
         faq: [
-          ["How many words is thin content?", "There is no fixed number. Google describes thin content in terms of value to the reader, not length. Many audits use 300 words as a starting filter because very short pages are the quickest to review."],
-          ["What should I do with a thin page?", "Decide whether it has a purpose. If it does, add what a visitor would need to act. If several short pages cover one topic, merge them and redirect. If a page has no purpose, remove it or set it to noindex."],
-          ["Why is the count lower than the text I can see?", "The tool reads the HTML the server sends. Text that JavaScript adds after the page loads is not included, which is common on single page apps."],
+          ["Does Google penalise thin content?", "Google can apply the manual action Thin content with little or no added value, which Search Console Help describes as low-quality or shallow pages such as thin affiliate pages, scraped content and doorways. Short pages that serve their purpose are not the target; the problem is pages that add little original value."],
+          ["Why does a page show Error?", "The fetch failed: the server did not answer within 9 seconds, refused the request, redirected more than 8 times, or returned something other than an HTML page. The Thin Content Checker puts the error message in the Title column."],
+          ["Can I check a whole sitemap?", "Not in one run, because the Thin Content Checker takes 30 URLs at a time. Extract the URLs with the Sitemap URL Extractor, then paste them in batches of 30."],
+          ["What is the difference between the Thin Content Checker and the Web Page Word Counter?", "The Web Page Word Counter looks at one page in detail, with characters, sentences, reading time and the most used terms. The Thin Content Checker counts main content words on up to 30 pages at once and flags the short ones."],
+          ["Should I noindex short pages?", "Only pages with no search value, such as near-empty tag archives or internal search results. A short page that answers a real search, such as a contact page or a product page, should stay indexed."],
         ],
       },
     },
@@ -947,7 +1333,7 @@
   PA.add("content", [
     {
       slug: "publish-date-finder", name: "Publish Date Finder", kind: "F", button: "Find dates",
-      lead: "Find when a web page was published and last modified, from its structured data, meta tags, time elements and HTTP headers.",
+      lead: "Find when a web page was published and last modified, from its structured data, meta tags, time elements, URL and Last-Modified header.",
       fields: [{ id: "url", label: "Page URL", type: "url", placeholder: "https://example.com/blog/post/" }],
       test: [{ url: "https://passivearray.com/blog/" }, { url: TEST_URL }],
       run: function (v, ctx) {
@@ -1005,15 +1391,85 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the tool's date rules and Google Search Central's Influence your byline dates page",
       guide: {
         about: [
-          "Pages state their dates in several places, and they do not always agree. This tool fetches a page and lists every date it can find: datePublished and dateModified in JSON-LD structured data, article and Open Graph meta tags, Dublin Core and other date meta tags, microdata, time elements, a date in the URL path, and the Last-Modified HTTP header.",
-          "It then picks the most reliable published and modified dates, preferring structured data and article meta tags over weaker sources, and warns when sources disagree. Remember that these are declared dates. A publisher can change them without touching the content, and the Last-Modified header often reflects a deploy and not an edit.",
+          "The Publish Date Finder is a free Passive Array tool, with no sign-up, that fetches a web page and lists every published and modified date the page declares in its HTML and its HTTP headers, then picks the most reliable published date and the most reliable last modified date. Pages often state their dates in several places that do not agree, so the Publish Date Finder shows every source side by side and warns when strong sources conflict. Passive Array's server fetches the page at the moment you check it, and nothing is stored.",
+          "The Publish Date Finder reads six kinds of date signal: JSON-LD structured data, meta tags, microdata, HTML time elements, a date in the URL path and the Last-Modified HTTP header. Each source has a fixed weight in the tool's code, from 10 for datePublished and dateModified in JSON-LD down to 2 for the Last-Modified header. The published and last modified dates in the result are the readable dates with the highest weight.",
+          "The result shows three figures: Published, Last modified and Date sources found. The Every date found table lists each date with its type (Published, Modified or Unlabelled), its source, the field, the value exactly as the page states it and the date as the tool read it, and downloads as page-dates.csv. Values that include a time are shown in UTC. The Reading the result panel names the source of each chosen date and lists any warnings.",
+        ],
+        how: [
+          "Enter the full address of the page, such as an article or a blog post, and press Find dates. The Publish Date Finder checks one URL at a time and reads the final page after any redirects.",
+          "Read the Published and Last modified figures, then the lines in Reading the result that name the source of each date.",
+          "Scan the Every date found table for dates that differ between sources, and for rows marked Unlabelled or Not a readable date.",
+          "If you own the page, make the structured data, the meta tags and the visible date agree, then check the page again.",
+        ],
+        sections: [
+          {
+            h: "Which date signals does the Publish Date Finder read, and in what order?",
+            p: [
+              "The Publish Date Finder ranks every date it finds by a fixed weight, and the date with the highest weight wins. When two dates have the same weight, the one found first wins, and the tool searches in this order: JSON-LD, meta tags, microdata, time elements, the Last-Modified header, then the URL. The weights, from strongest to weakest, as set in the tool's code in December 2026:",
+            ],
+            list: [
+              "10: datePublished and dateModified in JSON-LD structured data, including items inside an @graph and objects nested inside other items.",
+              "9: the article:published_time and article:modified_time meta tags.",
+              "8: the og:updated_time, og:article:published_time and og:article:modified_time meta tags.",
+              "7: microdata, meaning an element with itemprop set to datePublished, dateCreated, uploadDate or dateModified, read from its content attribute, then its datetime attribute, then its text.",
+              "6: dateCreated and uploadDate in JSON-LD, read as published dates; the meta tags date, dc.date, dc.date.issued, dcterms.created, pubdate, publishdate, publish-date, parsely-pub-date and sailthru.date for the published date; and dc.date.modified and dcterms.modified for the modified date.",
+              "5: the meta tags lastmod, revised and last-modified, read as modified dates.",
+              "4: HTML time elements with a datetime attribute, the first 15 on the page. A time element counts as Modified when its class, or its parent's class, contains updat or modif, as Published when it has the pubdate attribute or a class containing publish, posted or entry-date, and otherwise as Unlabelled, which is listed but never chosen.",
+              "3: a date in the URL path, such as /2025/03/ or /2025/03/14/, read as the published date. When the path has no day, the first of the month is used.",
+              "2: the Last-Modified HTTP header, read as a modified date.",
+            ],
+          },
+          {
+            h: "What do the warnings in the Publish Date Finder mean?",
+            p: [
+              "The Publish Date Finder adds a warning or a note to Reading the result when the dates look wrong. Only sources with a weight of 5 or more, which are JSON-LD, microdata and date meta tags, count in the checks for disagreeing dates:",
+            ],
+            list: [
+              "No date was found in the HTML or the headers: the page declares no date anywhere the tool looks. For an article, add datePublished and dateModified in Article structured data and show the date on the page.",
+              "Sources disagree on the published date, or on the modified date: two or more strong sources give different days, and the tool lists the days so you can find the wrong one.",
+              "The modified date is earlier than the published date: the strongest modified date is more than a day before the published date.",
+              "At least one date is in the future: a date is more than a day after the moment of the check.",
+              "Some values could not be read as dates: a field holds text the tool cannot parse, or a year before 1990 or after 2100. ISO 8601, for example 2025-03-14T09:00:00+00:00, is the safest format.",
+              "This is the only modified date and it is a weak source: the last modified date comes only from a time element or the Last-Modified header.",
+              "The Last-Modified header note: the header describes the response the server sent, and on many sites it changes with every deploy, so it is weak evidence of when the content changed.",
+            ],
+          },
+          {
+            h: "How does Google decide which date to show for a page?",
+            p: [
+              "Google does not rely on one date signal. Google Search Central's page Influence your byline dates in Google Search says Google doesn't depend on a single date factor because all factors can be prone to issues, and that Google does not guarantee a byline date will be shown in search results, whether the date is visible or in structured data.",
+              "Google's page recommends a user-visible date, featured prominently and labelled with text such as Published or Last updated, plus structured data on a CreativeWork type such as Article, BlogPosting or VideoObject with the datePublished and dateModified fields. Its best practices are to keep the visible and structured dates consistent, to give the correct time zone, allowing for daylight saving time, when a time zone is used, not to use future dates or the date of an event the page describes, and to remove other dates from the page if Google picks the wrong one.",
+              "Google's Article structured data documentation asks for datePublished and dateModified in ISO 8601 format and recommends adding time zone information; without it, Google uses the time zone of Googlebot. The Publish Date Finder checks the structured data and meta tag side of this advice. It cannot see a visible date that has no markup, so compare its result with what the page shows, and use the Schema Validator to check the rest of the structured data.",
+            ],
+          },
+          {
+            h: "Example: what does the Publish Date Finder report when dates disagree?",
+            p: [
+              "A test page at https://example.com/2025/03/pour-over-coffee/ declares seven dates: BlogPosting JSON-LD with datePublished 2025-03-14T09:00:00+00:00 and dateModified 2025-06-02T10:30:00+00:00, an article:published_time meta tag of 2025-03-12T08:00:00+00:00, two time elements with the classes published (2025-03-14) and updated (2025-06-02), the /2025/03/ path in the URL, and a Last-Modified header of Mon, 15 Dec 2025 04:00:00 GMT.",
+              "Run through the Publish Date Finder's code in December 2026, the test page gives Published 2025-03-14 and Last modified 2025-06-02, both from the JSON-LD, because a weight of 10 beats every other source. The tool warns that sources disagree on the published date, 2025-03-14 against 2025-03-12, because the meta tag is two days earlier than the structured data. The time elements, the URL date, read as 2025-03-01, and the Last-Modified header, 2025-12-15, are listed in the table but do not count in the disagreement check, because their weights are below 5.",
+            ],
+          },
+          {
+            h: "What can the Publish Date Finder not tell you?",
+            p: ["The Publish Date Finder reports the dates a page declares, not the date the content was really written or changed. Its limits:"],
+            list: [
+              "Declared dates can be wrong. A site can put any date in its markup, and some themes update dateModified on every save or every deploy.",
+              "Plain text dates are missed. A date shown only as text, such as 14 March 2025 with no time element or other markup, is not found.",
+              "JavaScript is not run. The tool reads the HTML the server sends, so dates added by scripts after the page loads are not found.",
+              "A visible date that disagrees is not flagged. Time elements have a weight of 4, below the threshold of 5 for the disagreement checks, so a time element that differs from the structured data is listed in the table but raises no warning.",
+              "Only the page itself is read. XML sitemaps, RSS feeds and web archives such as the Internet Archive's Wayback Machine are not checked.",
+            ],
+          },
         ],
         faq: [
-          ["How does Google decide the date of a page?", "Google says it uses several signals, including a date shown prominently on the page and datePublished and dateModified in structured data. It recommends keeping them consistent and including a time zone."],
-          ["Why is no date found on a page that shows one?", "The date may be plain text with no markup, or added by JavaScript after load. This tool reads the HTML the server sends and looks for marked up dates."],
-          ["Does changing the date improve rankings?", "Changing a date without changing the content is not a real update, and Google advises against it. Update the modified date when the content has meaningfully changed."],
+          ["How can I find out when a web page was published?", "Enter the URL in the Publish Date Finder, which reads the dates in the page's structured data, meta tags, time elements, URL and Last-Modified header. If the page declares no date, look for one in the visible text, the site's XML sitemap or the earliest snapshot in the Internet Archive's Wayback Machine, which shows that the page existed by that date."],
+          ["Why does the Publish Date Finder find no date on a page that shows one?", "The visible date is probably plain text with no markup, or it is added by JavaScript after the page loads. The Publish Date Finder reads the HTML the server sends and looks only for marked up dates, the URL and the Last-Modified header."],
+          ["Which date does Google show in search results?", "Google chooses the date itself from several signals and does not guarantee to show one. Google Search Central recommends a prominent visible date plus datePublished and dateModified in structured data, kept consistent with each other, and no future dates."],
+          ["Does changing the date improve rankings?", "Changing a date without changing the content is not a real update. Google's guidance on creating helpful content lists changing the date of pages to make them seem fresh when the content has not substantially changed as a warning sign. Change dateModified when the content has meaningfully changed."],
+          ["Is the Last-Modified header the date the page was edited?", "Not necessarily. The Last-Modified HTTP header, defined in RFC 9110, gives the date the server believes the response it sent was last modified. On many sites it changes with every deploy or cache refresh, so the Publish Date Finder gives it the lowest weight, 2, and uses it only when no better modified date exists."],
         ],
       },
     },
@@ -1259,15 +1715,79 @@
           { note: "The list has about 170 English stop words, including contractions such as don't and it's. Other languages are not covered. Add your own words in the second field." },
         ];
       },
+      guideUpdated: "December 2026 against the tool's 176 word English stop list and Google's 2019 BERT announcement",
       guide: {
         about: [
-          "Stop words are the very common words that hold a sentence together without carrying much meaning on their own: the, a, of, and, to, is. This tool removes them from your text using a list of about 170 English stop words, and you can add your own. What is left is the vocabulary that describes the topic.",
-          "That is useful for seeing which terms a text really uses, preparing text for a word cloud or frequency count, and shortening URL slugs. It is not a way to write for search engines. Modern search engines read stop words and use them to understand meaning, so remove them from analysis, not from the page your visitors read.",
+          "The Stop Word Remover is a free Passive Array tool, with no sign-up, that deletes common English function words, such as the, and, of, to and is, from a text and returns what is left: the words that carry the topic. It also counts the words it removed and shows which stop words it removed most often. The tool runs in your browser, so the text you paste is not uploaded.",
+          "The Stop Word Remover uses a fixed list of 176 English stop words: articles, pronouns, prepositions, conjunctions, forms of be, have and do, some modal verbs such as can, could, should and would, and their contractions, such as don't, it's and won't. The list is the 174 word default English stop list published by Ranks NL, which is the same as the original Snowball English stop list, plus can and will. The list covers English only.",
+          "Words are matched whole and in any letter case, so The and THE are removed like the, and a curly apostrophe is treated as a straight one. A hyphenated word counts as one word, so off-site stays although off is on the list, and numbers are never removed. Line breaks are kept.",
+          "The result shows the text without stop words, which you can copy or download as no-stop-words.txt; four figures, Words before, Words after, Removed with its share of all words, and Different words removed; and a Most removed chart of up to 12 stop words with their counts.",
+        ],
+        how: [
+          "Paste your text into the box. The box opens with a one sentence sample about growing tomatoes; select it all and delete it first.",
+          "Optionally, type extra words to remove in Also remove these words, separated by commas or spaces, such as a brand name or words like best and guide. Each extra word is matched on its own, so phrases are not supported.",
+          "Tick Also remove punctuation and use lower case if you need plain words for a word cloud or a frequency count.",
+          "Copy the result or download it as a text file, and check the Most removed chart to see which words went.",
+        ],
+        sections: [
+          {
+            h: "Which words does the Stop Word Remover remove?",
+            p: ["The Stop Word Remover removes the 176 words on its built-in English list and any words you add. The list falls into these groups, with their contractions where English has them:"],
+            list: [
+              "Articles and determiners: a, an, the, this, that, these, those, each, any, all, both, few, more, most, other, some, such, same and own.",
+              "Pronouns and question words: I, me, my, myself, you, he, she, it, we, they and their other forms, plus who, whom, what, which, when, where, why and how.",
+              "Prepositions: about, above, after, against, at, before, below, between, by, down, during, for, from, in, into, of, off, on, out, over, through, to, under, until, up and with.",
+              "Conjunctions: and, but, or, nor, if, because, as, than, so, while and once.",
+              "Verbs: am, is, are, was, were, be, been and being; the forms of have and do; and can, cannot, could, should, would, will and ought. May, might, must and shall are not on the list.",
+              "Adverbs and negatives: again, further, here, there, then, very, too, only, no and not.",
+            ],
+          },
+          {
+            h: "When should you remove stop words?",
+            p: [
+              "Remove stop words when the text is data, not reading matter: to see which topic words a text really uses, to build a word cloud or a keyword frequency count, or to prepare text for simple text analysis where function words would swamp the counts. For a quick list of the most used topic words, the Word Counter's Most used words list already skips common words.",
+              "Keep stop words in the copy people read, in titles and in headings. Removing them makes text ungrammatical and can change its meaning, because the list includes no, not and nor, and words such as against, over and under that change what a phrase says.",
+            ],
+          },
+          {
+            h: "Does Google ignore stop words?",
+            p: [
+              "No. Google reads stop words in search queries and uses them to work out what a query means. When Google brought BERT into Search in October 2019, the announcement by Pandu Nayak, Google Fellow and Vice President of Search, said BERT helps with searches where prepositions like for and to matter a lot to the meaning. Its example was the query 2019 brazil traveler to usa need a visa, where the very common word to shows the traveller is going from Brazil to the US. The same post admits that Google's older systems ignored the word no in a query about parking on a hill with no curb.",
+              "Google's John Mueller gave site owners the same message in February 2021, writing that he would not worry about stop words at all, that you should write naturally, and that search engines look at much more than individual words. So remove stop words from analysis, not from the page your visitors read.",
+            ],
+          },
+          {
+            h: "Should I remove stop words from URL slugs?",
+            p: [
+              "Removing stop words from a URL slug is optional. Google's URL structure guidelines ask for readable words rather than long ID numbers and recommend hyphens between words, and they do not mention stop words at all.",
+              "Dropping a and the shortens a slug, but keep a stop word when the slug reads wrongly without it, as in how-to-tie-a-tie, or when removing no or not would reverse the meaning.",
+            ],
+          },
+          {
+            h: "Example: what does the Stop Word Remover do to its sample text?",
+            p: [
+              "The Stop Word Remover's sample sentence is \"This is a guide to the best ways of growing tomatoes in a small garden, and it is written for people who have never grown them before.\" With the default settings, the result is \"guide best ways growing tomatoes small garden, written people never grown.\" The text goes from 27 words to 11, with 16 removed (59%), 14 of them different; a and is were removed twice each.",
+              "Adding best, guide to Also remove these words shortens the result to \"ways growing tomatoes small garden, written people never grown.\" A sentence that starts with a stop word loses its capital letter, because the tool does not capitalise the new first word.",
+            ],
+          },
+          {
+            h: "What can the Stop Word Remover not do?",
+            p: ["The Stop Word Remover applies a fixed list word by word, with no sense of context. Its limits:"],
+            list: [
+              "English only. Words in other languages are kept unless they happen to match the English list, such as a in Spanish, which is removed.",
+              "No phrases. Extra words are matched one at a time, so entering best guide removes every best and every guide.",
+              "Negatives go too. \"This product is not recommended for children under three.\" becomes \"product recommended children three.\", which says the opposite.",
+              "The built-in list cannot be shortened, so a word on it, such as will in free will, is always removed.",
+              "Hyphenated words and numbers always stay, even when part of a hyphenated word is a stop word.",
+            ],
+          },
         ],
         faq: [
-          ["Should I remove stop words from URLs?", "It is optional. Shorter slugs are easier to read and share, so dropping words such as a and the is common. Keep a stop word when removing it would change the meaning."],
-          ["Do search engines ignore stop words?", "Not any more. Words such as to, for and without can change what a search means, and current search engines take them into account."],
-          ["Which words are on the list?", "Common English articles, pronouns, prepositions, conjunctions and auxiliary verbs, plus their contractions. Negatives such as no and not are included, so check the result if the meaning matters."],
+          ["What are stop words?", "Stop words are very common words, such as the, a, of, and, to and is, that hold a sentence together but carry little meaning on their own. Text analysis and search tools have long filtered them out to save space or to make word counts more useful, and the Stop Word Remover uses a 176 word English list."],
+          ["Do search engines ignore stop words?", "Google does not. Google's 2019 BERT announcement says prepositions like for and to can matter a lot to the meaning of a query, and Google's John Mueller advised in 2021 not to worry about stop words and to write naturally."],
+          ["Should I remove stop words from my content for SEO?", "No. Removing stop words from the copy makes it ungrammatical and can reverse its meaning, and Google reads stop words. Use the Stop Word Remover for analysis, such as seeing which topic words a text uses, not for the published page."],
+          ["Why are no and not removed?", "No, not and nor are on the standard English stop list the Stop Word Remover uses, because they are very common. Removing them can reverse the meaning, so \"not recommended for children\" becomes \"recommended children\". Check the result when the meaning matters."],
+          ["Can I add my own stop words?", "Yes. Type them in Also remove these words, separated by commas or spaces. Each word is removed wherever it appears as a whole word, in any letter case. The built-in list cannot be shortened."],
         ],
       },
     },
@@ -1302,15 +1822,82 @@
           { note: "The first copy of each line is kept and later copies are dropped. Everything runs in your browser." },
         ];
       },
+      guideUpdated: "December 2026 against the GNU coreutils manual (uniq invocation) and RFC 3986 (URI generic syntax)",
       guide: {
         about: [
-          "Paste a list with one item per line and this tool returns it with the repeats removed. The first occurrence of each line is kept in place, later copies are dropped, and a table shows which lines were repeated and how many times.",
-          "The options control what counts as the same line. Ignoring case treats \"SEO Tools\" and \"seo tools\" as one. Trimming removes stray spaces at the start and end, a frequent cause of duplicates that look different to a computer. You can also drop blank lines and sort the result. It suits keyword lists, URL lists, email lists and exported spreadsheet columns.",
+          "The Duplicate Line Remover is a free Passive Array tool, with no sign-up, that removes repeated lines from a list pasted one item per line. The Duplicate Line Remover keeps the first copy of each line where it was, drops every later copy, and lists which lines were repeated and how many times. Everything runs in your browser, so nothing you paste is sent anywhere, and the tool suits keyword lists, URL lists, email lists and spreadsheet columns.",
+          "Four settings decide what counts as the same line. Ignore upper and lower case treats SEO Tools and seo tools as one line. Trim spaces at the start and end of lines removes stray spaces and tabs at either end, so keyword research with a trailing space matches keyword research. Remove blank lines drops empty lines and lines of only spaces. Order keeps the original order or sorts the result A to Z, Z to A or shortest first. The first three settings are on by default.",
+          "The result updates as you type, with no button to press. It shows the unique lines in a box that copies or downloads as unique-lines.txt, four figures (Lines in, Lines out, Duplicates removed and Blank lines removed), and a table of Lines that were repeated with the number of times each one appeared, which downloads as repeated-lines.csv. The table lists the most repeated lines first and shows up to 200 of them.",
+        ],
+        how: [
+          "Paste the list into Your lines, one item per line, replacing the sample list. A column copied from a spreadsheet pastes as one cell per line.",
+          "Leave Ignore upper and lower case on unless capital letters matter, as they can in the path of a URL or in case-sensitive codes.",
+          "Leave Trim spaces on to match lines that differ only by spaces at the ends, and Remove blank lines on to drop empty lines.",
+          "Choose the Order: Keep original order, Sort A to Z, Sort Z to A or Shortest first.",
+          "Copy the unique lines or download unique-lines.txt, and check the Lines that were repeated table to see which entries were doubled.",
+        ],
+        sections: [
+          {
+            h: "What does the Duplicate Line Remover return for an example list?",
+            p: ["The Duplicate Line Remover's sample list has 9 lines: seo tools, keyword research, SEO Tools, a blank line, link building, keyword research with a trailing space, content audit, a blank line and link building. With the three default settings on and the original order kept, the result is:"],
+            list: [
+              "Unique lines: seo tools, keyword research, link building, content audit.",
+              "Figures: Lines in 9, Lines out 4, Duplicates removed 3, Blank lines removed 2.",
+              "Lines that were repeated: seo tools 2 times, keyword research 2 times, link building 2 times.",
+              "With Ignore upper and lower case off, SEO Tools stays as a separate line and Lines out becomes 5.",
+              "With Trim spaces off, keyword research with a trailing space stays as a separate line and Lines out also becomes 5.",
+            ],
+          },
+          {
+            h: "What counts as a duplicate line?",
+            p: [
+              "A duplicate line is a line that matches an earlier line exactly, character for character, after the settings are applied. With the defaults, the Duplicate Line Remover compares lines with the spaces at their ends removed and all letters in lower case, so SEO Tools, seo tools and seo tools followed by a space are one line. The copy kept is the first one, with its original capitals.",
+              "Some differences still make two lines distinct: a double space inside a line, a curly apostrophe against a straight one, a trailing slash on a URL, http against https, or a hyphen against a dash. The Duplicate Line Remover does not change the inside of a line, so tidy those first. The Keyword List Cleaner removes extra spaces and symbols as well as duplicates, and the Text Diff Checker shows the lines and words that differ between two versions of a list.",
+            ],
+          },
+          {
+            h: "How does sorting work in the Duplicate Line Remover?",
+            p: [
+              "Sorting happens after duplicates are removed, so it changes only the order of the unique lines. Sort A to Z compares lines in English alphabetical order, ignoring capitals and accents, and reads numbers inside lines by value, so item 2 comes before item 10. Sort Z to A is the exact reverse. Shortest first orders lines by their number of characters and keeps lines of equal length in their original order.",
+              "Keep original order when the order carries meaning, such as a ranked keyword list or a sitemap export, because the first copy of each line stays where it was. When Remove blank lines is off, the blank lines that are kept are sorted too, and they move to the top under Sort A to Z and Shortest first.",
+            ],
+          },
+          {
+            h: "When is the Duplicate Line Remover useful for SEO work?",
+            p: ["The Duplicate Line Remover is useful whenever lists from several sources are merged. Common cases:"],
+            list: [
+              "Keyword research: combine suggestions from several keyword tools, remove the repeats, then cluster what is left with the Keyword Grouper.",
+              "URL lists: merge sitemap, crawl and analytics exports so each address is checked once, for example in the HTTP Status Code Checker. Turn Ignore upper and lower case off for URLs: RFC 3986 treats only the scheme and the host of a URL as case-insensitive, so the path can be case-sensitive.",
+              "Disavow and outreach lists: remove repeated domains and URLs before building a file with the Disavow File Generator or an outreach sheet.",
+              "Email and contact lists: remove repeated addresses before importing them into a mailing tool.",
+            ],
+          },
+          {
+            h: "How is the Duplicate Line Remover different from uniq and sort -u?",
+            p: [
+              "The Duplicate Line Remover finds repeats anywhere in a list and keeps the original order, which the classic command line tools do not do in one step. The GNU coreutils manual says uniq detects repeated lines only if they are adjacent, so a list is usually sorted first, and it suggests sort -u to discard non-adjacent duplicates, which also sorts the output.",
+              "With Ignore upper and lower case on, the Duplicate Line Remover compares lines the way uniq -i does, disregarding capitals. Its Lines that were repeated table gives the count for each repeated line, much as uniq -c counts adjacent copies, without sorting the list first.",
+            ],
+          },
+          {
+            h: "What are the limits of the Duplicate Line Remover?",
+            p: ["The Duplicate Line Remover compares whole lines. Its limits:"],
+            list: [
+              "Exact matches only. Lines that mean the same but are written differently, such as running shoes and shoes for running, are kept, so it does not find near-duplicates.",
+              "Only the ends of a line are trimmed. Double spaces and punctuation inside a line are left as they are.",
+              "Ignore upper and lower case does not ignore accents, so cafe and café stay separate lines, even though Sort A to Z places them side by side.",
+              "Blank lines are not deduplicated. With Remove blank lines off, every blank line is kept, and kept blank lines count in Lines out.",
+              "A line break at the very end of the pasted text counts as one more line in Lines in, and as a blank line removed when Remove blank lines is on.",
+              "The Lines that were repeated table shows the 200 most repeated lines. Every duplicate is still removed from the result.",
+            ],
+          },
         ],
         faq: [
-          ["Which copy of a duplicate is kept?", "The first one, with its original capitalisation. Later copies are removed."],
-          ["Why are two lines that look identical both kept?", "They probably differ in a way that is hard to see, such as a trailing space, a tab or a different kind of apostrophe. Turn on trimming and the ignore case option."],
-          ["Is there a size limit?", "No fixed limit. Lists of tens of thousands of lines are handled quickly because the work is done in your browser."],
+          ["Which copy of a duplicate line is kept?", "The first copy is kept, in its original position and with its original capitals, and later copies are removed. With Trim spaces on, the kept copy also loses the spaces at its ends."],
+          ["Why are two lines that look identical both kept?", "The two lines differ in a character that is hard to see, such as a space or tab at the end, a double space inside the line, or a curly apostrophe against a straight one. Turn on Trim spaces and Ignore upper and lower case; differences inside a line have to be fixed by hand or with the Keyword List Cleaner."],
+          ["Does the Duplicate Line Remover upload my list?", "No. The Duplicate Line Remover runs entirely in your browser, and nothing you paste is sent to a server. The page says so under the title: Runs in your browser. Nothing you type is sent anywhere."],
+          ["Can I remove duplicate rows from a spreadsheet?", "Yes, for a single column: paste the column and each cell becomes one line. For whole rows, the Duplicate Line Remover compares the full line, so two rows count as duplicates only when every cell matches, including the tabs between cells."],
+          ["Is there a size limit?", "The Duplicate Line Remover has no fixed limit on the number of lines. The work happens in your browser, so the practical limit is your device's memory, and the repeated-lines table shows up to 200 entries."],
         ],
       },
     },
@@ -1732,15 +2319,81 @@
           { note: "This score only counts the boxes you ticked. E-E-A-T is a concept from Google's Search Quality Rater Guidelines, used by human raters to assess results. It is not a score Google calculates for your page and not a direct ranking factor." },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Central's guidance on creating helpful, reliable, people-first content and its December 15, 2022 post on E-E-A-T in the rater guidelines",
       guide: {
         about: [
-          "E-E-A-T stands for experience, expertise, authoritativeness and trust. It comes from Google's Search Quality Rater Guidelines, the handbook used by the human raters who evaluate search results. Raters do not change rankings directly: their assessments help Google judge whether its systems are surfacing helpful, reliable pages. The guidelines call trust the most important of the four, and they ask for the highest standards on topics that can affect health, finances or safety.",
-          "There is no E-E-A-T score inside Google and no tag that sets it. This checklist is a self-assessment: it turns the ideas in the guidelines into concrete things you can see on a page, such as a named author, cited sources, first-hand detail and clear contact information. Tick what is true for your page, and the unticked items become a to-do list with trust items first.",
+          "The E-E-A-T Checklist is a free Passive Array tool, with no sign-up, for checking one page against the four parts of E-E-A-T: experience, expertise, authoritativeness and trust. E-E-A-T comes from Google's Search Quality Rater Guidelines, the handbook for the people who rate the quality of Google's search results. The E-E-A-T Checklist turns those ideas into 19 things you can see on a page, such as a named author, cited sources, first-hand detail and working contact details, and the items you leave unticked become a to-do list with trust items first.",
+          "The 19 items are split into four areas: 4 for experience, 5 for expertise, 4 for authoritativeness and 6 for trust. Eleven items are ticked when the page opens, so untick anything that is not true for your page. A Topic menu sets whether the page is a general topic or a Your Money or Your Life topic (health, money, legal or safety), which raises the standard for trust and for specialist review. The result updates as you tick, with no button to press, and nothing you enter is sent anywhere.",
+          "The result shows a Checklist score in percent with the number of items ticked, a figure for each area such as Trust 5 of 6, and a verdict: Trust gaps first, Gaps to close or Most signals in place. Under the verdict come bars for each area, a To do list in which every unticked item carries a one-line fix, and an In place list of the items already ticked.",
+        ],
+        how: [
+          "Open the page you want to assess in another tab, and read it as a first-time visitor would.",
+          "Go through the 19 items and tick only the ones that are true for that page now. Untick any of the eleven ticked defaults that the page does not meet.",
+          "Set the Topic to Health, money, legal or safety if the page could affect a reader's health, finances or safety; otherwise leave it on General topic.",
+          "Read the verdict and the To do list, which puts trust items first, and fix the items marked as failures before the warnings.",
+          "Run the E-E-A-T Checklist again after the changes, and again whenever the page is updated.",
+        ],
+        sections: [
+          {
+            h: "What does the E-E-A-T Checklist return for an example page?",
+            p: ["With the eleven default items ticked and the Topic left on General topic, the E-E-A-T Checklist returns:"],
+            list: [
+              "Checklist score: 58%, 11 of 19 items. Experience 2 of 4, Expertise 3 of 5, Authoritativeness 1 of 4, Trust 5 of 6.",
+              "Verdict: Gaps to close. The weakest area is authoritativeness, with 1 of 4 items ticked.",
+              "To do: 8 items. The first is the only unticked trust item, disclosing advertising, sponsorship and affiliate links, marked as a failure; the other 7 are warnings.",
+              "With the Topic switched to Health, money, legal or safety and nothing else changed, the verdict becomes Trust gaps first, and the item for specialist review by a named, qualified person also becomes a failure.",
+            ],
+          },
+          {
+            h: "What do experience, expertise, authoritativeness and trust mean on a page?",
+            p: ["Each part of E-E-A-T is a question about who made the page and whether a reader can rely on it. The E-E-A-T Checklist asks it through concrete items:"],
+            list: [
+              "Experience (4 items): first-hand use of the product, place or task, original photos, screenshots or data, specific outcomes including what did not work, and a note on how the information was gathered or tested.",
+              "Expertise (5 items): a named author, an author bio with relevant background, accurate and complete content, specialist topics written or reviewed by a named, qualified person, and published and updated dates with current content.",
+              "Authoritativeness (4 items): in-depth coverage of the subject across several pages of the site, mentions or links from reputable sites, an author or organisation that can be verified elsewhere, and independent reviews of the business.",
+              "Trust (6 items): claims backed by linked, reliable sources, a clear about page with working contact details, HTTPS with secure payments and sign-ups, an easy-to-find privacy policy and terms, disclosed advertising and affiliate links, and an honest title with errors corrected.",
+            ],
+          },
+          {
+            h: "How does the E-E-A-T Checklist decide the score and the verdict?",
+            p: [
+              "The Checklist score is the share of the 19 items ticked, rounded to a whole percent, with every item counting the same. The verdict follows three rules, checked in this order.",
+              "Trust gaps first appears when at least one trust item is unticked and either the Topic is set to health, money, legal or safety, or 3 or fewer of the 6 trust items are ticked. Most signals in place appears when the score is 80% or more, which takes at least 16 of 19 items. Gaps to close appears otherwise, and names the area with the lowest share of items ticked.",
+              "The trust rule comes first, so a page can score 84%, with 16 of 19 items ticked, and still get Trust gaps first if three trust items are missing. In the To do list, every unticked trust item is marked as a failure, as is specialist review on a health, money, legal or safety topic; the rest are warnings.",
+            ],
+          },
+          {
+            h: "Is E-E-A-T a Google ranking factor?",
+            p: [
+              "No, not as a single factor. Google Search Central's guidance on helpful content says that E-E-A-T itself is not a specific ranking factor, but that Google's systems use a mix of factors that can identify content with good E-E-A-T, and that trust is the most important of the four aspects.",
+              "The same guidance says search raters have no control over how pages rank, and rater data is not used directly in Google's ranking algorithms; the ratings help Google check whether its systems seem to be working. There is no E-E-A-T score inside Google and no tag that sets one, so the E-E-A-T Checklist score is a self-assessment, not a number Google calculates.",
+            ],
+          },
+          {
+            h: "Which pages need the highest E-E-A-T standard?",
+            p: [
+              "Pages on Your Money or Your Life topics need the highest standard. Google Search Central's guidance on helpful content says Google's systems give even more weight to content with strong E-E-A-T on topics that could significantly impact the health, financial stability or safety of people, and it calls these Your Money or Your Life topics, or YMYL for short.",
+              "Medical advice, investment and tax guidance, legal information and safety instructions are typical examples. On such a page, readers need to know who wrote or reviewed the content and why that person is qualified, which is why the E-E-A-T Checklist treats a missing specialist review as a failure when the Topic is set to health, money, legal or safety.",
+            ],
+          },
+          {
+            h: "What are the limits of the E-E-A-T Checklist?",
+            p: ["The E-E-A-T Checklist records your own judgement. It does not inspect the page. Its limits:"],
+            list: [
+              "Self-assessment only. The score counts the boxes you tick, so it is only as honest as the person ticking them.",
+              "Equal weights. Every item counts the same in the score, while a real reader may care far more about one missing item, such as contact details on a shop, than another.",
+              "No page fetch. The E-E-A-T Checklist does not read the URL, check the byline, follow the sources or test HTTPS; tools such as the On-Page SEO Checker, the Publish Date Finder and the SSL Certificate Checker check some of those signals on a live page.",
+              "Not every item fits every page. A tool page or a product page may not need an author bio or a method note, so a lower score there is not a problem in itself.",
+              "Not a ranking prediction. Ticking all 19 items does not guarantee rankings, because Google ranks pages with many signals, and E-E-A-T is not one of them on its own.",
+            ],
+          },
         ],
         faq: [
-          ["Is E-E-A-T a ranking factor?", "Not directly. Google has said there is no single E-E-A-T signal or score. Its ranking systems aim to reward the kind of content the concept describes, using many signals."],
-          ["What is the extra E in E-E-A-T?", "Experience. Google added it to the guidelines in December 2022, to recognise content produced by someone who has actually used a product, visited a place or lived through something."],
-          ["Does every page need an author bio?", "No. It matters most where readers need to know who is speaking, such as advice, reviews and news. A product page or a tool mainly needs clear information about the business behind it."],
+          ["What is the extra E in E-E-A-T?", "The extra E is experience. Google added it to the Search Quality Rater Guidelines on December 15, 2022, turning E-A-T into E-E-A-T, to recognise content made by someone who has actually used the product, visited the place or done the task. The E-E-A-T Checklist has 4 experience items."],
+          ["Does every page need an author bio?", "No. Google Search Central's guidance on helpful content asks whether pages carry a byline where one might be expected, so an author bio matters most where readers need to know who is speaking, such as advice, reviews and news. A product page or a tool mainly needs clear information about the business behind it."],
+          ["Does AI-written content fail E-E-A-T?", "Not by itself. Google Search Central's guidance on helpful content asks whether the use of automation, including AI generation, is self-evident to visitors through disclosures or in other ways, and says AI or automation disclosures are useful where someone might ask how the content was created. Content still needs the experience, accuracy and sources the checklist asks for, whoever or whatever drafted it."],
+          ["Can the E-E-A-T Checklist check a URL automatically?", "No. The E-E-A-T Checklist is a self-assessment with no URL field, because most E-E-A-T signals, such as first-hand experience or an author's real background, need human judgement. Open the page in another tab and tick the items as you read it."],
+          ["How often should I re-check a page with the E-E-A-T Checklist?", "Re-check a page whenever its content, author or business details change, and at least when you review the page's facts. Google's rater guidelines are revised from time to time; the latest version is dated December 10, 2026, according to Search Engine Roundtable."],
         ],
       },
     },
@@ -1909,15 +2562,78 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google Search Central's title link documentation and its guidance on creating helpful, reliable, people-first content",
       guide: {
         about: [
-          "Enter the keyword or topic for a post, and optionally who it is for, and this tool returns 12 title ideas across different angles: how-to, list, mistakes to avoid, comparison, question, beginner guide, checklist and opinion. Each title is shown with its length, since titles over about 65 characters tend to be cut off in search results.",
-          "When the AI writer is available it writes the titles from your inputs. When it is not, the tool fills proven title patterns with your keyword, and says so. Either way, treat the list as raw material. Pick the angle that matches what your post really delivers, then rewrite the title in your own voice. A title should never promise more than the article contains.",
+          "The Blog Title Generator is a free Passive Array tool, with no sign-up, that suggests 12 blog post title ideas for a keyword or topic, spread across different angles: how-to, list, mistakes, comparison, question, beginner, checklist and opinion. Add an audience, such as apartment renters, and some of the titles name that reader. Each title is shown with its length in characters, so you can see at a glance which ones may be cut short in search results.",
+          "The Blog Title Generator works in two modes. With AI writing switched off, which the page shows as a premium card above the button, it fills 12 fixed title patterns with your keyword in title case. With AI writing on, the keyword and audience are sent to Anthropic's Claude, which is asked for 12 specific, non-clickbait titles under 65 characters, each containing the keyword or a close variant and tagged with one of the same eight angles. If the AI reply has fewer than three usable titles, the tool uses the patterns instead.",
+          "The result shows four figures: Titles, Angles, Over 65 characters, and Source, which reads AI or Templates. Under them, a table lists each title with its angle, its character count and a Length badge, Fits or Long for search, and downloads as blog-titles.csv. A Copy all box holds the titles one per line and downloads as blog-titles.txt.",
+        ],
+        how: [
+          "Type the keyword or topic of the post into Keyword or topic, such as container gardening, or press Try an example to fill in both fields.",
+          "Add the Audience if the post is written for a particular reader, such as apartment renters. Leave it empty for a general audience.",
+          "Press Generate titles, then check the Source figure to see whether AI or the templates wrote the list.",
+          "Shortlist the titles whose angle matches what the post really delivers, and drop any marked Long for search unless the extra words earn their place.",
+          "Rewrite your favourite in your own words, replace any placeholder number with the real count of items in the post, and use Copy all or the CSV to keep the rest for later posts.",
+        ],
+        sections: [
+          {
+            h: "What does the Blog Title Generator return for an example keyword?",
+            p: ["With the keyword container gardening, the audience apartment renters and AI writing off, the Blog Title Generator returns 12 titles in 8 angles, 1 of them over 65 characters:"],
+            list: [
+              "How-to: How to Get Started With Container Gardening: A Guide for Apartment Renters (74 characters, Long for search).",
+              "List: 7 Container Gardening Tips for Apartment Renters (48).",
+              "Mistakes: Container Gardening Mistakes to Avoid (and What to Do Instead) (62).",
+              "Comparison: Container Gardening Options Compared: Which One Fits You? (57).",
+              "Question: Is Container Gardening Worth It? An Honest Look (47).",
+              "Beginner: Container Gardening for Apartment Renters: Where to Start (57).",
+              "Checklist: The Container Gardening Checklist: Everything to Cover (54).",
+              "Opinion: The Case for Container Gardening (and When to Skip It) (54).",
+              "How-to: Container Gardening: A Step by Step Guide (41).",
+              "Question: What Is Container Gardening and How Does It Work? (49).",
+              "List: Container Gardening Examples You Can Learn From (47).",
+              "Beginner: A Plain English Guide to Container Gardening (44).",
+            ],
+          },
+          {
+            h: "How long should a blog post title be?",
+            p: [
+              "A blog post title has no fixed maximum, but a short one is safer in search results. Google's title link documentation says there is no limit on how long a title element can be, and that title links are truncated as needed, typically to fit the device width. Because the cut-off depends on width, a title full of wide letters such as W and M is cut sooner than one of the same length full of narrow letters such as i and l.",
+              "The Blog Title Generator marks any title over 65 characters as Long for search. That is a rule of thumb, not a Google limit, so check a shortlisted title in the Title Tag Length Checker, which measures pixel width as well as characters. A long title is still fine as the on-page headline if the title tag is a shorter version of it.",
+            ],
+          },
+          {
+            h: "Is the blog post title the same as the title tag?",
+            p: [
+              "Not always. The blog post title readers see on the page is usually the H1 heading, while the title tag is the title element in the page's HTML, which browsers show in the tab and Google uses first for the title link in search results. Many blogs use the same text for both, but they can differ, for example a longer headline on the page and a shorter title tag.",
+              "Google's title link documentation lists both among the sources it uses for title links, along with the main visual title, og:title, anchor text and other prominent text, and it suggests putting the title text in the first visible H1 on the page. Google may also rewrite a title link that is half empty, out of date, inaccurate or repeated boilerplate, so a title tag that matches the headline and the content is the one most likely to be shown as written.",
+            ],
+          },
+          {
+            h: "How do you choose the best title from the list?",
+            p: [
+              "Choose the title whose angle matches what the post really delivers, then make it specific. A checklist title suits a post that is a checklist, and a comparison title suits a post that compares named options. Google's Search Central guidance on helpful content asks whether the main heading or page title gives a descriptive, helpful summary of the content and whether it avoids exaggerating or being shocking, so a title should never promise more than the article contains.",
+              "Put the keyword, or the phrase people search, near the start where it reads naturally, and keep every title unique on your site: Google's documentation asks for distinct text that describes each page. To compare two finalists, the Headline Analyzer scores a headline on length, word count, numbers, question format and word balance.",
+            ],
+          },
+          {
+            h: "What are the limits of the Blog Title Generator?",
+            p: ["The Blog Title Generator suggests wording. It does not check what ranks or whether the post can deliver the title. Its limits:"],
+            list: [
+              "Template titles are fixed patterns, so some read awkwardly with some keywords, and the number 7 in the list title is a placeholder, not a recommendation.",
+              "The keyword is put into title case, which lowers everything first: SEO becomes Seo and iPhone becomes Iphone. Fix names and acronyms by hand.",
+              "AI titles can be generic or wrong. The note under an AI result says to check every fact and edit the title to fit your page.",
+              "No search data. The Blog Title Generator does not look at search volume, click-through rates or the titles that already rank for the keyword.",
+              "Length is counted in characters, not pixels, and only the first 120 characters of the keyword and of the audience are used.",
+            ],
+          },
         ],
         faq: [
-          ["How long should a blog post title be?", "About 50 to 60 characters displays fully in most search results. Longer titles are allowed, but the end may be replaced with an ellipsis."],
-          ["Should the keyword be in the title?", "Yes, when it reads naturally, and near the start if you can. It tells both readers and search engines what the post is about."],
-          ["Is the blog title the same as the title tag?", "Not always. The on-page headline is usually the H1, and the title tag is what search results show. Many sites use the same text for both, but they can differ."],
+          ["Should the keyword be in the blog title?", "Yes, when it reads naturally, and near the start if you can. The keyword tells readers and search engines what the post is about. The AI mode of the Blog Title Generator is asked to include the keyword or a close variant in every title, and every template title contains the keyword in title case."],
+          ["Should a blog title include a number?", "Use a number only when the post really has that many items, steps or examples. The Blog Title Generator's list template always says 7, so change it to the real count; a title that promises more than the post delivers fails Google's helpful content question about exaggerated titles."],
+          ["Can Google change my blog post title in search results?", "Yes. Google's title link documentation says title link generation is completely automated and takes into account both the content of a page and references to it on the web. Google may use the H1, other prominent text or anchor text instead of the title element, especially when the title tag is missing, out of date or inaccurate."],
+          ["Is the Blog Title Generator free?", "Yes. The Blog Title Generator is free, with no sign-up, and template titles have no usage limit. AI writing is shown as a premium feature; while it is switched off, every list comes from the built-in patterns."],
+          ["What is the difference between the Blog Title Generator and the Title Tag Generator?", "The Blog Title Generator suggests headlines for a blog post across eight angles. The Title Tag Generator writes title tags for any kind of page, such as a product, service or local business page, from a keyword, brand and page type, and measures each one in characters and pixels."],
         ],
       },
     },
@@ -1951,15 +2667,70 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google Search Central's guidance on creating helpful, reliable, people-first content",
       guide: {
         about: [
-          "An outline is the list of headings a post will have, decided before any paragraphs are written. This tool builds one from your topic, target keyword and audience: a working title, a set of H2 sections in reading order, H3 subheadings under each, and a one line note on what the section needs to cover. It puts a direct answer near the top and a questions section at the end, and the outline downloads as Markdown.",
-          "When the AI writer is available, it writes the outline for your inputs. When it is not, you get a standard article structure with your topic filled in, clearly labelled as a template. In both cases the outline is a draft plan. The value of the finished post comes from what you know that the outline cannot: your examples, your data and your experience.",
+          "The Blog Outline Generator is a free Passive Array tool, with no sign-up, that plans a blog post before it is written. Enter a topic, and optionally a target keyword and an audience, and the Blog Outline Generator returns a working title, H2 sections in reading order, H3 subheadings under each H2, and a one-line note on what each section has to cover. A blog post outline is the list of headings a post will have, so writing one first shows gaps and repeats while they are still cheap to fix.",
+          "The Blog Outline Generator works in two modes. With AI writing switched off, which the page shows as a premium card above the button, it fills a fixed eight-section article structure with your keyword: a definition, how it works, how to get started, best practices, common mistakes, tools and resources, how to measure results, and frequently asked questions, with 25 H3 subheadings in all. With AI writing on, your three inputs are sent to Anthropic's Claude, which is asked for a working title and 5 to 8 H2 sections, each with 2 to 4 H3 subheadings and a one-sentence note, with a section near the top that answers the main question directly and a FAQ section last. If the AI reply has fewer than three usable sections, the tool uses the template instead.",
+          "The result shows four figures: H2 sections, H3 subheadings, Title length in characters, and Source, which reads AI or Template. Under them come the outline as Markdown, which downloads as outline.md, and a Section by section table listing each H2 with its H3 subheadings and what to cover. A template outline also carries a Template outline warning above the Markdown.",
+        ],
+        how: [
+          "Type the subject of the post into Topic, such as composting at home, or press Try an example to fill in all three fields.",
+          "Add the Target keyword if the phrase people search differs from the topic, such as home composting. Left empty, the topic is used in the headings.",
+          "Add the Audience, such as first-time gardeners, so the title and some subheadings name the reader.",
+          "Press Generate outline, then check the Source figure to see whether AI or the template wrote the outline.",
+          "Copy the Markdown or download outline.md, then rename, reorder and delete sections until every heading is one you can answer well.",
+        ],
+        sections: [
+          {
+            h: "What does the Blog Outline Generator return for an example topic?",
+            p: [
+              "With the topic composting at home, the keyword home composting, the audience first-time gardeners and AI writing off, the Blog Outline Generator returns the working title Composting at Home: A Practical Guide for First-time Gardeners (62 characters), 8 H2 sections and 25 H3 subheadings. Each H2 also carries a Cover note; the first one reads: Answer the main question directly in the first two sentences, then expand.",
+            ],
+            list: [
+              "H2: What is home composting? H3: A short definition; Why it matters for first-time gardeners; Who it is and is not for.",
+              "H2: How home composting works. H3: The main parts; A simple example; Key terms explained.",
+              "H2: How to get started with home composting. H3: What you need first; Step by step; How long it takes and what it costs.",
+              "H2: Home composting best practices. H3: What works well; What to prioritise for first-time gardeners; A real example.",
+              "H2: Common home composting mistakes to avoid. H3: Mistakes beginners make; How to spot them early; How to fix them.",
+              "H2: Tools and resources for home composting. H3: Free options; Paid options; How to choose.",
+              "H2: How to measure results. H3: What to track; What good looks like; When to change approach.",
+              "H2: Frequently asked questions. H3: Is home composting worth it?; How long does home composting take?; How much does home composting cost?; What is the best way to learn home composting?",
+            ],
+          },
+          {
+            h: "How do you turn a blog outline into a post worth reading?",
+            p: [
+              "Treat the outline from the Blog Outline Generator as a draft plan, and test every heading against two questions: does a searcher want this answered, and can you answer it from your own knowledge? Delete any section that fails either test. The template in particular includes sections, such as Paid options or How to measure results, that do not suit every topic.",
+              "Compare the plan with the pages that already rank for your keyword. Add the angles they cover that your outline misses, and keep at least one angle they lack, such as your own test, numbers or examples. Google's Search Central guidance on helpful content asks whether content provides original information, reporting, research or analysis, and no outline can supply that part.",
+              "Phrase headings as the questions readers ask where that reads naturally, and answer each one in the first sentence under it. A section that opens with its answer still makes sense when it is read alone, which suits readers who scan and the search engines and AI answer tools that quote single passages.",
+            ],
+          },
+          {
+            h: "What is the difference between a blog outline and a content brief?",
+            p: [
+              "A blog outline is the heading structure of one post: the title, the H2 and H3 headings and what each section covers. A content brief is the wider instruction for a writer: the search intent, the reader, the angle, the terms and questions to cover and the links to include, usually with an outline inside it.",
+              "Use the Blog Outline Generator when you will write the post yourself and need a structure. Use the Content Brief Generator when you are handing the post to another writer. To choose a headline for the finished outline, the Blog Title Generator suggests 12 title ideas for the same keyword.",
+            ],
+          },
+          {
+            h: "What are the limits of the Blog Outline Generator?",
+            p: ["The Blog Outline Generator plans headings. It does not research the topic or write the post. Its limits:"],
+            list: [
+              "The template does not know your subject. It fills the same eight sections for every topic, so a recipe, a software review and a travel guide get the same structure until you edit it.",
+              "The template writes the keyword in lower case inside headings, so WordPress becomes wordpress, and writes the working title in title case, which turns WordPress into Wordpress and first-time into First-time. Fix names by hand.",
+              "AI outlines can be generic or wrong. The note under an AI result says to check every fact and edit the outline to fit your page. The AI model is told not to invent facts, but it does not see search results or your site.",
+              "No search data. The Blog Outline Generator does not look at the pages that rank, at search volume or at the questions people ask, so the outline is a plan to check, not proof of what searchers want.",
+              "Only the first 150 characters of the topic, and the first 120 of the keyword and of the audience, are used.",
+            ],
+          },
         ],
         faq: [
-          ["How many sections should a blog post have?", "Enough to cover the topic and no more. Five to eight H2 sections suits most guides. A short answer post may need only two or three."],
-          ["Why put the answer near the top?", "Most readers want the answer before the background. A direct answer early also gives search engines and AI answer tools a clear passage to quote."],
-          ["Can I use the outline as it is?", "Use it as a starting point. Check it against what searchers want, remove sections you cannot write well, and add the angles only you can cover."],
+          ["How many sections should a blog post have?", "There is no correct number: a section belongs in a post only if a reader needs it. The Blog Outline Generator asks the AI for 5 to 8 H2 sections and its template has 8, which suits a full guide. A post that answers one narrow question may need only two or three, and Google's Search Central guidance on helpful content says Google has no preferred word count either."],
+          ["Why does the outline put the answer near the top?", "Most readers want the answer before the background, and a direct answer in the first section gives search engines and AI answer tools a clear passage to quote. The Blog Outline Generator's template opens with a What is section whose note says to answer the main question in the first two sentences, and the AI prompt asks for a section near the top that answers the main question directly."],
+          ["Can I use the outline as it is?", "Use it as a starting point. Check each heading against what searchers want, remove the sections you cannot write well, and add the angles only you can cover: your own examples, data and experience."],
+          ["Is the Blog Outline Generator free?", "Yes. The Blog Outline Generator is free, with no sign-up, and template outlines have no usage limit. AI writing is shown as a premium feature; while it is switched off, every outline comes from the built-in template."],
+          ["Does an AI-written outline hurt SEO?", "Not by itself. Google's guidance on helpful content says content can be created with automation, AI generation or AI assistance, and that using automation mainly to manipulate search rankings breaks Google's spam policies. An outline only shapes the post; what matters is whether the finished page is original and useful to the reader."],
         ],
       },
     },
@@ -2106,15 +2877,81 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google Search Central's guidance on creating helpful, reliable, people-first content",
       guide: {
         about: [
-          "A content brief tells a writer what a page is for before they start: who will read it, what they are trying to do, the angle that makes the page worth publishing, the headings to cover, the terms and questions to include, and the kinds of pages to link to. This tool drafts one from your topic, keyword, audience and goal, and downloads it as Markdown.",
-          "When the AI writer is available it writes the brief from your inputs. When it is not, the tool builds one from patterns: it guesses the intent from the wording of the keyword, picks a matching heading structure and lists common keyword modifiers, and labels the result as a template. Neither version looks at live search results or search volumes, so check the brief against the pages that rank today.",
+          "The Content Brief Generator is a free Passive Array tool, with no sign-up, that drafts a content brief for a writer from a topic, a target keyword, an optional audience and the goal of the page. A content brief is the instruction a writer gets before writing a page: the search intent, the reader, the angle, a working title, the headings, the terms and questions to cover, the kinds of pages to link to and a suggested length. The Content Brief Generator puts all eight parts in one Markdown file, content-brief.md, ready to send.",
+          "The Content Brief Generator works in two modes. With AI writing switched off, which the page shows as a premium card above the button, it builds the brief from patterns: it guesses the search intent from words in the keyword, picks a heading structure for that intent and lists common keyword modifiers as terms. With AI writing on, the four inputs are sent to Anthropic's Claude, which is asked for the search intent in one sentence, the reader, the angle, a working title, 6 to 9 headings, 12 to 18 related terms and entities, 5 to 8 reader questions, 3 to 5 kinds of pages worth linking to and a word count. If the AI reply has fewer than three headings, the tool uses the patterns instead.",
+          "The result shows five figures: Suggested length in words, Headings, Terms, Questions, and Source, which reads AI or Template. Under them come the brief as Markdown, which downloads as content-brief.md, and an At a glance list with the intent, the reader, the angle and the working title. A template brief also carries a Template brief warning, because its intent is a guess and its terms are not researched keywords.",
+        ],
+        how: [
+          "Type the subject of the page into Topic, such as choosing a standing desk, or press Try an example to fill in all four fields.",
+          "Enter the Target keyword, the phrase people search, such as best standing desk. Left empty, the topic is used as the keyword.",
+          "Add the Audience, such as remote workers, and choose the Goal of the page: inform and build trust, help readers compare options, generate enquiries or sign-ups, or sell a product or service.",
+          "Press Generate brief, then check the Source figure to see whether AI or the template wrote the brief.",
+          "Search the keyword yourself, correct the intent, headings and length against the pages that rank, then download content-brief.md and send it to the writer.",
+        ],
+        sections: [
+          {
+            h: "What does the Content Brief Generator return for an example keyword?",
+            p: ["With the topic choosing a standing desk, the keyword best standing desk, the audience remote workers, the goal Help readers compare options and AI writing off, the Content Brief Generator reads the word best as a sign of a comparison search and returns a brief with a suggested length of about 1,800 words, 8 headings, 12 terms and 6 questions:"],
+            list: [
+              "Search intent: The searcher is comparing options before deciding and wants criteria, honest pros and cons and a recommendation.",
+              "Reader: Remote workers, with a prompt to describe what they already know, what they are worried about and what they want to be able to do after reading.",
+              "Angle: Open with a direct answer, then add what the ranking pages lack: first-hand experience, your own data or photos, and specific examples for remote workers.",
+              "Working title: Best Standing Desk: How to Choose for Remote Workers.",
+              "Headings: Our pick in brief; How we compared the options; What to look for in standing desk; The options compared; Best standing desk for different needs; Costs and what affects them; Common mistakes when choosing; Frequently asked questions.",
+              "Terms: best standing desk and standing desk, plus modifiers such as standing desk cost, types of standing desk and standing desk for remote workers.",
+              "Pages worth linking to: your main product, service or category page, a related guide that covers one subtopic in depth, a primary source for any statistic, a reference page for specialist terms, and independent reviews or test results.",
+            ],
+          },
+          {
+            h: "How does the Content Brief Generator decide the search intent?",
+            p: [
+              "In template mode, the Content Brief Generator decides the search intent from the words in the target keyword alone. A keyword containing buy, price, prices, pricing, cheap, deal, discount, coupon, order, hire, quote, near me, for sale, booking or book is treated as transactional. A keyword containing best, top, vs, versus, review, reviews, compare, comparison, alternative or alternatives is treated as commercial. Every other keyword is treated as informational, and the transactional words are checked first.",
+              "Keyword wording is only a first clue. Search intent is confirmed by the pages that rank: if the results for a keyword are guides, the intent is informational even when the keyword contains best. To sort a whole keyword list before you brief each page, the Keyword Intent Classifier labels every keyword and shows which word decided it.",
+              "The intent then sets the length and headings of a template brief:",
+            ],
+            list: [
+              "Informational: about 1,500 words, with the eight-section guide structure that the Blog Outline Generator also uses, from a definition to frequently asked questions.",
+              "Commercial: about 1,800 words, with 8 comparison headings, from Our pick in brief to Frequently asked questions.",
+              "Transactional: about 800 words, with 7 headings, from What you get and Prices and what affects them to Guarantees, delivery and returns.",
+            ],
+          },
+          {
+            h: "What makes a content brief worth sending to a writer?",
+            p: [
+              "A content brief is worth sending when it tells the writer what only you know: who the reader is, what the page must achieve, which sources to trust and what the page will add that the ranking pages lack. The Content Brief Generator drafts the structure, but the template cannot see search results, your site or your customers.",
+              "Before sending the brief, search the keyword and note what every ranking page covers, then add your own angle: a test, data, photos or examples. Google Search Central's guidance on helpful content asks whether content provides original information, reporting, research or analysis, and whether it provides substantial value when compared to other pages in search results.",
+              "Add what the template leaves out: the tone of voice, the sources the writer must use, the internal pages to link by their real addresses, the call to action that matches the goal, and a deadline when you work with freelancers. Delete headings that do not fit: How we compared the options belongs in a brief only if someone really compared the options.",
+            ],
+          },
+          {
+            h: "What is the difference between a content brief and a blog outline?",
+            p: [
+              "A content brief is the full instruction for a writer, and a blog outline is only the heading structure inside it. The Content Brief Generator adds the search intent, the reader, the angle, terms, questions, link targets and a word count to the headings.",
+              "Use the Blog Outline Generator when you will write the post yourself and need H2 and H3 headings with a note for each section. Use the Content Brief Generator when another writer needs to know what the page is for. To draft answers for the questions in a brief, the FAQ Generator returns eight questions with answers for a page topic.",
+            ],
+          },
+          {
+            h: "What are the limits of the Content Brief Generator?",
+            p: ["The Content Brief Generator drafts a plan. It does not research the keyword. Its limits:"],
+            list: [
+              "No search data. Neither mode looks at live search results, search volume or the pages that rank, so the intent, headings and word count are a starting point to check.",
+              "The goal does not change a template brief. The goal is printed in the brief and sent to the AI, but in template mode the intent, headings and length come from the keyword alone.",
+              "Template wording can be clumsy. To find the base term, the template drops common stop words and words such as best, top, vs, review and price, so questions read What is standing desk? and terms read how to choose standing desk. Add articles and fix capitals by hand.",
+              "Template terms are common modifiers such as cost, benefits, tips and mistakes, not researched keywords or entities.",
+              "AI briefs can be generic or wrong. The note under an AI result says to check every fact and edit the brief to fit your page.",
+              "Only the first 150 characters of the topic, and the first 120 of the keyword and of the audience, are used.",
+            ],
+          },
         ],
         faq: [
-          ["What should a content brief include?", "At minimum: the target keyword, search intent, the reader, the angle, a heading outline, questions to answer, sources or links to use and a rough length. Add tone and a deadline if you work with freelancers."],
-          ["How is search intent decided?", "By looking at what ranks. If the results are guides, the intent is informational. If they are comparisons or product pages, people want to choose or buy. Wording such as best, vs or price is a useful first clue."],
-          ["Is the suggested word count a rule?", "No. It is a rough starting point. The right length is whatever covers the topic for that reader, and the pages that already rank show what depth is expected."],
+          ["What should a content brief include?", "At minimum, a content brief includes the target keyword, the search intent, the reader, the angle, a heading outline, the questions to answer, the sources or pages to link and a rough length. The Content Brief Generator covers all of these; add the tone of voice, the call to action and a deadline when you work with freelancers."],
+          ["Is the suggested word count a rule?", "No. The suggested word count is a starting point, not a target. Google Search Central's guidance on helpful content says Google has no preferred word count, so the right length is whatever covers the topic for that reader, and the pages that already rank show the depth searchers expect. The template suggests about 800, 1,500 or 1,800 words, depending on the intent it guesses."],
+          ["Can I send the brief to a writer as it is?", "Edit it first. Check the intent against the pages that rank, delete headings that do not fit, replace the described link targets with real pages and add your own angle. A template brief says so in its warning, because its intent is guessed from the wording of the keyword and its terms are not researched keywords."],
+          ["Does the Content Brief Generator work for keywords in other languages?", "The AI mode receives your inputs as you typed them, but the template is English. The intent words and stop words the template recognises are English, so in template mode a keyword in another language is almost always treated as informational, and the headings come out in English."],
+          ["Is the Content Brief Generator free?", "Yes. The Content Brief Generator is free, with no sign-up, and template briefs have no usage limit. AI writing is shown as a premium feature; while it is switched off, every brief comes from the built-in patterns."],
         ],
       },
     },

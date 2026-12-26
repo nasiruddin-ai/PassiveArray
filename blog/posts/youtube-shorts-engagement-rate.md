@@ -2,6 +2,7 @@
 title: What is a good engagement rate on YouTube Shorts?
 description: How to calculate a Shorts engagement rate, why YouTube's view-count changes pushed it down, what counts as good, and which Studio metrics tell you more.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: good engagement rate on youtube shorts
 category: Engagement
 tools: youtube-engagement-rate-calculator, youtube-channel-quality-checker
@@ -13,9 +14,9 @@ A good engagement rate on YouTube Shorts is **4% to 6% of views**, and above 6% 
 
 The [YouTube engagement rate calculator](../../creator-tools/youtube-engagement-rate-calculator/) works out the rate for any channel from public data, with no login. This guide explains the formula, how YouTube's view-counting changes affect it, what "good" means for Shorts, and the metrics in YouTube Studio that tell you more than the rate can.
 
-## How to calculate a YouTube Shorts engagement rate
+## How do you calculate a YouTube Shorts engagement rate?
 
-Passive Array measures YouTube engagement **by views**, with the same formula as our [YouTube engagement rate benchmarks](../youtube-engagement-rate-benchmarks/):
+To calculate a YouTube Shorts engagement rate, add the Short's likes and comments, divide by its views and multiply by 100. Passive Array measures YouTube engagement **by views**, with the same formula as our [YouTube engagement rate benchmarks](../youtube-engagement-rate-benchmarks/):
 
 > Engagement rate = (likes + comments) / views x 100
 
@@ -46,7 +47,7 @@ Say a Short has 120,000 views, 4,800 likes and 90 comments. This is an example:
 
 ## What is a good engagement rate on YouTube Shorts?
 
-The same scale applies to Shorts and long videos on every YouTube tool on this site and in the Passive Array for YouTube extension:
+A good engagement rate on YouTube Shorts is 4% to 6% of views, above 6% is excellent, and 2% to 4% is average. The same scale applies to Shorts and long videos on every YouTube tool on this site and in the Passive Array for YouTube extension:
 
 | Engagement by views | Grade |
 |---|---|
@@ -60,15 +61,15 @@ This is our grading scale, not a YouTube figure. YouTube does not publish engage
 
 ### Shorts and long videos are not comparable
 
-Shorts usually score higher than long videos on the same channel, because the like button is on screen for the whole Short and the viewer is already holding the phone. A channel at 2% on long videos and 5% on Shorts is not "better at Shorts" by that comparison alone. Compare Shorts with Shorts and long videos with long videos.
+Shorts do not reliably score higher or lower than long videos, and 2026 studies point both ways. Sociality.io found Shorts ahead on the 100 biggest brand channels (a 1.90% median against 1.36% for long-form), while OverSeer found creators' short-form videos behind (2.71% against 3.48%), as our [YouTube engagement rate benchmarks](../youtube-engagement-rate-benchmarks/) show. A channel at 2% on long videos and 5% on Shorts is not "better at Shorts" by that comparison alone, because the two formats are watched and counted differently. Compare Shorts with Shorts and long videos with long videos.
 
 ### Size changes the picture
 
-Small channels usually post higher rates than large ones, on Shorts as on long-form. Most viewers of a small channel's Shorts are people who already like the creator. When a Short travels far through the Shorts feed, it reaches people who watch once and swipe on, and the rate falls even though the Short is a success. A 1.5% rate on a Short with 3 million views can be a better result than 8% on a Short with 2,000 views.
+Channel size is a weak guide to a Shorts engagement rate. In OverSeer's 2026 study, short-form engagement rose slightly with channel size and long-form barely changed across sizes, so a small channel cannot assume a higher rate. What moves a single Short's rate more is where its views come from. Most viewers of a Short shown mainly to subscribers are people who already like the creator. When a Short travels far through the Shorts feed, it reaches people who watch once and swipe on, and the rate falls even though the Short is a success. A 1.5% rate on a Short with 3 million views can be a better result than 8% on a Short with 2,000 views.
 
-## How YouTube counts Shorts views, and why it matters
+## How does YouTube count Shorts views, and why does it matter?
 
-Your engagement rate has views at the bottom of the fraction, so the way YouTube counts a view changes the rate directly. It has changed twice.
+Since 31 March 2025, YouTube counts a Shorts view on every start or replay, with no minimum watch time, so Shorts engagement rates are lower than they were for the same likes and comments. Views sit at the bottom of the engagement rate fraction, so the way YouTube counts a view changes the rate directly. YouTube's view counting for Shorts has changed twice.
 
 | Date | What changed, per YouTube Help |
 |---|---|
@@ -89,9 +90,9 @@ Three practical consequences:
 - **A falling rate after March 2025 is not necessarily a falling audience.** Check whether likes and comments per Short also fell. If they held steady while views rose, the count changed, not the response.
 - **Loops inflate views but not engaged views.** A short, loopable Short can collect many replays. Each replay can add a view, while YouTube Help says engaged views do not include loops.
 
-## Engaged views: a second rate for your own Shorts
+## What are engaged views, and should you use them for Shorts?
 
-For your own channel, YouTube Studio shows **engaged views** for each Short. YouTube Help defines them as "how many times viewers stayed to watch past the initial seconds, not including any loops." YouTube's August 2026 explainer adds that "the vast majority of analytics remain anchored on engaged views", including click-through rate, average view duration and retention.
+Engaged views are YouTube Studio's count of Shorts views where the viewer stayed past the first seconds, without loops, and they give a second, cleaner engagement rate for your own Shorts. For your own channel, YouTube Studio shows **engaged views** for each Short. YouTube Help defines them as "how many times viewers stayed to watch past the initial seconds, not including any loops." YouTube's August 2026 explainer adds that "the vast majority of analytics remain anchored on engaged views", including click-through rate, average view duration and retention.
 
 That gives you a second, private version of the rate:
 
@@ -109,9 +110,9 @@ Keep the two apart. The rate on engaged views is useful for comparing your own S
 
 ![Two cards comparing public views, which anyone can see, with engaged views, which only the channel owner sees in YouTube Studio](shorts-engagement-rate-denominators.webp "Use public views to compare channels and engaged views to compare your own Shorts.")
 
-## The Shorts metrics that matter more than the rate
+## Which Shorts metrics matter more than engagement rate?
 
-Engagement rate tells you how viewers reacted. For Shorts, YouTube Studio has metrics that show something earlier: whether viewers stayed at all.
+For Shorts, Stayed to watch, engaged views and average view duration in YouTube Studio matter more than engagement rate, because they show whether viewers stayed at all, before anyone decides to like or comment.
 
 ### Stayed to watch
 
@@ -135,9 +136,9 @@ YouTube Help says average view duration for Shorts is "calculated from engaged v
 
 Our guide to [YouTube Analytics](../youtube-analytics-explained/) explains where each report lives in Studio.
 
-## How to improve your Shorts engagement rate
+## How do you improve your Shorts engagement rate?
 
-These steps work on the parts of the formula you control: whether people stay, and whether they react.
+To improve a Shorts engagement rate, earn the first seconds, ask one specific question, pin a comment that continues the Short, end on a reason to like, make Shorts for one audience, and avoid bought engagement. These steps work on the parts of the formula you control: whether people stay, and whether they react.
 
 ### 1. Earn the first seconds
 
@@ -163,7 +164,9 @@ Shorts are recommended to people likely to enjoy them. A channel whose Shorts ju
 
 YouTube's fake engagement policy says it "doesn't allow anything that artificially increases the number of views, likes, comments, or other metrics", and bought likes come from people who will never watch your Shorts again. Asking viewers to like or comment is allowed; paying for it or trading it is not. YouTube Help also notes that some likes may be marked invalid and periodically removed from the counts, so artificial likes can disappear later anyway.
 
-## Mistakes when judging Shorts engagement
+## What mistakes do people make when judging Shorts engagement?
+
+The common mistakes when judging Shorts engagement are comparing across formats or platforms, mixing old and new view counts, grading engaged-view rates on the public scale, reading a single Short, and missing that comments are off:
 
 - **Comparing Shorts with long videos.** Different formats, different rates. Grade each against its own kind.
 - **Comparing with TikTok rates.** Our TikTok formula counts shares as well as likes and comments, and TikTok's audience behaves differently. A Shorts rate and a [TikTok engagement rate](../tiktok-engagement-rate-benchmarks/) are not on the same scale.
@@ -172,7 +175,7 @@ YouTube's fake engagement policy says it "doesn't allow anything that artificial
 - **Reading one Short.** A single Short can swing far above or below the channel's usual rate. Use the last 10.
 - **Ignoring comments being off.** If comments are disabled, half the formula disappears and the rate drops.
 
-## For brands judging a Shorts creator
+## How should brands judge a Shorts creator's engagement?
 
 For a sponsored Short, average views and engagement by views on recent Shorts tell you most of what you need from public data. A creator whose Shorts average 200,000 views at 3% may deliver more than one averaging 20,000 views at 8%, depending on what you want from the deal.
 
@@ -201,7 +204,7 @@ On Passive Array's scale, 4% to 6% of views is good and above 6% is excellent, m
 
 ### What is the average engagement rate for YouTube Shorts?
 
-There is no official average. Published figures vary because they use different formulas and, since March 2025, a different way of counting Shorts views. On our scale, 2% to 4% of views is average, but small channels often score higher and very large Shorts lower.
+There is no official average. Published figures vary because they use different formulas and, since March 2025, a different way of counting Shorts views. On our scale, 2% to 4% of views is average. In OverSeer's 2026 study of creator videos, the median short-form rate was 2.71%, and Shorts that travel far beyond a channel's subscribers usually score lower.
 
 ### How do you calculate engagement rate on YouTube Shorts?
 

@@ -1,7 +1,8 @@
 ---
 title: YouTube for small business: a practical start
-description: How to set up a business YouTube channel: Brand Account or personal, permissions, verification, branding, your first ten videos and how to measure results.
+description: How to use YouTube for a small business: account type, staff access, phone verification, branding specs, Shorts, your first ten videos and what to measure.
 date: 2026-11-15
+updated: 2026-12-22
 keyword: youtube for small business
 category: For brands
 tools: youtube-keyword-generator, youtube-title-analyzer, youtube-video-ideas-generator
@@ -9,86 +10,90 @@ related: how-youtube-seo-works, how-to-rank-youtube-videos-on-google, how-to-gro
 image: YouTube for small business: a personal channel that only you manage compared with a Brand Account that can have multiple owners and managers
 ---
 
-To use YouTube for a small business, create a channel under the business name, give staff access with **channel permissions** instead of a shared password, **verify the channel by phone** to unlock custom thumbnails and videos longer than 15 minutes, and then publish videos that answer the questions customers already ask you. A channel is free. YouTube Help describes two kinds: a personal channel that "only you manage", and a channel with a business or other name, which uses a **Brand Account** that "can have multiple managers or owners." The setup takes an afternoon. The work is in the first ten videos.
+To use YouTube for a small business, create a free channel under the business name, give staff access with **channel permissions** instead of a shared password, **verify the channel by phone** to unlock custom thumbnails and videos longer than 15 minutes, and then publish videos that answer the questions customers already ask you. YouTube Help describes two kinds of channel: a personal channel that "only you manage", and a channel with a business or other name, which uses a **Brand Account** that "can have multiple managers or owners." The setup takes an afternoon. The real work for a small business is the first ten videos.
 
-This guide goes from an empty account to those ten videos: the account choice, the settings worth doing on day one, which videos suit a business, basic search optimisation, putting videos on your website and Google Business Profile, and what to measure. Every platform rule here was read on its official Help page on 15 November 2026. For topics, the free [YouTube keyword generator](../../creator-tools/youtube-keyword-generator/) turns one word about your trade into long-tail phrases and questions to check in YouTube search.
+This guide goes from an empty account to those ten videos: the account choice, the settings worth doing on day one, which videos suit a business, YouTube Shorts, basic search optimisation, putting videos on your website and Google Business Profile, and what to measure. Every platform rule in this guide was read on its official YouTube Help or Google Business Profile Help page, first on 15 November 2026 and again on 22 December 2026. For video topics, the free Passive Array [YouTube keyword generator](../../creator-tools/youtube-keyword-generator/) turns one word about your trade into long-tail phrases and questions to check in YouTube search.
 
-## Step 1: choose the account type
+## Is YouTube worth it for a small business?
 
-### Personal channel or Brand Account
+YouTube is worth it for a small business when customers research before they buy and ask questions that a short video can answer, such as how a service works, what it costs or how to fix a common problem. A YouTube channel costs nothing to create. The cost is the time to plan, film and edit each video.
 
-YouTube Help's "Create a YouTube channel" page gives two routes:
+This is our view, not a YouTube figure: a business channel pays off through enquiries, not view counts. A plumber's video that answers "how do I stop a dripping tap" may get a few hundred views a year and still bring in work, because every viewer has the problem the plumber solves. The limit is patience. A new channel has no history with YouTube's search and recommendations, so judge it after ten videos, not after one.
+
+## Should a business use a personal channel or a Brand Account?
+
+A business can use either a personal channel or a channel with a business name. YouTube Help's "Create a YouTube channel" page gives two routes:
 
 - **A personal channel**, described as a channel only you manage. You create it from Settings, under "Add or manage channel(s)", with a profile picture, a name and a handle.
-- **A channel with a business or other name.** This creates a Brand Account. Help says you and others "can jointly manage a Brand Account through your own Google Accounts", so "You won't need a separate username or password." A Brand Account "can have multiple owners and managers", and "must have one primary owner."
+- **A channel with a business or other name.** This route creates a Brand Account. YouTube Help says you and others "can jointly manage a Brand Account through your own Google Accounts", so "You won't need a separate username or password." A Brand Account "can have multiple owners and managers", and "must have one primary owner."
 
-Either can carry a business name. The real question is how other people will get access, and for that YouTube now points to a newer system.
+Either type of channel can carry a business name. The real question for a business is how other people will get access to the channel, and for that YouTube now points to channel permissions.
 
-### Give access with channel permissions
+## How do you give staff access to a business YouTube channel?
 
-Channel permissions let you invite people to the channel by email with a set role. Help calls this "safer than sharing your password or other sensitive sign in details", and tells Brand Account users to "switch to channel permissions".
+Give staff access to a business YouTube channel with channel permissions, which invite each person by email with a set role. YouTube Help says granting permissions "is safer than sharing your password", and tells Brand Account users to switch to channel permissions to manage access.
 
-| Role | What it can do, per YouTube Help |
+| Role | What the role can do, per YouTube Help |
 |---|---|
 | Owner | Everything, including deleting the channel and managing permissions |
-| Manager | View all channel data, manage permissions, edit details, publish and delete content. Cannot delete the channel |
-| Editor | Edit everything, upload and publish. Cannot manage permissions or delete published content |
+| Manager | Manage permissions, edit details, publish content and manage live streams. Cannot delete the channel |
+| Editor | Edit, upload and publish content, and delete drafts. Cannot manage permissions or delete the channel or published content |
 | Editor (Limited) | The same as Editor, without access to revenue data |
 | Viewer | View channel details and revenue data, with no editing |
 
-Help also lists a Subtitle Editor role and a Viewer (Limited) role. To invite someone from the YouTube Studio app: tap your profile picture, then **Settings**, then **Permissions**, tap **Invite**, enter their email address and choose a role. Help says an invitation "expires after 30 days."
+YouTube Help also lists a Subtitle Editor role and a Viewer (Limited) role. To invite someone from the YouTube Studio app: tap your profile picture, then **Settings**, then **Permissions**, tap **Invite**, enter their email address, choose a role and send the invitation. YouTube Help says an invitation expires 30 days after it is sent.
 
 ![Channel permission roles on YouTube: Owner, Manager, Editor and Viewer, and what each can do](business-channel-account-choice.webp "The main channel permission roles, from YouTube Help.")
 
-Our suggestion, not a YouTube rule: the business owner should be the Owner, on a Google Account the business controls. Give staff or a freelancer the Editor role, and remove access when someone leaves.
+Our suggestion, not a YouTube rule: the business owner should hold the Owner role, on a Google Account the business controls. Give staff or a freelancer the Editor role, and remove their access when they leave.
 
-## Step 2: set up the channel basics
+## What should a business set up on its YouTube channel first?
 
-All of this is in YouTube Studio under **Customization**, then **Profile**.
+A business should set up its channel name, handle, profile picture, banner, description, links and contact email before the first upload. All of these settings are in YouTube Studio under **Customization**, then **Profile**.
 
-### Name and handle
+### Channel name and handle
 
-Use the name customers know you by. Help says "You can change your channel name twice within a 14-day period", so it is not permanent, but pick one and keep it.
+Use the name customers know the business by. YouTube Help says "You can change your channel name twice within a 14-day period", so the name is not permanent, but pick one and keep it.
 
-The handle is the @name. Help describes handles as "short and unique channel identifiers", and the handle becomes your channel's address in the form youtube.com/@yourhandle. The rules: between 3 and 30 characters in most scripts, letters and numbers, with underscores, hyphens and periods allowed except at the start or end. Handles are not case-sensitive, and you can change yours twice within a 14-day period. If the name is not settled yet, [YouTube channel name ideas](../youtube-channel-name-ideas/) has a method for choosing one.
+The handle is the @name. YouTube Help describes handles as "short and unique channel identifiers", and the handle becomes the channel's address in the form youtube.com/@yourhandle. The handle rules: between 3 and 30 characters in most scripts, letters and numbers, with underscores, hyphens and periods allowed except at the start or end. Handles are not case-sensitive, and YouTube Help's profile page says you can change your handle twice within a 14-day period. If the name is not settled yet, [YouTube channel name ideas](../youtube-channel-name-ideas/) has a method for choosing one.
 
-### Profile picture, banner and watermark
+### Profile picture, banner and watermark sizes
 
-These specs are from YouTube Help's "Manage your channel branding" page.
+These image specs are from YouTube Help's "Manage your channel branding" page.
 
-| Image | Help's guideline |
+| Image | YouTube Help's guideline |
 |---|---|
 | Profile picture | JPG, GIF, BMP or PNG, not animated; no larger than 15 MB; renders at 98 x 98 pixels |
 | Banner | Minimum 2048 x 1152 pixels at 16:9; 6 MB or smaller |
 | Banner safe area | 1235 x 338 pixels for text and logos, at the minimum dimension |
 | Video watermark | Square, at least 150 x 150 pixels, under 1 MB |
 
-Use your logo as the profile picture, and keep the banner's text inside the safe area.
+Use the business logo as the profile picture, and keep the banner's text inside the safe area.
 
 ### Description, links and contact email
 
-- **Description.** Help says "Your description is accessible in the channel header." Say what the business does, who it serves and where, in plain words.
+- **Description.** YouTube Help says "Your description is accessible in the channel header." Say what the business does, who it serves and where, in plain words.
 - **Links.** "You can showcase up to 14 links on your channel Home tab", and "Your first link will be prominently displayed in the profile section near the subscribe button". Make the first link the page you most want visitors to reach: your booking page, shop or contact form.
-- **Contact info.** Add an email address here. Help describes it as the way others can reach you with business questions.
+- **Contact info.** Add an email address here. YouTube Help describes the field as the way others can get in touch with you for business questions.
 
-## Step 3: verify the channel
+## How do you verify a business YouTube channel?
 
-Verification here means confirming a phone number, not the grey tick. Go to youtube.com/verify. Help says "you'll be asked to enter a phone number", and YouTube sends a code by text or voice call. A phone number can be linked to no more than 2 channels per year.
+Verify a business YouTube channel by going to youtube.com/verify and confirming a phone number. Verification here means phone verification, not the grey tick. YouTube Help says "you'll be asked to enter a phone number", and YouTube sends a verification code by text or voice call. YouTube also checks that a phone number is linked to no more than 2 channels per year.
 
-Help lists what a verified channel can do:
+YouTube Help lists what a verified channel can do:
 
 - Upload videos longer than 15 minutes
 - Add custom thumbnails
 - Live stream
 - Appeal copyright claims
 
-A business needs at least the second one. [YouTube thumbnail size](../youtube-thumbnail-size/) has the dimensions.
+A business channel needs at least custom thumbnails. [YouTube thumbnail size](../youtube-thumbnail-size/) has the dimensions.
 
-There is a further tier. Help's feature access page says advanced features go to channels with "sufficient channel history", or sooner to those who verify their identity with a valid ID or video. Its list of advanced features includes clickable links in video descriptions and pinning comments. If the links in your descriptions are not clickable on a new channel, this is the setting to check.
+YouTube has a further tier. Help's feature access page says advanced features go to channels with enough channel history, or sooner to channels that verify with a valid ID or a video. The advanced features it lists include clickable links in long-form video descriptions, pinned comments, chapters and YouTube Studio Promotions. If the links in your video descriptions are not clickable on a new channel, check **Settings**, then **Channel**, then **Feature eligibility** in YouTube Studio.
 
-## Step 4: decide what to film
+## What videos should a small business make on YouTube?
 
-A business channel needs to answer the questions people ask before they buy. The four types below are our advice, not a YouTube rule.
+A small business should make videos that answer the questions people ask before they buy. The four video types below are our advice, not a YouTube rule.
 
 ### How-to videos
 
@@ -104,15 +109,15 @@ Take the question you answer most often by phone or email and answer it on camer
 
 ### Customer questions and stories
 
-A real problem a customer brought you, and how it was solved. Get the customer's permission before you film or name them.
+Film a real problem a customer brought you, and how the business solved it. Get the customer's permission before you film or name them.
 
-## Your first ten videos
+## What should a small business's first ten YouTube videos be?
 
-Here is one plan.
+A small business's first ten YouTube videos can follow one plan: one introduction, three how-tos, three FAQs, two demonstrations and one customer story.
 
 ![A plan for a small business's first ten YouTube videos: one introduction, three how-tos, three FAQs, two demonstrations and one customer story](first-ten-business-videos.webp "A suggested first ten videos, from this guide.")
 
-1. **Who we are and who we help.** Short. This becomes the video you feature at the top of the channel.
+1. **Who we are and who we help.** Short. The introduction becomes the video you feature at the top of the channel.
 2. **How-to: the most common small problem** in your trade.
 3. **FAQ: the price question.** "How much does [service] cost?" Give honest ranges and what changes them.
 4. **Demo: your main product or service**, start to finish.
@@ -123,78 +128,86 @@ Here is one plan.
 9. **How-to: a seasonal topic** that is coming up in the next two months.
 10. **A customer story**, with permission.
 
-To fill in the blanks, list the last twenty questions customers asked. Then run your main product or service through the [keyword generator](../../creator-tools/youtube-keyword-generator/), which groups phrases into how-tos, questions and comparisons. It does not show search volume, so check each phrase by typing it into YouTube. The [video ideas generator](../../creator-tools/youtube-video-ideas-generator/) takes what your channel is about and who watches it and returns twelve specific ideas, each with a hook and a format. [YouTube video ideas for beginners](../youtube-video-ideas-for-beginners/) has six more free ways to find topics.
+To fill in the blanks, list the last twenty questions customers asked. Then run your main product or service through the Passive Array [keyword generator](../../creator-tools/youtube-keyword-generator/), which sorts phrases into seven kinds of search intent, including how-tos, questions and comparisons. The keyword generator does not show search volume, so check each phrase by typing it into YouTube. The [video ideas generator](../../creator-tools/youtube-video-ideas-generator/) takes what your channel is about and who watches it and returns up to twelve specific ideas, each with a hook and a format. [YouTube video ideas for beginners](../youtube-video-ideas-for-beginners/) has six more free ways to find topics.
 
 Plan each video before you film: [how to write a YouTube script](../how-to-write-a-youtube-script/) shows a simple structure.
 
-## Step 5: basic search optimisation
+## How often should a small business post on YouTube?
 
-We have two full guides to search, so this is only the short version:
+YouTube Help sets no posting frequency, so the right schedule for a small business is one it can keep. Our suggestion: one video a week reaches the first ten videos in about ten weeks, and one every two weeks reaches them in about five months. A steady schedule matters more than a fast start, because the review point in this guide comes after ten videos.
 
-- **Title.** Use the phrase a customer would type, near the front. The [title analyzer](../../creator-tools/youtube-title-analyzer/) scores a title out of 100 on length, keyword position and click appeal, and shows each check separately.
+## Should a small business post YouTube Shorts?
+
+A small business can post YouTube Shorts as well as regular videos, and the two formats do different jobs. YouTube Help's "Understand three-minute YouTube Shorts" page says square or vertical videos up to three minutes long, uploaded on or after 15 October 2024, are categorised as Shorts.
+
+Our suggestion: use Shorts for one quick tip, a before-and-after or a 30-second cut of a demonstration, and keep full answers to customer questions in regular videos, where there is room to explain. A vertical clip of up to 30 seconds can also be reused on your Google Business Profile (see below). [How long can YouTube Shorts be](../how-long-can-youtube-shorts-be/) covers the length rules and their catches, and [YouTube Shorts SEO](../youtube-shorts-seo/) covers getting Shorts found.
+
+## How do you optimise business videos for YouTube search?
+
+Optimise a business video for YouTube search by putting the customer's own phrase in the title, saying what the video covers in the description, and giving the answer early. Passive Array has two full guides to search, so this is only the short version:
+
+- **Title.** Use the phrase a customer would type, near the front. The Passive Array [title analyzer](../../creator-tools/youtube-title-analyzer/) scores a title out of 100, weighted across length, keyword position, click appeal and trust, and shows each check separately.
 - **Description.** Two or three sentences that say what the video covers, then your link and contact details. [YouTube description templates](../youtube-description-templates/) has layouts to copy.
 - **Say the answer early.** Give the answer first, then the detail.
-- **Location.** If you serve one area, say the town or region in the video and the description.
+- **Location.** If the business serves one area, say the town or region in the video and in the description.
 
 [How YouTube SEO works](../how-youtube-seo-works/) explains what YouTube search ranks on and gives a step-by-step process. [How to rank YouTube videos on Google](../how-to-rank-youtube-videos-on-google/) covers getting a video into Google's results.
 
-## Step 6: put the videos where customers already are
+## How do you put YouTube videos on a business website?
 
-### On your website
-
-YouTube Help gives the embed steps: open the video on a computer, click **Share**, then **Embed**, copy the HTML code and paste it into your website's HTML. Useful details from the same page:
+Put a YouTube video on a business website with the embed code. YouTube Help gives the steps: open the video on a computer, click **Share**, then **Embed**, copy the HTML code and paste it into your website's HTML. Two useful details from the same Help page:
 
 - **Privacy-enhanced mode.** Change the domain in the embed code from youtube.com to youtube-nocookie.com.
-- **Autoplay.** Help says autoplayed embeds do not count as views.
+- **Autoplay.** YouTube Help says "Embedded videos that are autoplayed don't increment video views."
 
-Put each video on the page it belongs to, such as the demo on the product page.
+Put each video on the page it belongs to, such as the demonstration video on the product page.
 
-### On your Google Business Profile
+## Can you add YouTube videos to a Google Business Profile?
 
-Here is exactly what Google's Business Profile Help documents.
+You cannot embed a YouTube video in a Google Business Profile, as far as Google's Business Profile Help documents, but you can upload short video files and link your YouTube channel.
 
-**You can upload video files to the profile.** They are separate uploads, not YouTube embeds. The requirements are:
+**You can upload video files to the profile.** These are separate uploads, not YouTube embeds. Google's requirements are:
 
 - Duration: "Up to 30 seconds long"
 - File size: "Up to 75 MB"
 - Resolution: "720p or higher"
 
-To add one, search for your business on Google Search or Maps while signed in, click **Photos**, then **Add photos**, and select the video. Help says "Your photos and videos show up on Google only after you verify your Business Profile", and that they can take up to 24 to 48 hours to appear. So a 30-second cut of your demo video works here. A ten-minute how-to does not.
+To add a video, search for your business on Google Search or Maps while signed in, click **Photos**, then **Add photos**, and select the video file. Google's Help says "Your photos and videos show up on Google only after you verify your Business Profile", and that they can take up to 24 to 48 hours to appear. A 30-second cut of a demonstration video works here. A ten-minute how-to does not.
 
-**You can add your YouTube channel as a social profile.** In the Business Profile, go to **Edit profile**, then **Contact**, and next to "Social profiles" choose YouTube and paste your channel address. Help accepts the youtube.com/@handle format and says "You can add one link per social media platform." It also says social media links are "currently available in select regions", so the option may not be on your profile.
+**You can add your YouTube channel as a social profile.** In the Business Profile, go to **Edit profile**, then **Contact**, and next to "Social profiles" choose YouTube and paste your channel address. Google's Help accepts the youtube.com/@handle format and says "You can add one link per social media platform." Google's Help also says social media links are "currently available in select regions", so the option may not appear on every profile.
 
 We could not find an official page saying that a YouTube video can be embedded in a Business Profile, or that a linked channel changes how the profile ranks, so this guide makes neither claim.
 
-## Step 7: measure results
+## How do you measure YouTube results for a small business?
 
-On a computer, YouTube has renamed the Analytics page. Help says: "We've updated the 'Analytics' page to the 'Insights' page on desktop." Open YouTube Studio and click it in the left menu. The tabs a business needs:
+Measure YouTube results for a small business in YouTube Studio's Insights page and in the enquiries the videos bring. On a computer, YouTube has renamed the Analytics page. YouTube Help says: "We've updated the 'Analytics' page to the 'Insights' page on desktop." Open YouTube Studio and click **Insights** in the left menu. The tabs a business needs:
 
-| Tab | What Help says it shows | What to look for |
+| Tab | What YouTube Help says the tab shows | What to look for |
 |---|---|---|
-| Overview | "a summary of how your channel and videos are performing" | Which of your ten videos is ahead |
-| Reach | How your audience is discovering you: impressions, impressions click-through rate, views and unique viewers | Whether the title and thumbnail earn clicks |
-| Engagement | "how long your audience is watching your videos": watch time and average view duration | Where people stop watching |
-| Audience | "who is watching your videos", including new, casual and regular viewers | Whether new viewers come back |
-| Trends | "what your audience and viewers across YouTube are searching for" | Topics for the next videos |
+| Overview | "High-level summary of your content performance" | Which of your ten videos is ahead |
+| Reach | "How your audience found your content": impressions, impressions click-through rate, views and unique viewers | Whether the title and thumbnail earn clicks |
+| Engagement | "How your audience interacts with your content": watch time and average view duration | Where people stop watching |
+| Audience | "The type of audience that is watching your content", including new, casual and regular viewers | Whether new viewers come back |
+| Trends | What your audiences are viewing, to "discover content gaps for your next video" | Topics for the next videos |
 
 [YouTube Analytics explained](../youtube-analytics-explained/) goes through the reports one by one.
 
-Track these as well, outside YouTube:
+Track two things outside YouTube as well:
 
-- **Clicks on your links.** Use a separate tagged link in your channel links and descriptions so your website analytics can tell YouTube visitors apart.
+- **Clicks on your links.** Use a separate tagged link in your channel links and video descriptions so your website analytics can tell YouTube visitors apart.
 - **Enquiries that mention a video.** Add "How did you hear about us?" to your contact form and ask on the phone.
 
-Review after ten videos. Make more of the type that brought enquiries, not only the type that got views.
+Review after ten videos. Make more of the video type that brought enquiries, not only the type that got views.
 
-## When to consider ads or creators
+## When should a small business pay for YouTube ads or creators?
 
-Two paid routes are worth a look once you have a video worth showing.
+A small business should pay for YouTube ads or creators only once the channel has a few useful videos and a working link to the business website. Two paid routes are worth a look at that point.
 
-**Ads.** YouTube Studio has a **Promotions** tab under Content, where you can promote one of your own videos with a goal, an audience, a budget and an end date. It needs a linked Google Ads account. The video must be public or unlisted and at least 10 seconds long. Help notes that "Subscribers and watch-time earned through Promote don't contribute towards YouTube Partner Program eligibility". [YouTube ad formats and specs](../youtube-ad-formats/) covers every format and what to upload.
+**Ads.** YouTube Studio has a **Promotions** tab under Content, where you can promote one of your own videos with a goal, an audience, a budget and an end date. Promotions needs a Google Ads account with billing set up, and the video must be public or unlisted and at least 10 seconds long. YouTube Help notes that "Subscribers and watch-time earned through Promote don't contribute towards YouTube Partner Program eligibility". YouTube's feature access page lists YouTube Studio Promotions among the advanced features, so a new channel may need channel history or ID verification first. [YouTube ad formats and specs](../youtube-ad-formats/) covers every format and what to upload.
 
 **Creators.** A local or niche creator can show your product to an audience that already trusts them. [How influencer marketing works](../how-influencer-marketing-works/) explains the deal types, pricing and disclosure.
 
-Do neither before the channel has a few useful videos and a working link to your site. For the longer game of building subscribers, see [how to grow a YouTube channel](../how-to-grow-a-youtube-channel/).
+For the longer game of building subscribers, see [how to grow a YouTube channel](../how-to-grow-a-youtube-channel/).
 
 ## Sources
 
@@ -206,6 +219,7 @@ Do neither before the channel has a few useful videos and a working link to your
 - YouTube Help: [Manage your channel branding](https://support.google.com/youtube/answer/10456525) (profile picture, banner, watermark)
 - YouTube Help: [Verify your YouTube account](https://support.google.com/youtube/answer/171664) (phone verification and what it unlocks)
 - YouTube Help: [Learn about feature access for YouTube Creators](https://support.google.com/youtube/answer/9890437) (advanced features)
+- YouTube Help: [Understand three-minute YouTube Shorts](https://support.google.com/youtube/answer/15424877) (Shorts length and aspect ratio)
 - YouTube Help: [Embed videos & playlists](https://support.google.com/youtube/answer/171780) (embed steps and options)
 - Google Business Profile Help: [Manage your Business Profile photos & videos](https://support.google.com/business/answer/6103862) (video requirements, verification, timing)
 - Google Business Profile Help: [Manage your social media links](https://support.google.com/business/answer/13580646) (YouTube as a social profile, regions)
@@ -216,20 +230,24 @@ Do neither before the channel has a few useful videos and a working link to your
 
 ### How do I use YouTube for my business?
 
-Create a channel under the business name, verify it by phone, and publish videos that answer the questions customers ask before buying: how-tos, product demonstrations and frequently asked questions. Put a link to your website first in the channel links and in every description, embed the videos on your site, and track the enquiries they bring.
+Create a channel under the business name, verify it by phone, and publish videos that answer the questions customers ask before buying: how-tos, product demonstrations and frequently asked questions. Put a link to your website first in the channel links and in every video description, embed the videos on your site, and track the enquiries they bring.
 
 ### Do I need a Brand Account for a business YouTube channel?
 
-Not necessarily. A Brand Account lets several people own or manage a channel through their own Google Accounts. But YouTube Help now tells Brand Account users to switch to channel permissions, which let you invite people by email with a specific role. Either way, do not share a password.
+A business YouTube channel does not need a Brand Account to give several people access. A Brand Account lets several people own or manage a channel through their own Google Accounts, but YouTube Help now tells Brand Account users to switch to channel permissions, which invite people by email with a specific role. Either way, do not share a password.
 
 ### What kind of videos should a small business post on YouTube?
 
-Videos that answer real customer questions. How-to videos on problems related to what you sell, demonstrations of your product or service, one-question FAQ videos, and customer stories filmed with permission.
+A small business should post videos that answer real customer questions: how-to videos on problems related to what it sells, demonstrations of its product or service, one-question FAQ videos, and customer stories filmed with permission.
 
 ### How do I verify a business YouTube channel?
 
-Go to youtube.com/verify, enter a phone number and type in the code YouTube sends by text or voice call. YouTube Help says this unlocks videos longer than 15 minutes, custom thumbnails, live streaming and copyright claim appeals.
+Go to youtube.com/verify, enter a phone number and type in the code YouTube sends by text or voice call. YouTube Help says phone verification unlocks videos longer than 15 minutes, custom thumbnails, live streaming and copyright claim appeals.
+
+### Should a small business use YouTube Shorts?
+
+A small business can use YouTube Shorts for quick tips and short demonstrations alongside regular videos. YouTube Help says square or vertical videos up to three minutes long, uploaded on or after 15 October 2024, count as Shorts.
 
 ### Can I add YouTube videos to my Google Business Profile?
 
-You can upload video files directly to the profile, and Google's Help says they must be up to 30 seconds long, up to 75 MB and 720p or higher. You can also add your YouTube channel as a social profile link, although Google says that option is available in select regions. Google's Help does not describe embedding a YouTube video in the profile.
+You can upload video files directly to a Google Business Profile, and Google's Help says they must be up to 30 seconds long, up to 75 MB and 720p or higher. You can also add your YouTube channel as a social profile link, although Google says that option is available in select regions. Google's Help does not describe embedding a YouTube video in the profile.

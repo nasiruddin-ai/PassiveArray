@@ -1,7 +1,8 @@
 ---
 title: How to track TikTok follower growth for free
-description: Where TikTok shows your follower history, how to log any account's growth by hand each week, and how to turn the numbers into growth and fake-follower checks.
+description: Track your own TikTok followers in TikTok Studio > Analytics > Followers. For any other account, log followers weekly and compare growth per 1,000 views.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to track tiktok followers
 category: Growth
 tools: tiktok-audit, tiktok-engagement-rate-calculator, tiktok-account-comparison
@@ -13,11 +14,11 @@ To track your own TikTok followers, open **TikTok Studio**, go to **Analytics** 
 
 That log becomes useful once you put it next to views and engagement. A follower count on its own tells you how big an account is. Followers gained per week, per 1,000 views and against total likes tell you whether it is growing for the right reasons. The [TikTok account audit](../../creator-tools/tiktok-audit/) on this site scores 30-day growth alongside engagement, reach and authenticity, from numbers you type in.
 
-One thing to be clear about first: Passive Array does **not** track TikTok accounts automatically. The TikTok tools here work from figures you enter, because TikTok does not offer an open, free API for reading other accounts' stats. Any site that claims to show a minute-by-minute TikTok follower count for any account is either estimating or collecting data in ways TikTok has not offered publicly. Treat those numbers with care.
+One thing to be clear about first: Passive Array does **not** track TikTok accounts automatically. The TikTok tools here work from figures you enter, because TikTok does not offer an open, free API for reading other accounts' stats: its Research API is limited to approved non-profit academic researchers, and its Display API shows an account's data only to apps that account has authorised. Any site that claims to show a minute-by-minute TikTok follower count for any account is either estimating or collecting data in ways TikTok has not offered publicly. Treat those numbers with care.
 
-## Where TikTok shows your own follower growth
+## Where does TikTok show your own follower growth?
 
-TikTok's own analytics live in **TikTok Studio**, which TikTok Support describes on both the app and the web. TikTok says both Personal and Business accounts get general analytics, and that you need at least one public video posted before analytics will show.
+TikTok shows your own follower growth in the Followers section of TikTok Studio's Analytics. TikTok's own analytics live in **TikTok Studio**, which TikTok Support describes on both the app and the web. TikTok says both Personal and Business accounts get general analytics, and that you need at least one public video posted before analytics will show.
 
 ### In the app
 
@@ -35,20 +36,20 @@ TikTok's own analytics live in **TikTok Studio**, which TikTok Support describes
 
 TikTok Support notes that you may need to turn analytics on before some metrics appear. If a section is empty, check that your account has a public video and look for a prompt to enable analytics in TikTok Studio.
 
-### What the Followers view is good for
+### What is the TikTok Studio Followers view good for?
 
 The Followers section answers three questions well: how many followers you gained or lost in a period, which days the jumps happened, and who your followers are, such as where they are based. Use the daily chart to match spikes with specific videos. If followers jumped on a Tuesday, open the Content tab and find what you posted on Monday or Tuesday.
 
-What it does not do well is keep a long, clean record you can compare across months and against other accounts. Date ranges on the analytics screens have changed over the years, and you cannot line your numbers up against a competitor's in the app. That is the job of your own log.
+What the Followers view does not do well is keep a long, clean record you can compare across months and against other accounts. Date ranges on the analytics screens have changed over the years, and you cannot line your numbers up against a competitor's in the app. That is the job of your own log.
 
-## How to track any TikTok account's followers by hand
+## How do you track any TikTok account's followers for free?
 
-The free method that works for any public account, yours or someone else's, is a weekly snapshot in a spreadsheet. It takes about five minutes a week per account.
+The free method that works for any public account, yours or someone else's, is a weekly snapshot in a spreadsheet. A weekly snapshot takes about five minutes per account.
 
 1. **Pick a fixed day and time.** Same day each week, roughly the same hour. Growth comparisons only work when the gaps are equal.
 2. **Open the profile.** Note **followers** and **total likes** from the top of the page.
 3. **Average the last 12 videos.** Write down average views, likes, comments and shares across the 12 most recent videos. Skip pinned videos, which are usually old hits.
-4. **Note how many videos were posted that week.** This explains a lot of later swings.
+4. **Note how many videos were posted that week.** The weekly video count explains a lot of later swings.
 5. **Write the exact figure if you can.** Profiles round large counts (12.3K, 1.2M). For your own account, use TikTok Studio, which shows exact figures. For someone else's, rounding hides small weekly changes, so track monthly instead of weekly once an account passes about 100,000 followers.
 6. **Work out the change.** Weekly growth % = (this week's followers minus last week's) / last week's followers x 100.
 
@@ -68,9 +69,9 @@ A sheet with these columns is enough:
 | Videos posted this week | Count | Explains dips and jumps |
 | Notes | Viral video, collab, break, trend | Context you will forget otherwise |
 
-### A worked example
+### Worked example: four weeks of a cooking account's follower log
 
-Say a cooking account logs these numbers over four weeks. This is an example, not real data:
+A cooking account logs these numbers over four weeks. The figures are an example, not real data:
 
 | Week | Followers | Net change | Growth % | Views that week |
 |---|---|---|---|---|
@@ -82,23 +83,23 @@ Say a cooking account logs these numbers over four weeks. This is an example, no
 
 ![Bar chart of example weekly follower gains: +250, +160, +690 in the viral week 3, and +120](tiktok-weekly-follower-gains-example.webp "Example numbers: most of the growth came from one week.")
 
-Over the four weeks the account grew from 8,200 to 9,420, which is 14.9%. That looks strong, but most of it came from week 3, when one video reached far beyond the usual audience.
+Over the four weeks the account grew from 8,200 to 9,420, which is 14.9%. The total looks strong, but most of it came from week 3, when one video reached far beyond the usual audience.
 
-Now divide followers gained by views, per 1,000 views. Week 1: 250 / 60 = about 4.2 followers per 1,000 views. Week 3: 690 / 410 = about 1.7. The viral video brought many more followers in total, but each viewer was less likely to follow. That is normal: a video pushed to a wide For You audience reaches many people who enjoy one video but are not interested in the account. The useful lesson is in week 1: whatever was posted that week converted viewers into followers at more than twice the rate.
+Now divide followers gained by views, per 1,000 views. Week 1: 250 / 60 = about 4.2 followers per 1,000 views. Week 3: 690 / 410 = about 1.7. The viral video brought many more followers in total, but each viewer was less likely to follow. A lower follow rate on a viral video is normal: a video pushed to a wide For You audience reaches many people who enjoy one video but are not interested in the account. The useful lesson is in week 1: whatever was posted that week converted viewers into followers at more than twice the rate.
 
-### Followers per 1,000 views: the number to watch
+### Why is followers per 1,000 views the number to watch?
 
-Growth % tells you how fast you are growing. Followers per 1,000 views tells you **why**. If views rise and followers per 1,000 views stays steady, your content is reaching more of the right people. If views rise and followers per 1,000 views drops sharply, you are reaching people who do not want more of the same. If views are flat and followers per 1,000 views rises, your videos are becoming more of a reason to follow, even without more reach.
+Followers per 1,000 views tells you why an account is growing, while growth % only tells you how fast. Followers per 1,000 views tells you **why**. If views rise and followers per 1,000 views stays steady, your content is reaching more of the right people. If views rise and followers per 1,000 views drops sharply, you are reaching people who do not want more of the same. If views are flat and followers per 1,000 views rises, your videos are becoming more of a reason to follow, even without more reach. Followers per 1,000 views = followers gained / views x 1,000.
 
-For your own account, TikTok Studio gives exact video views for the period, so this figure is accurate. For someone else's, use the sum of views on videos posted that week as a rough stand-in. It will miss views on older videos, so compare accounts with each other only when you measured them the same way.
+For your own account, TikTok Studio gives exact video views for the period, so this figure is accurate. For someone else's, use the sum of views on videos posted that week as a rough stand-in. The stand-in misses views on older videos, so compare accounts with each other only when you measured them the same way.
 
-## Turn the log into checks that mean something
+## How do you turn a TikTok follower log into health checks?
 
-A follower log answers "how fast". These checks answer "how healthy". Each one uses numbers you already wrote down.
+A follower log answers "how fast". Four checks answer "how healthy", and each one uses numbers you already wrote down.
 
 ### Engagement rate by views
 
-Take the averages from your last 12 videos and put them into the [TikTok engagement rate calculator](../../creator-tools/tiktok-engagement-rate-calculator/). It uses the same formulas as our [TikTok engagement rate benchmarks](../tiktok-engagement-rate-benchmarks/):
+Take the averages from your last 12 videos and put them into the [TikTok engagement rate calculator](../../creator-tools/tiktok-engagement-rate-calculator/). The calculator uses the same formulas as our [TikTok engagement rate benchmarks](../tiktok-engagement-rate-benchmarks/):
 
 > Engagement rate by views = (likes + comments + shares) / views x 100
 >
@@ -108,17 +109,17 @@ The rate by views is the headline, because most TikTok views come from the For Y
 
 ### Likes to followers
 
-Divide total profile likes by followers. The [TikTok likes to followers ratio](../../creator-tools/tiktok-likes-to-followers-ratio/) labels the result: 10 to 40 likes per follower is healthy on its scale, under 5 is low. Because total likes build up over the whole life of the account, this ratio moves slowly. That makes it a good sanity check on a sudden follower jump: if followers double in a week and total likes barely move, the new followers did not come from videos people liked.
+Divide total profile likes by followers. The [TikTok likes to followers ratio](../../creator-tools/tiktok-likes-to-followers-ratio/) labels the result: 10 to 40 likes per follower is healthy on its scale, under 5 is low. Because total likes build up over the whole life of the account, the likes-to-followers ratio moves slowly, which makes it a good sanity check on a sudden follower jump: if followers double in a week and total likes barely move, the new followers did not come from videos people liked.
 
 ### Fake follower signals
 
-Bought followers do not watch. The [TikTok fake follower estimator](../../creator-tools/tiktok-fake-follower-checker/) checks whether average views, likes and comments match the follower count, and lists every red flag it finds, such as average views under 5% of followers or comments under 0.5% of likes. It is an estimate from public numbers, not proof. Our guide to [spotting fake followers on Instagram and TikTok](../how-to-spot-fake-followers/) explains each signal and the innocent reasons it can fire.
+Bought followers do not watch. The [TikTok fake follower estimator](../../creator-tools/tiktok-fake-follower-checker/) checks whether average views, likes and comments match the follower count, and lists every red flag it finds, such as average views under 5% of followers or comments under 0.5% of likes. The result is an estimate from public numbers, not proof. Our guide to [spotting fake followers on Instagram and TikTok](../how-to-spot-fake-followers/) explains each signal and the innocent reasons it can fire.
 
 ### The full audit
 
 The TikTok account audit combines these into one 0 to 100 score: engagement (30 points), reach (25), authenticity (25), 30-day growth (10) and posting consistency (10). Growth scores full marks at +8% in 30 days and zero at a 2% loss or worse. Your log gives you the follower count from 30 days ago, which is the one figure people usually do not have. If you leave it blank, the audit gives growth a neutral 5 of 10.
 
-## How to compare your growth with other accounts
+## How do you compare your TikTok growth with other accounts?
 
 Tracking one account tells you whether you are improving. Tracking three or four similar accounts tells you whether your improvement is good for your niche and size.
 
@@ -128,9 +129,9 @@ Tracking one account tells you whether you are improving. Tracking three or four
 4. **Put them side by side.** The [compare TikTok accounts](../../creator-tools/tiktok-account-comparison/) tool takes two or three accounts and marks the leader on each row: likes per follower, views per follower, engagement by views and share rate.
 5. **Look at what the leader posted.** When a comparable account pulls ahead for two or three weeks, its recent videos usually show why: a new series, a format change, a collaboration.
 
-## Tracking follower milestones that matter
+## Which TikTok follower milestones matter?
 
-Some follower numbers have real consequences, so they are worth tracking against a target date.
+The TikTok follower milestone with a real consequence is 10,000 followers, the threshold for the Creator Rewards Program, so it is worth tracking against a target date.
 
 | Milestone | What it unlocks, per TikTok | Other conditions |
 |---|---|---|
@@ -140,9 +141,9 @@ TikTok's Creator Rewards Program terms say the follower and view counts must be 
 
 For brand deals, follower count matters less than you might think. A sponsored TikTok is usually judged on the views it gets, which is why our guide to [pricing a sponsored TikTok](../how-much-to-charge-for-a-sponsored-tiktok/) starts from average views. Your log is still valuable here: a steady growth line and stable engagement over three months is good evidence to put in a [creator media kit](../how-to-make-a-creator-media-kit/).
 
-## What makes follower counts jump or drop
+## Why do TikTok follower counts jump or drop?
 
-When your log shows a sudden change, the cause is usually one of these.
+A sudden change in a TikTok follower log usually has one of six causes.
 
 - **One video reached far beyond your audience.** The biggest single cause of jumps. Check the Content tab for the video with unusual views in that period.
 - **A collaboration, stitch or duet with a larger account.** Their audience saw you, and some followed.
@@ -151,7 +152,7 @@ When your log shows a sudden change, the cause is usually one of these.
 - **TikTok removed inauthentic followers.** TikTok's community guidelines say that when it detects inauthentic metrics it will remove fake likes, followers or other inflated signals. A sudden drop with no change in your posting can be this, and it can happen to accounts that never bought anything, because bots sometimes follow real accounts.
 - **People unfollowed after a change of topic.** If you switch subjects, some followers who came for the old topic leave. A small, steady decline after a change is normal.
 
-## Mistakes that make tracking useless
+## What mistakes make TikTok follower tracking useless?
 
 - **Checking every day.** Daily numbers are noisy. Weekly snapshots show the trend; daily ones show random swings that lead to bad decisions.
 - **Comparing raw follower gains between accounts of different sizes.** 500 new followers is huge for a 5,000-follower account and tiny for a 500,000 one. Use growth %.
@@ -160,7 +161,7 @@ When your log shows a sudden change, the cause is usually one of these.
 - **Trusting live-counter sites blindly.** Without an official public feed, these are often estimates. If one disagrees with the profile, the profile is right.
 - **Buying followers to "kick-start" the graph.** TikTok's community guidelines do not allow services that artificially boost engagement or trick the recommendation system. Bought followers do not watch, so your views per follower and engagement rate fall, and the Creator Rewards terms require authentic followers.
 
-## For brands checking a creator's growth
+## How should brands check a TikTok creator's follower growth?
 
 If you are about to pay a creator, a few weeks of your own log beats any screenshot. Start logging when you first shortlist an account. Then:
 
@@ -178,16 +179,18 @@ Our checklist for [vetting a creator before you pay](../how-to-vet-an-influencer
 - TikTok: [Creator Rewards Program Terms (US)](https://www.tiktok.com/legal/page/global/creator-rewards-program-us/en), last updated 20 July 2026
 - TikTok Community Guidelines: [Integrity and Authenticity](https://www.tiktok.com/community-guidelines/en/integrity-authenticity)
 - TikTok Newsroom: [5 tips for TikTok creators](https://newsroom.tiktok.com/5-tips-for-tiktok-creators?lang=en), 30 July 2020
+- TikTok for Developers: [Research API](https://developers.tiktok.com/products/research-api/)
+- TikTok for Developers: [Display API](https://developers.tiktok.com/products/display-api/)
 
 ## Frequently asked questions
 
 ### How do I see my TikTok follower history?
 
-Open TikTok Studio from the menu on your profile, go to Analytics and choose the Followers section. It shows your follower count over time and details about your followers. On the web, the same section is at tiktok.com/tiktokstudio. You need at least one public video for analytics to show.
+Open TikTok Studio from the menu on your profile, go to Analytics and choose the Followers section. The Followers section shows your follower count over time and details about your followers. On the web, the same section is at tiktok.com/tiktokstudio. You need at least one public video for analytics to show.
 
 ### Can I track someone else's TikTok followers for free?
 
-Yes, by hand. Note the follower count and total likes from their profile on the same day each week, and log them in a spreadsheet with average views and engagement from their last 12 videos. Only the account owner can see TikTok's own analytics.
+Yes, you can track someone else's TikTok followers for free by hand. Note the follower count and total likes from their profile on the same day each week, and log them in a spreadsheet with average views and engagement from their last 12 videos. Only the account owner can see TikTok's own analytics.
 
 ### Is there a free TikTok engagement rate tracker?
 
@@ -195,7 +198,7 @@ There is no free tool that reads any account's TikTok engagement automatically, 
 
 ### How can I check if a TikTok account has fake followers for free?
 
-Compare the follower count with what the videos actually get. Very low average views compared with followers, few comments compared with likes, and low total likes per follower are the main warning signs. A free TikTok fake follower estimator scores these from the profile numbers, but it is an estimate, not proof.
+Compare the follower count with what the videos actually get. Very low average views compared with followers, few comments compared with likes, and low total likes per follower are the main warning signs. A free TikTok fake follower estimator scores these from the profile numbers, but the score is an estimate, not proof.
 
 ### How many followers do you need for the TikTok Creator Rewards Program?
 

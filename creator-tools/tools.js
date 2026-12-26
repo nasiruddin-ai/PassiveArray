@@ -53,7 +53,7 @@ const tools = [
     api: "youtube",
     action: "channel",
     short: "Look up any channel's subscribers, views, uploads and average views per video.",
-    intro: "Paste a channel link, @handle or name. You get the current subscriber count plus totals and averages taken from the channel's last 10 uploads.",
+    intro: "Look up any YouTube channel's subscriber count, total views and video count from the official YouTube Data API, plus average views, likes and comments on its last 10 uploads. Paste a channel link, @handle or name; no sign-up needed.",
     inputs: [{ id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" }],
     how: [
       "Data comes straight from the YouTube Data API, so numbers match what YouTube shows publicly.",
@@ -76,8 +76,7 @@ const tools = [
       "YouTube hides video tags on the watch page, but they remain part of public API metadata for competitor research.",
       "Copy the comma-separated list straight into YouTube Studio (up to 500 characters total).",
     ],
-    seoTitle: "Free YouTube Tag Extractor: View & Copy Video Tags | Passive Array",
-    seoDescription: "Extract and copy the exact tags from any YouTube video or Short for free. Paste a video URL to see all tags, character count, views, and engagement.",
+    // seoTitle, seoDescription, guideUpdated, guide and faq: creator-tools/guides/youtube-tag-extractor.js
   },
   {
     slug: "youtube-channel-id-finder",
@@ -93,8 +92,7 @@ const tools = [
       "Resolves @handles, /c/ custom URLs, and channel names to the permanent 24-character UC... Channel ID via the YouTube Data API.",
       "Automatically builds the channel's RSS feed URL (videos.xml?channel_id=...) and uploads playlist ID (UU...).",
     ],
-    seoTitle: "Free YouTube Channel ID Finder (UC ID & RSS URL) | Passive Array",
-    seoDescription: "Look up any YouTube channel's permanent UC... Channel ID, @handle, uploads playlist ID, and RSS feed URL from a link or handle.",
+    // seoTitle, seoDescription, guideUpdated, guide and faq: creator-tools/guides/youtube-channel-id-finder.js
   },
   {
     slug: "youtube-monetization-checker",
@@ -112,80 +110,7 @@ const tools = [
       "Watch hours are private, so that requirement is always shown as unknown. The result is a confidence, never a certainty.",
       "The ad check first probes a video known to carry ads. If YouTube serves this server an ad-free page for it, the ad signal is reported as unavailable rather than as a no, and the verdict rests on the eligibility signals alone.",
     ],
-    seoTitle: "YouTube Monetization Checker: Is It Monetized? | Passive Array",
-    seoDescription: "Check if any YouTube channel is monetized. Free, no sign-up: paste a link or @handle to see Partner Program eligibility, ads on recent videos and a confidence score.",
-    guideUpdated: "October 2026 against YouTube's Partner Program help pages",
-    guideSources: [
-      { name: "YouTube Help: YouTube Partner Program overview and eligibility", url: "https://support.google.com/youtube/answer/72851" },
-    ],
-    guide: [
-      {
-        h: "What this YouTube monetization checker shows",
-        p: ["Paste any channel and you get a verdict such as <b>Likely monetized</b> or <b>Not eligible yet</b>, with a confidence score, plus every public signal behind it:"],
-        list: [
-          "<b>Subscribers</b> against the 1,000 and 500 subscriber thresholds of the YouTube Partner Program.",
-          "<b>Uploads in the last 90 days</b>, which YouTube requires for the lower tier and uses to judge whether a channel is active.",
-          "<b>Made for kids</b> flags on recent uploads, which limit the ads a video can carry.",
-          "<b>Ad placements on recent videos</b>: whether the public watch page of each sampled upload carries an ad block.",
-          "<b>The channel's basics</b>: total views, video count, average views on the last 10 uploads and when the channel started.",
-        ],
-        after: ["Watch hours and Shorts views over 90 days are private to the channel owner, so no outside tool can read them. This checker says so rather than guessing."],
-      },
-      {
-        h: "How to check if a YouTube channel is monetized",
-        ordered: true,
-        list: [
-          "Copy the channel link or its @handle. A channel name works too, but the @handle is the most reliable.",
-          "Paste it into the box above and press <b>Check</b>. No login and no channel access are needed.",
-          "Read the verdict and the signal list. Green signals meet a requirement, amber ones are unclear, red ones are missing.",
-        ],
-        after: ["Checking by hand works too, but only roughly. Ads before a video, a <b>Join</b> button for memberships, <b>Super Thanks</b> on videos and a merch shelf all suggest a monetized channel. None of them proves it alone, which is why this tool combines several signals."],
-      },
-      {
-        h: "YouTube Partner Program requirements",
-        p: ["There are two levels. The lower one unlocks fan funding; the full one adds a share of ad revenue."],
-        table: {
-          head: ["Requirement", "Fan funding tier", "Ad revenue tier"],
-          rows: [
-            ["Subscribers", "500", "1,000"],
-            ["Public uploads", "3 in the last 90 days", "Not set separately"],
-            ["Long-form watch time", "3,000 public watch hours in 12 months", "4,000 public watch hours in 12 months"],
-            ["Or Shorts views", "3 million in 90 days", "10 million in 90 days"],
-            ["What you can earn", "Memberships, Super Chat, Super Thanks, Shopping", "All of those plus ad revenue and YouTube Premium revenue"],
-          ],
-        },
-        after: ["Every channel also needs to follow YouTube's monetization policies, live in a country where the program is available, have two-step verification on, and link an AdSense account. Requirements change, so confirm them in YouTube Studio under <b>Earn</b> before you apply."],
-      },
-      {
-        h: "Why ads on a video do not prove a channel is monetized",
-        p: [
-          "Since YouTube's terms changed in 2021, YouTube can show ads on videos from channels that are not in the Partner Program, and keeps that money itself. So seeing an ad tells you YouTube is monetizing the video, not that the creator is paid.",
-          "That is why this checker treats ads as one signal among several. Ads on most recent uploads <b>and</b> the public thresholds met give a high confidence. Ads on a channel with 200 subscribers give a low one.",
-        ],
-      },
-      {
-        h: "How to get your channel monetized faster",
-        ordered: true,
-        list: [
-          "<b>Check where you stand.</b> Run your own channel above, then look in YouTube Studio under <b>Earn</b> for the private watch hour and Shorts view counts.",
-          "<b>Publish on a steady schedule.</b> Three uploads in 90 days is the minimum for the lower tier; a weekly rhythm builds the watch time the full tier needs.",
-          "<b>Make original content.</b> Reused clips, compilations and mass-produced AI videos are the most common reasons applications are rejected.",
-          "<b>Find topics that already work.</b> Use the <a href=\"../../research/outliers/\">outlier feed</a> to see which videos in your niche beat their channel's usual views, and the <a href=\"../youtube-keyword-generator/\">keyword generator</a> to find searches you can rank for.",
-          "<b>Apply as soon as you qualify.</b> YouTube says reviews usually take about a month. If you are turned down you can usually reapply after 30 days.",
-        ],
-        after: ["Already monetized? Estimate what the channel earns with the <a href=\"../youtube-money-calculator/\">YouTube money calculator</a>."],
-      },
-    ],
-    faq: [
-      ["Can I check if a YouTube channel is monetized without logging in?", "Yes. This checker only reads public data, so it needs no login and no access to the channel. Paste a link or @handle and the result appears in a few seconds."],
-      ["Is this YouTube monetization checker free?", "Yes, with no sign-up and no limit beyond a fair daily quota shared by all visitors."],
-      ["How accurate is the result?", "It is a confidence, not a certainty. YouTube never publishes a channel's partner status. A high score means the channel meets the public thresholds and its recent videos carry ads; watch hours stay unknown because only the owner can see them."],
-      ["Does having ads on my videos mean I am monetized?", "No. YouTube can run ads on channels outside the Partner Program and keep the revenue. You are monetized only once YouTube approves your application and you see revenue in YouTube Studio under Earn."],
-      ["Do Shorts count toward monetization?", "Yes. Instead of 4,000 watch hours, a channel can qualify with 10 million public Shorts views in 90 days for the ad revenue tier, or 3 million for the fan funding tier."],
-      ["How long does YouTube take to review a monetization application?", "YouTube says reviews usually take about a month, sometimes longer when many channels apply. The status shows in YouTube Studio under Earn."],
-      ["Can a monetized channel lose monetization?", "Yes. YouTube can remove it for policy problems such as reused content, for repeated copyright strikes, or if a channel stops uploading or posting for six months or more."],
-      ["Can I check a channel's monetization with the Chrome extension?", "Yes. The free <a href=\"../../youtube-extension/\">Passive Array extension</a> runs the same check right on YouTube channel pages, and reads ad placements from your own browser, which makes the ad signal more reliable."],
-    ],
+    // seoTitle, seoDescription, guideUpdated, guide and faq: creator-tools/guides/youtube-monetization-checker.js
   },
   {
     slug: "youtube-engagement-rate-calculator",
@@ -194,7 +119,7 @@ const tools = [
     api: "youtube",
     action: "channel",
     short: "Engagement per view and per subscriber from the last 10 videos, with a benchmark.",
-    intro: "Enter a channel and get its engagement rate two ways: likes plus comments divided by views, and divided by subscribers. Both use the last 10 uploads.",
+    intro: "Paste a YouTube channel link or @handle to get its engagement rate: (likes + comments) / views x 100 across the last 10 uploads, graded from Low to Excellent, plus the same figure by subscribers. 4% to 6% of views grades Good.",
     inputs: [{ id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" }],
     how: [
       "Engagement by view = (likes + comments) / views x 100. Above 3 percent is good, above 6 percent is excellent.",
@@ -209,7 +134,7 @@ const tools = [
     api: "youtube",
     action: "channel",
     short: "Estimated monthly and yearly AdSense earnings for any channel, shown as a range.",
-    intro: "Estimates how much a channel earns from ads. It looks at views on videos from the last 30 days and applies a revenue-per-thousand-views range you can adjust.",
+    intro: "Estimate how much a YouTube channel earns from ads: the calculator adds up views on the videos uploaded in the last 30 days and multiplies them by an RPM range you can change, $0.50 to $4 per 1,000 views by default.",
     inputs: [
       { id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" },
       { id: "rpmLow", label: "Low RPM ($ per 1,000 views)", type: "number", value: 0.5, step: 0.05, min: 0, hint: "Music, kids and entertainment sit near the low end" },
@@ -228,7 +153,7 @@ const tools = [
     api: "youtube",
     action: "channel",
     short: "What a channel should charge for an integration, a dedicated video or a Shorts mention.",
-    intro: "Brands pay for views, not subscribers. This tool takes the channel's average views on recent uploads and applies the CPM ranges brands typically pay for YouTube placements.",
+    intro: "Price a YouTube sponsorship from real views, not subscribers: the calculator multiplies a channel's average views on its last 10 uploads by the $20 to $50 brands typically pay per 1,000 views, for an integration, a dedicated video and a Shorts mention.",
     inputs: [
       { id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" },
       { id: "cpmLow", label: "Low CPM brands pay ($ per 1,000 views)", type: "number", value: 20, min: 0 },
@@ -247,7 +172,7 @@ const tools = [
     api: "youtube",
     action: "compare",
     short: "Two or three channels side by side: subscribers, views, engagement, upload pace.",
-    intro: "Enter two or three channels and see every key metric next to each other, with the leader marked on each row.",
+    intro: "Compare two or three YouTube channels in one table: subscribers, average views, views per subscriber, engagement, upload pace and 30-day growth, with the leader marked in green on each row. Free, no sign-up.",
     inputs: [
       { id: "a", example: "@mkbhd", label: "Channel A", type: "text", placeholder: "Paste a link or @handle" },
       { id: "b", example: "@veritasium", label: "Channel B", type: "text", placeholder: "Paste a link or @handle" },
@@ -266,7 +191,7 @@ const tools = [
     api: "youtube",
     action: "channel",
     short: "A 0 to 100 quality score built from engagement, reach, consistency and audience size.",
-    intro: "One score that tells a brand or a creator how healthy a channel is. The breakdown shows exactly where the points come from.",
+    intro: "Score any YouTube channel from 0 to 100, with an A to F grade, from its public numbers: engagement, reach, upload consistency, audience size and channel age, measured on the last 10 uploads. Paste a channel link or @handle; every point of the score is explained.",
     inputs: [{ id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" }],
     how: [
       "Engagement (35 points): likes plus comments per view on the last 10 uploads.",
@@ -281,7 +206,7 @@ const tools = [
     api: "youtube",
     action: "search",
     short: "Search channels by topic and filter by subscriber range and country.",
-    intro: "Type a topic and get a list of matching channels with subscribers, total views and video count, filtered to the size and country you want.",
+    intro: "Find YouTube influencers in any niche. Type a topic and get up to 25 matching channels with live subscribers, total views, video count and views per video, filtered to the subscriber range and country you want.",
     inputs: [
       { id: "q", label: "Topic or keyword", type: "text", placeholder: "Type a topic, e.g. home workout" },
       { id: "minSubs", label: "Minimum subscribers", type: "number", value: 10000, min: 0 },
@@ -321,7 +246,7 @@ const tools = [
     api: "youtube",
     action: "lookalike",
     short: "Channels similar to one you already like, based on its topics and keywords.",
-    intro: "Give one channel you already work with or admire. The tool reads its topics and keywords and finds channels covering the same ground.",
+    intro: "Find YouTube channels similar to one you already know: paste a seed channel and get up to 15 channels on the same topics, closest in subscriber count first, with live numbers from the official YouTube Data API.",
     inputs: [{ id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" }],
     how: [
       "Reads the seed channel's topic categories and channel keywords from the YouTube API.",
@@ -353,7 +278,7 @@ const tools = [
     api: "twitch",
     action: "compare",
     short: "Two or three streamers side by side: followers, live viewers, VOD views, account age.",
-    intro: "Enter two or three usernames and compare followers, current viewers, average VOD views and account age in one table.",
+    intro: "Compare two or three Twitch channels side by side on followers, live viewers right now, average views on the last 10 videos, followers per year and account age, with live data from Twitch's official Helix API. Enter usernames or twitch.tv links; no Twitch account needed.",
     inputs: [
       { id: "a", example: "twitch", label: "Streamer A", type: "text", placeholder: "Paste a link or username" },
       { id: "b", example: "twitchrivals", label: "Streamer B", type: "text", placeholder: "Paste a link or username" },
@@ -380,7 +305,7 @@ const tools = [
     ],
     how: [
       "Engagement rate = (average likes + average comments) / followers x 100.",
-      "Typical rates fall as accounts grow: about 4 percent under 10k followers, 2 percent to 100k, 1.2 percent to 1M, under 1 percent above.",
+      "Typical rates fall as accounts grow: about 4 percent under 10k followers, 2 percent to 100k, 1.4 percent to 500k, 1.1 percent to 1M and 0.8 percent above.",
       "Use posts from the last 30 to 60 days so the average reflects the current audience.",
     ],
   },
@@ -428,7 +353,7 @@ const tools = [
     ],
     how: [
       "Like rate = average likes / followers x 100.",
-      "Healthy accounts under 100k followers usually see 2 to 5 percent. Above 1M, 0.5 to 1.5 percent is normal.",
+      "The benchmark is the tier's engagement average x 0.92: about 3.7 percent under 10k followers, 1.8 percent to 100k, 1.3 percent to 500k, 1.0 percent to 1M and 0.7 percent above.",
       "Hidden like counts on some accounts make this metric unavailable. Ask the creator for a screenshot of insights.",
     ],
   },
@@ -454,7 +379,7 @@ const tools = [
     name: "Instagram Influencer Pricing Calculator",
     platform: "Instagram",
     short: "Fair price ranges for a feed post, a story and a reel from one account.",
-    intro: "For brands and creators negotiating a deal. Enter followers and engagement rate and get a price band for each Instagram format.",
+    intro: "Price a sponsored Instagram feed post, reel, story and bundle from followers and engagement rate: $10 per 1,000 followers, adjusted for engagement. For brands and creators negotiating a deal.",
     inputs: [
       { id: "followers", label: "Followers", type: "number", placeholder: "e.g. 150,000", min: 0 },
       { id: "er", label: "Engagement rate (%)", type: "number", placeholder: "e.g. 1.8", min: 0, step: 0.01 },
@@ -503,7 +428,7 @@ const tools = [
     name: "Instagram Account Audit",
     platform: "Instagram",
     short: "An audience quality score out of 100 covering engagement, authenticity, growth and consistency.",
-    intro: "A one-page health check for any Instagram account. Enter the visible numbers plus the follower count from 30 days ago and how often the account posts.",
+    intro: "Audit any Instagram account with a 0 to 100 audience quality score and an A to F grade, built from engagement, authenticity, growth and posting consistency. Enter the profile numbers, the follower count from 30 days ago and how often the account posts.",
     inputs: [
       ...IG_FIELDS,
       { id: "followersBefore", label: "Followers 30 days ago", type: "number", placeholder: "e.g. 24,000", min: 0, hint: "Use Social Blade or the account's own insights" },
@@ -520,7 +445,7 @@ const tools = [
     name: "Compare Instagram Accounts",
     platform: "Instagram",
     short: "Two or three accounts side by side on followers, ratio, engagement and like rate.",
-    intro: "Enter the visible numbers for two or three accounts. Each metric is shown side by side with the leader marked.",
+    intro: "Compare two or three Instagram accounts side by side on followers, follower to following ratio, engagement rate, like rate and comments per 100 likes. Type the numbers from each profile; the leader on each row is marked.",
     compare: { labels: ["Account A", "Account B", "Account C"], fields: [{ id: "name", label: "Username", type: "text", placeholder: "Type the @username" }, ...IG_FIELDS] },
     how: [
       "Engagement rate = (likes + comments) / followers x 100.",
@@ -533,7 +458,7 @@ const tools = [
     name: "Instagram Caption Analyzer",
     platform: "Instagram",
     short: "Length, hashtags, mentions, emoji, call to action and readability for any caption.",
-    intro: "Paste a caption before you post it. The analyzer checks it against Instagram's limits and the habits of high-performing posts.",
+    intro: "Check an Instagram caption before you post it. Paste the caption to see its length out of 2,200 characters, the first line out of 125, hashtags out of 5, emoji, call to action, question and readability.",
     inputs: [{ id: "caption", label: "Caption", type: "textarea", placeholder: "Paste the caption here, hashtags included", example: "Three things I wish I knew before my first pour-over. Save this for your next brew.\n\nWhich one surprised you?\n\n#coffee #pourover #homebarista", rows: 8 }],
     how: [
       "Instagram cuts captions at 2,200 characters and shows only the first 125 before 'more'.",
@@ -558,7 +483,7 @@ const tools = [
     ],
     how: [
       "Engagement by views = (likes + comments + shares) / views x 100. 5 to 9 percent is typical, above 12 is excellent.",
-      "Engagement by followers uses followers as the base. It runs higher than Instagram, often 6 to 10 percent for accounts under 100k.",
+      "Engagement by followers uses followers as the base and runs higher than Instagram: typical rates are 12 percent under 10k followers, 8 percent to 100k, 6 percent to 500k, 5 percent to 1M and 4 percent above.",
       "Shares count double in some agency formulas. This tool weights all three equally.",
     ],
   },
@@ -601,7 +526,7 @@ const tools = [
     name: "TikTok Influencer Pricing Calculator",
     platform: "TikTok",
     short: "Fair price range for a sponsored TikTok from average views and engagement.",
-    intro: "For negotiating a sponsored TikTok. Views matter more than followers here because the For You page decides reach.",
+    intro: "Work out what to charge for a sponsored TikTok: $10 to $20 per 1,000 average views, adjusted from 0.7x to 1.4x for engagement rate by views, with prices for a 3-video series and Spark Ads rights. For brands and creators negotiating a deal.",
     inputs: [
       { id: "followers", label: "Followers", type: "number", placeholder: "e.g. 120,000", min: 0 },
       { id: "avgViews", label: "Average views per video", type: "number", placeholder: "e.g. 40,000", min: 0 },
@@ -648,7 +573,7 @@ const tools = [
     name: "Compare TikTok Accounts",
     platform: "TikTok",
     short: "Two or three TikTok accounts side by side on reach, engagement and likes per follower.",
-    intro: "Enter the public numbers for two or three accounts and compare them metric by metric.",
+    intro: "Compare two or three TikTok accounts side by side on followers, total likes, likes per follower, average views, views per follower, engagement rate by views and share rate. Type the numbers from each profile and its recent videos; the leader on each row is marked.",
     compare: { labels: ["Account A", "Account B", "Account C"], fields: [{ id: "name", label: "Username", type: "text", placeholder: "Type the @username" }, ...TT_FIELDS] },
     how: [
       "Views per follower shows how well each account reaches beyond its followers.",
@@ -663,7 +588,7 @@ const tools = [
     name: "X (Twitter) Follower to Following Ratio",
     platform: "X",
     short: "Ratio of followers to following on X and what it signals.",
-    intro: "On X the follower to following ratio is the first thing people look at. Enter both numbers to get the ratio and a plain reading of it.",
+    intro: "Work out the follower to following ratio of any X (Twitter) account: followers divided by following, labelled from follow-back pattern to established creator. Enter the two numbers from the profile to get the ratio and a plain reading of it.",
     inputs: [
       { id: "followers", label: "Followers", type: "number", placeholder: "e.g. 18,000", min: 0 },
       { id: "following", label: "Following", type: "number", placeholder: "e.g. 900", min: 0 },
@@ -679,7 +604,7 @@ const tools = [
     name: "Compare X (Twitter) Accounts",
     platform: "X",
     short: "Two or three X accounts side by side on followers, ratio and engagement per post.",
-    intro: "Enter the visible numbers for two or three X accounts and compare them on every metric.",
+    intro: "Compare two or three X (Twitter) accounts side by side on followers, follower to following ratio, engagement rate per post, reposts per 1,000 followers and replies per 100 likes. Type the numbers from each profile and its recent posts; the leader on each row is marked.",
     compare: {
       labels: ["Account A", "Account B", "Account C"],
       fields: [
@@ -715,7 +640,7 @@ const tools = [
     ],
     how: [
       "Tags are built from your topic words, common Instagram suffixes and a curated pool for each niche.",
-      "Since December 2025 Instagram allows 5 hashtags per post, caption and comments together. The first five are a balanced set: one broad, two medium, two niche. The rest are spares to rotate across posts.",
+      "Since December 2025 Instagram allows 5 hashtags per post or Reel caption. The first five are a balanced set: one broad, two medium, two niche. The rest are spares to rotate across posts.",
       "When the site owner adds a Claude API key, the generator upgrades to AI-written tags. It works without one.",
     ],
   },
@@ -726,7 +651,7 @@ const tools = [
     api: "ai",
     action: "bio",
     short: "Five bio options under 150 characters with a clear line for who you help and a call to action.",
-    intro: "Fill in what you do, who it is for and the tone you want. You get five bios that fit Instagram's 150-character limit, each with a call to action.",
+    intro: "Write an Instagram bio in seconds. Fill in what you do, who it is for, your call to action and a tone, and get five bio options, each with a character count against Instagram's 150-character limit.",
     inputs: [
       { id: "name", example: "Bean Club", label: "Name or brand", type: "text", placeholder: "Type your name or brand" },
       { id: "what", example: "Home coffee tips and gear reviews", label: "What you do", type: "text", placeholder: "Say what you do in a few words" },
@@ -747,7 +672,7 @@ const tools = [
     api: "ai",
     action: "ideas",
     short: "Twelve post ideas for your niche and audience across reels, carousels and stories.",
-    intro: "Stuck on what to post? Enter your niche, your audience and the format you want, and get a dozen concrete ideas with a hook for each.",
+    intro: "Get 12 Instagram content ideas for your niche. Enter your niche, your audience and the format you want, and each idea comes with a title, a hook line and a format: reel, carousel, post or story.",
     inputs: [
       { id: "niche", label: "Niche", type: "text", placeholder: "Type your niche, e.g. web design" },
       { id: "audience", label: "Audience", type: "text", placeholder: "Describe your audience, e.g. small business owners" },

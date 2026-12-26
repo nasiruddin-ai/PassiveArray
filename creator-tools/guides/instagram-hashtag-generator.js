@@ -3,17 +3,18 @@
 // set size 10, 15 (default) or 20; broad = max(2, round(count x 0.2)), niche = max(3, round(count x 0.3)), mid = rest;
 // "Your 5" = 1 broad + 2 medium + 2 niche, topped up from the rest if a size is short; copy button copies only the 5;
 // the remaining tags are spares. 20 niche pools (unknown niche falls back to lifestyle); AI only with a server key.
-// Instagram's 5-hashtag limit (caption and comments together) took effect December 2025.
+// Instagram's 5-hashtag limit for post and Reel captions took effect December 2025 (Social Media Today, 18 Dec 2025;
+// Business Today, 19 Dec 2025). Whether comment hashtags count is not stated in those sources, so the page gives advice, not a rule.
 module.exports = {
   seoTitle: "Instagram Hashtag Generator: Your Best 5 Tags | Passive Array",
   seoDescription: "Instagram now allows 5 hashtags per post. Get a balanced five for your topic, 1 broad, 2 medium and 2 niche, plus spare tags to rotate. Free, no sign-up.",
-  guideUpdated: "October 2026",
+  guideUpdated: "December 2026",
   guide: [
     {
-      h: "What this Instagram hashtag generator gives you",
+      h: "What does the Instagram Hashtag Generator give you?",
       p: [
-        "Type the post topic, pick a niche from the list of 20 and choose how many spares you want. The result leads with <b>Your 5 for this post</b>: one broad tag, two medium and two niche. The copy button copies only those five, ready to paste into your caption.",
-        "Under them you get spare tags, colour-coded by size. They are not for this post. They are for your next posts, so you can rotate tags instead of pasting the same five every time.",
+        "The free Instagram Hashtag Generator from Passive Array gives you the five hashtags to use on a post (one broad, two medium and two niche) plus spare tags to rotate on later posts. Type the post topic, pick a niche from the list of 20 and choose how many spares you want. The result leads with <b>Your 5 for this post</b>: one broad tag, two medium and two niche. The copy button copies only those five, ready to paste into your caption.",
+        "Under the five you get spare tags, colour-coded by size. The spares are not for this post. The spares are for your next posts, so you can rotate tags instead of pasting the same five every time.",
       ],
       table: {
         head: ["Option", "Whole set", "Broad", "Medium", "Niche"],
@@ -28,14 +29,14 @@ module.exports = {
     {
       h: "How many hashtags can you use on Instagram?",
       p: [
-        "Five. Since December 2025, Instagram allows at most 5 hashtags on a post or Reel, and it counts the caption and the comments together. Extra tags are blocked or removed, so the old habit of adding more in the first comment no longer works.",
-        "That is the rule as of October 2026. Instagram changes its limits from time to time, so if the app stops you at a different number, follow the app.",
+        "Instagram allows five hashtags per post or Reel. Instagram lowered the caption limit from 30 to 5 in December 2025, announced by Adam Mosseri and reported by Social Media Today (18 December 2025) and Business Today (19 December 2025). Instagram framed the cap as a way to curb spam, and Mosseri said a few specific tags perform better than a long list of generic ones.",
+        "Those reports describe the limit for captions and do not say whether hashtags in comments count toward it. The safe course is to keep your total to five and not rely on adding more in the first comment. That is the rule as of December 2026; Instagram changes its limits from time to time, so if the app stops you at a different number, follow the app.",
         "With only five slots, every tag has to describe the post. The <a href=\"../instagram-caption-analyzer/\">caption analyzer</a> counts the hashtags in a caption before you post, so you can check you are within the limit.",
       ],
     },
     {
-      h: "How to choose your five hashtags",
-      p: ["The generator's default five follow one simple shape. Here is what each slot does, with fitness as the example:"],
+      h: "How do you choose your five Instagram hashtags?",
+      p: ["Choose one broad, two medium and two niche hashtags that each describe the post exactly. That is the shape of the generator's default five; here is what each slot does, with fitness as the example:"],
       table: {
         head: ["Slot", "Example (fitness)", "What it does"],
         rows: [
@@ -49,7 +50,8 @@ module.exports = {
       ],
     },
     {
-      h: "How the hashtags are built",
+      h: "How does the generator build the hashtags?",
+      p: ["The generator builds hashtags from your topic words, a curated pool for your niche and a fixed size mix, unless the site's AI writer is switched on:"],
       ordered: true,
       list: [
         "<b>Your topic words.</b> Short filler words such as \"the\", \"and\" and \"how\" are dropped. The rest become tags on their own, joined together, and with common endings such as tips, ideas, forbeginners and routine.",
@@ -57,15 +59,16 @@ module.exports = {
         "<b>The mix.</b> The whole set is about 20% broad, 50% medium and 30% niche, with duplicates removed. Then the five are picked from it: one broad, two medium, two niche.",
       ],
       after: [
-        "When the site has an AI key set up, AI writes the set instead. It is told that Instagram allows only 5 tags, so it keeps them specific to the topic. The note under the result says which version you got.",
+        "When the site has an AI key set up, AI writes the set instead. The AI is told that Instagram allows only 5 tags, so it keeps them specific to the topic. The note under the result says which version you got.",
         "Neither version checks live post counts. Instagram has no free public API for hashtag data, so the sizes are a guide, not a measurement. Tap a tag in the app to see how busy it is before you rely on it.",
       ],
     },
     {
-      h: "Why rotating your spare hashtags helps",
+      h: "Why should you rotate your spare hashtags?",
+      p: ["Rotating spare hashtags lets each post carry the five tags that fit it, and shows you which tags bring viewers:"],
       list: [
         "<b>Each post gets tags that fit it.</b> Posts on the same theme still differ. Picking from spares lets you match the five to each post instead of reusing one block.",
-        "<b>You learn which tags work.</b> Change one or two tags at a time and compare. On a professional account, each post's insights show how people found it. As of October 2026 you open them with <b>View insights</b> under the post.",
+        "<b>You learn which tags work.</b> Change one or two tags at a time and compare. On a professional account, each post's insights show how people found it. As of December 2026 you open them with <b>View insights</b> under the post.",
         "<b>You avoid a copy-paste pattern.</b> The same five tags on every post look automated and tell Instagram nothing new about each post.",
         "<b>Make the topic specific.</b> \"Morning skincare routine for oily skin\" gives better tags and better spares than \"skincare\".",
       ],
@@ -73,12 +76,12 @@ module.exports = {
     },
   ],
   faq: [
-    ["How many hashtags are allowed on Instagram?", "Five per post or Reel, since December 2025, with the caption and comments counted together. Extra tags are blocked or removed. Check the app if the limit changes again."],
-    ["Can I put more hashtags in the first comment?", "No. Instagram counts hashtags in the caption and the comments together, so the 5-tag limit covers both."],
-    ["Which five hashtags should I use?", "A balanced five works for most posts: one broad tag for the topic, two medium tags and two niche tags that describe the post exactly. That is the set the generator copies for you."],
-    ["What are the spare hashtags for?", "Later posts. Swap them in so each post gets the five that fit it best, and so you can see which tags bring viewers."],
-    ["Do hashtags still work on Instagram?", "They help Instagram understand what a post is about and let people browse a topic, but content and engagement matter more for reach. With only five slots, choose tags that describe the post exactly."],
-    ["Are these hashtags banned or restricted?", "The generator does not check. Instagram restricts some tags from time to time. Tap a tag in the app before using it; if recent posts do not show, use a spare instead."],
-    ["Is the generator AI?", "It can be. When the site has an AI key set up, the tags are written by AI. Otherwise it builds them from your topic and a curated list for your niche. The note under the result tells you which."],
+    ["How many hashtags are allowed on Instagram?", "Instagram allows five hashtags per post or Reel, down from 30, since December 2025. Reports of the change describe the caption limit; keep comment hashtags within the same five to be safe, and check the app if the limit changes again."],
+    ["Can I put more hashtags in the first comment?", "Do not rely on extra hashtags in the first comment. The December 2025 reports describe a five-hashtag cap on captions and do not say whether comment hashtags count, and Instagram framed the cap as an anti-spam measure, so keep your total to five."],
+    ["Which five hashtags should I use?", "Use a balanced five for most posts: one broad tag for the topic, two medium tags and two niche tags that describe the post exactly. That is the set the generator copies for you."],
+    ["What are the spare hashtags for?", "Spare hashtags are for later posts. Swap them in so each post gets the five that fit it best, and so you can see which tags bring viewers."],
+    ["Do hashtags still work on Instagram?", "Instagram hashtags still work for search and browsing: they help Instagram understand what a post is about and let people browse a topic, but Mosseri has said hashtags are mainly for search and do not boost reach. With only five slots, choose tags that describe the post exactly."],
+    ["Are these hashtags banned or restricted?", "The generator does not check whether a hashtag is banned or restricted. Instagram restricts some tags from time to time. Tap a tag in the app before using it; if recent posts do not show, use a spare instead."],
+    ["Is the generator AI?", "The generator uses AI only when the site has an AI key set up: the tags are written by AI. Otherwise it builds them from your topic and a curated list for your niche. The note under the result tells you which."],
   ],
 };

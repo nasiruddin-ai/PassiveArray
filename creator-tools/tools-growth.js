@@ -25,7 +25,7 @@ module.exports = [
     intent: "check",
     buttonLabel: "Track",
     short: "Daily subscriber and view history for any channel, charted, with 7 and 30-day change.",
-    intro: "Enter any channel. The first lookup puts it on a daily tracking list, and every day after that adds a point, so you get a growth chart, gains per day and a CSV of the full history.",
+    intro: "Track any YouTube channel's subscribers, total views and uploads day by day. Enter a channel link or @handle: the first lookup puts it on a daily tracking list, and every day after that adds a point, so you get growth charts, views gained per day, 7 and 30-day change and a CSV of the full history.",
     inputs: [{ id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" }],
     how: [
       "Each day around 05:45 UTC the channel's public subscribers, total views and video count are read from the YouTube Data API and stored.",
@@ -44,7 +44,7 @@ module.exports = [
     autorun: true,
     buttonLabel: "Refresh",
     short: "The biggest YouTube channels ranked by live subscriber count, total views or videos.",
-    intro: "The channels at the top of YouTube, with subscribers, total views and video counts read live from the official YouTube Data API. Re-sort by views or videos, and open any channel for its full stats.",
+    intro: "The most subscribed YouTube channels, ranked live: subscribers, total views and video counts for 30 of YouTube's largest channels, read from the official YouTube Data API and refreshed every six hours. Re-sort by views or videos, and open any channel for its full stats.",
     inputs: [{ id: "sort", label: "Rank by", type: "select", options: [["subscribers", "Subscribers"], ["views", "Total views"], ["videos", "Videos uploaded"]], optional: true }],
     how: [
       "YouTube publishes no official ranking. We keep a list of the channels known to be the largest and read their current public counts from the YouTube Data API, refreshed every six hours.",
@@ -81,7 +81,7 @@ module.exports = [
     buttonLabel: "Export comments",
     downloadNeedsAccount: true,
     short: "Download a video's comments to CSV for Excel or Google Sheets: author, text, likes, replies, date.",
-    intro: "Paste a video or Shorts link. You see the comments in a table right away, and with a free Passive Array account you can download them all as a CSV with the author, comment text, likes, reply count, date and a direct link to each comment.",
+    intro: "Export the public comments on any YouTube video or Short: up to 2,000 comments plus up to 5 replies each. Paste the link and you see them in a table right away; with a free Passive Array account you can download them all as a CSV with the author, comment text, likes, reply count, date and a direct link to each comment.",
     inputs: [
       { id: "video", label: "Video or Shorts link", type: "text", placeholder: "https://www.youtube.com/watch?v=..." },
       { id: "order", label: "Order", type: "select", value: "relevance", options: [["relevance", "Top comments"], ["time", "Newest first"]] },
@@ -103,7 +103,7 @@ module.exports = [
     intent: "check",
     buttonLabel: "Draw winner",
     short: "Pick a random giveaway winner from a video's comments, with one entry per person and keyword rules.",
-    intro: "Paste the giveaway video, set the rules and draw. Each person counts once, the channel owner is left out, and the draw uses your browser's cryptographic random generator.",
+    intro: "Draw a random giveaway winner from the comments on any YouTube video or Short, free and with no sign-up. Paste the giveaway video, set the rules and draw: each person counts once, the channel owner is left out, and the draw uses your browser's cryptographic random generator.",
     inputs: [
       { id: "video", label: "Giveaway video link", type: "text", placeholder: "https://www.youtube.com/watch?v=..." },
       { id: "winners", label: "Number of winners", type: "number", value: 1, min: 1, max: 20, step: 1 },
@@ -129,7 +129,7 @@ module.exports = [
     intent: "check",
     buttonLabel: "Audit comments",
     short: "Audit a channel's comment section across its latest videos: reply rate, unanswered questions, regulars, spam and a 0 to 100 comment health score.",
-    intro: "Paste a channel. We read the newest comments on its latest uploads and show how the comment section is doing as a whole: the reply rate, every unanswered question in one list, the viewers who come back video after video, spam that slipped through, and a comment health score with every point explained.",
+    intro: "Audit any YouTube channel's comment section for free: paste a channel link or @handle and the audit reads the newest 100 to 300 comments on its latest 5 or 10 uploads, then shows the reply rate, every unanswered question in one list, the viewers who come back video after video, spam that slipped through, and a 0 to 100 comment health score with every point explained.",
     inputs: [
       { id: "channel", label: "Channel link or @handle", type: "text", placeholder: "@handle or a channel link" },
       { id: "videos", label: "Latest videos to audit", type: "select", value: "10", options: [["5", "5 videos"], ["10", "10 videos"]] },
@@ -151,7 +151,7 @@ module.exports = [
     intent: "check",
     buttonLabel: "Analyze comments",
     short: "Comment analytics for any video: a heat map of when viewers comment, unanswered questions, reply rate, top commenters and top words.",
-    intro: "Paste a video or Shorts link. You get the comment analytics YouTube Studio does not show: a heat map of when viewers comment, comments per day, the questions nobody answered, buying and collab comments, the creator's reply rate, top commenters and the words that come up most.",
+    intro: "Analyze up to 2,000 public comments on any YouTube video or Short, free and with no sign-up. Paste the link to get a heat map of when viewers comment, comments per day, the questions the channel has not answered, buying and collab comments, the channel's reply rate, top commenters and the words that come up most.",
     inputs: [
       { id: "video", label: "Video or Shorts link", type: "text", placeholder: "https://www.youtube.com/watch?v=..." },
       { id: "order", label: "Comments to analyze", type: "select", value: "time", options: [["time", "Newest first (best for timing)"], ["relevance", "Top comments (best for questions)"]] },
@@ -173,7 +173,7 @@ module.exports = [
     intent: "check",
     buttonLabel: "Search comments",
     short: "Search a video's comments by keyword or by username, and download the matches.",
-    intro: "Paste a video or Shorts link and type a word, a phrase, a hashtag or a username. You get every matching comment we can read, with a link straight to it on YouTube.",
+    intro: "Search the comments on any public YouTube video or Short by keyword, phrase, hashtag or username. Paste the link and type what to find: the search reads up to 2,000 comments, plus up to 5 replies each, through YouTube's official API and lists every match with a link straight to it on YouTube.",
     inputs: [
       { id: "video", label: "Video or Shorts link", type: "text", placeholder: "https://www.youtube.com/watch?v=..." },
       { id: "q", example: "love", label: "Search for", type: "text", placeholder: "A word, phrase, #hashtag or @username" },
@@ -199,7 +199,7 @@ module.exports = [
     intent: "check",
     buttonLabel: "Find first comment",
     short: "Find the oldest comment on any YouTube video or Short, and how soon after upload it was posted.",
-    intro: "Paste a video or Shorts link. We read its comments newest first, up to 2,000, and show the oldest one still visible, how many minutes after upload it came, and the earliest ten.",
+    intro: "Find the first comment on any YouTube video or Short. Paste the link: the finder reads up to 2,000 top-level comments, newest first, and shows the oldest one still visible, how long after upload it came, and the earliest ten.",
     inputs: [
       { id: "video", label: "Video or Shorts link", type: "text", placeholder: "https://www.youtube.com/watch?v=..." },
     ],
@@ -217,7 +217,7 @@ module.exports = [
     intent: "create",
     buttonLabel: "Build my list",
     short: "A copy-ready blocked words list for YouTube comments: scams, crypto spam, fake links, adult spam and sub4sub.",
-    intro: "Pick how strict you want to be and add your own words. You get one comma-separated list to paste into YouTube Studio, built from the phrases spammers actually use, so it catches scams without hiding your real viewers.",
+    intro: "Build a copy-ready blocked words list for YouTube comments: 94 to 180 spam phrases (scams, crypto spam, fake links, adult bots, sub4sub and, on Strict, swear words) in one comma-separated list to paste into YouTube Studio. Pick a level, add your own words and leave out any you want to allow.",
     inputs: [
       { id: "level", label: "How strict", type: "select", value: "recommended", options: [["light", "Light: scams, crypto and fake links only"], ["recommended", "Recommended: plus adult spam, sub4sub and bot spam"], ["strict", "Strict: everything, including swear words"]] },
       { id: "extra", label: "Your own words or phrases", type: "textarea", optional: true, placeholder: "Comma or one per line, e.g. a scammer's fake name, a rival's link" },
@@ -237,7 +237,7 @@ module.exports = [
     action: "channel",
     intent: "estimate",
     short: "What a channel could be worth: estimated yearly ad earnings times the years you choose.",
-    intro: "Enter a channel. The calculator estimates yearly ad earnings from recent views and an RPM range, then multiplies by a number of years of earnings you set. Every input is on the page.",
+    intro: "Estimate what a YouTube channel is worth from its public numbers: yearly ad earnings from recent views and an RPM range ($0.50 to $4 by default), multiplied by the years of earnings you set (2 to 3 by default). Paste a channel link or @handle; every input is on the page.",
     inputs: [
       { id: "channel", label: "Channel link, @handle or name", type: "text", placeholder: "Paste a link or @handle" },
       { id: "rpmLow", label: "Low RPM ($ per 1,000 views)", type: "number", value: 0.5, step: 0.05, min: 0, hint: "What the creator keeps per 1,000 views" },
@@ -262,7 +262,7 @@ module.exports = [
     intent: "rank",
     buttonLabel: "Show trending tags",
     short: "The tags and hashtags used by the videos on YouTube's trending chart in any country, counted live.",
-    intro: "Pick a country and, if you like, a category. We read YouTube's own most popular chart for it and count which tags and hashtags those videos use, with the views behind each one and the full video list.",
+    intro: "See which tags and hashtags the videos on YouTube's most popular chart use in any of 40 countries, counted live from the official YouTube Data API. Pick a country and, if you like, a category, and get the top tags, the top hashtags, the views behind each one and the full video list.",
     inputs: [
       { id: "country", label: "Country", type: "select", value: "US", options: COUNTRY_OPTIONS },
       { id: "category", label: "Category", type: "select", value: "", optional: true, options: [["", "All categories"], ["10", "Music"], ["20", "Gaming"], ["24", "Entertainment"], ["17", "Sports"], ["22", "People & Blogs"], ["23", "Comedy"], ["27", "Education"], ["28", "Science & Technology"], ["26", "Howto & Style"], ["25", "News & Politics"], ["1", "Film & Animation"], ["2", "Autos & Vehicles"], ["15", "Pets & Animals"]] },
@@ -302,7 +302,7 @@ module.exports = [
     platform: "YouTube",
     intent: "estimate",
     short: "Put a dollar value on the views, likes, comments and shares a YouTube video or campaign earned.",
-    intro: "Earned media value (EMV) turns organic attention into what similar reach would cost in paid ads. Enter the totals from one video or a whole campaign. Every rate is shown, and you can set your own view rate.",
+    intro: "Put a dollar value on the views, likes, comments and shares a YouTube video or campaign earned: $10 per 1,000 views plus a fixed value per action, or your own view rate. For brands, agencies and creators comparing campaigns.",
     inputs: [
       { id: "views", label: "Views", type: "number", placeholder: "e.g. 120,000", min: 0 },
       { id: "likes", label: "Likes", type: "number", placeholder: "e.g. 4,800", min: 0 },
@@ -323,7 +323,7 @@ module.exports = [
     platform: "TikTok",
     intent: "estimate",
     short: "Put a dollar value on the views, likes, comments, shares and saves a TikTok video or campaign earned.",
-    intro: "Earned media value (EMV) turns organic attention into what similar reach would cost in paid ads. Enter the totals from one TikTok or a whole campaign. Every rate is shown, and you can set your own view rate.",
+    intro: "Put a dollar value on the views, likes, comments, shares and saves a TikTok video or campaign earned: $6 per 1,000 views plus a fixed value per action, or your own view rate. For brands, agencies and creators comparing campaigns.",
     inputs: [
       { id: "views", label: "Views", type: "number", placeholder: "e.g. 300,000", min: 0 },
       { id: "likes", label: "Likes", type: "number", placeholder: "e.g. 21,000", min: 0 },
@@ -345,7 +345,7 @@ module.exports = [
     platform: "TikTok",
     intent: "estimate",
     short: "Average and median views for a TikTok account from its recent videos, with view rate and viral outliers.",
-    intro: "Paste the view counts of an account's recent TikToks, newest first. You get the average and the more honest median, views as a share of followers, the videos that went viral and how steady the account is.",
+    intro: "Work out a TikTok account's median and average views from the view counts of its last 10 to 30 videos, with median views as a share of followers, viral outliers above 3 times the median and a consistency rating. For brands pricing a sponsored video and creators checking their own account.",
     inputs: [
       { id: "followers", label: "Followers", type: "number", placeholder: "e.g. 85,000", min: 0 },
       { id: "views", label: "Views of recent videos, newest first", type: "textarea", rows: 4, placeholder: "One per line or comma separated, e.g. 12.4K, 9,800, 1.2M, 15000" },

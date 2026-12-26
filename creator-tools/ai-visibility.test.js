@@ -50,7 +50,9 @@ test("an SEO tool with a checked date and sources gets dateModified, citation an
 });
 
 test("an SEO tool with no checked date gets no dateModified at all", () => {
-  const t = suite.TOOLS.find((x) => !x.guideUpdated && !x.checkedOn);
+  // Every tool now carries a checked date, so test an undated copy of one.
+  const t = Object.assign({}, suite.TOOLS[0]);
+  delete t.guideUpdated; delete t.checkedOn; delete t.guideSources;
   const page = ldOf(suite.page(t, label[t.cat])).find((x) => x["@type"] === "WebPage");
   assert.equal("dateModified" in page, false, t.slug);
   assert.equal("citation" in page, false, t.slug);

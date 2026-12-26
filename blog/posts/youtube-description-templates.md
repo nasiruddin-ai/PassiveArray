@@ -2,6 +2,7 @@
 title: YouTube description templates and examples that work
 description: Copy-ready YouTube description templates for tutorials, reviews, vlogs, gaming, podcasts, music and Shorts, built on YouTube's own Help Center rules.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: youtube description template
 category: YouTube SEO
 tools: youtube-description-generator, youtube-timestamp-link-generator, youtube-keyword-generator
@@ -13,9 +14,9 @@ A good YouTube description template has four parts in this order: two opening li
 
 Below are copy-ready templates for seven types of video, a filled-in example, and the rules from YouTube's Help Center that every template is built on. If you would rather start from a draft, the [YouTube Description Generator](../../creator-tools/youtube-description-generator/) writes one in this structure from a short summary of your video, free and with no account.
 
-## What YouTube says about descriptions
+## What does YouTube say a description should include?
 
-Every template in this guide follows these rules. They come from YouTube's Help Center pages on descriptions, chapters, hashtags and tags.
+YouTube says a description should open with the video's main words, stay unique to the video, use timestamps for chapters, keep hashtags few and relevant, and avoid lists of tags. Every template in this guide follows these rules, which come from YouTube's Help Center pages on descriptions, chapters, hashtags and tags.
 
 | Rule | What YouTube says |
 |---|---|
@@ -31,9 +32,9 @@ Every template in this guide follows these rules. They come from YouTube's Help 
 
 Two more points from the same pages. YouTube recommends filling in a **default description** so the basic information appears on every upload automatically, and checking how your description looks in search, on the watch page and on mobile before you publish.
 
-## The universal template
+## What is a good universal YouTube description template?
 
-This works for most long-form videos. Each numbered item is a block of the description, in order. Replace the words in square brackets.
+The universal YouTube description template below works for most long-form videos: an opening with the keyword, a summary, chapters, links and credits, then hashtags. Each numbered item is a block of the description, in order. Replace the words in square brackets.
 
 1. **Opening, lines 1 and 2 (above "Show more"):** `[Main keyword phrase, said naturally]: [the specific result the viewer gets]. [One sentence on who it is for or why it is different].`
 2. **What you will learn (3 to 5 bullets):** `- [Point one]` `- [Point two]` `- [Point three]`
@@ -49,9 +50,9 @@ Why this order: blocks 1 and 2 answer the viewer and carry the keyword, block 3 
 
 ![Four steps of a YouTube description in order: opening lines with the keyword, a short summary, chapters, then links, credits and hashtags](youtube-description-order.webp "The universal template in four blocks, in the order viewers read them.")
 
-## A filled-in example
+## YouTube description example: cleaning a rusty cast iron pan
 
-Here is the universal template filled in for an example video on fixing a rusty cast iron pan. The keyword is "clean a rusty cast iron pan".
+This YouTube description example fills in the universal template for a video on fixing a rusty cast iron pan. The keyword is "clean a rusty cast iron pan".
 
 1. **Opening:** `How to clean a rusty cast iron pan and season it so the rust does not come back. This works on old flea-market pans and on the one you forgot in the sink.`
 2. **What you will learn:** `- The 3 things you need (none of them expensive)` `- How to remove rust without damaging the iron` `- The seasoning method that holds up to daily cooking` `- The 2 mistakes that bring rust back`
@@ -63,9 +64,9 @@ Here is the universal template filled in for an example video on fixing a rusty 
 
 Notice what is missing: no list of 30 keywords, no repeated "cast iron cast iron pan cast iron skillet" line, and no block of tags. YouTube treats excessive tags in the description as spam, and a keyword list reads badly to humans. The keyword appears where it naturally belongs: in the first sentence and in the chapter titles.
 
-## Templates by video type
+## Which YouTube description template fits each type of video?
 
-Each template below changes the universal one where that type of video needs something different.
+Each type of video changes the universal template in one or two places: tutorials need the strongest opening for search, reviews lead with the verdict, vlogs serve existing fans, gaming and podcasts name the game or guest first, music follows a fixed title format, and Shorts cannot use clickable links.
 
 ### Tutorial or how-to
 
@@ -138,9 +139,9 @@ Shorts descriptions work differently. YouTube's Help Center says URLs in Shorts 
 
 Keep it short. Most Shorts viewers never open the description. [YouTube Shorts SEO](../youtube-shorts-seo/) covers what does help Shorts get found.
 
-## How to write the chapters
+## How do you write chapters in a YouTube description?
 
-Chapters are the most useful part of most descriptions. They let viewers skip to what they need, and each chapter title is another chance to use the words people search for. YouTube's rules for adding them manually:
+To write chapters in a YouTube description, list timestamps starting at 00:00, at least three in ascending order, each chapter at least 10 seconds long, with a title that uses the words people search for. Chapters are the most useful part of most descriptions. They let viewers skip to what they need, and each chapter title is another chance to use the words people search for. YouTube's rules for adding them manually:
 
 1. The **first timestamp must be 00:00**.
 2. You need **at least three timestamps**, listed in ascending order.
@@ -152,9 +153,9 @@ Write each one on its own line: `00:00 Intro`, then `01:12 What you need`, and s
 
 Name chapters by what happens in them. "03:40 Removing the rust" helps a viewer and describes the content. "03:40 Part 2" does neither. To share one exact moment rather than build chapters, the [YouTube Timestamp Link Generator](../../creator-tools/youtube-timestamp-link-generator/) gives you a watch link, short link and embed code that start at the time you choose. [How to link to a specific time in a YouTube video](../youtube-timestamp-link/) explains the other ways to do it.
 
-## How to use hashtags in the description
+## How should you use hashtags in a YouTube description?
 
-YouTube's hashtag rules are short:
+Use two or three specific hashtags at the end of a YouTube description; YouTube shows up to three above the title and ignores all of them if a video has more than 60. YouTube's hashtag rules are short:
 
 - Up to **three hashtags** that YouTube considers most engaging can appear by your title.
 - Hashtags **cannot contain spaces**: `#castiron`, not `#cast iron`.
@@ -163,9 +164,9 @@ YouTube's hashtag rules are short:
 
 So two or three specific hashtags beat a wall of twenty. Put the most specific one first. The [YouTube Hashtag Generator](../../creator-tools/youtube-hashtag-generator/) orders them that way. Hashtags and tags are different features; [YouTube hashtags vs tags](../youtube-hashtags-vs-tags/) explains what each one does.
 
-## Set up a default description once
+## How do you set a default YouTube description?
 
-In **YouTube Studio > Settings > Upload defaults**, you can add a description that is filled in on every new upload. YouTube's Help Center recommends doing this for basic information. Good things to put there:
+Set a default YouTube description once in **YouTube Studio > Settings > Upload defaults**, where you can add a description that is filled in on every new upload. YouTube's Help Center recommends doing this for basic information. Good things to put there:
 
 - A one-line "about the channel" sentence.
 - Your channel profile links or main website.
@@ -174,7 +175,9 @@ In **YouTube Studio > Settings > Upload defaults**, you can add a description th
 
 Do not put hashtags or chapters in the default. They should be different for every video, and YouTube asks for a unique description on each one.
 
-## Mistakes that make descriptions worse
+## What mistakes make YouTube descriptions worse?
+
+The mistakes that make YouTube descriptions worse are links in the first lines, one description reused on every video, keyword stuffing, chapters that break YouTube's rules, too many hashtags and link calls to action on Shorts:
 
 - **Starting with links.** The first lines are what people see before "Show more". Links there tell viewers nothing about the video.
 - **The same description on every video.** YouTube recommends a unique description for each. Copy-paste descriptions also make your videos harder to tell apart in search.
@@ -184,9 +187,9 @@ Do not put hashtags or chapters in the default. They should be different for eve
 - **Clickable-link calls to action on Shorts.** The link will not be clickable. Use the related video link instead.
 - **Promises the video does not keep.** The description is part of how YouTube matches your video to searches. If it describes something the video does not deliver, the viewers you attract leave early.
 
-## Where descriptions fit in YouTube SEO
+## Does the YouTube description help SEO?
 
-YouTube's Help Center on search ranking names the title, tags, description and video content as part of relevance. The description is one input among several, and it cannot make a weak title or video rank. What it does well: it confirms the topic in words YouTube can read, it gives chapters a home, and it answers the viewer's next question. After a week, check the video's search terms report in YouTube Studio analytics. YouTube's own description guide suggests adding terms viewers used that are missing from your description.
+The YouTube description helps SEO as one relevance signal among several, not on its own. YouTube's Help Center on search ranking names the title, tags, description and video content as part of relevance. The description is one input among several, and it cannot make a weak title or video rank. What it does well: it confirms the topic in words YouTube can read, it gives chapters a home, and it answers the viewer's next question. After a week, check the video's search terms report in YouTube Studio analytics. YouTube's own description guide suggests adding terms viewers used that are missing from your description.
 
 If you want your videos to show up in Google as well as on YouTube, chapters help there too. [How to rank YouTube videos on Google](../how-to-rank-youtube-videos-on-google/) covers that side. For the full routine of keyword, title, description and tags on every upload, see [the best free YouTube SEO tools](../best-free-youtube-seo-tools/).
 

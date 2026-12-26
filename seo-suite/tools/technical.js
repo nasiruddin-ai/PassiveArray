@@ -207,7 +207,7 @@
   PA.add("technical", [
     {
       slug: "http-status-code-checker", name: "HTTP Status Code Checker", kind: "F", button: "Check status codes",
-      lead: "Check the HTTP status code of one URL or a list of up to 50, with redirect targets, hop counts and response times.",
+      lead: "Check the HTTP status code of one URL or up to 50 at once, with each code's meaning, where redirects end, hop counts and response times.",
       fields: [
         { id: "urls", label: "URLs", hint: "one per line, up to 50", type: "textarea", rows: 6, placeholder: "https://example.com/\nhttps://example.com/old-page/" },
         { id: "ua", label: "Request as", type: "select", half: true, value: "", options: UA_OPTIONS },
@@ -237,58 +237,64 @@
       ],
       guide: {
         about: [
-          "An HTTP status code checker tells you the three digit code a server sends back when an address is requested. Paste up to 50 URLs and this tool requests each one, then shows the first code the server answered with, what that code means and, when the URL redirects, the address it finally lands on and the code returned there.",
-          "RFC 9110, the standard that defines HTTP, groups the codes by their first digit. 2xx means the request was received, understood and accepted. 3xx means further action is needed to complete it, which in practice is following a redirect. 4xx means the request cannot be fulfilled as sent, and 5xx means the server failed on a request that looked valid.",
-          "The requests come from our server, not from your browser, so you see what an outside visitor or crawler receives, without your cookies, login or cached copies. Redirects are followed one hop at a time, up to 8 of them, and a server that has not replied within 9 seconds is reported as giving no answer.",
+          "The HTTP Status Code Checker is a free Passive Array tool, with no sign-up, that shows the three digit code a web server sends back when an address is requested. Paste up to 50 URLs and the checker requests each one, then reports the first code the server answered with, what that code means and, when the URL redirects, the address where the redirects end and the code returned there.",
+          "RFC 9110, the standard that defines HTTP, groups status codes by their first digit. 2xx means the request was received, understood and accepted. 3xx means the client has to take further action to complete it, which in practice means following a redirect. 4xx means the client seems to have made an error, such as asking for a page that is not there, and 5xx means the server failed on a request that looked valid. RFC 9110 also tells clients to treat a code they do not recognise as the x00 code of its class, and the Meaning column follows the same rule: an unlisted 4xx code reads Client error.",
+          "The requests come from the Passive Array server, not from your browser, so the result shows what an outside visitor or crawler receives, without your cookies, login or cached copies. Redirects are followed one hop at a time, up to 8 of them. Each request gets up to 9 seconds to answer and each URL about 12 seconds in all, redirects included; a URL that runs out of time is reported with no status.",
         ],
         how: [
           "Paste the addresses into the URLs box, one per line. Duplicates are dropped, an address without http or https is checked as https, and anything after a space or comma on a line is ignored, so rows copied from a spreadsheet work.",
-          "Leave Request as on Default checker, or pick Googlebot smartphone, Bingbot, Chrome desktop or another option to see whether the server answers that visitor differently.",
-          "Press Check status codes. Lists longer than 10 URLs are checked in batches and a counter shows the progress.",
+          "Leave Request as on Default checker, or pick Googlebot desktop, Googlebot smartphone, Bingbot, Chrome desktop or Chrome mobile to see whether the server answers that visitor differently.",
+          "Press Check status codes. Lists longer than 10 URLs are checked in batches of 10, two batches at a time, and a counter shows the progress.",
           "Read the counts in the summary first, then scan the Status by URL table for every row that is not a 2xx.",
           "Download the CSV if you want a record of the run or need to hand the problem URLs to a developer.",
         ],
         sections: [
           {
-            h: "How to read the status table",
+            h: "How do you read the status table?",
             p: [
-              "Status is the first response for the exact address you pasted. If that response is a 3xx, Ends at shows where the redirects stop, Final status shows the code at that last address, and Redirects counts the hops in between. A row that reads 301 under Status and 404 under Final status is a redirect pointing at a page that no longer exists, which is worse than either code alone.",
-              "The summary counts each URL by its first status, so a URL that redirects to a working page is counted under 3xx redirect, not 2xx OK. No answer counts URLs that produced no status at all: the domain did not resolve, the server stayed silent past the time limit, the redirects looped, or there were more than 8 of them. The Meaning column of those rows gives the reason in words.",
-              "Time covers the whole request, redirect hops included, measured from our server. It is useful for spotting one URL that is far slower than its neighbours, not as a measure of your page speed.",
+              "Each row of the Status by URL table covers one pasted URL, and the Status column is the first response the server gave for that exact address. If that response is a 3xx, Ends at shows where the redirects stop, Final status shows the code at that last address, and Redirects counts the hops in between. A row that reads 301 under Status and 404 under Final status is a redirect pointing at a page that no longer exists, which is worse than either code alone.",
+              "The summary counts each URL by its first status, so a URL that redirects to a working page is counted under 3xx redirect, not 2xx OK. No answer counts URLs that produced no status at all: the domain did not resolve, the server stayed silent past the time limit, a redirect pointed to an invalid address, the redirects looped, there were more than 8 of them, or the address was a private or local one the checker refuses. For those rows the Meaning column gives the reason in words.",
+              "Time covers the whole request for that URL, redirect hops included, measured from the Passive Array server. Use it to spot one URL that is far slower than its neighbours, not as a measure of page speed. The CSV download, status-codes.csv, holds the same columns as the table.",
             ],
           },
           {
-            h: "What each code means for search, and what to do",
-            p: ["RFC 9110 defines what a code means. Google Search Central documents how Google's crawlers act on it. These are the codes you are most likely to meet in the table:"],
+            h: "What does each status code mean for SEO, and what should you do?",
+            p: ["Each status code tells Google's crawlers something different: RFC 9110 defines what a code means, and Google Search Central documents how Google acts on it. These are the codes you are most likely to meet in the table:"],
             list: [
               "200 OK: the request succeeded. Google's documentation says a 2xx makes the content eligible for processing but does not guarantee indexing, and a 200 on a page that only shows an error message is reported in Search Console as a soft 404.",
-              "301 and 308: the resource has a new permanent address. Google uses these as a strong signal that the redirect target should be processed. Use them for moves you will not undo.",
+              "301 and 308: the resource has a new permanent address. Google uses these as a strong signal that the redirect target should be processed, and its redirect documentation says a permanent redirect shows the new target in search results. Use them for moves you will not undo.",
               "302, 303 and 307: the resource is temporarily somewhere else. Google treats a 302 as a weak signal, and its redirect documentation says temporary redirects keep the source page in results. If the move is permanent, change the rule to 301 or 308.",
               "404 and 410: nothing is there. RFC 9110 says a 404 does not indicate whether the absence is temporary or permanent, while a 410 says it is likely permanent. Google's documentation treats all 4xx codes except 429 the same way: the content is ignored and an indexed URL is removed.",
               "401 and 403: access refused. If a page you want in search answers this way for Googlebot, look at login rules, firewall settings and bot protection. Google also asks site owners not to use these codes to slow its crawling.",
-              "429 and 5xx: the server is overloaded or failing. Google treats 429 as a server error, and both make its crawlers temporarily slow down. Fix the server problem first; Google says it raises the crawl rate again gradually once the server answers 2xx.",
+              "429 and 5xx: the server is overloaded or failing. Google treats 429 as a server error, and both make its crawlers temporarily slow down; URLs that keep returning a server error are eventually dropped from the index. Fix the server problem first; Google says it raises the crawl rate again gradually once the server answers 2xx.",
             ],
           },
           {
-            h: "Status code checker or redirect chain checker?",
-            p: [
-              "This tool is made for lists. It shows the start and the end of each URL's journey for up to 50 addresses at once, but not the hops in between. When a row shows two or more redirects, or ends somewhere you did not expect, open that single address in the Redirect Chain Checker, which lists every hop with its own code and time and flags temporary hops, drops from https to http and meta refreshes.",
-              "A status code also cannot tell you what a page says. A page that answers 200 while displaying an error message looks healthy here. To test how a site handles addresses that do not exist, use the Soft 404 Checker.",
+            h: "What does the HTTP Status Code Checker not show?",
+            p: ["The HTTP Status Code Checker reads only the status line and headers of each response, so some problems need a different check:"],
+            list: [
+              "The hops in between: the table shows where each URL starts and ends, not each step. When a row shows two or more redirects or ends somewhere unexpected, run that one address through the Redirect Chain Checker, which lists every hop with its own code and time.",
+              "What the page says: a page that answers 200 while displaying an error message looks healthy here, and Google may report it as a soft 404. To test how a site handles addresses that do not exist, use the Soft 404 Checker.",
+              "Redirects inside the page: the checker does not read the page body or run scripts, so a meta refresh or a JavaScript redirect is not followed, and the row shows the 200 of the page that contains it.",
+              "Noindex headers: the table does not show the X-Robots-Tag header. The Sitemap Status Checker flags URLs that send a noindex header.",
+              "What Google itself received: the Googlebot options send Googlebot's user agent string from the Passive Array server, not from Google's IP addresses, so a firewall that checks the IP can still answer differently. The URL Inspection tool in Search Console shows Google's own result.",
+              "Location and login rules: a site that redirects by country, cookie or session can treat this checker differently from a visitor, and only the user agent can be changed.",
+              "Private addresses: localhost, private network and firewalled staging addresses are refused, so test those from inside your own network.",
             ],
           },
         ],
         faq: [
-          ["What is the difference between a 301 and a 302?", "Under RFC 9110 a 301 means the resource has a new permanent address and a 302 means it is temporarily elsewhere. Google uses a 301 as a strong signal to process the new address and a 302 as a weak one, so after a 302 the old address can stay in results. Use 301 or 308 for moves you do not plan to undo."],
-          ["Why does a URL return 403 here but open in my browser?", "Some firewalls and bot protection services block requests that do not look like a normal browser. Try the Chrome desktop option in the Request as menu. If the Googlebot options are blocked the same way, that is a real crawling problem to raise with your host."],
-          ["Is 404 or 410 better for a deleted page?", "RFC 9110 prefers 410 when the server knows the removal is likely permanent, and 404 when it does not know. Google's documentation treats every 4xx except 429 the same way, so for search either one takes the page out. Choose 410 if you want the response itself to say the removal was deliberate."],
-          ["Does the checker send a HEAD or a GET request?", "It sends a GET, the same kind of request a browser makes, and stops reading as soon as the status and headers arrive. Some servers answer HEAD requests differently from GET, so a GET gives a more faithful result."],
-          ["Can I check more than 50 URLs?", "Not in one run. Split the list into blocks of 50 and download the CSV from each run. If the URLs come from a sitemap, the Sitemap Status Checker reads the sitemap for you and works through it in batches of up to 100."],
+          ["What is the difference between a 301 and a 302?", "A 301 means a permanent move and a 302 a temporary one. Under RFC 9110 a 301 says the resource has a new permanent address and a 302 says it is temporarily elsewhere. Google uses a 301 as a strong signal to process the new address and a 302 as a weak one, and its redirect documentation says a temporary redirect keeps the source page in search results. Use 301 or 308 for moves you do not plan to undo."],
+          ["Why does a URL return 403 here but open in my browser?", "A URL usually returns 403 to the HTTP Status Code Checker but opens in a browser because a firewall or bot protection service blocks requests that do not look like a normal browser. Run the URL again with Chrome desktop in the Request as menu. If the Googlebot options are blocked the same way, that is a real crawling problem to raise with your host."],
+          ["Is 404 or 410 better for a deleted page?", "For search, 404 and 410 work the same: Google's documentation treats every 4xx except 429 alike and removes the URL from the index. RFC 9110 prefers 410 when the server knows the removal is likely permanent and 404 when it does not know, so choose 410 if you want the response itself to say the removal was deliberate."],
+          ["Does the checker send a HEAD or a GET request?", "The HTTP Status Code Checker sends a GET, the same kind of request a browser makes, and stops reading as soon as the status and headers arrive. RFC 9110 says a server should answer HEAD the same way as GET minus the content, but some servers do not, so a GET gives a more faithful result."],
+          ["Can I check more than 50 URLs?", "Not in one run: the HTTP Status Code Checker takes up to 50 URLs at a time. Split a longer list into blocks of 50 and download the CSV from each run. If the URLs come from a sitemap, the Sitemap Status Checker reads the sitemap for you, checks up to 100 URLs per run and has a start position for continuing a long sitemap."],
         ],
       },
     },
     {
       slug: "redirect-chain-checker", name: "Redirect Chain Checker", kind: "F", button: "Check redirects",
-      lead: "Follow every redirect hop from a URL to its final destination and flag chains, loops, temporary redirects and meta refreshes.",
+      lead: "Follow every redirect hop from a URL to its final page, with each hop's status code and time, and flag chains, loops, temporary redirects and meta refreshes.",
       fields: [
         { id: "url", label: "URL", type: "url", placeholder: "http://example.com/old-page" },
         { id: "ua", label: "Request as", type: "select", half: true, value: "", options: UA_OPTIONS },
@@ -321,7 +327,7 @@
           throw e;
         });
       },
-      guideUpdated: "December 2026 against Google Search Central documentation on redirects and HTTP status codes, and RFC 9110 (HTTP Semantics)",
+      guideUpdated: "December 2026 against Google Search Central documentation on redirects, HTTP status codes and crawl budget, and RFC 9110 (HTTP Semantics)",
       guideSources: [
         { name: "Google Search Central: Redirects and Google Search", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" },
         { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
@@ -329,9 +335,9 @@
       ],
       guide: {
         about: [
-          "A redirect chain checker follows an address through every redirect until it reaches a real page, and shows you each step. Enter one URL and this tool requests it, reads the Location header in the reply, requests that address, and repeats, recording the status code and timing of every hop. It stops when a server replies without redirecting, when an address comes round a second time (a loop), or after 8 redirects.",
-          "Chains usually grow by accident. A site moves to https, a year later drops the www, then renames a section, and each change adds a rule on top of the previous one. Old links then pass through three or four hops before they arrive. Google's documentation says its crawlers follow up to 10 redirect hops by default, but every hop is one more request a visitor has to wait for and one more rule that can break.",
-          "If you type the address without http or https, the check starts from plain http, so the upgrade to https is part of the result. The Request as menu repeats the check as Googlebot, Bingbot or a Chrome browser, which matters when a server sends phones or bots to different places.",
+          "The Redirect Chain Checker is a free Passive Array tool, with no sign-up, that follows one URL through every redirect until it reaches a real page and lists each hop. The tool requests the address, reads the Location header in the reply, requests that address, and repeats, recording the status code and time of every hop. The check stops when a server answers without redirecting, when an address comes round a second time (a loop), or after 8 redirects.",
+          "A redirect chain is two or more redirects in a row between the address a link points to and the page that finally loads. Chains usually grow by accident: a site moves to https, a year later drops the www, then renames a section, and each change adds a rule on top of the previous one, so old links pass through three or four hops before they arrive. Google Search Central says Google's crawlers follow up to 10 redirect hops by default, and Google's crawl budget guide says to avoid long redirect chains because they have a negative effect on crawling. Every hop is also one more request a visitor waits for and one more rule that can break.",
+          "If you type the address without http or https, the check starts from plain http, so the upgrade to https is part of the result. The Request as menu repeats the check as Googlebot desktop, Googlebot smartphone, Bingbot, Chrome desktop or Chrome mobile, which matters when a server sends phones or bots to different places. Each request gets up to 9 seconds to answer, and the whole chain about 20 seconds.",
         ],
         how: [
           "Type the old or suspect address into the URL field. Leave off http and https to test from the plain http version.",
@@ -342,15 +348,15 @@
         ],
         sections: [
           {
-            h: "Reading the hops, the verdict and the checks",
+            h: "How do you read the hops, the verdict and the checks?",
             p: [
-              "Row 1 of the Hops table is the address you entered. Every row after it is the address the previous row pointed to, with the code it returned and how long that single request took. The last row is where the chain ends. In the summary, Redirects counts the hops and Time spent redirecting adds up only the redirect responses: the delay a visitor sits through before the real page even starts to load.",
-              "The verdict has three states. Clean means no redirect at all, or a single permanent one. Needs attention means the chain reaches an address but the route could be shorter or more permanent: two or more hops, a temporary code, or a meta refresh on the landing page. Broken means no page was ever reached because the chain looped, went past 8 redirects, pointed to an invalid address, or hit a server that stopped answering, and it also covers a chain that ends on a 4xx or 5xx response, except a 401, 403 or 429, which shows as a warning called Blocked or restricted because the server may only be refusing automated checks. The Hops table then shows how far it got before failing.",
+              "The Redirect Chain Checker reports a summary, a verdict, a Hops table and a Checks list, and the Hops table reads from top to bottom. Row 1 is the address you entered, every later row is the address the previous row pointed to, with the code it returned and how long that single request took, and the last row is where the chain ends. In the summary, Redirects counts the hops, Total time adds up every request, and Time spent redirecting adds up only the redirect responses: the delay a visitor sits through before the real page even starts to load. The Hops table downloads as a CSV file.",
+              "The verdict has four possible states. Clean means no redirect at all, or a single permanent one. Needs attention means the chain reaches a page but the route could be shorter or more permanent: two or more hops, a temporary code, or a meta refresh on the landing page. Blocked or restricted means the chain ends on a 401, 403 or 429, which can mean the server only refuses automated checks, so open the address in a browser to confirm. Broken means no page was reached: the chain looped, went past 8 redirects, pointed to an invalid address, hit a server that stopped answering, or ended on any other 4xx or 5xx response. The Hops table then shows how far the chain got before failing.",
             ],
           },
           {
-            h: "Fixing chains, loops and temporary hops",
-            p: ["Each item in the Checks list matches one of these fixes:"],
+            h: "How do you fix redirect chains, loops and temporary hops?",
+            p: ["Fix a redirect chain by pointing the first address straight at the final one. Each item in the Checks list matches one of these fixes:"],
             list: [
               "Two or more hops: edit the first rule so it sends visitors straight to the address in the last row. Keep the intermediate rules, since other links may still use those addresses, but point each of them at that final address too.",
               "A temporary code on a permanent move: Google's redirect documentation says permanent redirects (301, 308) show the new target in search results while temporary ones (302, 303, 307) keep showing the source page. Change the rule to 301 or 308.",
@@ -358,22 +364,28 @@
               "A loop: two rules undo each other, for example a trailing slash rule fighting a CMS setting, or a www rule at the CDN fighting the opposite rule on the origin server. The last rows show which addresses bounce; remove or correct one of the two rules.",
               "The chain ends on a 4xx or 5xx: the redirect leads to a page that is gone or failing. Point it at the closest working page.",
               "A meta refresh on the landing page: Google reads an instant meta refresh as a permanent redirect and a delayed one as temporary, and recommends a permanent server-side redirect whenever possible. Replace it with a 301 in your server or CDN settings.",
+              "After any fix: run the address again, then update your internal links, canonical tags and sitemap to the final address so your own pages stop depending on the redirect.",
             ],
           },
           {
-            h: "Redirect chain checker vs WWW and HTTPS redirect checker",
-            p: [
-              "This tool traces one address in depth. The WWW and HTTPS Redirect Checker tests the four versions of a homepage (http and https, with and without www) and confirms they all meet at one address. Run that one after a domain or certificate change, and this one for a specific old URL, a campaign link, or any row that showed several redirects in the HTTP Status Code Checker.",
-              "Neither tool runs JavaScript, so a redirect made by a script on the page is not followed. Google's documentation advises using JavaScript redirects only when server-side or meta refresh redirects are not possible, because rendering can fail and the redirect may then never be seen. Once the chain is clean, also update your internal links, canonical tags and sitemap to the final address so your own pages stop depending on the redirect.",
+            h: "What does the Redirect Chain Checker not check?",
+            p: ["The Redirect Chain Checker sees only what a server sends back to its own requests, one hop at a time, so these cases need another check:"],
+            list: [
+              "JavaScript redirects: the tool does not run scripts, so a redirect made by code on the page is not followed. Google's redirect documentation says to use JavaScript redirects only when server-side or meta refresh redirects are not possible, because rendering can fail.",
+              "The target of a meta refresh: a meta refresh is reported on the final page only and is not followed, so check its target address as a second run.",
+              "Redirects by country, cookie or login: requests come from the Passive Array server, not from your browser, so a site that redirects by visitor location, cookie or session can send this tool somewhere else. Only the user agent can be changed, with the Request as menu.",
+              "Real Googlebot: the Googlebot options send Googlebot's user agent string, not a request from Google's own IP addresses, so a server that verifies Googlebot by IP may answer differently. The URL Inspection tool in Google Search Console shows what Google itself received.",
+              "Private addresses: only public http and https addresses on standard ports are checked. Localhost, private network and firewalled staging addresses are refused at every hop.",
+              "All versions of a homepage: this tool traces one address in depth. The WWW and HTTPS Redirect Checker tests the four versions of a homepage (http and https, with and without www) and confirms they meet at one address, which is the check to run after a domain or certificate change.",
             ],
           },
         ],
         faq: [
-          ["How many redirects are too many?", "One is the target for any link you control. Google's crawlers follow up to 10 hops by default and this tool stops at 8, but each extra hop adds a request and a point of failure, so collapse chains instead of working up to a limit."],
-          ["Does a 302 hurt SEO?", "Not when the move really is temporary. Google's documentation says it keeps showing the source page for a temporary redirect and uses a permanent one as a signal to show the target. The trouble starts when a 302 is left in place for a move that is permanent, which can keep the old address in results."],
-          ["What is a redirect loop?", "Two or more addresses that redirect to each other, so no page is ever reached. Browsers show a too many redirects error. This tool stops as soon as an address repeats and names it in the Checks list."],
-          ["Why does the check start from http when I typed a bare domain?", "So that the step from http to https is part of the result, because many chains begin there. To start from the secure version, type the full address including https."],
-          ["Why does my browser go straight to the final page?", "RFC 9110 allows 301 and 308 responses to be cached, so your browser may reuse a stored redirect without asking the server again. This tool asks fresh every time. Servers can also redirect by user agent, country or cookie. Only the user agent can be changed here, with the Request as menu."],
+          ["How many redirects are too many?", "One redirect is the target for any link you control. Google's crawlers follow up to 10 hops by default and this tool stops at 8, but each extra hop adds a request and a point of failure, so collapse chains instead of working up to a limit. RFC 9110 also notes that an earlier HTTP specification recommended a maximum of five redirections and that some clients may still enforce a fixed limit."],
+          ["Does a 302 hurt SEO?", "A 302 does not hurt SEO when the move really is temporary. Google's documentation says it keeps showing the source page for a temporary redirect and uses a permanent one as a signal to show the target. The trouble starts when a 302 is left in place for a move that is permanent, which can keep the old address in results."],
+          ["What is a redirect loop?", "A redirect loop is two or more addresses that redirect to each other, so no page is ever reached. RFC 9110 asks clients to detect cyclical redirections, which is why browsers show a too many redirects error. The Redirect Chain Checker stops as soon as an address repeats and names it in the Checks list."],
+          ["Why does the check start from http when I typed a bare domain?", "The check starts from http so that the step from http to https is part of the result, because many chains begin there. To start from the secure version, type the full address including https."],
+          ["Why does my browser go straight to the final page?", "Your browser may skip the redirects because RFC 9110 allows 301 and 308 responses to be cached, so the browser reuses a stored redirect without asking the server again. The Redirect Chain Checker asks fresh every time. Servers can also redirect by user agent, country or cookie, and only the user agent can be changed here, with the Request as menu."],
         ],
       },
     },
@@ -406,21 +418,48 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against RFC 9110 HTTP Semantics (June 2022), RFC 9113 HTTP/2 (June 2022) and Google Search Central, robots meta tag and canonical URL pages (checked December 22, 2026)",
       guide: {
         about: [
-          "HTTP headers are the instructions a server sends before the page itself. They decide how the response is cached, compressed and secured, and they can carry SEO signals that never appear in the page source, such as an X-Robots-Tag noindex or a canonical in the Link header. This tool requests a URL and lists every header of the final response with a short explanation.",
-          "Header names are shown in lower case, which is how HTTP/2 sends them. Cookies are counted but their values are not shown. You can repeat the request as Googlebot or a browser to see whether the server answers differently.",
+          "The HTTP Header Checker is a free Passive Array tool, with no sign-up, that requests a URL and lists every HTTP response header of the final response, with a plain explanation of 38 common headers. HTTP headers are the name and value lines a server sends before the page itself. They decide how the response is cached, compressed and secured, and they can carry SEO signals that never appear in the page source, such as an X-Robots-Tag noindex or a canonical URL in the Link header.",
+          "The result starts with four figures: the status code, the number of headers, the number of redirects and the response time. A table follows with each header's name, value and meaning, with a CSV download, then the raw headers as text, ready to download as headers.txt. When the address redirects, a note says how many times and names the final address whose headers are listed.",
+          "Header names are shown in lower case. RFC 9110, the HTTP semantics standard (June 2022), says field names are case-insensitive, and RFC 9113 requires HTTP/2 to send them in lower case. Cookie values are never shown: the set-cookie row only counts the cookies. By default the request identifies itself as PassiveArraySEO/1.0, and the Request as menu repeats it as Googlebot desktop, Googlebot smartphone, Bingbot, Chrome desktop or Chrome mobile.",
+        ],
+        how: [
+          "Enter the full URL, including https://.",
+          "Choose Request as: keep Default checker, or pick a Googlebot, Bingbot or Chrome user agent to see whether the server answers it differently.",
+          "Press View headers. Passive Array's server requests the URL, follows any redirects and stores nothing.",
+          "Read the status and the Redirects figure first, then look for x-robots-tag, link, cache-control and content-encoding in the table.",
+          "Download the CSV file or headers.txt to keep a record or to send the headers to a developer.",
+        ],
+        sections: [
+          {
+            h: "Which HTTP headers matter for SEO?",
+            p: ["The HTTP headers that change how search engines treat a URL are X-Robots-Tag, Link and Location, together with the status code. Cache-Control, Content-Encoding and the security headers affect speed and safety rather than indexing. What to look for in the HTTP Header Checker table:"],
+            list: ["x-robots-tag: robots rules sent as a header. Google Search Central says any rule that can be used in a robots meta tag can also be specified as an X-Robots-Tag, so noindex here keeps the page out of Google Search just like the meta tag.", "link: can carry a rel=canonical URL or hreflang alternates. Google Search Central accepts a rel=canonical Link header for non-HTML documents such as PDF files, where an HTML link element is not possible.", "location: the address a redirect points to. The HTTP Header Checker follows redirects and shows the final response, with the hop count in the Redirects figure.", "content-type: the file type and character set, such as text/html; charset=utf-8.", "cache-control, etag and last-modified: caching and revalidation, explained in detail by the Cache Header Checker.", "content-encoding: the compression method (gzip, br or zstd), tested in detail by the Gzip and Brotli Compression Checker.", "strict-transport-security, content-security-policy and the other security headers: checked one by one by the Security Headers Checker."],
+          },
+          {
+            h: "Example: the Passive Array home page on December 22, 2026",
+            p: ["Checked with the HTTP Header Checker on December 22, 2026, the Passive Array home page (https://passivearray.com/) answered 200 OK with 14 headers, 0 redirects and a response time of 197 ms. The headers included content-type: text/html; charset=utf-8, content-encoding: br (Brotli compression), cache-control: public, max-age=0, must-revalidate, a weak etag, last-modified: Mon, 21 Dec 2026 00:20:55 GMT, and strict-transport-security: max-age=63072000, which asks browsers to use only https for 2 years.", "The server header read Vercel and x-vercel-cache read HIT, so Vercel's CDN served a stored copy, and the age header put that copy at 121,963 seconds, about 34 hours. No x-robots-tag and no link header were sent, so nothing in the headers blocks indexing. One header, content-disposition: inline, had an empty explanation, because it is not among the 38 headers the tool explains."],
+          },
+          {
+            h: "What are the limits of the HTTP Header Checker?",
+            p: ["The HTTP Header Checker shows the headers of one response. It does not grade them. Its limits:"],
+            list: ["Final response only. When the address redirects, only the last response's headers are listed. The Redirect Chain Checker shows each hop.", "One request from one server. Servers and CDNs can vary headers by location, cookies, device and cache state, so a browser may see a different set.", "38 headers explained. Other headers, including custom x- headers, are listed with an empty explanation.", "Cookies counted, not shown. Set-Cookie values stay hidden.", "User agent only. A Googlebot request comes from Passive Array's server, not from Google's IP addresses, so a server that verifies crawler IPs can answer the real Googlebot differently."],
+          },
         ],
         faq: [
-          ["Which headers matter for SEO?", "The status code, X-Robots-Tag, Link (canonical and hreflang), Cache-Control, Content-Type and the redirect Location. Compression and caching headers matter for speed."],
-          ["Why do I see different headers than in my browser?", "Servers and CDNs vary the response by user agent, location, cookies and cache state. Your browser also sends cookies and may be served from a different CDN node."],
-          ["Can a header stop a page being indexed?", "Yes. X-Robots-Tag: noindex works the same as a meta robots noindex tag and is easy to miss because it is not in the HTML."],
+          ["Why do I see different headers than in my browser?", "Servers and CDNs vary the response by user agent, location, cookies and cache state. A browser also sends cookies and may reach a different CDN node, so headers such as age, set-cookie and the CDN cache status often differ between the HTTP Header Checker and the browser's developer tools."],
+          ["Can an HTTP header stop a page being indexed?", "Yes. X-Robots-Tag: noindex works like a meta robots noindex tag, according to Google Search Central, and is easy to miss because it is not in the HTML. Google only reads it when it can crawl the URL, so a noindex on a page blocked in robots.txt is never seen."],
+          ["Why are the header names in lower case?", "HTTP field names are case-insensitive under RFC 9110, and RFC 9113 requires HTTP/2 to send them in lower case. The HTTP Header Checker shows every name in lower case, so Cache-Control and cache-control are the same header."],
+          ["How do I see the headers Googlebot receives?", "Choose Googlebot smartphone or Googlebot desktop in the Request as menu. The HTTP Header Checker then sends Googlebot's user agent string, though not from Google's IP addresses. The Googlebot Simulator compares a crawler's response with a browser's response side by side."],
+          ["What is the difference between the HTTP Header Checker and the Security Headers Checker?", "The HTTP Header Checker lists every response header with a short meaning and passes no judgement. The Security Headers Checker looks only at HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options nosniff, Referrer-Policy and Permissions-Policy, and checks each one."],
         ],
       },
     },
     {
       slug: "broken-link-checker", name: "Broken Link Checker", kind: "F", button: "Check links",
-      lead: "Test every link on a page and list the ones that return 404, another error or no answer at all. Checks up to 100 links per run.",
+      lead: "Free broken link checker: test every link on one page and list the ones that return 404, another error or no answer. Up to 100 links per run, no sign-up.",
       fields: [
         { id: "url", label: "Page URL", type: "url", placeholder: "https://example.com/page/" },
         { id: "scope", label: "Links to check", hint: "first 100 unique links", type: "select", half: true, value: "all", options: [["all", "Internal and external"], ["internal", "Internal only"], ["external", "External only"]] },
@@ -448,16 +487,17 @@
           });
         });
       },
-      guideUpdated: "December 2026 against Google Search Central documentation on crawlable links and HTTP status codes",
+      guideUpdated: "December 2026 against Google Search Central documentation on crawlable links, HTTP status codes and redirects",
       guideSources: [
         { name: "Google Search Central: Link best practices", url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable" },
         { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
       ],
       guide: {
         about: [
-          "A broken link checker finds the links on a page that lead to an error instead of a working page. Enter a page address and this tool downloads that page, collects every link in its HTML, requests each linked address and reports what came back. Broken links are sorted to the top of the table, followed by links that were blocked, links that redirect, and links that work.",
-          "It reads links written as anchor elements with an http or https href, which is also the form Google's link documentation says its crawlers can reliably follow. Email, phone and javascript links, and links that only jump to a spot on the same page, are skipped. Links that a script adds after the page loads are not in the downloaded HTML, so they are not tested.",
-          "Each unique address is requested once, even when the page links to it ten times, and the Times on page column tells you how many places you would need to edit. Up to 100 unique links are checked per run, in the order they appear in the HTML.",
+          "The Passive Array Broken Link Checker is a free tool, with no sign-up, that finds the links on one web page that lead to an error instead of a working page. Enter a page address and the checker downloads that page, collects every link in its HTML, requests each linked address and reports what came back. Broken links are sorted to the top of the table, followed by links that were blocked, links that redirect, and links that work.",
+          "The checker reads links written as anchor elements with an http or https href, which is the form Google's link documentation says its crawlers can generally crawl. Email, phone, SMS and javascript links, and links that only jump to a spot on the same page, are skipped. Nofollow and sponsored links are tested like any other link, because a visitor can still click them.",
+          "Each unique address is requested once, even when the page links to it ten times, and the Times on page column tells you how many places you would need to edit. Two links that differ only in the part after a # count as one address. Up to 100 unique links are checked per run, in the order they appear in the HTML. The Links to check menu limits a run to internal links (your domain and its subdomains), external links, or both.",
+          "For example, take a resources page with 140 links that point to 112 different addresses. The checker tests the first 100 addresses, and the note under the table says the page has 112 unique links and the first 100 were checked. If 3 of them answer 404, the verdict reads Broken links found, and those 3 rows sit at the top of the table with their anchor text, so you can find each one in your editor.",
         ],
         how: [
           "Enter the page to test in the Page URL field: an article, a resources page, your homepage or any page you can edit.",
@@ -468,43 +508,51 @@
         ],
         sections: [
           {
-            h: "How each link is classified",
+            h: "How does the Broken Link Checker classify each link?",
             p: [
-              "Every row gets one of four results. The Status column beside it shows the code of the last response, so a redirecting link that works reads 200 OK and one that ends badly reads its error code. Links are requested with a Chrome desktop user agent to look like an ordinary browser visit, because some sites turn away anything that does not.",
+              "The Broken Link Checker gives every link one of four results: Broken, Blocked or restricted, Redirect or OK. Each link is requested with an ordinary GET request and a Chrome desktop user agent, because some sites turn away anything that does not look like a browser visit. The checker follows up to 8 redirects, waits up to 9 seconds for each answer and allows 12 seconds per link in total. The Status column shows the code of the last response, so a redirecting link that works reads 200 OK and one that ends badly reads its error code.",
             ],
             list: [
-              "Broken: the linked address answered 404, 410, another 4xx or a 5xx server error, or gave no answer at all because the domain does not resolve, the server timed out or its redirects looped. A link that redirects and ends on an error also counts as broken.",
+              "Broken: the linked address answered 404, 410, another 4xx or a 5xx server error, or gave no answer at all because the domain does not resolve, the server took too long, or its redirects looped or ran past 8 hops. A link that redirects and ends on an error also counts as broken.",
               "Blocked or restricted: the site answered 401, 403, 429 or 999. These come from login walls, bot protection and rate limits that refuse automated requests. The link often works for a person, so open it yourself before changing anything.",
               "Redirect: the link works but passes through at least one redirect first. The Redirects to column shows the address it ends on.",
               "OK: the link answered directly, with no redirect and no error.",
             ],
           },
           {
-            h: "How to fix what it finds",
+            h: "How do you fix broken links on a page?",
             p: [
-              "Find each link in your editor by the text in the Anchor text column. A link made from an image shows [image] followed by that image's alt text. Then pick the fix that matches:",
+              "Fix a broken link by pointing it at a working page that makes the same point, or by removing it. Find each link in your editor by the text in the Anchor text column. A link made from an image shows [image] followed by that image's alt text. Then pick the fix that matches:",
             ],
             list: [
               "The target moved: link to its new address. Search the other site for the page, or look it up in the Wayback Machine to see what it was and find its replacement.",
               "The target is gone for good: link to another source that makes the same point, or remove the link and adjust the sentence around it.",
-              "The dead page is on your own site: if other sites still link to it, add a 301 redirect from the old address to the closest live page. If nothing outside links to it, update your internal links and let the old address keep returning 404 or 410.",
+              "The dead page is on your own site: if other sites still link to it, add a permanent 301 redirect from the old address to the closest live page, which Google's redirect documentation calls the best way to send both people and Google Search to the right page. If nothing outside links to it, update your internal links and let the old address keep returning 404 or 410.",
               "Redirect rows: replace the link with the address in Redirects to. That spares every visitor an extra request and protects you if the redirect is dropped in a future rebuild.",
               "The same failure on every page: when Times on page is high, or a dead link turns up on page after page, it usually lives in a menu, footer or template. Fix it once there.",
               "After removing an internal link: Google's link documentation says every page you care about should have a link from at least one other page on your site, so make sure the page that link was meant to reach is still linked from somewhere else.",
             ],
           },
           {
-            h: "Broken link checker vs link extractor and status code checker",
+            h: "What does the Broken Link Checker not check?",
             p: [
-              "The Link Extractor lists the links on a page without requesting them, which is useful as an inventory of where a page points. This tool goes a step further and tests every one of them. If you already have a list of addresses, for example from a crawl export or a spreadsheet, paste it into the HTTP Status Code Checker instead: it takes up to 50 URLs and does not need a page to start from.",
+              "The Broken Link Checker tests the anchor links in the HTML of one page, as the server sends it, at the moment you run it. These cases fall outside that, and the last one names the tools to use instead:",
+            ],
+            list: [
+              "Links added by JavaScript: Google's link documentation says links a script inserts are crawlable when they use normal anchor markup, but they are not in the downloaded HTML, so this checker does not see them. Check them in your browser or with the URL Inspection tool in Google Search Console.",
+              "Soft 404 pages: a page that says it was not found but answers 200 is reported as OK, because the checker reads status codes, not page text.",
+              "Images, scripts, stylesheets and iframes: only links are tested, so a missing image file or a dead embed does not show up.",
+              "Addresses the checker may not reach: links to private or local network addresses, to ports other than 80 and 443, or with a username and password in them are reported as Broken, even if they work on your own network.",
+              "Brief outages: a server that is down for a minute gives a Broken row that may work an hour later, so run the page again before you remove a link that used to work.",
+              "Lists of addresses and link inventories: the Link Extractor lists the links on a page without requesting them. If you already have addresses, for example from a crawl export or a spreadsheet, the HTTP Status Code Checker takes up to 50 URLs and needs no page to start from.",
             ],
           },
         ],
         faq: [
-          ["Do broken links hurt SEO?", "Google's documentation says it ignores the content of URLs that return a 4xx code, so a link to one leads crawlers and visitors to nothing that can be indexed. Fixing them keeps your internal links leading somewhere useful and saves visitors a dead end."],
+          ["Do broken links hurt SEO?", "Broken links do not count against the rest of your site, but each one wastes a link. Google's documentation says it does not index URLs that return a 4xx code and ignores any content they send, so a link to one leads crawlers and visitors to nothing. A 2011 Google Search Central post on 404 errors adds that pages which no longer exist do not affect how your other URLs perform in search. Fixing broken links keeps your internal links leading somewhere useful and saves visitors a dead end."],
           ["Why is a link marked Blocked when it works for me?", "The site refused an automated request with 401, 403, 429 or 999, which many large sites and social networks do. Open the link in your browser. If it loads, leave it as it is."],
           ["Can it check my whole site?", "It checks one page per run. Start with the pages that carry the most links, such as the homepage, hub pages and your most visited articles, and with templates whose menus and footers repeat on every page."],
-          ["Why were not all the links on my page checked?", "Only the first 100 unique addresses are tested per run, and the note under the table says when the page has more. Links added by JavaScript, links inside iframes, and email or phone links are outside the check."],
+          ["Should a deleted page return 404 or 410?", "Either works for Google. Google's documentation says all 4xx errors except 429 are treated the same, so 404 and 410 both tell it the page is gone. If the page moved rather than disappeared, use a 301 redirect to the new address instead, so people who follow old links still reach it."],
           ["Should I fix links that only redirect?", "For links you control, yes. Each redirect adds a request before the page loads, and redirects tend to be lost when a site is rebuilt. Change the link to the address shown in Redirects to."],
         ],
       },
@@ -537,15 +585,75 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google Search Central guidance on consolidating duplicate URLs and on redirects",
       guide: {
         about: [
-          "Every site can be reached at four addresses: http and https, each with and without www. To a search engine those are four separate sites unless three of them redirect to the fourth. This tool requests all four versions of a domain and shows where each one ends, how many hops it takes and which status codes are used.",
-          "The healthy result is one https address as the destination, reached from each of the other three with a single permanent redirect. A common fault is a two step path, for example http to https and then non-www to www, which works but costs an extra round trip.",
+          "The WWW and HTTPS Redirect Checker is a free Passive Array tool, with no sign-up, that requests the four versions of a domain's homepage, http://example.com/, http://www.example.com/, https://example.com/ and https://www.example.com/, and follows each one through its redirects to the page where it ends. Unless three of the four redirect to the fourth, the same homepage is reachable at several addresses. Google's guide to consolidating duplicate URLs says redirects are a strong signal that the redirect target should become canonical, and that Google prefers HTTPS pages over equivalent HTTP pages as canonical.",
+          "The requests come from the Passive Array server, which as of December 2026 is a Vercel Function in Vercel's default region, iad1 in Washington, D.C., because the site sets no other region. Each version is requested with GET and Passive Array's own user agent, PassiveArraySEO/1.0. The checker follows redirects by hand so it can record every hop, gives each request up to 9 seconds and each version about 12 seconds in all, stops after 8 redirects or as soon as an address repeats, and refuses private network addresses at every hop. Page content is not read.",
+          "Whatever you type is reduced to its host name, in lower case and without a leading www., so www.example.com and https://www.example.com/page both test the homepage of example.com. A subdomain is tested as it is: shop.example.com is checked with and without www in front, as shop.example.com and www.shop.example.com.",
+        ],
+        how: [
+          "Enter the domain, such as example.com. A full address works too, because only the host name is used.",
+          "Press Check all four versions, or Try an example to check passivearray.com.",
+          "Read the verdict: Consolidated, Works, with detours, or Not consolidated.",
+          "Read the table of the four versions: each row shows the first status code, the number of redirects, where the version ends and the final status. The table downloads as www-https-redirects.csv.",
+          "Fix what the Checks list names in your server, CDN or hosting settings, then run the check again.",
+        ],
+        sections: [
+          {
+            h: "What do the WWW and HTTPS Redirect Checker's verdicts and checks mean?",
+            p: [
+              "The WWW and HTTPS Redirect Checker gives one of three verdicts. Consolidated means all four versions answered, all of them end at the same https address, none takes more than one redirect and none uses a temporary redirect. Works, with detours means all four end at the same https address, but at least one version takes two or more redirects or uses a 302, 303 or 307 on the way. Not consolidated means at least one version did not answer, the versions end at different addresses, or the final address is on http.",
+              "The Checks list explains the verdict, one finding per line:",
+            ],
+            list: [
+              "One address: passes when every version that answered ends at the same address, and fails with the list of destinations when they end at different ones.",
+              "https: passes when every final address uses https, and fails when at least one version ends on http.",
+              "Single hop: passes when no version needs more than one redirect, and warns with an example and its hop count when one does.",
+              "Temporary redirects: warns when any version passes through a 302, 303 or 307, since 301 and 308 are the permanent codes.",
+              "Final status: warns when a version ends with a status other than 200, naming the first such version.",
+              "No answer: warns for each version that did not answer, with the error, for example a host name that does not resolve or a request that timed out.",
+            ],
+          },
+          {
+            h: "Should the main version be www or non-www?",
+            p: [
+              "Either www or non-www works for search, as long as one version is the destination and the other three redirect to it. Google's guide to consolidating duplicate URLs recommends picking one URL as canonical and redirecting the others to it, and names redirects and rel=canonical links as strong signals and sitemap inclusion as a weak one. Use the same version in canonical tags, the XML sitemap and internal links, so the signals agree.",
+              "The main version should use https. Google prefers HTTPS pages over equivalent HTTP pages as canonical, with exceptions such as an invalid certificate, and the checker fails any setup whose final address is on http.",
+            ],
+          },
+          {
+            h: "How should the www and https redirects be set up?",
+            p: [
+              "Each of the three other versions should reach the main address with a single permanent redirect, using 301 or 308. Google's redirect documentation lists 301 and 308 as permanent redirects, which tell Google to show the target in search results, and 302, 303 and 307 as temporary redirects, after which the source URL generally stays in search results.",
+              "The most common fault is a two step route, where the server first upgrades http to https and only then fixes www, so http://www.example.com/ goes to https://www.example.com/ and then to https://example.com/. Passive Array's own domain showed this on 23 December 2026: http://passivearray.com/ and https://www.passivearray.com/ each reached https://passivearray.com/ with one 308 redirect, but http://www.passivearray.com/ needed two 308 redirects, through https://www.passivearray.com/, so the verdict was Works, with detours. The fix is a rule that sends http://www straight to the final https address.",
+            ],
+          },
+          {
+            h: "Why does one version show an error or a different result?",
+            p: [
+              "A version shows an error when the Passive Array server could not complete the request. The usual causes are a www host name with no DNS record, an https certificate that does not cover the www or non-www name, a server that takes longer than 9 seconds to answer, or a firewall that refuses automated requests. Add the missing DNS record and include both names on the certificate, so that every version can at least answer with a redirect.",
+              "A result can also differ from what you see in a browser. A browser that has seen a Strict-Transport-Security (HSTS) header from the site, or finds the domain on the HSTS preload list, switches http to https itself before sending any request, while the checker always makes the real http request. Browsers also cache 301 and 308 redirects, and a site can redirect by country, which the checker sees only from iad1.",
+            ],
+          },
+          {
+            h: "What does the WWW and HTTPS Redirect Checker not check?",
+            p: ["The WWW and HTTPS Redirect Checker tests four homepage addresses and the status codes they return. Its limits:"],
+            list: [
+              "Inner pages: redirect rules usually apply to the whole site, but only the homepage is tested. Check an inner page with the Redirect Chain Checker, and the version of a page with and without a trailing slash with the Trailing Slash Checker.",
+              "HSTS: the checker does not read the Strict-Transport-Security header. The Security Headers Checker does.",
+              "JavaScript and meta refresh redirects: page content is not read, so a redirect made by a script or a meta refresh tag is not followed.",
+              "One location and one user agent: every request comes from iad1 with the PassiveArraySEO/1.0 user agent, so redirects by country, device or bot can differ.",
+              "Host names you do not use: a version that does not answer always gives the verdict Not consolidated, even when you never use that host name. A redirect is still friendlier to people who type it.",
+            ],
+          },
         ],
         faq: [
-          ["Should I use www or non-www?", "Either is fine for SEO. Pick one, redirect the other to it and use the same version in your canonical tags, sitemap and internal links."],
-          ["Why does one version show an error?", "Usually the www host name has no DNS record, or the certificate does not cover it. Add the record and include both names on the certificate so every version can redirect."],
-          ["Does this check inner pages?", "It tests the homepage. Redirect rules normally apply site wide, but you can confirm an inner page with the redirect chain checker."],
+          ["Should I use www or non-www?", "Either is fine for search. Pick one, redirect the other three versions to it with a single 301 or 308 redirect each, and use the same version in your canonical tags, XML sitemap and internal links, as Google's guide to consolidating duplicate URLs recommends."],
+          ["Why does one version show an error?", "Usually the www host name has no DNS record, or the https certificate does not cover that name. Add the record and include both names on the certificate so every version can answer with a redirect. A server that takes longer than 9 seconds to answer, or blocks automated requests, also shows an error."],
+          ["Does the WWW and HTTPS Redirect Checker check inner pages?", "No, the WWW and HTTPS Redirect Checker tests only the four versions of the homepage. Redirect rules normally apply site wide, but you can follow an inner page with the Redirect Chain Checker and test its trailing slash versions with the Trailing Slash Checker."],
+          ["Is a 308 redirect as good as a 301?", "Yes, for search. Google's redirect documentation lists both 301 and 308 as permanent redirects that tell Google to show the target URL in search results. Vercel, for example, answered with 308 for every www and https redirect on passivearray.com on 23 December 2026. The WWW and HTTPS Redirect Checker counts both as permanent."],
+          ["Where does the WWW and HTTPS Redirect Checker run from?", "From the Passive Array server, a Vercel Function in Vercel's default region, iad1 in Washington, D.C., as of December 2026. A site that redirects visitors by country, or blocks US or data centre traffic, can answer differently for visitors elsewhere."],
         ],
       },
     },
@@ -591,15 +699,55 @@
           });
         });
       },
+      guideUpdated: "December 2026 against Google Search Central's robots.txt, noindex, JavaScript SEO and recrawl pages (checked December 22, 2026)",
       guide: {
         about: [
-          "A page can only appear in search results if a crawler is allowed to fetch it, the server answers 200, nothing tells the crawler not to index it, and the canonical does not hand the credit to another address. This tool tests those conditions in order for one URL and gives a single verdict with the reason.",
-          "It requests the page with the user agent of the crawler you choose, reads the site's robots.txt and applies the rules for that crawler, then checks the meta robots tag, the X-Robots-Tag header and the canonical tag. It reads the HTML the server sends, so a noindex added later by JavaScript is not seen.",
+          "The Indexability Checker is a free Passive Array tool, with no sign-up, that tests whether one URL can be indexed by a search engine and gives a single verdict with the reason. A page can be indexed when the server answers 200, robots.txt allows the crawler to fetch it and no noindex rule is set. Two more signals decide which address gets indexed: a redirect, and a canonical tag that points to another address.",
+          "The Indexability Checker requests the page with the user agent of the crawler you choose (Googlebot, Bingbot, GPTBot, ClaudeBot or PerplexityBot) and follows redirects. It then reads the site's /robots.txt and applies the group of rules for that crawler, or the * group when the crawler has no group of its own. The longest matching rule wins and Allow wins a tie, which matches the order of precedence in Google Search Central's robots.txt documentation. Last, the tool reads the meta robots tag (the robots, googlebot and bingbot names), the X-Robots-Tag header and the canonical tag in the HTML the server sends.",
+          "The result shows a verdict (Indexable, Indexable with a caveat, or Not indexable), four figures (status, blocking issues, warnings and the crawler checked as) and a Checks list with one line per condition and a suggested fix for each problem.",
+        ],
+        how: [
+          "Enter the full address of the page, including https://.",
+          "Choose the crawler. Keep Googlebot for Google Search, or pick Bingbot, GPTBot, ClaudeBot or PerplexityBot.",
+          "Press Check indexability. Passive Array's server fetches the page and the site's robots.txt, and stores nothing.",
+          "Read the verdict. Not indexable names the first blocking issue, and Indexable with a caveat names the first warning.",
+          "Fix each failed or warned check in the list, then run the check again. Wait a minute first, because the browser may reuse a fetched page for up to 60 seconds.",
+        ],
+        sections: [
+          {
+            h: "How does the Indexability Checker decide the verdict?",
+            p: ["The Indexability Checker grades each check as a pass, a blocking issue, a warning or information. Any blocking issue gives Not indexable. Otherwise any warning gives Indexable, with a caveat. Otherwise the verdict is Indexable. The rules in the tool's code:"],
+            list: [
+              "Status code: any status other than 200 is a blocking issue.",
+              "Redirect: a warning, because the destination is what gets indexed, not the address you entered.",
+              "robots.txt: a Disallow rule that matches the path for the chosen crawler is a blocking issue, shown with the rule and the group it came from. A robots.txt that answers with a 5xx server error is a warning. A missing file or a 4xx answer counts as no restrictions.",
+              "noindex: noindex or none in a meta robots tag or in the X-Robots-Tag header is a blocking issue.",
+              "Canonical: a canonical that points to another address is a warning, several canonical tags with different addresses are a warning, and a missing canonical is information. The comparison ignores www, a trailing slash and http versus https.",
+            ],
+          },
+          {
+            h: "Example: what does the Indexability Checker report for a page with and without a tracking parameter?",
+            p: ["Checked with the Indexability Checker on December 22 and again on December 23, 2026, as Googlebot, the Passive Array home page (https://passivearray.com/) was Indexable: status 200, 0 blocking issues and 0 warnings. All five checks passed: 200 OK, no redirect, robots.txt allows Googlebot, no noindex, and the canonical tag points to the page itself.", "The same page with a tracking parameter, https://passivearray.com/?utm_source=newsletter, was Not indexable, with 1 blocking issue and 1 warning. The server still answered 200 with no redirect and no noindex. The blocking issue: robots.txt blocks Googlebot with the rule Disallow: /*?*utm_* in the * group. The warning: the canonical tag points to https://passivearray.com/. Both results are intended, because tracking URLs should stay out of the index and the clean address should get the credit."],
+          },
+          {
+            h: "What are the limits of the Indexability Checker?",
+            p: ["The Indexability Checker tests technical blocks for one URL with one request. Google Search Central's robots.txt page explains how Google handles robots.txt errors: every 4xx answer except 429 means no crawl restrictions, while a 5xx or 429 answer stops crawling for the first 12 hours, after which Google uses the last good copy for up to 30 days and then, if the site is otherwise available, behaves as if there is no robots.txt. Other limits:"],
+            list: [
+              "Not a prediction of indexing. A page that passes every check can still be left out when a search engine judges it duplicate or low value. The URL Inspection tool in Google Search Console shows Google's own status for a verified site.",
+              "Raw HTML only. A noindex or canonical added by JavaScript is not seen. Google Search Central warns that when Google finds noindex in the original HTML it may skip rendering, so removing noindex with JavaScript may not work.",
+              "User agent only. The page is requested from Passive Array's server with the crawler's user agent string, not from the crawler's IP addresses, and robots.txt is requested with Passive Array's own user agent. The Googlebot option sends the desktop Googlebot user agent.",
+              "Tags on a blocked page. When robots.txt blocks the page, the tool still fetches it and reports its noindex and canonical checks, although the real crawler would never read them.",
+              "Meta names for all crawlers. The noindex check reads the robots, googlebot and bingbot meta names whichever crawler you choose, so a googlebot noindex is also reported when Bingbot is selected.",
+              "robots.txt status 429. The tool treats a 429 answer as no file, while Google treats 429 like a server error.",
+            ],
+          },
         ],
         faq: [
-          ["Why is my page indexable here but not in Google?", "This checks technical blocks only. Google also leaves out pages it considers duplicate, thin or not worth the crawl. The URL Inspection tool in Search Console shows Google's own reason."],
-          ["Can a page blocked by robots.txt still be indexed?", "Yes. If other pages link to it, Google can index the bare address without its content. To keep a page out of results, allow crawling and use noindex."],
-          ["What if the canonical points elsewhere?", "The page can be crawled, but you are asking search engines to index the other address. That is correct for duplicates and a problem for a page you want to rank."],
+          ["Why is my page indexable here but not in Google?", "The Indexability Checker finds technical blocks only. Google can still leave out a page it considers duplicate, thin or not worth crawling, and Google Search Central's recrawl page says that requesting a crawl does not guarantee inclusion in search results. The URL Inspection tool in Google Search Console shows Google's own reason for a verified site."],
+          ["Can a page blocked by robots.txt still be indexed?", "Yes. Google Search Central says the URL of a page blocked by robots.txt can still appear in search results, without a description, for example when other pages link to it. To keep a page out of Google, allow crawling and add noindex, or put the page behind a password."],
+          ["Why does noindex not work on a page blocked by robots.txt?", "A crawler that is blocked by robots.txt never fetches the page, so it never reads the noindex rule. Google Search Central states that for noindex to be effective, the page must not be blocked by robots.txt. The Indexability Checker reports both problems when it finds them."],
+          ["What if the canonical points elsewhere?", "The page can still be crawled, but a canonical tag that points to another address asks search engines to index that address in place of this one. That is correct for duplicates such as tracking URLs and a problem for a page you want to rank. Passive Array's Canonical Tag Checker shows the canonical in more detail."],
+          ["Should I check GPTBot, ClaudeBot and PerplexityBot too?", "Yes, if visibility in AI search matters. robots.txt rules are matched per crawler, so a site can allow Googlebot and block GPTBot, ClaudeBot or PerplexityBot with a separate group. The Indexability Checker applies the group for the crawler you choose, and Passive Array's AI Crawler Access Checker tests robots.txt against 17 AI bots at once."],
         ],
       },
     },
@@ -706,7 +854,7 @@
     },
     {
       slug: "sitemap-url-extractor", name: "Sitemap URL Extractor", kind: "F", button: "Extract URLs",
-      lead: "Turn an XML sitemap or sitemap index into a clean list of URLs with last modified dates, ready to copy or download as CSV.",
+      lead: "Extract every URL from an XML sitemap or sitemap index, with lastmod dates. Reads up to 20 child sitemaps. Copy the list or download CSV. Free, no sign-up.",
       fields: [
         { id: "sitemap", label: "Sitemap URL", hint: "an index is followed for up to 20 child sitemaps", type: "url", placeholder: "https://example.com/sitemap.xml" },
         { id: "filter", label: "Only URLs containing", hint: "optional", type: "text", half: true, placeholder: "/blog/" },
@@ -727,62 +875,68 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against the sitemaps.org protocol and Google Search Central documentation on building and submitting a sitemap",
+      guideUpdated: "December 2026 against the sitemaps.org protocol and Google Search Central documentation on building, submitting and splitting large sitemaps",
       guideSources: [
         { name: "sitemaps.org protocol", url: "https://www.sitemaps.org/protocol.html" },
         { name: "Google Search Central: Build and submit a sitemap", url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" },
       ],
       guide: {
         about: [
-          "A sitemap URL extractor reads an XML sitemap and hands you the page addresses inside it as a plain list. Enter the sitemap address and this tool downloads the file, pulls out every loc entry together with its lastmod date, and shows them in a table you can download as CSV, next to a one URL per line list you can copy straight into another tool.",
-          "If the address is a sitemap index, a file whose entries are other sitemaps, the tool opens the child sitemaps it lists, up to 20 of them, and merges their URLs into a single list. Each URL keeps a note of the file it came from. Plain text sitemaps, which the sitemaps.org protocol allows as one URL per line, are read as well.",
-          "There are three limits. Each file is read up to 1.5 MB, only the first 20 children of an index are opened, and gzip compressed .gz files cannot be read, so enter the uncompressed address. When a file is cut off at 1.5 MB or an index lists more than 20 children, a Notes block above the results says so. A .gz address stops the run with an error message instead.",
+          "The Sitemap URL Extractor is a free Passive Array tool, with no sign-up, that downloads an XML sitemap and lists every page address inside it. For each URL it shows the lastmod date and the sitemap file the URL came from, in a table you can download as CSV, and it adds a plain list with one URL per line to copy or download as a text file. Passive Array's server fetches the sitemap when you press Extract URLs and stores nothing.",
+          "A sitemap index is a sitemap whose entries are other sitemaps, used by sites with more pages than one file can hold. When the address you enter is a sitemap index, the Sitemap URL Extractor opens the first 20 child sitemaps it lists, four at a time, and merges their URLs into one list with repeated addresses removed. Plain text sitemaps, which the sitemaps.org protocol allows as one URL per line, are read as well.",
+          "Site owners use the extracted list as a crawl list after a migration, to confirm every old address now redirects, or to compare the pages the CMS puts in its sitemap with the pages they expect to exist. SEOs run the Sitemap URL Extractor on competitor sites: filter by /blog/ to count published articles, sort the CSV by Last modified in a spreadsheet to see which pages changed recently, and use URLs by section to see where a site puts its effort.",
         ],
         how: [
-          "Enter the sitemap address in the Sitemap URL field. If you enter only a domain, the tool tries /sitemap.xml on it; if the sitemap lives at another address, locate it first with the Sitemap Finder.",
-          "Optionally type part of an address into Only URLs containing, such as /blog/ or /products/, to keep just the matching URLs. Upper and lower case are treated alike.",
-          "Press Extract URLs.",
-          "Check the summary figures and any Notes, then look at URLs by section to see how the pages divide across the site.",
-          "Copy the plain list, or download it as a text file or the table as CSV, for whatever you are doing next.",
+          "Enter the sitemap address in the Sitemap URL field. If you enter only a domain, such as example.com, the tool tries /sitemap.xml on it. If the sitemap lives at another address, find it first with the Sitemap Finder.",
+          "Optionally type part of an address into Only URLs containing, such as /blog/ or /products/, to keep only the matching URLs. Upper and lower case are treated alike.",
+          "Press Extract URLs. A sitemap index takes longer than a single file, and a progress line counts the child sitemaps as they are read.",
+          "Read the summary figures and any Notes, then the URLs by section chart to see how the pages divide across the site.",
+          "Copy the plain list, download it as a text file, or download the table as CSV.",
         ],
         sections: [
           {
-            h: "What the summary figures tell you",
-            p: ["The figures above the list and the URLs by section chart each answer a different question about the file:"],
+            h: "What does the Sitemap URL Extractor show?",
+            p: ["The Sitemap URL Extractor shows five summary figures, a chart and two lists. Each one answers a different question about the sitemap:"],
             list: [
-              "URLs: unique addresses left after duplicates are taken out and your filter is applied.",
-              "Sitemaps read: how many files were opened, counting the index itself. For a complete index it is one more than the number of child sitemaps the Notes say the index lists.",
-              "With lastmod and Newest lastmod: how many entries carry a last modified date, and the latest of those dates. A newest date months old on a site you update every week suggests the dates are not being maintained.",
-              "Duplicates removed: addresses listed more than once, often because they sit in two child sitemaps. They do no harm to this list, but they show that the sitemap generator repeats pages.",
-              "URLs by section: addresses grouped by their first folder, so /blog/post-name/ counts under /blog/ while a page one level deep, such as /about/, is grouped as top level. It shows at a glance how many products, articles or category pages a site lists.",
+              "URLs: unique addresses left after repeated addresses are removed and your filter is applied.",
+              "Sitemaps read: how many files were opened, counting the index itself. A child sitemap that failed to load is not counted, and the Notes name it.",
+              "With lastmod and Newest lastmod: how many entries carry a last modified date, and the latest of those dates. A newest date months old on a site that publishes every week suggests the dates are not maintained.",
+              "Duplicates removed: addresses listed more than once, often because they sit in two child sitemaps. Duplicates do not affect this list, but they show that the sitemap generator repeats pages.",
+              "URLs by section: the 12 largest groups of addresses by first folder. /blog/post-name/ counts under /blog/, while the home page and a page one level deep, such as /about/, count as top level.",
+              "URLs table: each address with its lastmod date and source sitemap. The table and its CSV download hold the first 1,000 URLs.",
+              "Plain URL list: every address, one per line, with no 1,000-row limit. Use the plain list, or its text download, for large sitemaps.",
             ],
           },
           {
-            h: "Checking the list against the sitemap rules",
-            p: ["The extractor shows what the file contains. While the list is in front of you, it is worth checking it against the sitemaps.org protocol and Google's sitemap documentation:"],
+            h: "How do you check a sitemap's URLs against the sitemap rules?",
+            p: ["The Sitemap URL Extractor shows what the file contains. With the list in front of you, check it against the sitemaps.org protocol and Google's sitemap documentation:"],
             list: [
-              "Full addresses only. Google asks for fully qualified, absolute URLs, and the protocol says listed URLs must use the same protocol and host as the sitemap itself.",
-              "Only pages you want found. Google's documentation says to include the URLs you want to see in its results, which means the preferred version of each page, not redirecting addresses, parameter variants or duplicates.",
-              "Honest dates. The protocol says lastmod is the date the page was last modified, not the date the sitemap was generated, in W3C Datetime format such as 2026-12-15. Google says it uses the value when it is consistently and verifiably accurate.",
-              "Size. A single sitemap is limited to 50,000 URLs or 50 MB uncompressed, so larger sites split their pages across several files and list them in an index.",
-              "No priority or changefreq to worry about. Google's documentation says it ignores both values, which is why the extractor does not show them.",
+              "Full addresses on the same site. Google asks for fully qualified, absolute URLs, such as https://www.example.com/mypage.html rather than /mypage.html, and the protocol says listed URLs must use the same protocol and host as the sitemap.",
+              "Only pages you want in search results. Google's documentation says to include the URLs you want to see in its results and, when several URLs lead to the same content, to list only the one you prefer. Redirecting addresses, parameter variants and duplicates do not belong.",
+              "Honest lastmod dates. The protocol says lastmod is the date the page was last modified, not the date the sitemap was generated, in W3C Datetime format such as 2026-12-15. Google says it uses lastmod when the value is consistently and verifiably accurate.",
+              "Size. One sitemap file can hold up to 50,000 URLs and be up to 50 MB (52,428,800 bytes) uncompressed, under both the sitemaps.org protocol and Google's rules. A larger site splits its pages across several sitemaps and lists them in a sitemap index, which can list up to 50,000 sitemaps. Google accepts up to 500 sitemap index files per site in Search Console and does not support nested indexes, meaning an index that lists another index.",
+              "No priority or changefreq to worry about. Google's documentation says it ignores both values, which is why the Sitemap URL Extractor does not show them.",
             ],
           },
           {
-            h: "Common uses for the extracted list",
-            p: [
-              "Site owners use the list as a crawl list after a migration, to confirm every old address now redirects, or to compare the pages the CMS publishes in its sitemap with the pages they expect to exist. A page you expected but cannot find is worth a look: either the CMS leaves it out on purpose, for example because it is set to noindex, or a setting is excluding it by mistake.",
-              "SEOs run it on competitors: filter by /blog/ to count published articles, sort the CSV by Last modified in a spreadsheet to see which pages changed recently, and use URLs by section to see where a site puts its effort. Google calls a submitted sitemap merely a hint, so an address in someone's sitemap is not proof that it is indexed.",
-              "The extractor does not request the listed pages. To find out whether each one actually loads, paste the plain list into the HTTP Status Code Checker, or give the same sitemap address to the Sitemap Status Checker, which requests the URLs in batches and flags redirects, errors and noindex headers.",
+            h: "What are the limits of the Sitemap URL Extractor?",
+            p: ["The Sitemap URL Extractor reads sitemaps as they are served and does not request the listed pages. To find out whether each page loads, paste the plain list into the HTTP Status Code Checker, or give the same sitemap address to the Sitemap Status Checker, which requests the URLs in batches and flags redirects, errors and noindex headers. The extractor itself works within these limits:"],
+            list: [
+              "1.5 MB per file. A larger file is read up to 1.5 MB, so a sitemap near the 50 MB limit shows only part of its URLs, and the Notes say the file was cut off.",
+              "20 child sitemaps. Only the first 20 sitemaps in an index are opened, and the Notes give the total the index lists.",
+              "No nested indexes. A child sitemap that is itself an index is read, but the sitemaps it lists are not opened. Google does not support nested indexes either.",
+              "No .gz files. The sitemaps.org protocol allows gzip compression, but a compressed sitemap stops the run with an error. Check whether the CMS also publishes an uncompressed copy, often at the same address without .gz, and enter that.",
+              "Status 200 only. Redirects are followed, but a sitemap address that ends in an error such as 404 or 403 stops the run, and a child sitemap that fails is listed in the Notes.",
+              "Time and volume. Each file must load within about 9 seconds, and each connection can make 600 live fetches an hour, shared with the other live checks on Passive Array. A sitemap index with 20 child sitemaps uses 21.",
             ],
           },
         ],
         faq: [
-          ["Can I enter a domain in place of a sitemap URL?", "Yes. If the address has no path, the tool tries /sitemap.xml on that site. Use the Sitemap Finder first if the sitemap lives somewhere else."],
-          ["What is lastmod used for?", "It records when the page last changed. Google's documentation says it uses lastmod when the value is consistently and verifiably accurate, so a sitemap that stamps every page with today's date gives it nothing useful."],
-          ["Why are there fewer URLs than I expected?", "The sitemap may be split across more than 20 child files, a file may exceed the 1.5 MB read limit, or the site may simply not list every page. The notes above the table say which applies."],
-          ["Why can it not read my .gz sitemap?", "The sitemaps.org protocol allows gzip compression, but this tool reads uncompressed text only. Check whether your CMS also publishes an uncompressed version, often at the same address without .gz, and enter that."],
-          ["How is this different from the Sitemap Finder?", "The Sitemap Finder searches for a site's sitemaps by reading robots.txt and testing common paths, and reports what each one holds. This tool starts from a sitemap address you already have and lists every URL inside it."],
+          ["How do I find a website's sitemap?", "Look for a Sitemap: line in the site's robots.txt file, which the sitemaps.org protocol defines for pointing crawlers to a sitemap, then try common addresses such as /sitemap.xml and /sitemap_index.xml. If you enter only a domain, the Sitemap URL Extractor tries /sitemap.xml itself. The Sitemap Finder on Passive Array reads robots.txt and tests the common paths in one go, and the extractor then lists every URL in the sitemap you pick."],
+          ["Does a URL in a sitemap mean Google has indexed it?", "No. Google Search Central calls submitting a sitemap merely a hint: it does not guarantee that Google downloads the sitemap or uses it to crawl the URLs in it. To see whether Google has indexed a page on your own site, use URL Inspection or the Page indexing report in Google Search Console."],
+          ["What is lastmod used for?", "The lastmod tag records when a page last changed. Google's documentation says it uses lastmod when the value is consistently and verifiably accurate, so a sitemap that stamps every page with today's date gives Google nothing useful."],
+          ["Why are there fewer URLs than I expected?", "The sitemap index may list more than 20 child sitemaps, a file may exceed the 1.5 MB read limit, a child sitemap may have failed to load, or the site may not list every page in its sitemap. The Notes above the table say when one of the first three applies."],
+          ["Can I export sitemap URLs to Excel or Google Sheets?", "Yes. Download CSV saves the URL table, with lastmod and source sitemap, as a file that Excel and Google Sheets open. The table holds the first 1,000 URLs, so for a larger sitemap download the plain list as a text file, which has every URL."],
         ],
       },
     },
@@ -815,15 +969,79 @@
           });
         });
       },
+      guideUpdated: "December 2026 against Google Search Central's Build and submit a sitemap, HTTP status codes and robots meta tag pages (checked December 23, 2026)",
       guide: {
         about: [
-          "A sitemap is a list of the pages you want indexed, so every address in it should load with a 200 and be the final version of that page. This tool reads a sitemap, requests the URLs in it and sorts the problems to the top: addresses that redirect, addresses that return 404 or a server error, and pages that send a noindex header.",
-          "It checks up to 100 URLs per run, starting where you tell it, so a long sitemap can be worked through in batches. Requests are sent with the Googlebot user agent. Only headers are read, which keeps the check quick and light on the site, so a noindex placed in a meta tag is not detected here.",
+          "The Sitemap Status Checker is a free Passive Array tool, with no sign-up, that reads an XML sitemap, requests the URLs listed in it and gives each one of four results: OK, Redirect, Error or Noindex. A sitemap should list only the final, indexable address of each page. Google Search Central's Build and submit a sitemap page asks for the URLs you want to see in Google's search results and says Google generally shows canonical URLs there, so an entry that redirects, fails or carries noindex works against the sitemap's purpose.",
+          "Each run checks 25, 50 or 100 URLs, starting at the URL number you choose, so a long sitemap can be worked through in batches. Passive Array's server requests each URL with the Googlebot desktop user agent string, follows up to 8 redirects and reads only the status code and the headers. The page body is discarded unread, so a noindex rule is detected only in the X-Robots-Tag HTTP header, not in a robots meta tag in the HTML.",
+          "The result starts with six figures: URLs in sitemap, Checked, 200 OK, Redirects, Errors and Noindex header. A verdict follows, Clean or the number of URLs that need attention, then a Results table with each URL's result, first status code, redirect target and response time, with problems listed first. The table downloads as a CSV file.",
+        ],
+        how: [
+          "Enter the full address of the sitemap, such as https://example.com/sitemap.xml. If you enter only a domain, the Sitemap Status Checker adds /sitemap.xml.",
+          "Choose URLs to check: 25, 50 or 100. The default is 50.",
+          "Leave Start at URL number at 1 for the first batch. For the next batch, enter the number after the last URL checked, for example 101 after a run of 100.",
+          "Press Check sitemap URLs and read the verdict and the six figures.",
+          "Work through the Results table from the top, where the Error, Redirect and Noindex rows are listed, and download the CSV file to share the list with whoever maintains the sitemap.",
+        ],
+        sections: [
+          {
+            h: "What do OK, Redirect, Error and Noindex mean in the Sitemap Status Checker?",
+            p: ["The Sitemap Status Checker gives every checked URL one result, decided in this order by the tool's code:"],
+            list: [
+              "Error: the request failed, or the URL answered a status other than 200 without redirecting, such as 404, 410, 403 or 500. A failed request means no answer within 9 seconds, a redirect loop, more than 8 redirects or a domain that does not resolve. The Status column shows the code or the reason.",
+              "Redirect: the URL answered with a redirect such as 301, 302 or 308, whatever the final address returned. The Status column shows the first status code and the Redirects to column shows the final address.",
+              "Noindex: the URL answered 200 at its own address, but its X-Robots-Tag header contains noindex or none. Google's robots meta tag documentation says none is equivalent to noindex, nofollow. The word is matched anywhere in the header, so a rule for one crawler, such as googlebot: noindex, also counts.",
+              "OK: the URL answered 200 at its own address, with no redirect and no noindex in the X-Robots-Tag header.",
+            ],
+          },
+          {
+            h: "Why should a sitemap list only URLs that answer 200?",
+            p: [
+              "A sitemap should list only URLs that answer 200 at their own address, because a sitemap tells Google which pages you want in search results. Google Search Central's Build and submit a sitemap page asks for fully qualified, absolute URLs of those pages. A redirecting entry names an address you do not want shown, an entry with noindex asks Google to index a page that tells Google not to, and an entry that returns 404 or 410 names a page Google will not index: Google's HTTP status codes page says Google does not index URLs that return a 4xx status code and removes indexed URLs that start to return one.",
+              "A clean sitemap removes mixed signals, but it does not make Google index anything. The Build and submit a sitemap page calls submitting a sitemap merely a hint that does not guarantee Google downloads the sitemap or uses it to crawl the URLs in it.",
+            ],
+          },
+          {
+            h: "What does Google say about sitemap size, lastmod, priority and changefreq?",
+            p: ["Google Search Central's Build and submit a sitemap page, checked on December 23, 2026, sets these rules. The Sitemap Status Checker tests status codes only, so use the Sitemap URL Extractor to see each URL's lastmod value."],
+            list: [
+              "Size: one sitemap is limited to 50 MB uncompressed or 50,000 URLs. A longer list must be split into several sitemaps.",
+              "URLs: use fully qualified, absolute URLs, such as https://www.example.com/page/, not relative paths.",
+              "lastmod: Google uses the lastmod value if it is consistently and verifiably accurate, and the value should reflect the last significant update to the page.",
+              "priority and changefreq: Google ignores both values.",
+              "Submission: a sitemap is a hint, not a guarantee that Google crawls or indexes the URLs in it.",
+            ],
+          },
+          {
+            h: "How many URLs does the Sitemap Status Checker check?",
+            p: [
+              "The Sitemap Status Checker checks up to 100 URLs per run: 25, 50 or 100, as set in URLs to check, starting at the number in Start at URL number. The URLs in sitemap figure counts every unique URL the tool read, and the note under the table names the range checked, for example URLs 1 to 25 of 469.",
+              "Passive Array's server sends the URLs in groups of 10, two groups at a time, and allows each URL up to 12 seconds including redirects. Each connection can make 600 requests an hour to Passive Array's live checks, shared across the tools. A run of 100 URLs uses 10 of them, plus one for each sitemap file read, so a sitemap at Google's limit of 50,000 URLs would need 500 runs. For a large site, check the sections that matter most one child sitemap at a time.",
+            ],
+          },
+          {
+            h: "Example: the Passive Array sitemap on December 23, 2026",
+            p: ["Checked with the Sitemap Status Checker on December 23, 2026, with the tool's sample settings (https://passivearray.com/sitemap.xml, 25 URLs, starting at URL 1), the Passive Array sitemap turned out to be a sitemap index with 3 child sitemaps holding 469 unique URLs. All 25 URLs checked answered 200 OK at their own address, with 0 redirects, 0 errors and 0 noindex headers, so the verdict was Clean: every URL checked answers 200 without redirecting."],
+          },
+          {
+            h: "What are the limits of the Sitemap Status Checker?",
+            p: ["The Sitemap Status Checker tests the status of sitemap URLs, not everything that decides whether a page is indexed. Its limits:"],
+            list: [
+              "Headers only. A noindex in a robots meta tag, a canonical tag that points elsewhere and thin content are not detected, because page bodies are not read. The Meta Robots Tag Checker and the Canonical Tag Checker read the HTML of one page.",
+              "Five child sitemaps. For a sitemap index, only the first 5 child sitemaps are read, and the note says how many the index lists. Enter a later child sitemap directly to check it.",
+              "URL numbers in an index can shift. Child sitemaps are read four at a time and their URLs are combined in the order the files finish loading, so the same URL number can point to a different URL on the next run. To work through a large site in batches, enter each child sitemap directly.",
+              "1.5 MB per file. Each sitemap file is read up to 1.5 MB, far below Google's 50 MB limit. URLs past that point are not counted, and the note says so.",
+              "XML and plain text only. A sitemap compressed with gzip (.gz) stops the run or is reported as unreadable, and RSS or Atom feeds are not read. A plain text sitemap with one URL per line is read.",
+              "Not the real Googlebot. Requests come from Passive Array's server with Googlebot's user agent string, not from Google's IP addresses, and robots.txt is not read. A server that blocks unverified bots can answer Error where the real Googlebot gets 200.",
+            ],
+          },
         ],
         faq: [
-          ["Why should a sitemap have no redirects or errors?", "Search engines treat the sitemap as a statement of your preferred URLs. Entries that redirect or fail are wasted fetches, and Search Console reports them as sitemap issues."],
-          ["How do I fix a redirecting sitemap URL?", "Replace it with the address it redirects to. In most systems that means fixing the setting that generates the sitemap, for example a trailing slash or www mismatch."],
-          ["Can it check a sitemap index?", "Yes. It opens up to five child sitemaps and checks URLs from the combined list. For a specific section, enter that child sitemap directly."],
+          ["How do I fix a redirecting URL in a sitemap?", "Replace the entry with the final address shown in the Redirects to column, once that address answers 200. Sitemaps are usually written by the CMS or a plugin, so the lasting fix is often a setting, such as the site address (http or https, www or not) or the trailing slash form, that makes the generator write the old address."],
+          ["Should 404 pages be removed from a sitemap?", "Yes. Google Search Central says Google does not index URLs that return a 4xx status code, so a 404 or 410 entry only asks Google to fetch a page it will not index. Remove the entry, restore the page, or replace the entry with the page's new address if the page moved."],
+          ["Can the Sitemap Status Checker check a sitemap index?", "Yes. The Sitemap Status Checker opens the first 5 child sitemaps of an index, combines their URLs, removes duplicates and checks the batch you choose. For a section beyond the fifth child sitemap, or for URL numbers that stay the same between runs, enter that child sitemap's address directly."],
+          ["Why does a URL show Error when it opens in my browser?", "Some servers and firewalls refuse a crawler user agent that does not come from Google's IP addresses, or answer too slowly. The Sitemap Status Checker waits up to 9 seconds per request and 12 seconds per URL including redirects. The Googlebot Simulator shows what a crawler user agent and a browser each receive from the same URL."],
+          ["Does a clean sitemap mean my pages are indexed?", "No. Google Search Central calls a sitemap merely a hint, and indexing depends on the page itself, its canonical and other signals. To see what Google has indexed on a site you have verified, use the Page indexing report or URL Inspection in Google Search Console."],
         ],
       },
     },
@@ -868,15 +1086,42 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google Search Central, Googlebot, JavaScript SEO basics and spam policies pages (checked December 22, 2026)",
       guide: {
         about: [
-          "Servers, CDNs and security plugins can answer crawlers differently from people, sometimes on purpose and often by accident. This tool requests a page twice, once with the user agent string of the crawler you pick and once as a Chrome browser, then lines up the two responses: status, redirects, title, robots rules, canonical, word count, links and key headers.",
-          "It is the quick way to find a firewall rule that blocks Googlebot, a page that serves bots a cut down template, or an AI crawler that is refused. It is not a full rendering test: requests come from our server, not from Google's network, and JavaScript is not executed. For Google's own rendered view, use URL Inspection in Search Console.",
+          "The Googlebot Simulator is a free Passive Array tool, with no sign-up, that fetches a page twice, once with the user agent string of a search or AI crawler and once as a Chrome desktop browser, and compares the two responses side by side. A user agent string is the name a client sends in the User-Agent request header. Servers, CDNs and security plugins can use it to answer crawlers differently from people, sometimes on purpose and often by accident. The tool offers six crawlers: Googlebot smartphone (the default), Googlebot desktop, Bingbot, GPTBot from OpenAI, ClaudeBot from Anthropic and PerplexityBot.",
+          "The result starts with five figures: the status code the crawler received, the words of visible text, the HTML size, the response time and the number of differences from the browser. A verdict follows (Same as a browser, Different response or Problem), then a table of 16 items for both requests: status code, final URL, redirects, content type, title, H1, meta robots, X-Robots-Tag, canonical, words, links, images, HTML size, Cache-Control, Vary and Server. The table downloads as a CSV file.",
+          "Googlebot smartphone is the default because Google primarily indexes the mobile version of content for most sites, so most Googlebot requests come from the mobile crawler, according to Google Search Central's Googlebot page. Googlebot smartphone and Googlebot desktop obey the same robots.txt product token, so robots.txt cannot allow one and block the other.",
+        ],
+        how: [
+          "Enter the full address of the page, including https://.",
+          "Choose the crawler to imitate. Keep Googlebot smartphone for Google Search, or pick Bingbot, GPTBot, ClaudeBot or PerplexityBot to test other search and AI crawlers.",
+          "Press Fetch as crawler. Passive Array's server requests the page with that user agent and again as Chrome, and stores nothing.",
+          "Read the verdict and the Checks list. A status other than 200 or a noindex rule is the first thing to fix.",
+          "Review the rows marked Different in the table, and download the CSV file to share the comparison with a developer.",
+        ],
+        sections: [
+          {
+            h: "How does the Googlebot Simulator decide that a crawler gets a different page?",
+            p: ["The Googlebot Simulator gives the verdict Problem when the crawler gets a status other than 200, or a noindex or none rule in a robots, googlebot or bingbot meta tag or in the X-Robots-Tag header. Status 403, 429 or 503 adds a warning, because those codes often come from a firewall or bot protection rule that would treat real crawler traffic the same way. A difference in status, robots rules, canonical or word count is listed as a warning, and other differences as information. When the response changes with the user agent but the Vary header does not list User-Agent, the tool adds a note that a shared cache could serve the wrong version.", "A row counts as Different only when the gap is larger than normal page to page noise. The thresholds in the tool's code:"],
+            list: ["Status code, final URL, redirects, content type, title, H1, meta robots, X-Robots-Tag and canonical: any difference counts.", "Words of visible text: a gap of more than 20 words or more than 10% of the browser's count, whichever is larger.", "HTML size: a gap of more than 2,000 bytes or more than 10% of the browser's HTML size, whichever is larger.", "Links and images: a gap of more than 3.", "Cache-Control, Vary and Server: shown for reference and never counted as differences."],
+          },
+          {
+            h: "Example: the Passive Array home page on December 22, 2026",
+            p: ["Checked with the Googlebot Simulator on December 22, 2026, with the default Googlebot smartphone user agent, the Passive Array home page (https://passivearray.com/) returned 200 OK to both the crawler and the Chrome browser, with 0 differences and the verdict Same as a browser. Both requests received the same title, the same H1, the same canonical (https://passivearray.com/), no meta robots tag, no X-Robots-Tag, 2,847 words of visible text, 202 links and 103.8 KB of HTML. The crawler request took 667 ms.", "All three checks passed: Googlebot smartphone receives 200 OK, there is no noindex for this crawler, and the crawler and the browser receive the same page. The Server row read Vercel for both requests, and the Cache-Control row read public, max-age=0, must-revalidate for both."],
+          },
+          {
+            h: "What are the limits of the Googlebot Simulator?",
+            p: ["The Googlebot Simulator shows how a server answers a crawler's user agent string. It is not the real Googlebot. Its limits:"],
+            list: ["User agent only. Requests come from Passive Array's server, not from Google's IP addresses. Sites that verify crawlers by reverse DNS or by Google's published IP ranges, as Google Search Central recommends, can answer the real Googlebot differently.", "No JavaScript. The tool compares the raw HTML. Google renders pages in a separate phase after crawling, so content added by scripts is missing here. The URL Inspection tool in Google Search Console shows the rendered HTML for sites you have verified.", "One request each, from one location. A CDN or a geo redirect can answer other countries differently.", "Large pages. The tool reads the first 1,500 KB of HTML. Googlebot crawls the first 2 MB of a supported file type, according to Google Search Central.", "robots.txt is not read. The tool fetches the page even when robots.txt blocks the crawler you picked."],
+          },
         ],
         faq: [
-          ["Is this the same as Google's URL Inspection tool?", "No. URL Inspection uses the real Googlebot and renders JavaScript, but only works for sites you have verified. This tool works on any public page and shows the raw response to a crawler user agent."],
-          ["Why would a crawler get a different page?", "Common causes are bot protection, geo or device redirects, dynamic rendering set up for bots, and caches keyed by user agent. Small differences in size are normal. Different status codes or robots rules are not."],
-          ["Is serving bots different content cloaking?", "Showing crawlers substantially different content from users to manipulate rankings is against Google's spam policies. Serving the same content in a pre-rendered form is allowed."],
+          ["Is the Googlebot Simulator the same as Google's URL Inspection tool?", "No. The URL Inspection tool in Google Search Console uses the real Googlebot and can show the rendered HTML, but it works only for sites you have verified. The Googlebot Simulator works on any public page and shows the raw response a server gives to a crawler's user agent string, next to the response a browser gets."],
+          ["Why would a crawler get a different page from a browser?", "Common causes are bot protection rules, geo or device redirects, dynamic rendering set up for bots, and caches keyed by user agent. Small differences in HTML size are normal, which is why the Googlebot Simulator ignores gaps under 2,000 bytes or 10%. A different status code, robots rule or canonical is not normal and should be fixed."],
+          ["Is serving crawlers different content cloaking?", "Google's spam policies define cloaking as presenting different content to users and search engines in order to manipulate rankings and mislead users, for example inserting keywords only when the user agent is a search engine. Content that matches what users see does not fit that definition. If the Googlebot Simulator shows a different title or text for Googlebot, find out why before Google does."],
+          ["How do I check that a visitor really is Googlebot?", "The User-Agent header is often spoofed, so Google Search Central recommends a reverse DNS lookup on the request's IP address or a match against Google's published Googlebot IP ranges. The Googlebot Simulator only sends the user agent string. Passive Array's Googlebot IP Verifier checks an IP address taken from your server logs."],
+          ["Can I test AI crawlers such as GPTBot and ClaudeBot?", "Yes. The Googlebot Simulator sends the user agent strings of GPTBot from OpenAI, ClaudeBot from Anthropic and PerplexityBot. A 403 or 429 for an AI crawler while the browser gets 200 usually means a firewall or bot management rule blocks requests with that user agent, which stops the crawler from reading the page even when robots.txt allows it."],
         ],
       },
     },
@@ -902,15 +1147,80 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google Search Central's JavaScript SEO basics and Vercel's AI crawler study (checked December 23, 2026)",
       guide: {
         about: [
-          "Strip away the styling, images and scripts and a page is a stream of text in the order it appears in the HTML. That stream is what simple crawlers and the first pass of search engines work from. This tool fetches a page and prints that view, marking headings, list items, links and image alt text.",
-          "Read it top to bottom. If the main content comes after hundreds of lines of navigation, or is missing because JavaScript adds it later, you will see it at once. Google does render JavaScript, but rendering can be delayed and not every crawler does it, so content in the raw HTML is the safest.",
+          "The Text-Only Page Viewer is a free Passive Array tool, with no sign-up, that fetches a live web page and shows its text as plain text, in the order it appears in the HTML, without running JavaScript or applying CSS. The view is close to what a crawler that does not run JavaScript reads. A Vercel study published on December 17, 2024 found that none of the major AI crawlers it tested rendered JavaScript, including OpenAI's GPTBot and Anthropic's ClaudeBot, so text that exists only after scripts run is missing for them.",
+          "Passive Array's server downloads the page's HTML once, and the Text-Only Page Viewer walks the body from top to bottom. Headings are marked with # signs, one per heading level, list items with a dash, table cells with a vertical bar and images as [image: alt text], or [image: no alt text] when the alt attribute is missing or empty. Script, style, noscript, template, svg, iframe, canvas, video, audio and object elements are left out. With Show link addresses ticked, each link's full address follows its text in angle brackets.",
+          "The result starts with five figures: Words, Headings, Links, Images without alt and Scripts. A verdict follows (Readable, Thin or Almost empty), then the page's title tag and the page text, which downloads as a plain text file.",
+        ],
+        how: [
+          "Enter the full address of the page, including https://.",
+          "Tick Show link addresses to see where each link points, for example to check the internal links in a menu.",
+          "Press View as text.",
+          "Read the verdict and the five figures, then read the page text from the top, in the order a crawler reads it.",
+          "Download the text file to compare it with the page in a browser, or to share it with a developer.",
+        ],
+        sections: [
+          {
+            h: "What do the Text-Only Page Viewer's figures and verdict mean?",
+            p: ["The Text-Only Page Viewer counts everything from the HTML it fetched, before any JavaScript runs:"],
+            list: [
+              "Words: the words in the page body, with script, style, noscript, template, svg and iframe elements removed. Navigation, footers and hidden text are included.",
+              "Headings: the number of h1 to h6 elements.",
+              "Links: the number of links with an http or https address. Links that start with #, mailto:, tel: or javascript: are not counted.",
+              "Images without alt: images whose alt attribute is missing or empty, out of all img elements. An empty alt is correct for a purely decorative image, so check before changing it.",
+              "Scripts: every script element, including inline scripts and JSON-LD structured data blocks.",
+              "Verdict: Almost empty under 50 words, Thin from 50 to 249 words and Readable from 250 words. When an almost empty page has an element with the id root, app, __next or __nuxt, or an app-root element, holding fewer than 50 characters of text, the verdict says the page looks like a JavaScript app shell.",
+            ],
+          },
+          {
+            h: "Why does a text-only view matter for SEO and AI search?",
+            p: [
+              "A text-only view shows the content that every crawler can read, because the HTML is the one part of a page that all crawlers receive. Google Search Central's JavaScript SEO basics page says Google processes JavaScript pages in three phases, crawling, rendering and indexing, and that a page may stay in the rendering queue for a few seconds or longer. The same page calls server-side rendering or pre-rendering still a great idea, because not all bots can run JavaScript.",
+              "AI crawlers are the clearest case. Vercel's study of December 17, 2024 found that none of the major AI crawlers it tested rendered JavaScript: OpenAI's GPTBot, OAI-SearchBot and ChatGPT-User, Anthropic's ClaudeBot, PerplexityBot, Meta-ExternalAgent, ByteDance's Bytespider and Common Crawl's CCBot. Gemini, which uses Googlebot's infrastructure, and Applebot were the exceptions. Text that the Text-Only Page Viewer does not show is unlikely to be read or quoted by the crawlers that do not render.",
+            ],
+          },
+          {
+            h: "What should I look for in the text-only view?",
+            p: ["Read the Text-Only Page Viewer's output from the top and look for four things:"],
+            list: [
+              "Missing content. If the main article, product details or prices are not in the text, JavaScript adds them after the page loads. Server-side rendering or static generation puts them into the HTML.",
+              "Order. If the main heading and content come after long navigation menus, the page still works, but the content a reader needs sits far down the source. No confirmed Google rule ranks a page by source order.",
+              "Headings. The # marks show the heading outline at a glance, including menu or footer text that is marked up as headings.",
+              "Links. With Show link addresses ticked, link text with no address after it is not a plain link with an http or https href. Google Search Central says Google can only discover links that are a elements with an href attribute.",
+            ],
+          },
+          {
+            h: "How is the Text-Only Page Viewer different from the HTML to Text Converter and the Web Page Word Counter?",
+            p: [
+              "The Text-Only Page Viewer, the HTML to Text Converter and the Web Page Word Counter all turn HTML into text, but they answer different questions. The Text-Only Page Viewer fetches a live page by its URL through Passive Array's server and shows the whole body text with structure marks, plus counts of words, headings, links, images and scripts. The HTML to Text Converter works on HTML you paste in, runs in your browser without fetching anything, and has options for link addresses and alt text, so it suits drafts and pages behind a login. The Web Page Word Counter also fetches a URL, but it reports numbers rather than the text: words in the main content and on the whole page, characters, sentences, reading time and the most used terms.",
+              "To test whether particular sentences are in a page's raw HTML, use the Raw HTML Content Checker, which searches for up to 20 phrases at once.",
+            ],
+          },
+          {
+            h: "Example: the Passive Array home page on December 23, 2026",
+            p: ["Checked with the Text-Only Page Viewer on December 23, 2026, with the tool's sample input, the Passive Array home page (https://passivearray.com/) gave the verdict Readable: 2,847 words are available without running JavaScript. The figures were 61 headings, 202 links, 0 images without alt out of 0 img elements and 12 scripts, and the title read 87 Free YouTube SEO & Creator Tools (No Sign-Up) | Passive Array. The page text began with a site announcement line and the navigation menu, whose group names, such as Check a channel, are h4 headings and appear with #### marks before the page's main content."],
+          },
+          {
+            h: "What are the limits of the Text-Only Page Viewer?",
+            p: ["The Text-Only Page Viewer shows the HTML a server sends, not the page a visitor sees. Its limits:"],
+            list: [
+              "Hidden text is shown. CSS is not applied, so closed menus, tabs, accordions and visually hidden text are printed in full, as crawlers receive them.",
+              "No JavaScript. Text added by scripts after loading is missing. To see Google's rendered HTML for a site you have verified, use URL Inspection in Google Search Console.",
+              "One user agent. The page is requested with Passive Array's own user agent string. A site that answers crawlers differently can send Googlebot other text, and the Googlebot Simulator compares a crawler with a browser.",
+              "Word counts on minified HTML. Words are counted from the text content of the body, so words in neighbouring tags with no space between them, as in some minified menus, count as one word. The line-by-line text in the view is less affected.",
+              "Noscript content is left out, although a crawler that does not run JavaScript may read it.",
+              "HTML only, up to 1.5 MB. Other file types are refused, and only the first 1.5 MB of HTML is read. The note under the text says when a page was cut.",
+            ],
+          },
         ],
         faq: [
-          ["Why is my page almost empty in this view?", "The site builds its content in the browser with JavaScript. Server side rendering or static generation puts the content into the HTML so every crawler can read it."],
-          ["Does the order of text in the HTML matter?", "There is no confirmed ranking rule about order. A clear order, with the main heading and content early, helps assistive technology and makes it easier for machines to pick out the main content."],
-          ["Why does hidden text appear?", "The tool reads HTML only and does not apply CSS, so menus, accordions and tabs that are hidden on screen are printed in full. Crawlers receive them the same way."],
+          ["Why is my page almost empty in the Text-Only Page Viewer?", "The page builds its content in the browser with JavaScript, so the HTML the server sends holds little text. Server-side rendering, static generation or pre-rendering puts the content into the HTML, where every crawler can read it. Google renders JavaScript in a later phase, but the major AI crawlers in Vercel's December 2024 study did not render it at all."],
+          ["Why does hidden text appear in the Text-Only Page Viewer?", "The Text-Only Page Viewer reads the HTML and does not apply CSS, so menus, accordions and tabs that are hidden on screen are printed in full. Crawlers receive the same HTML. The tool cannot tell hidden text from visible text, so compare the view with the page in a browser."],
+          ["Does the order of text in the HTML matter?", "No confirmed Google ranking rule depends on source order. A clear order, with the main heading and content early, still helps screen reader users and makes it easier for any system to pick out the main content. The Text-Only Page Viewer shows the source order at a glance."],
+          ["Can I still see Google's text-only cached version of a page?", "No. Google removed the cache link, which led to cached copies including a text-only version, from its search results in February 2024, as Search Engine Land reported. The Text-Only Page Viewer shows a plain text view of the live page instead."],
+          ["Can I view a page the way the Lynx text browser shows it?", "Lynx is a text-mode web browser that shows pages without images, CSS or JavaScript, much like the Text-Only Page Viewer. Lynx has to be installed and lets you follow links from page to page. The Text-Only Page Viewer runs in any browser, needs no installation, and adds word, heading, link, image and script counts with a verdict."],
         ],
       },
     },
@@ -944,15 +1254,62 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google Search Central's JavaScript SEO basics and Vercel's AI crawler study (checked December 23, 2026)",
       guide: {
         about: [
-          "Content that is in the HTML a server sends can be read by every crawler straight away. Content that JavaScript adds afterwards depends on the crawler rendering the page, which Google does with a possible delay and some other bots do not do. This tool fetches the raw HTML of a page and reports, for each phrase you give it, whether it is there.",
-          "Each phrase gets one of three results. In the HTML text means it is readable page text. In the source only means the words exist inside a script, a JSON blob or an attribute, which is typical of frameworks that ship data for later rendering. Not in the raw HTML means it only appears after JavaScript runs, or is not on the page at all.",
+          "The Raw HTML Content Checker is a free Passive Array tool, with no sign-up, that tests whether the phrases you name are in the HTML a server sends, before any JavaScript runs. Raw HTML is the first version of a page every crawler receives. Text that JavaScript adds later is seen only by crawlers that render the page, and Google Search Central notes that not all bots can run JavaScript.",
+          "The Raw HTML Content Checker fetches the page once and compares each phrase with three parts of the response: the readable body text (with scripts, styles, noscript, template, svg and iframe elements removed), the title tag and meta description, and the full source code, including scripts, JSON data and attributes. Matching ignores letter case, extra spaces and the difference between curly and straight quotes.",
+          "The result shows five figures (phrases, in the HTML text, in the source only, not found and the number of words in the raw HTML), a verdict and a Results table with one row per phrase: the phrase, its result and where it was found. The table downloads as a CSV file.",
+        ],
+        how: [
+          "Enter the full address of the page.",
+          "Paste up to 20 phrases, one per line: the main heading, a sentence from the middle of the main content, and any price, stock status, review or other text that is loaded from an API. Repeated lines are checked once.",
+          "Press Check content. Passive Array's server fetches the page once and stores nothing.",
+          "Read the verdict: Present, Partly present, or Missing before JavaScript.",
+          "For each phrase marked In the source only or Not in the raw HTML, open the page's template or framework settings and make the server send that text, then check again.",
+        ],
+        sections: [
+          {
+            h: "What do the Raw HTML Content Checker's results mean?",
+            p: ["The Raw HTML Content Checker's verdict follows the worst phrase. One phrase not in the raw HTML gives Missing before JavaScript. Phrases found only in the source give Partly present. Every phrase in the readable text gives Present.", "Each phrase gets one of three results, and the Where column says where it matched:"],
+            list: [
+              "In the HTML text: the phrase is readable page text that any crawler gets without JavaScript. The Where column says Visible text, near the top (within the first 5 percent of the body text), or about how far down the body text it starts, or Title or meta description.",
+              "In the source only: the words exist in the HTML, but inside a script, a JSON data block or an attribute such as an image alt text. Frameworks such as Next.js and Nuxt ship page data this way for the browser's JavaScript to use.",
+              "Not in the raw HTML: the phrase is not anywhere in the response. Either JavaScript adds it after the page loads, or it is not on the page at all, or it was typed differently from the page.",
+            ],
+          },
+          {
+            h: "Example: a product page that loads its price with JavaScript",
+            p: [
+              "A sample product page (https://shop.example.com/trail-runner-2/) sends a heading Trail Runner 2, the text Loading product details, a meta description that mentions free returns, and a script of JSON data that holds the price $129.00. The reviews are fetched later by JavaScript. Checked with four phrases, the Raw HTML Content Checker's code returned the verdict Missing before JavaScript.",
+              "The figures read: 4 phrases, 2 in the HTML text, 1 in the source only, 1 not found and 5 words in the raw HTML. Trail Runner 2 was visible text near the top, free returns matched the title or meta description, $129.00 was in the source only, inside the JSON data, and the review sentence Customers rate this shoe 4.6 out of 5 was not in the raw HTML. A crawler that does not run JavaScript would see a heading and a loading message, but no price and no reviews.",
+            ],
+          },
+          {
+            h: "Why does content in the raw HTML matter for Google and AI crawlers?",
+            p: [
+              "Content in the raw HTML can be read by every crawler on the first fetch. Google Search Central describes three phases for JavaScript pages: crawling, rendering and indexing. A page waits in a render queue, which Google says may take a few seconds but can take longer, before a headless Chromium runs its JavaScript. Google still recommends server-side rendering or pre-rendering, because it makes a site faster for users and crawlers.",
+              "AI crawlers are stricter. A Vercel study published in December 2024 found that none of the major AI crawlers it measured rendered JavaScript, including OpenAI's GPTBot, OAI-SearchBot and ChatGPT-User, Anthropic's ClaudeBot, Meta-ExternalAgent and ByteDance's Bytespider; Applebot was the exception. Text that appears only after JavaScript runs is therefore unlikely to be read or quoted by those systems.",
+            ],
+          },
+          {
+            h: "What are the limits of the Raw HTML Content Checker?",
+            p: ["The Raw HTML Content Checker reads one response and runs no JavaScript, so it shows what is missing but not what a rendered page would contain. Other limits:"],
+            list: [
+              "Not found has two causes. The tool cannot tell text added by JavaScript from text that is not on the page, so check the live page in a browser before you treat a phrase as missing.",
+              "CSS is not applied. Text hidden on screen, such as a closed accordion or a mobile menu, still counts as In the HTML text.",
+              "Noscript and alt text count as source only. Text inside a noscript element or an image alt attribute is reported as In the source only, not as readable page text.",
+              "One user agent. The page is fetched with Passive Array's own user agent. A site that serves different HTML to Googlebot or to AI crawlers can be checked with the Googlebot Simulator.",
+              "Large pages. Only the first 1.5 MB of the HTML is read, and the result says so.",
+            ],
+          },
         ],
         faq: [
-          ["Which phrases should I test?", "The main heading, a sentence from the middle of the main content, prices or stock status on product pages, and anything loaded from an API such as reviews."],
-          ["Is text found in the source only a problem?", "It can be. Google can usually render it into the page, but crawlers that do not run JavaScript will not treat data inside a script as page content."],
-          ["How do I get content into the raw HTML?", "Use server side rendering, static site generation or pre-rendering in your framework, so the server sends complete HTML and JavaScript only adds interactivity."],
+          ["Which phrases should I test with the Raw HTML Content Checker?", "Test the main heading, a sentence from the middle of the main content and anything loaded from an API, such as prices, stock status and reviews on product pages. Copy each phrase exactly as it appears on the live page, because a phrase typed differently is reported as not found."],
+          ["Is text found in the source only a problem?", "Text found in the source only is a risk rather than an error. Google renders JavaScript pages and can index that text after rendering, but crawlers that do not run JavaScript, which includes the major AI crawlers in Vercel's December 2024 study, will not treat data inside a script as page content."],
+          ["How do I get content into the raw HTML?", "Use server-side rendering, static site generation or pre-rendering in your framework, so the server sends complete HTML and JavaScript only adds interactivity. Google Search Central recommends server-side rendering or pre-rendering because it makes a site faster for users and crawlers."],
+          ["Does Google index content added by JavaScript?", "Yes, usually. Googlebot renders pages in a headless Chromium after they wait in a render queue, so content added by JavaScript can be indexed, but later than content in the raw HTML. Crawlers that do not run JavaScript, including most AI crawlers, see only the raw HTML."],
+          ["How is the Raw HTML Content Checker different from the Text-Only Page Viewer?", "The Raw HTML Content Checker tests specific phrases and says whether each one is readable text, hidden in the source or missing. The Text-Only Page Viewer prints the whole page as plain text, so you can read everything a crawler without JavaScript receives, in source order."],
         ],
       },
     },
@@ -997,15 +1354,79 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the Search Console Help Page indexing report and Google Search Central's Troubleshoot crawling errors, HTTP status codes and JavaScript SEO basics pages (checked December 23, 2026)",
       guide: {
         about: [
-          "A soft 404 is a page that tells visitors it does not exist while telling crawlers everything is fine, because the server sends status 200 or redirects to the homepage. This tool invents a few addresses that cannot exist on the site, requests them, and checks whether the server answers with a real 404 or 410.",
-          "When missing pages return 200, search engines keep crawling and may index endless empty addresses, and Search Console fills with soft 404 reports. The fix is in the server or CMS configuration: unknown URLs should return the 404 status code and still show a friendly error page.",
+          "The Soft 404 Checker is a free Passive Array tool, with no sign-up, that tests how a website answers addresses that do not exist. Search Console Help defines a soft 404 as a page that returns a user-friendly not found message but not a 404 HTTP response code. The Soft 404 Checker makes up random addresses that exist on no site, requests them, and checks whether the server answers with a real 404 or 410 status code, or with a 200 page or a redirect that Google can treat as a soft 404.",
+          "Each test address starts with page-that-should-not-exist- followed by 8 random letters and digits, so it changes on every run. Passive Array's server requests 3 addresses for a domain and 4 for a folder: the random path at the root, the same path with a trailing slash, the path with .html added, and, when the URL you enter includes a folder, the random path inside that folder. Requests use the Googlebot desktop user agent string and follow up to 8 redirects.",
+          "The result is a verdict (Real 404s, Unclear or Soft 404s), a Test requests table with each made-up path, its result, what happened and the word count of the page returned, and a Checks list. The table downloads as a CSV file.",
+        ],
+        how: [
+          "Enter the website's address, such as https://example.com/. To test a section that runs on separate software, such as a blog or a shop, enter the folder address with its closing slash, such as https://example.com/blog/.",
+          "Press Test error handling. Passive Array's server requests the made-up addresses and stores nothing.",
+          "Read the verdict, then the Result column for each made-up path.",
+          "If any row says Soft 404, Redirects to homepage or Redirects to a 200 page, change the server or CMS setting so unknown addresses return status 404, then run the test again.",
+          "Read the Checks list for a note on the error page itself: whether it has enough text and links to help a lost visitor.",
+        ],
+        sections: [
+          {
+            h: "What signals does the Soft 404 Checker use?",
+            p: ["The Soft 404 Checker decides each result from the HTTP status code and the redirect chain alone. It does not judge the wording of the page: it does not look for not found phrases, and the word count in the Page size column is shown for reference without changing the result. Because every test address is random, a page that answers 200 for it is answering for a page that cannot exist. The rules in the tool's code:"],
+            list: [
+              "Real 404 or Real 410: the made-up address answers 404 or 410 directly. Correct.",
+              "404 after redirect or 410 after redirect: the address redirects first, for example to add a trailing slash or change the host, and then answers 404 or 410. Correct.",
+              "Redirects to homepage: the address redirects and ends at the site's root path with status 200. Wrong, because Google treats a redirect from a nonexistent URL to the home page as a soft 404.",
+              "Redirects to a 200 page: the address redirects to another page that answers 200. Wrong.",
+              "Soft 404: the address answers 200 OK without redirecting. Wrong. The tool shows the title of the page returned, when there is one.",
+              "Server error or Status: the address answers a 5xx error, or another code such as 401 or 403. Unclear, because a missing page should answer 404.",
+              "No answer: the request failed, for example with no answer within 9 seconds. Unclear.",
+            ],
+          },
+          {
+            h: "What do the verdicts Real 404s, Unclear and Soft 404s mean?",
+            p: [
+              "The Soft 404 Checker's verdict follows the worst row in the Test requests table. Real 404s means every made-up address ended at 404 or 410. Unclear means no row was wrong, but at least one gave a server error, another status code or no answer. Soft 404s means at least one made-up address answered 200, directly or after a redirect, and the Checks list then says that missing addresses are not answered with 404.",
+              "When at least one test returned 404 or 410 with an HTML page, the Checks list also rates that error page. More than 20 words and more than 2 links passes. Anything less gets a note that a link to the homepage and a search box help lost visitors.",
+            ],
+          },
+          {
+            h: "Why are soft 404s a problem for Google Search?",
+            p: [
+              "Soft 404s are a problem because a 200 status code tells Google that an address holds a real page. Google's HTTP status codes page says Google does not index URLs that return a 4xx status code and removes indexed URLs that start to return one. A 200 page gives no such signal, so Google has to judge from the content whether the page is an error page, and when it decides that it is, Search Console shows a soft 404 in the Page indexing report.",
+              "A real 404 is not a penalty. Google Search Central's Troubleshoot crawling errors page says that in most cases 404 errors are a normal part of how the web works and do not trigger a manual action or harm a site's overall indexing or ranking.",
+            ],
+          },
+          {
+            h: "How do I fix soft 404s found by the Soft 404 Checker?",
+            p: ["Fix soft 404s in the server or CMS configuration, so that an address with no page returns status 404, or 410 for a page removed on purpose, while still showing a helpful error page. Google Search Central's Troubleshoot crawling errors page says custom 404 pages are created for users and that the server should return a 404 HTTP status code so those pages are not indexed. Common causes and fixes:"],
+            list: [
+              "A catch-all redirect to the homepage, often set by a redirect or SEO plugin: switch it off. Google treats redirects from nonexistent URLs to an unrelated page such as the home page as soft 404 errors. Redirect a removed page only to a page that replaces it.",
+              "An error page reached by a redirect to an address that answers 200, such as /404-page/: serve the error page's content at the requested address with status 404 instead of redirecting.",
+              "A single-page JavaScript app that serves the same 200 page for every address: Google's JavaScript SEO basics page suggests a JavaScript redirect to a URL for which the server answers 404, or a noindex robots meta tag added to the error view with JavaScript. A server that answers 404 for routes it does not know fixes the Soft 404 Checker's result as well.",
+            ],
+          },
+          {
+            h: "Example: the Passive Array site on December 23, 2026",
+            p: ["Checked with the Soft 404 Checker on December 23, 2026, with the tool's sample input (https://passivearray.com/), the Passive Array site gave the verdict Real 404s. Three made-up paths were tested. The path without a trailing slash answered 404 after 1 redirect, which added the slash. The same path with a trailing slash and the path ending in .html each answered a real 404 directly. The 404 page returned 292 words and 92 links, so both checks passed: unknown addresses return a proper 404 or 410 status, and the 404 page has content and links so visitors can find their way on."],
+          },
+          {
+            h: "What are the limits of the Soft 404 Checker?",
+            p: ["The Soft 404 Checker tests how a server answers addresses that do not exist. It cannot see the soft 404s that Search Console reports on real pages. Its limits:"],
+            list: [
+              "Made-up addresses only. Google also labels existing pages as soft 404 when their content looks like an error page, for example an empty category page. To find those, use the Page indexing report in Google Search Console, or URL Inspection on a site you have verified.",
+              "Status codes only. Wording is not analysed, so a 404 page with a short not found message and a 404 page with a full article get the same result.",
+              "Up to 4 test addresses. Other parts of a site, such as a shop on its own software or a subdomain, can handle missing pages differently. Enter that section's folder or subdomain to test it.",
+              "Not the real Googlebot. Requests come from Passive Array's server with Googlebot's user agent string, not from Google's IP addresses. A firewall that blocks unverified bots may answer 403, which the tool reports as Unclear.",
+              "No JavaScript. The tool reads the server's response, so a JavaScript app that changes the page after loading is judged by the status code its server sends.",
+            ],
+          },
         ],
         faq: [
-          ["Is redirecting all 404s to the homepage bad?", "Yes for SEO. Google has said it treats such redirects as soft 404s, and visitors are confused about why they landed on the homepage. Redirect only when there is a close replacement page."],
-          ["Can a custom error page still return 404?", "Yes, and it should. The design of the page and the status code are separate. Serve your branded error page with the 404 status."],
-          ["Why does Search Console report soft 404 on a real page?", "Google also applies the label to live pages that look empty or like error pages, such as out of stock products or thin search results. This tool does not test for that case."],
+          ["What is a soft 404?", "A soft 404 is a page that tells visitors it does not exist but does not send a 404 HTTP status code, according to the Page indexing report page in Search Console Help. Google also treats a redirect from a nonexistent URL to an unrelated page, such as the home page, as a soft 404. The Soft 404 Checker tests whether a site produces soft 404s for addresses that do not exist."],
+          ["Is redirecting all 404s to the homepage bad for SEO?", "Yes. Google Search Central's Troubleshoot crawling errors page says Google treats redirects from nonexistent URLs to an unrelated page, such as the home page, as soft 404 errors. Visitors who land on the homepage also cannot tell that the page they wanted is gone. Return 404, and redirect a removed page only when another page replaces it."],
+          ["Can a custom error page still return 404?", "Yes, and it should. The design of an error page and its status code are separate, so a branded page with a search box and links can be sent with status 404. Google Search Central says custom 404 pages are created for users and should be served with a 404 HTTP status code so they are not indexed."],
+          ["Should a removed page return 404 or 410?", "Either works for Google Search. Google's HTTP status codes page says all 4xx errors except 429 are treated the same way: the URL is not indexed, and an indexed URL is removed. A 410 Gone status states that the removal is deliberate. The Soft 404 Checker accepts both as correct."],
+          ["Why does Search Console report a soft 404 on a page that exists?", "Google's systems judged from the content that the page looks like an error page, even though it answers 200. Thin or empty pages, such as an empty search result or a product page with no content, are common causes. Add real content, return 404 or 410 if the page is gone, or redirect it to a true replacement. The Soft 404 Checker does not test existing pages."],
         ],
       },
     },
@@ -1042,21 +1463,58 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against MDN Web Docs' Mixed content page and Google Search Central (checked December 22, 2026)",
       guide: {
         about: [
-          "Mixed content is an https page that pulls in some of its files over plain http. Browsers treat that as a hole in the page's security. Scripts, stylesheets and frames loaded over http are blocked outright, which can break layout and features. Images, audio and video are upgraded to https automatically by current browsers and blocked if no https version exists.",
-          "This tool fetches a page and lists every http address used for a resource in its HTML and inline CSS, grouped by how browsers treat it. It reads the HTML the server sends, so resources added by JavaScript or requested from inside external stylesheets are not included. The browser console on the live page shows those.",
+          "The Mixed Content Checker is a free Passive Array tool, with no sign-up, that finds images, scripts, stylesheets, frames, forms and media that an https page loads over insecure http. MDN Web Docs defines mixed content as a securely loaded web page that fetches resources over HTTP or another insecure protocol. Browsers upgrade some of those requests to https and block others, so mixed content can break layout and features and weakens the security of the page.",
+          "The Mixed Content Checker fetches the page, reads its HTML and inline CSS, and lists every resource address that starts with http://, labelled Active or Passive. Active: scripts, stylesheets, frames, objects, embeds, form actions, preload links and CSS @import rules. Passive: images (src and srcset), video, audio, media sources, video posters, icons and url() values in inline styles. The tool also counts internal links that point to http addresses, and notes when the page sends the Content-Security-Policy directive upgrade-insecure-requests.",
+          "The result shows four figures (insecure resources, active, passive and internal http links), a verdict, a table of every insecure address with its type and risk, which downloads as a CSV file, and a Checks list with a fix for each problem.",
+        ],
+        how: [
+          "Enter the full https address of the page.",
+          "Press Scan for mixed content. Passive Array's server fetches the page and stores nothing.",
+          "Read the verdict: No mixed content, Passive mixed content, Mixed content, or Not https.",
+          "Fix the Active rows first, because browsers block them. Change each address to https, or host the file yourself if the other site has no https version.",
+          "Fix the Passive rows and the internal http links, then scan the page again.",
+        ],
+        sections: [
+          {
+            h: "How does the Mixed Content Checker grade a page?",
+            p: ["The Mixed Content Checker gives one of four verdicts, using these rules from the tool's code:"],
+            list: [
+              "Not https: the page itself is served over http. Mixed content applies only to https pages, so the fix is a certificate and a redirect from http to https.",
+              "Mixed content: at least one active resource uses http. Browsers block blockable mixed content such as scripts, stylesheets and iframes, according to MDN, so features or styling may be missing.",
+              "Passive mixed content: no active resources, but at least one image or media file uses http. Browsers try to upgrade images, audio and video to https, and the request fails when no https version exists.",
+              "No mixed content: every resource address in the HTML uses https.",
+            ],
+          },
+          {
+            h: "Example: a sample https page with six http resources",
+            p: ["Given a sample https page (https://shop.example.com/old-page/) whose HTML loads a stylesheet and a script from http://cdn.example.net, plus a favicon, an image, a 2x logo in srcset and an inline CSS background image over http, and one internal link to http://shop.example.com/contact/, the Mixed Content Checker's code returned the verdict Mixed content. The four figures read: 6 insecure resources, 2 active, 4 passive and 1 internal http link.", "The table listed the active rows first (Script and Stylesheet), then the passive rows (Image, Icon, Image (srcset) and CSS url()). The Checks list failed the 2 active resources, warned about the 4 passive resources and noted the internal http link as information. Run on the live Passive Array home page on December 22, 2026, the same checker returned No mixed content, with 0 insecure resources."],
+          },
+          {
+            h: "What are the limits of the Mixed Content Checker?",
+            p: ["The Mixed Content Checker reads the HTML the server sends, one page per scan. Internal http links are listed as information, not as mixed content, and when the page sends upgrade-insecure-requests the tool notes that browsers rewrite http resource addresses to https before loading them, though resources with no https version still fail. Other limits:"],
+            list: [
+              "No JavaScript and no external CSS. Resources added by scripts, or requested from inside external stylesheets and script files, are not found. The browser console on the live page lists those.",
+              "Active and Passive follow the older split. Under the current rules MDN describes, images set through srcset or picture and link elements such as icons are blockable rather than upgradable, so treat the Image (srcset) and Icon rows as blocked.",
+              "IP address hosts. MDN notes that an http image on an IP address, rather than a domain name, is blocked instead of upgraded.",
+              "One page per scan. Scan each template that differs (home, article, product, checkout) rather than one page only.",
+            ],
+          },
         ],
         faq: [
-          ["Does mixed content affect SEO?", "Indirectly. Blocked scripts and styles can break the page for visitors and for Google's renderer, and a not secure warning costs trust. HTTPS itself is a lightweight ranking signal."],
-          ["How do I fix mixed content?", "Change each http address to https. If the other host has no https version, host the file yourself or replace it. A search and replace in the database fixes most cases after an https migration."],
-          ["What does upgrade-insecure-requests do?", "It is a Content-Security-Policy directive that tells browsers to request every http resource over https. It is a useful safety net, but fix the source addresses too."],
+          ["Does mixed content affect SEO?", "Indirectly. Blocked scripts and stylesheets can break a page for visitors, and an https page that loads insecure files is less secure. HTTPS itself is a ranking signal: Google announced it on August 7, 2014 as a very lightweight signal. The Mixed Content Checker finds the http resources that undo part of an https migration."],
+          ["How do I fix mixed content?", "Change each http address to https. If the other host has no https version, host the file yourself or replace it. After an https migration, a database search and replace of http://your-domain with https://your-domain fixes most cases. Scan the page again with the Mixed Content Checker to confirm."],
+          ["What does upgrade-insecure-requests do?", "upgrade-insecure-requests is a Content-Security-Policy directive that tells browsers to request every http resource on the page over https, including blockable mixed content, according to MDN. It is a safety net: a resource with no https version still fails, so fix the source addresses too."],
+          ["What is the difference between active and passive mixed content?", "Active mixed content, such as scripts, stylesheets and iframes, can change the page or read its data, so browsers block it on https pages. Passive mixed content, such as images, audio and video, is upgraded to https by current browsers. MDN now calls the two groups blockable and upgradable content, and the Mixed Content Checker labels them Active and Passive."],
+          ["Are http links on an https page mixed content?", "No. MDN says that navigation from a secure page to an insecure page is not mixed content, because it opens a new context. The Mixed Content Checker still counts internal http links as information, because each click costs a redirect when the site redirects http to https."],
         ],
       },
     },
     {
       slug: "security-headers-checker", name: "Security Headers Checker", kind: "F", button: "Check security headers",
-      lead: "Check a site's HTTP security headers: HSTS, Content-Security-Policy, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy.",
+      lead: "Check a page's HTTP security headers (HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) and get an A to F grade with a fix for each gap.",
       fields: [{ id: "url", label: "URL", type: "url", placeholder: "https://example.com/" }],
       test: { url: TEST_URL },
       run: function (v, ctx) {
@@ -1093,15 +1551,79 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against MDN Web Docs' HTTP header reference, the OWASP HTTP Headers Cheat Sheet and hstspreload.org (checked December 23, 2026)",
       guide: {
         about: [
-          "Security headers are instructions a server sends with every page that switch on protections built into browsers. HSTS forces https, a Content-Security-Policy limits which scripts may run, X-Frame-Options stops other sites framing your pages, nosniff stops file type guessing, and Referrer-Policy and Permissions-Policy limit what is shared and which device features can be used.",
-          "This tool requests a URL, reads the headers of the final response and grades six of them, with the exact header to add for each gap. The headers are usually set in the web server, CDN or hosting configuration, not in the page. A strict Content-Security-Policy needs testing, because it can block scripts your site relies on.",
+          "The Security Headers Checker is a free Passive Array tool, with no sign-up, that requests a URL, reads the HTTP response headers of the final page after any redirects, and grades six security headers from A to F. Security headers are instructions a web server sends with a page to switch on protections built into browsers: forcing https, limiting which scripts can run, blocking framing by other sites, stopping file type guessing, and limiting what is shared with other sites.",
+          "The six graded headers are Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy. The Security Headers Checker also reports four other headers when a page sends them, without counting them in the grade: X-Powered-By and a Server header with a version number, which reveal the software behind the site; Cross-Origin-Opener-Policy; and X-XSS-Protection, which MDN marks as deprecated.",
+          "The request is sent from Passive Array's server with a Chrome desktop user agent, and only the headers are read, not the page content. The result shows the grade, a score out of 100, how many of the six headers are in place and how many are missing, a table with the value of each header, and a finding with a fix for every gap. The table downloads as security-headers.csv.",
+        ],
+        how: [
+          "Enter the URL of a page, such as https://example.com/. An address typed without https:// is checked over https.",
+          "Press Check security headers.",
+          "Read the grade and score, then the Security headers table: Good, Weak or Missing for each header, with the value the server sent.",
+          "Work through Findings and fixes. Each finding gives the header line to add, such as X-Content-Type-Options: nosniff.",
+          "Add the headers in the web server, CDN or hosting configuration, then run the check again to confirm the new grade.",
+        ],
+        sections: [
+          {
+            h: "How does the Security Headers Checker grade a page?",
+            p: [
+              "The Security Headers Checker gives each header a weight and rates it Good (full weight), Weak (half weight) or Missing (no points). HSTS and Content-Security-Policy weigh 3 points each, X-Frame-Options and X-Content-Type-Options 2 points each, and Referrer-Policy and Permissions-Policy 1 point each, 12 points in all. The score is the share of the 12 points earned, out of 100, and the grade bands are A from 90, B from 75, C from 55, D from 35 and F below 35. The weighting is Passive Array's own, not an industry standard.",
+              "Example: a page on https with a one year HSTS policy, X-Frame-Options, nosniff and a Referrer-Policy, but no Content-Security-Policy and no Permissions-Policy, earns 3 + 2 + 2 + 1 + 0.5 = 8.5 of 12 points, a score of 71 and grade C. Adding a report-only CSP, rated Weak for 1.5 points, lifts the page to 10 points, a score of 83 and grade B.",
+              "Each header is rated by these rules:",
+            ],
+            list: [
+              "Strict-Transport-Security: Good when max-age is at least 15,552,000 seconds (180 days); Weak when it is shorter; Missing when the header is absent or the final page is not on https, because browsers ignore HSTS sent over http, according to MDN. The finding names includeSubDomains and preload when they are set.",
+              "Content-Security-Policy: Good when a policy is sent; Weak when only Content-Security-Policy-Report-Only is sent, which reports violations but blocks nothing, or when the policy allows unsafe-inline or unsafe-eval without a nonce, a sha256 hash or strict-dynamic; Missing otherwise.",
+              "X-Frame-Options: Good when the header is sent or when the CSP contains frame-ancestors; Missing otherwise.",
+              "X-Content-Type-Options: Good when the value contains nosniff; Missing otherwise.",
+              "Referrer-Policy: Good for any policy except unsafe-url and no-referrer-when-downgrade, which are Weak because they send full addresses to other sites. A missing Referrer-Policy is rated Weak, not Missing, because browsers then use strict-origin-when-cross-origin, the default MDN describes.",
+              "Permissions-Policy: Good when the header is sent; Weak when it is absent.",
+            ],
+          },
+          {
+            h: "Which security headers do MDN and OWASP recommend?",
+            p: [
+              "The OWASP HTTP Headers Cheat Sheet, checked on December 23, 2026, recommends the values below, and MDN Web Docs documents the same headers. The Security Headers Checker's suggested fixes follow the same direction, with two differences: it suggests X-Frame-Options: SAMEORIGIN, which still lets the site frame its own pages, where OWASP suggests DENY; and it suggests an HSTS max-age of one year, where OWASP suggests two.",
+            ],
+            list: [
+              "Strict-Transport-Security: max-age=63072000; includeSubDomains; preload (two years). MDN's basic example is max-age=31536000; includeSubDomains (one year), and hstspreload.org requires at least 31536000 seconds, includeSubDomains and preload for the HSTS preload list.",
+              "Content-Security-Policy: no single value. OWASP calls CSP complex to configure and maintain and points to its separate CSP cheat sheet.",
+              "X-Frame-Options: DENY, or the CSP frame-ancestors directive where possible. OWASP says frame-ancestors makes X-Frame-Options obsolete in browsers that support it, and MDN says modern browsers ignore an X-Frame-Options header that uses the old ALLOW-FROM value.",
+              "X-Content-Type-Options: nosniff.",
+              "Referrer-Policy: strict-origin-when-cross-origin, set explicitly rather than left to the browser default.",
+              "Permissions-Policy: turn off the features the site does not need, for example geolocation=(), camera=(), microphone=().",
+              "Cross-Origin-Opener-Policy: same-origin.",
+              "X-XSS-Protection: do not set it, or turn it off with X-XSS-Protection: 0. MDN marks the header as deprecated and warns that it can create cross-site scripting vulnerabilities in otherwise safe sites.",
+              "Server and X-Powered-By: remove them, or use values that do not reveal software versions.",
+            ],
+          },
+          {
+            h: "Do security headers affect SEO?",
+            p: [
+              "Security headers are not a Google ranking signal that Google documents. Google's page experience documentation says that beyond Core Web Vitals, other page experience aspects, which include serving pages securely over HTTPS, don't directly help a site rank higher in search results. The Security Headers Checker's own result note says the same: security headers protect visitors and the site's reputation.",
+              "Security headers matter for search indirectly. A site that is hacked, for example through an injected script, can serve spam to visitors and lose their trust, and Google Search Console reports hacked content in its Security issues report. A Content-Security-Policy and the other headers make some of those attacks harder; they do not replace software updates.",
+            ],
+          },
+          {
+            h: "What can the Security Headers Checker not see?",
+            p: ["The Security Headers Checker reads the headers of one response. Its limits:"],
+            list: [
+              "One URL. Headers can differ between pages, file types and subdomains. Check the home page, a main template page and a file such as a PDF separately.",
+              "Headers only. A Content-Security-Policy set in an HTML meta tag is not read, so a page with only a meta CSP shows CSP as Missing. MDN says frame-ancestors does not work in a meta tag, and X-Frame-Options in a meta tag has no effect.",
+              "Presence, not strength. Apart from the unsafe-inline and unsafe-eval check, the checker does not test whether a CSP is effective. It accepts any X-Frame-Options value, including the obsolete ALLOW-FROM, and any frame-ancestors value. A policy that uses sha384 or sha512 hashes with unsafe-inline is rated Weak, because only sha256 hashes are recognised.",
+              "Six graded headers. Cross-Origin-Embedder-Policy, Cross-Origin-Resource-Policy, Clear-Site-Data and cookie attributes are not graded. To see every header a server sends, use the HTTP Header Checker.",
+              "One request from a server. A CDN or firewall can answer Passive Array's server differently from a visitor's browser.",
+            ],
+          },
         ],
         faq: [
-          ["Do security headers improve rankings?", "No, not directly. HTTPS is a minor signal, but these headers are about safety. A hacked site with injected spam does lose rankings, and these headers make some attacks harder."],
-          ["Which header should I add first?", "X-Content-Type-Options, X-Frame-Options, Referrer-Policy and HSTS are safe to add on almost any https site. Leave Content-Security-Policy for last and roll it out in report-only mode first."],
-          ["Is HSTS risky?", "It tells browsers to refuse http for the period you set, so only enable it once every page and subdomain works over https. Start with a short max-age and increase it."],
+          ["Which security header should I add first?", "X-Content-Type-Options: nosniff, Referrer-Policy and X-Frame-Options are low risk on almost any site, and HSTS is safe once every page and subdomain works over https. Add Content-Security-Policy last: send it first as Content-Security-Policy-Report-Only to see what the policy would block, then switch to enforcing it."],
+          ["Is HSTS risky?", "HSTS tells browsers to use only https for the host for max-age seconds, so pages or subdomains that still work only over http become unreachable for visitors who have seen the header. MDN notes that includeSubDomains blocks access to subdomains that can only be served over http. Start with a short max-age, raise it to one year once everything works, and add preload only after reading the requirements on hstspreload.org."],
+          ["Should I still use X-XSS-Protection?", "No. MDN marks X-XSS-Protection as deprecated and non-standard, and the OWASP HTTP Headers Cheat Sheet says not to set it or to turn it off with X-XSS-Protection: 0. The Security Headers Checker reports a value other than 0 as information and leaves the header out of the grade. A Content-Security-Policy that blocks inline JavaScript is the replacement."],
+          ["Do I need X-Frame-Options if I use frame-ancestors?", "Only for older browsers. OWASP says the CSP frame-ancestors directive makes X-Frame-Options obsolete in browsers that support it, and MDN notes that X-Frame-Options is also supported in older browsers. The Security Headers Checker rates framing protection Good when either is present, and sending both with the same rule does no harm."],
+          ["Where do I add security headers?", "Security headers are added where responses are produced: the web server configuration (for example Header set in Apache or add_header in nginx), a CDN rule, or the hosting platform's headers settings. The page's HTML cannot set most of them; MDN says X-Frame-Options in a meta tag has no effect and frame-ancestors is not supported there."],
         ],
       },
     },
@@ -1143,15 +1665,42 @@
           });
         });
       },
+      guideUpdated: "December 2026 against MDN, Content-Encoding reference, Apache HTTP Server mod_brotli documentation and Can I use, Brotli (checked December 22, 2026)",
       guide: {
         about: [
-          "Text files such as HTML, CSS and JavaScript shrink a great deal when the server compresses them before sending. Gzip is supported everywhere, Brotli usually does a little better, and Zstandard is a newer option. This tool requests a URL the way a browser does, reads the content-encoding header to see which method was used, and compares the transferred size with the full size.",
-          "It also requests the same URL asking for no compression, and can test the first eight CSS and JavaScript files the page loads. Sizes are taken from the content-length header. Many servers stream compressed responses without that header, in which case the saving cannot be measured from outside and the tool says so.",
+          "The Gzip and Brotli Compression Checker is a free Passive Array tool, with no sign-up, that requests a URL the way a browser does and reports whether the response is compressed with gzip, Brotli, Zstandard or deflate, and how much smaller it travels. HTTP compression shrinks text files such as HTML, CSS, JavaScript, JSON and SVG before they are sent. The server names the method in the Content-Encoding response header, and the browser decodes the file. MDN's Content-Encoding reference lists gzip, deflate, br (Brotli, RFC 7932) and zstd (Zstandard, RFC 8878) among the standard values.",
+          "The result starts with four figures: the compression method, the uncompressed size, the transferred size and the saving. A verdict follows, with a size chart when both sizes are known, then a list of checks and, when you test a page, a table of up to 8 of its CSS and JavaScript files with the compression and transferred size of each, with a CSV download.",
+          "The Gzip and Brotli Compression Checker sends two requests: one that accepts Brotli, gzip or deflate, as a browser does, and one that asks for no compression. The saving is 1 minus the transferred size divided by the uncompressed size, rounded to a whole percent. The transferred size comes from the Content-Length header, so the saving shows as Unknown when the server streams the compressed file without one, which is common on CDNs.",
+        ],
+        how: [
+          "Enter the URL of a page, or of a single CSS or JavaScript file, including https://.",
+          "Leave Also test the page's first 8 CSS and JavaScript files ticked to test the files the page loads, or untick it to test only the URL you entered.",
+          "Press Check compression. Passive Array's server fetches the URL and stores nothing.",
+          "Read the verdict and the Checks list. A text file sent without compression is the result to fix. Gzip instead of Brotli is a smaller improvement.",
+          "Download the CSV of CSS and JavaScript files to give a developer the list of files that are not compressed.",
+        ],
+        sections: [
+          {
+            h: "What do the Gzip and Brotli Compression Checker results mean?",
+            p: ["A compressed response passes, and an uncompressed text response fails. The Gzip and Brotli Compression Checker treats a file as text when its content type contains text/, javascript, json, xml or svg. The rules in the tool's code:"],
+            list: ["Any Content-Encoding value: pass, with the method named (Brotli, Gzip, Zstandard or Deflate).", "No Content-Encoding on a text file: fail, with the fix to turn on Brotli or gzip for text files in the server or CDN settings.", "No Content-Encoding on an image, video or font: information only, because those formats are already compressed. MDN notes that compressing already compressed media such as JPEG or ZIP files can increase the file size.", "Gzip or deflate: a note that Brotli usually makes text files a little smaller.", "Compressed but no Content-Length header: the saving is Unknown, which the tool calls common and harmless.", "Vary header without Accept-Encoding: a note for sites behind their own cache or proxy, which should send Vary: Accept-Encoding.", "Uncompressed file under 1 KB: a note that compressing very small files saves almost nothing.", "CSS and JavaScript files: a warning that counts the files sent without compression, or a pass when all of them are compressed."],
+          },
+          {
+            h: "Example: the Apache HTTP Server home page on December 22, 2026",
+            p: ["Checked with the Gzip and Brotli Compression Checker on December 22, 2026, the Apache HTTP Server project home page (https://httpd.apache.org/) was sent with gzip. The uncompressed HTML was 8,683 bytes (8.5 KB) and the Content-Length of the gzip response was 2,756 bytes (2.7 KB), so the saving was 1 minus 2,756 divided by 8,683, which rounds to 68%. The checks added the note that Brotli usually makes text files a little smaller than gzip.", "The page loads 2 CSS and JavaScript files. The stylesheet apsite.css came back gzip compressed at 5.5 KB, and a script from another host, www.apachecon.com, came back without compression at 2.3 KB, so the checks warned that 1 of 2 files tested is not compressed. The same check on the Passive Array home page (https://passivearray.com/) found Brotli on the 103.8 KB HTML page and on all 4 of its CSS and JavaScript files, but no Content-Length header, so the transferred size read Not stated and the saving Unknown."],
+          },
+          {
+            h: "What are the limits of the Gzip and Brotli Compression Checker?",
+            p: ["The Gzip and Brotli Compression Checker reads the headers of one request per file. It does not measure the speed gain. Its limits:"],
+            list: ["The saving needs a Content-Length header. Many servers and CDNs stream compressed files without one, and then the saving cannot be measured from outside.", "Up to 8 CSS and JavaScript files. Images, fonts, files beyond the first 8 and files that scripts load later are not tested.", "Files on other hosts count. A third party script without compression is listed like your own files, although only its host can fix it.", "One request from one server. A CDN can compress differently for other locations or clients.", "Large pages. The uncompressed size comes from the first 1,500 KB of the body, or else from the Content-Length of the uncompressed response when the server sends one."],
+          },
         ],
         faq: [
-          ["Is Brotli better than gzip?", "For text files Brotli typically produces smaller output at similar speed, and every current browser accepts it. Gzip is still a good result. No compression is the thing to fix."],
-          ["Should images be compressed with gzip?", "No. JPEG, PNG, WebP, AVIF, video and WOFF2 fonts are already compressed, and running gzip on them wastes server time. SVG is text and should be compressed."],
-          ["How do I enable compression?", "Most CDNs and hosts have a switch for it. On Apache use mod_deflate or mod_brotli, on Nginx the gzip and brotli directives. Our htaccess generator writes the Apache rules."],
+          ["Is Brotli better than gzip?", "For text files, Brotli usually produces smaller output than gzip. Browser support is no obstacle: Can I use put Brotli support at 97.35% of global browser usage in December 2026, including current Chrome, Edge, Firefox, Safari and Opera. Gzip is still a good result. A text file with no compression at all is the result to fix."],
+          ["Should images be compressed with gzip?", "No. JPEG, PNG, WebP, AVIF, video and WOFF2 fonts are already compressed, and MDN's Content-Encoding reference says compressing already compressed media is usually not appropriate because it can increase the file size. SVG images are text, so they should be compressed."],
+          ["How do I enable compression?", "Most CDNs and hosts have a switch for it. On Apache HTTP Server, mod_deflate provides gzip and mod_brotli provides Brotli in version 2.4.26 and later. On Nginx, the gzip directives turn on gzip. Passive Array's Htaccess Generator writes the Apache rules for both."],
+          ["Why does the checker show the saving as Unknown?", "The saving is Unknown when the server sends a compressed file without a Content-Length header, which happens when the response is streamed in chunks (Transfer-Encoding: chunked). The file is still compressed. Only its transferred size is not stated. On December 22, 2026, the home pages of passivearray.com, example.com and w3.org were all sent this way with Brotli."],
+          ["Why does the checker also ask for no compression?", "The second request, with Accept-Encoding: identity, gives the uncompressed size from its Content-Length header when the first body is too large to read in full. It also shows whether the server ignores the request and compresses anyway, which the Gzip and Brotli Compression Checker reports as a note."],
         ],
       },
     },
@@ -1180,15 +1729,55 @@
           });
         });
       },
+      guideUpdated: "December 2026 against RFC 9113, RFC 9114, RFC 8996 and Google's crawler overview (checked December 23, 2026)",
       guide: {
         about: [
-          "HTTP/2 lets a browser fetch many files over one connection at the same time, and HTTP/3 does the same over QUIC, which copes better with slow or lossy networks. This tool opens a TLS connection to the site and reads which protocol the server picks, which shows whether HTTP/2 is on. It then looks for an h3 entry in the alt-svc response header, which is how servers announce HTTP/3.",
-          "Most hosts and every major CDN support HTTP/2 today, so a site still on HTTP/1.1 is usually one setting away from an easy speed gain. HTTP/3 is a smaller improvement. The check covers the host that serves the page, not third party hosts for scripts, fonts or images.",
+          "The HTTP/2 and HTTP/3 Checker is a free Passive Array tool, with no sign-up, that tests which versions of HTTP a website's server offers. HTTP/2 (RFC 9113, June 2022) lets a browser fetch many files over one connection at the same time and compresses request and response headers. HTTP/3 (RFC 9114, June 2022) carries the same HTTP semantics over QUIC, a transport that runs over UDP and copes better with slow or lossy networks. A server that offers only HTTP/1.1 handles one request at a time on each connection.",
+          "The HTTP/2 and HTTP/3 Checker answers three questions about the host that serves the page. HTTP/2: the tool opens a TLS connection to port 443, offers h2 and http/1.1 through ALPN (Application-Layer Protocol Negotiation), and reports Yes when the server picks h2. HTTP/3: the tool reads the alt-svc response header and reports Advertised when it contains an h3 entry, which is how RFC 9114 says a server announces an HTTP/3 endpoint. TLS version: the tool reports the version negotiated in the same handshake, such as TLSv1.3.",
+          "The result shows four figures (HTTP/2, HTTP/3, TLS version and the host tested), a verdict, a Checks list and, when the server sends one, the full alt-svc header. The tool first loads the address with a Chrome user agent and follows redirects, so a domain that redirects to its www version is tested on the www host.",
+        ],
+        how: [
+          "Enter the website, for example example.com, or any full page address on it.",
+          "Press Check protocols. Passive Array's server loads the address, follows any redirects and opens a TLS connection to the final host. Nothing is stored.",
+          "Read the verdict: HTTP/2 and HTTP/3, HTTP/2, or HTTP/1.1 only.",
+          "Read the Checks list for the TLS version and the h3 entries found in the alt-svc header.",
+          "After you change a server or CDN setting, wait five minutes and run the check again to confirm the change is live. The browser may reuse a TLS result for up to 5 minutes.",
+        ],
+        sections: [
+          {
+            h: "How does the HTTP/2 and HTTP/3 Checker grade a site?",
+            p: ["The HTTP/2 and HTTP/3 Checker gives one of three verdicts and grades each check with fixed rules from the tool's code:"],
+            list: [
+              "HTTP/2 and HTTP/3: the server picked h2 in the TLS handshake and the alt-svc header lists an h3 entry.",
+              "HTTP/2: the server picked h2 and no h3 entry was found. HTTP/3 not advertised is shown as information, not as a failure, because HTTP/3 is optional.",
+              "HTTP/1.1 only: no h2 was negotiated. The HTTP/2 check fails when the server picks http/1.1 or no protocol, and the tool suggests enabling HTTP/2 in the web server or using a CDN that supports it.",
+              "Plain http: a site served without https fails, because HTTP/2 is negotiated during the TLS handshake (RFC 9113, section 3.2) and the cleartext upgrade to HTTP/2 is deprecated.",
+              "TLS version: TLS 1.3 passes, TLS 1.2 is shown as information (still secure, and the tool notes that TLS 1.3 saves a round trip on new connections), and TLS 1.0 or 1.1 fails. RFC 8996 (March 2021) formally deprecated TLS 1.0 and 1.1.",
+              "TLS connection not inspected: when the handshake fails or times out after 8 seconds, the HTTP/2 figure reads Unknown and the check is a warning. The verdict still reads HTTP/1.1 only in that case, so read the Checks list before acting on it.",
+            ],
+          },
+          {
+            h: "Example: what does the HTTP/2 and HTTP/3 Checker report for passivearray.com?",
+            p: ["Checked with the HTTP/2 and HTTP/3 Checker on December 22 and again on December 23, 2026, passivearray.com (the tool's own test site, hosted on Vercel) got the verdict HTTP/2. The four figures read: HTTP/2 Yes, HTTP/3 Not advertised, TLS version TLSv1.3, host tested passivearray.com.", "The Checks list had three lines. HTTP/2 passed because the server chose h2 during the TLS handshake (ALPN). HTTP/3 was shown as information because no alt-svc header with an h3 entry came back on that response. TLS 1.3 passed as the current version. No alt-svc header block appeared, because the response carried no alt-svc header."],
+          },
+          {
+            h: "What are the limits of the HTTP/2 and HTTP/3 Checker?",
+            p: ["The HTTP/2 and HTTP/3 Checker tests one host from one location, and it reads HTTP/3 support from a header rather than from a real HTTP/3 connection. Its limits:"],
+            list: [
+              "No QUIC connection. HTTP/3 is detected only from the alt-svc header. A CDN can support HTTP/3 and still leave the header off a given response, so Not advertised does not prove that HTTP/3 is off.",
+              "One host only. Third party hosts for scripts, fonts, images and analytics are not tested, and each of them negotiates its own protocol.",
+              "Port 443 only. The TLS check connects to the standard https port of the final host.",
+              "One location. A CDN can answer differently in other regions.",
+              "Not a speed test. The tool reports which protocols are available, not how fast pages load. Passive Array's PageSpeed Checker measures load performance.",
+            ],
+          },
         ],
         faq: [
-          ["Does HTTP/2 help SEO?", "It is not a ranking factor by itself. It makes pages with many files load faster, which helps Core Web Vitals. Googlebot can also crawl over HTTP/2, which uses fewer connections to your server."],
-          ["Do I need HTTP/3?", "It is worth turning on if your host or CDN offers it, since browsers fall back to HTTP/2 automatically. It matters most for visitors on mobile networks."],
-          ["Why does the tool say HTTP/3 is not advertised when my CDN supports it?", "The feature may be switched off for your site, or the CDN did not send alt-svc on this response. Check the CDN dashboard, then test again."],
+          ["Does HTTP/2 help SEO?", "Not directly. Google's crawler overview says crawling over HTTP/2 can save computing resources, such as CPU and RAM, for the site and for Googlebot, but brings no Google product specific benefit, for example no ranking boost in Google Search. The practical benefit of HTTP/2 is faster loading for visitors on pages with many files."],
+          ["Does Googlebot crawl over HTTP/2?", "Sometimes. Google's crawlers and fetchers support HTTP/1.1 and HTTP/2, use HTTP/1.1 by default, and pick the version they expect to perform best, which can change between crawling sessions, according to Google's crawler overview (checked December 23, 2026). A site that does not want to be crawled over HTTP/2 can answer Google's HTTP/2 requests with status 421. The same page does not list HTTP/3 as a crawling protocol."],
+          ["Do I need HTTP/3?", "HTTP/3 is optional. A browser learns about an HTTP/3 endpoint from the alt-svc header (RFC 9114, section 3.1.1) and can still use HTTP/2 or HTTP/1.1, so enabling HTTP/3 on a CDN does not lock out older clients. The gain is largest on slow or lossy networks, such as mobile connections."],
+          ["Why does the tool say HTTP/3 is not advertised when my CDN supports it?", "The HTTP/3 setting may be off for the site in the CDN dashboard, or the CDN did not send alt-svc on that particular response. The HTTP/2 and HTTP/3 Checker reads only the response headers and does not open a QUIC connection. Check the CDN setting, then run the test again."],
+          ["What does the alt-svc header mean?", "alt-svc (Alternative Services) is a response header in which a server lists other ways to reach the same site. An entry such as h3=\":443\" tells the browser that HTTP/3 is available on UDP port 443 of the same host. The HTTP/2 and HTTP/3 Checker shows the full header when the server sends one and lists the h3 versions it found, for example h3 or h3-29."],
         ],
       },
     },
@@ -1231,15 +1820,42 @@
           });
         });
       },
+      guideUpdated: "December 2026 against RFC 9111 HTTP Caching (June 2022) and Google Search Central, Crawling December: HTTP caching (December 9, 2024)",
       guide: {
         about: [
-          "Cache headers tell browsers and CDNs how long they may reuse a file without asking the server again. Cache-Control sets the rules, ETag and Last-Modified let a browser check cheaply whether its copy is still current, and Expires is the older way to set a date. This tool requests a URL and translates each directive into plain English.",
-          "The usual pattern is a short lifetime for HTML, so edits appear quickly, and a long one for CSS, JavaScript, images and fonts whose file names change when their content does. If you enter a page, the tool also checks the cache lifetime of its first nine static files, which is where most repeat visit speed is won or lost.",
+          "The Cache Header Checker is a free Passive Array tool, with no sign-up, that requests a URL and explains its HTTP cache headers in plain English: Cache-Control, ETag, Last-Modified, Expires, Age, Vary and the CDN cache status. Cache headers tell browsers and content delivery networks (CDNs) how long they may reuse a copy of a file without asking the server again. When you enter a page, the tool also checks the cache lifetime of up to 9 of the static files the page loads: CSS, JavaScript and images, at most 4 of each type.",
+          "The result starts with five figures: the browser cache lifetime, the CDN lifetime (s-maxage), whether an ETag is sent, whether a Last-Modified header is sent, and the content type. A table then explains each Cache-Control directive, a list of checks marks what passes and what needs a change, and a table of the static files shows each file's lifetime and Cache-Control header, with a CSV download.",
+          "The Cache Header Checker works out the browser cache lifetime in a fixed order: no-store means the file is not stored, no-cache means it is revalidated every time, max-age gives the lifetime in seconds, and when none of these is set, the Expires date minus the response's Date header gives the lifetime. RFC 9111, the HTTP caching standard (June 2022), says a cache must ignore Expires when max-age is present.",
+        ],
+        how: [
+          "Enter the URL of a page or of a single file, such as a stylesheet or an image, including https://.",
+          "Leave Also check the page's first 9 static files ticked to test the CSS, JavaScript and images the page loads, or untick it to check only the URL you entered.",
+          "Press Check cache headers. Passive Array's server fetches the URL once and stores nothing.",
+          "Read the Checks list first. Each warning comes with a fix, such as the Cache-Control value to send.",
+          "Download the static files table as a CSV file to pass the list of short-lived files to a developer.",
+        ],
+        sections: [
+          {
+            h: "How long should HTML pages and static files be cached?",
+            p: ["HTML pages should have a short browser cache lifetime, so edits appear quickly, and static files whose URLs change when their content changes should have a long one. MDN's Cache-Control reference gives max-age=31536000, immutable (one year) as the header for such cache-busted files. A file whose URL never changes needs a shorter lifetime, or visitors keep the old version after an update.", "The Cache Header Checker treats 30 days or more as a long lifetime. That threshold is a convention many audit tools use, not a rule in the HTTP standard. The thresholds in the tool's code:"],
+            list: ["HTML page: a browser lifetime over 1 day (86,400 seconds) with no s-maxage gets a warning, because visitors will not see updates until their copy expires. The suggested fix is max-age=0, must-revalidate, with s-maxage if the page should be cached at the CDN.", "Single static file: 30 days (2,592,000 seconds) or more passes. A shorter lifetime, or none, gets a warning.", "Static files on a page: in the table, 30 days or more gets an ok badge, 1 to 30 days a warn badge and under 1 day a bad badge. The summary check warns when any file is cached for under a day or not at all.", "No Cache-Control and no Expires: a warning, because browsers then choose a lifetime themselves, usually from Last-Modified. RFC 9111 names 10% of the time since Last-Modified as a typical setting for that guess."],
+          },
+          {
+            h: "Example: the Passive Array home page on December 22, 2026",
+            p: ["Checked with the Cache Header Checker on December 22, 2026, the Passive Array home page (https://passivearray.com/) sent Cache-Control: public, max-age=0, must-revalidate. The tool reported a browser cache lifetime of 0 seconds, no s-maxage, an ETag and a Last-Modified header. All three main checks passed: a caching rule is set, the HTML lifetime is short, and revalidation is possible, so an unchanged page can be answered with a small 304 Not Modified response.", "The page's 4 static files, 2 CSS and 2 JavaScript files with a version string in the URL such as shared.css?v=1f0694f8b1, each sent public, max-age=31536000, immutable, a lifetime of 1 year. The CDN line read Vercel: HIT with an Age of 1 day, meaning Vercel's CDN served a stored copy. The result shows the usual pattern: HTML that browsers check on every visit, and versioned files that browsers reuse until the version string changes."],
+          },
+          {
+            h: "What are the limits of the Cache Header Checker?",
+            p: ["The Cache Header Checker reads what the headers allow on one request; it does not measure whether browsers or CDNs actually reuse the copy. Its limits:"],
+            list: ["One request from one server. A CDN can answer other locations, logged-in visitors or other devices with different headers.", "Up to 9 static files. Fonts, files loaded later by scripts, and files beyond the first 4 of each type are not tested.", "Thirty days is a convention. The long-lifetime threshold is not part of the HTTP standard.", "Headers only. The tool does not change your server settings; the fixes go in your server, CDN or hosting configuration."],
+          },
         ],
         faq: [
-          ["What is the difference between no-cache and no-store?", "no-cache allows a copy to be stored but requires a check with the server before every use. no-store forbids storing it at all. The names are misleading, so they are often mixed up."],
-          ["What Cache-Control should static files have?", "If the file name contains a version or hash, max-age=31536000, immutable is the standard choice. If the name never changes, use a shorter lifetime so updates get through."],
-          ["Do cache headers affect SEO?", "They affect speed for returning visitors and server load. Googlebot uses ETag and Last-Modified to send conditional requests, so supporting them can save crawl effort on unchanged pages."],
+          ["What is the difference between no-cache and no-store?", "no-cache allows a cache to store a copy but requires it to check with the server before every use. no-store forbids storing the response at all, so every visit downloads it again. The Cache Header Checker shows no-cache as Revalidated every time and no-store as Not stored."],
+          ["What Cache-Control header should static files have?", "If the file's URL contains a version or hash that changes with its content, max-age=31536000, immutable is the standard choice, as MDN's Cache-Control reference shows. If the URL never changes, use a shorter lifetime so updates reach visitors."],
+          ["Which wins when both max-age and Expires are sent?", "max-age wins. RFC 9111 says a cache must ignore the Expires header when the response has a Cache-Control max-age directive. The Cache Header Checker adds a note when a response sends both."],
+          ["Do cache headers affect SEO?", "Cache headers mainly affect page speed for returning visitors and server load. For crawling, Google's crawlers support conditional requests with ETag and with Last-Modified, according to Google Search Central (December 9, 2024), which strongly recommends ETag. An unchanged page can then be answered with a 304 response, which saves crawling resources on both sides."],
+          ["What does the CDN cache status mean?", "The CDN cache status is a header the CDN adds to say whether it served a stored copy. The Cache Header Checker reads cf-cache-status from Cloudflare, x-vercel-cache from Vercel and x-cache from other CDNs, and also recognises Netlify. HIT means the CDN served a stored copy and MISS means it fetched the file from the origin server. The Age header shows how old the stored copy is."],
         ],
       },
     },
@@ -1286,15 +1902,78 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the Google Search Central Blog post To slash or not to slash (April 21, 2010; checked December 23, 2026)",
       guide: {
         about: [
-          "To a search engine, /about and /about/ are two different addresses. If both load the same page, the site has a duplicate of every page, and links may be split between the two forms. This tool requests both versions of the URL you enter and reports what each one does: loads, redirects to the other, or fails.",
-          "The clean setup is one form that answers 200 and a permanent redirect from the other. If both answer 200, a canonical tag that names the same address on both is an acceptable fallback, and the tool checks for that. The homepage is exempt, because browsers treat the bare domain and the domain with a slash as one address.",
+          "The Trailing Slash Checker is a free Passive Array tool, with no sign-up, that requests a page's URL with and without its trailing slash, such as https://example.com/about/ and https://example.com/about, and reports whether one version redirects to the other or both load as separate pages. Google treats the two forms as separate URLs: the Google Search Central Blog post To slash or not to slash (April 21, 2010) says Google treats each URL separately and equally, whether it looks like a file or a directory.",
+          "Passive Array's server sends both requests at once with Passive Array's own user agent string, follows up to 8 redirects for each, and reads the canonical tag on the page each one ends at. A query string in the URL is kept on both versions. The homepage is refused, because the 2010 post says the root URL with and without the slash is the same address, and so are addresses that end in a file extension such as .html or .pdf.",
+          "The result is a verdict, a Both versions table with each version's first status code, redirect target, final status and canonical, and a Checks list. The table downloads as a CSV file.",
+        ],
+        how: [
+          "Enter the full address of an inner page, not the homepage, such as https://example.com/about/. Either form works, because the Trailing Slash Checker tests both.",
+          "Use the protocol and host the site really uses, such as https with or without www. Otherwise both versions redirect to another host first, and the verdict is Neither loads cleanly.",
+          "Press Check both versions.",
+          "Read the verdict and the Checks list, then the Both versions table for the exact status codes and canonicals.",
+          "Fix the setting the checks point to, then test a page from each section of the site, because blogs, shops and landing pages often run on different software.",
+        ],
+        sections: [
+          {
+            h: "Which redirect checks does the Trailing Slash Checker make?",
+            p: ["The Trailing Slash Checker sorts the two responses into one of five verdicts. The checks in the tool's code:"],
+            list: [
+              "One version (good): one version answers 200 at its own address, and the other redirects to exactly that address (same protocol, host, path and query string), where it answers 200. The Checks list then reports the redirect direction, passes the redirect as permanent when its first status code is 301 or 308, warns when it is temporary, such as 302 or 307, and warns when the redirect takes more than 1 hop.",
+              "Both load (warning): both versions answer 200 without redirecting, and both pages declare the same canonical URL, so search engines are told which one to index.",
+              "Duplicate pages (bad): both versions answer 200 without redirecting, and the canonical tags are missing or name different addresses. The Checks list shows each version's canonical.",
+              "One works, one fails (warning): only one version answers 200 at its own address, and the other ends at an error, does not answer, or redirects somewhere other than the working version.",
+              "Neither loads cleanly (bad): neither version answers 200 at its own address, for example when both redirect to another host or both return 404.",
+            ],
+          },
+          {
+            h: "What does Google recommend for trailing slashes?",
+            p: ["Google has no preference between URLs with and without a trailing slash, according to the Google Search Central Blog post To slash or not to slash, written by Maile Ohye and published on April 21, 2010. The post calls a trailing slash more conventional for directories, but says site owners can choose either form. What matters is the setup:"],
+            list: [
+              "Best: one version redirects to the other. The post calls this great because it reduces duplicate content, and says search results usually show the version that returns 200, whether the redirect is a 301 or a 302. The Trailing Slash Checker still warns about a temporary redirect, because a 301 or 308 states that the move is permanent.",
+              "Acceptable: both versions answer 200 with the same content. The post calls that not totally optimal but perfectly legitimate, and says Google's indexing usually handles the duplicate. Changing it reduces duplicate content and improves crawl efficiency.",
+              "To fix duplicates: choose the preferred version, use it in internal links and sitemaps, and add a 301 redirect from the duplicate to it. Where a redirect is not possible, the post names the rel=canonical link tag as a strong option.",
+              "Root URL: the homepage address with and without the slash is one URL, so it needs no redirect.",
+            ],
+          },
+          {
+            h: "Is it better to have a trailing slash or not?",
+            p: ["Neither form is better for SEO. Google's 2010 post says Google treats both forms equally and that site owners can choose either. Consistency is what counts: the same form in redirects, internal links, canonical tags and the sitemap. Switching forms on an established site turns every existing URL into a redirect, so keeping the current form and redirecting the other one to it is the smaller change."],
+          },
+          {
+            h: "How do I make one version redirect to the other?",
+            p: ["Make one version redirect to the other with the platform's trailing slash setting or a server rewrite rule that answers with a 301 or 308 status code. Where to look:"],
+            list: [
+              "Frameworks and hosts: many static site generators, JavaScript frameworks and hosting platforms have a trailing slash option that adds or removes the slash and redirects the other form.",
+              "Apache and nginx: a rewrite rule can add or remove the slash with a 301 for addresses that are not files.",
+              "Afterwards: update internal links and the sitemap to the chosen form, so visitors and crawlers do not pass through the redirect, and run the Trailing Slash Checker again.",
+            ],
+          },
+          {
+            h: "Example: the Passive Array pricing page on December 23, 2026",
+            p: ["Checked with the Trailing Slash Checker on December 23, 2026, with the tool's sample input (https://passivearray.com/pricing/), the Passive Array site gave the verdict One version: the site uses the version with a trailing slash and redirects the other one to it. https://passivearray.com/pricing/ answered 200 with the canonical https://passivearray.com/pricing/, and https://passivearray.com/pricing answered 308, a permanent redirect, to the version with the slash. Both checks passed: the version without a slash redirects to the version with one, and the redirect is permanent (308)."],
+          },
+          {
+            h: "What are the limits of the Trailing Slash Checker?",
+            p: ["The Trailing Slash Checker tests the two forms of one page. Its limits:"],
+            list: [
+              "One page per run. Different sections of a site can behave differently, so test a page from each section.",
+              "Protocol and host stay as entered. The WWW and HTTPS Redirect Checker tests the http, https, www and non-www forms of a domain.",
+              "Canonical tags in the HTML only. A canonical sent in an HTTP Link header is not read.",
+              "Internal links and the sitemap are not checked. A site can redirect correctly and still link to the redirecting form. The Sitemap Status Checker flags sitemap entries that redirect.",
+              "Not a crawler user agent. Requests use Passive Array's own user agent string, so a server that answers crawlers differently is not tested.",
+              "File addresses are refused. A path that ends in a dot and 2 to 5 letters or digits, such as page.html or report.pdf, is treated as a file and not tested.",
+            ],
+          },
         ],
         faq: [
-          ["Is it better to have a trailing slash or not?", "Neither is better for SEO. Consistency is what counts: one form everywhere, in redirects, internal links, canonicals and the sitemap."],
-          ["Does this matter for file URLs?", "No. Addresses that end in a file name such as page.html or image.png should not have a trailing slash, and servers treat them differently."],
-          ["How do I enforce one version?", "Most frameworks and hosts have a trailing slash setting. On Apache or Nginx a rewrite rule can add or remove the slash with a 301."],
+          ["Does Google treat URLs with and without a trailing slash as different?", "Yes. The Google Search Central Blog post To slash or not to slash (April 21, 2010) says Google treats each URL separately and equally, so https://example.com/about and https://example.com/about/ are two URLs. The homepage is the exception: the root URL with and without the slash is one address."],
+          ["Is a duplicate trailing slash page bad for SEO?", "It is not a penalty. Google's 2010 post calls two versions with the same content not totally optimal but perfectly legitimate, and says Google's indexing usually handles it. A 301 redirect or a shared canonical still reduces duplicate content and improves crawl efficiency, which is why the Trailing Slash Checker flags it."],
+          ["Should file URLs have a trailing slash?", "No. Addresses that end in a file name, such as page.html or image.png, are normally written without a slash. The Trailing Slash Checker refuses addresses that end in a file extension, because the question of two forms applies to addresses without one."],
+          ["Is a 302 redirect between the two forms a problem?", "Not a serious one. Google's 2010 post says search results usually show the version that returns 200, whether the redirect is a 301 or a 302. A 301 or 308 still states that the move is permanent, so the Trailing Slash Checker warns about temporary redirects such as 302 and 307."],
+          ["How do I check a whole site for trailing slash problems?", "Test one page from each section with the Trailing Slash Checker, then check the sitemap with the Sitemap Status Checker, which flags entries that redirect. For a list of internal URLs, the HTTP Status Code Checker shows up to 50 at once and where each redirect ends."],
         ],
       },
     },
@@ -1369,15 +2048,43 @@
           });
         });
       },
+      guideUpdated: "December 2026 against Google Search Central, Tell Google about localized versions of your page (checked December 22, 2026)",
       guide: {
         about: [
-          "Hreflang tags tell search engines which language or regional version of a page to show to which searcher. They are easy to get wrong, because every version must list every other version and the codes must follow two ISO standards. This tool reads the hreflang set on a page, validates each code and then visits the alternate pages to confirm they link back.",
-          "A missing return tag is the most common fault: page A names page B, but B does not name A, so the pair is ignored. The tool also flags alternates that redirect, fail, are set to noindex or declare a different canonical. It fetches up to 20 alternates per run and reads the raw HTML, not tags added by JavaScript.",
+          "The Hreflang Checker is a free Passive Array tool, with no sign-up, that reads the hreflang annotations on a live page, validates every language and region code, and fetches up to 20 alternate pages to confirm that each one links back. Hreflang annotations tell search engines which language or regional version of a page to show to which searcher. Google Search Central lists three ways to declare them: link rel=alternate hreflang tags in the HTML head, a Link HTTP header, or an XML sitemap. Each language version must list itself as well as all other language versions.",
+          "The result starts with five figures: the number of hreflang tags, the number of languages, invalid codes, missing return tags and alternates fetched. A verdict follows, then a table of every tag with its code, address, result and source (HTML or Link header), with a CSV download, and a list of checks.",
+          "The Hreflang Checker accepts the formats Google supports: an ISO 639-1 language code, optionally followed by an ISO 3166-1 Alpha 2 region code, such as en or en-GB, plus the reserved value x-default. The tool also accepts a four letter script subtag in the middle, such as zh-Hant-TW. A missing return tag is the most common fault: page A names page B, but page B does not name page A, so search engines ignore the pair.",
+        ],
+        how: [
+          "Enter the full address of one language version of the page, including https://.",
+          "Leave Fetch the alternate pages and check return tags ticked to visit up to 20 alternates, or untick it to validate only the tags on this page.",
+          "Press Check hreflang. Passive Array's server fetches the page and its alternates and stores nothing.",
+          "Read the Checks list for errors, then the Result column of the table. Return tag found is the result you want for every alternate.",
+          "Fix the errors on every language version, not only this one, because hreflang only counts when both pages reference each other.",
+        ],
+        sections: [
+          {
+            h: "Which hreflang codes does the Hreflang Checker reject?",
+            p: ["The Hreflang Checker rejects any code that does not use ISO 639-1 for the language and ISO 3166-1 Alpha 2 for the region, the only formats Google Search Central says it supports. Results from the tool's code for common values:"],
+            list: ["en, en-GB, fr-CA, zh-Hant-TW and x-default: valid.", "en-UK: rejected, because uk is not a country code. The code for the United Kingdom is GB, so the value is en-GB.", "en_US: rejected for the underscore. Write en-US with a hyphen.", "us: rejected, because us is a country code, not a language. The language comes first, as in en-US.", "eng: rejected, because three letter language codes are not accepted. Use the two letter ISO 639-1 code, en.", "es-419: rejected, because numeric region codes such as 419 (Latin America) are not supported by Google. Use a two letter country code, such as es-MX, or the language alone."],
+          },
+          {
+            h: "What other hreflang errors does the Hreflang Checker find?",
+            p: ["Beyond the codes, the Hreflang Checker tests the whole set on the page and on each alternate it fetches. Any error gives a verdict with the number of errors and the note that hreflang errors make search engines ignore the affected pairs. The checks in the tool's code:"],
+            list: ["Self reference: the page must list its own address. A missing self reference is an error.", "Duplicate codes: the same code pointing to two different addresses is an error.", "x-default: optional. The tool notes when it is missing. Google uses x-default when no other language or region matches the user's browser setting.", "Canonical and noindex: a page whose canonical points to another address, or that is set to noindex, is flagged, because its hreflang tags have no effect.", "Return tags: each fetched alternate must link back to the page. A missing return tag is an error, as is an alternate that does not load with status 200 or is set to noindex.", "Redirects and other canonicals: an alternate that redirects, or that canonicalises to another address, gets a warning to link the final address.", "Refusals: an alternate that answers 401, 403 or 429 gets a warning to check it by hand, because a firewall may block the tool and not search engines."],
+          },
+          {
+            h: "What are the limits of the Hreflang Checker?",
+            p: ["The Hreflang Checker validates what one page declares and what up to 20 alternates answer. It does not crawl the whole site. Its limits:"],
+            list: ["No sitemap reading. Annotations placed only in an XML sitemap are not seen, so a site that uses the sitemap method gets the result No hreflang.", "Up to 20 alternates per run. Alternates beyond the cap show Not fetched (over the 20 page cap).", "Raw HTML only. Tags added by JavaScript are not read.", "Loose address matching. Addresses are compared ignoring www and a trailing slash, so a mismatch in only those parts is not reported.", "Language is not detected. The tool does not check that a page marked fr is written in French. Google Search Central says Google does not use hreflang or the HTML lang attribute to detect the language of a page."],
+          },
         ],
         faq: [
-          ["What is a return tag?", "If the English page lists the French page as an alternate, the French page must list the English page too. Without that two way confirmation the annotation is ignored for that pair."],
-          ["Is en-UK a valid hreflang code?", "No. The country code for the United Kingdom is GB, so the correct value is en-GB. Other frequent mistakes are underscores, as in en_US, and a country used alone, as in hreflang=\"us\"."],
-          ["Do I need x-default?", "It is optional. Use it to name the page for searchers whose language you do not cover, typically a global homepage or a language selector."],
+          ["What is a hreflang return tag?", "A return tag is the hreflang tag on the alternate page that points back to the first page. If the English page lists the French page as an alternate, the French page must list the English page too. Google Search Central puts it as: if page X links to page Y, page Y must link back to page X. Without that two way confirmation the pair is ignored."],
+          ["Is en-UK a valid hreflang code?", "No. The ISO 3166-1 code for the United Kingdom is GB, so the correct value is en-GB. Google Search Central says UK, EU or UN in hreflang annotations have no effect in Google Search. A value of uk on its own is the ISO 639-1 code for Ukrainian, not a code for the United Kingdom."],
+          ["Do I need x-default?", "x-default is optional. Google uses the x-default page when no other language or region matches the user's browser setting, so it suits a global homepage or a language selector. The Hreflang Checker reports a missing x-default as information, not as an error."],
+          ["What does No hreflang mean?", "No hreflang means the page has no hreflang annotations in its HTML head or its Link header. That is correct for a site with one language and one audience: the Passive Array home page, checked on December 22, 2026, returns No hreflang because the site is in English only. A site with translations needs the tags on every version, or in its XML sitemap, which the tool does not read."],
+          ["Can hreflang be set in an HTTP header?", "Yes. Google Search Central accepts hreflang in a Link HTTP header, which suits files with no HTML head, such as PDFs. The Hreflang Checker reads both the HTML head and the Link header, and the Source column of the table shows where each tag was found."],
         ],
       },
     },
@@ -1444,15 +2151,43 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the IAB Tech Lab ads.txt specification version 1.1 (July 2022)",
       guide: {
         about: [
-          "Ads.txt is a plain text file at the root of a site that lists the companies allowed to sell its advertising space. Ad buyers read it to avoid counterfeit inventory, so a missing or broken file can reduce demand for a site's ads. This tool fetches the file and checks every line against the IAB Tech Lab format.",
-          "Each record has an ad system domain, your account ID with that system, the relationship (DIRECT or RESELLER) and an optional certification ID. The tool counts records by ad system, lists the variables, and shows any line that does not parse with the reason. It validates format only. It cannot confirm that an account ID is really yours, which is checked against each ad system's sellers.json.",
+          "The Ads.txt Checker is a free Passive Array tool, with no sign-up, that fetches a site's ads.txt or app-ads.txt file and validates every line against the IAB Tech Lab ads.txt specification. Ads.txt (Authorized Digital Sellers) is a plain text file at the root of a domain that lists the ad systems and account IDs allowed to sell that site's advertising space. Programmatic ad buyers read the file to avoid paying for counterfeit inventory, so a missing or broken ads.txt file can reduce demand for a site's ads.",
+          "An ads.txt record has three or four comma separated fields, in the order set by version 1.1 of the specification (July 2022): the ad system's domain, such as google.com, the publisher's account ID with that ad system, the relationship (DIRECT or RESELLER) and an optional certification authority ID. A line can hold a variable instead of a record: CONTACT, SUBDOMAIN, INVENTORYPARTNERDOMAIN, OWNERDOMAIN or MANAGERDOMAIN. Text after a # is a comment.",
+          "The Ads.txt Checker reports five figures: seller records, DIRECT records, RESELLER records, distinct ad systems and invalid lines. Under the figures it lists the checks, every invalid line with its line number and the reason, the records per ad system, the variables and a table of up to 500 seller records. The invalid lines and the seller records can be downloaded as CSV files.",
+        ],
+        how: [
+          "Enter the website's domain, such as example.com, without a path. The Ads.txt Checker requests https://example.com/ads.txt.",
+          "Choose the File: ads.txt for websites, or app-ads.txt, the companion file for apps sold through mobile and connected TV app stores.",
+          "To check a file before you publish it, paste its content into the box instead. Pasted content is validated as it is, and nothing is fetched.",
+          "Press Check ads.txt and read the verdict: Valid, Valid with errors, No ads.txt, or Could not read the file.",
+          "Fix the lines in the Invalid lines table, publish the corrected file and run the check again.",
+        ],
+        sections: [
+          {
+            h: "What does the Ads.txt Checker test, and what do the results mean?",
+            p: ["The Ads.txt Checker runs the same checks on every line of the file. A line is invalid when it is not a known variable, has fewer than three fields, has a first field that is not a domain, has an empty account ID, uses a relationship other than DIRECT or RESELLER (in any letter case), or has more than four fields. Buyers ignore invalid lines, so each one is a seller that may not be recognised.", "When the Ads.txt Checker fetches the file itself, it adds checks on the file as a whole:"],
+            list: ["Content type: version 1.1 of the specification asks for text/plain and treats other content types as an error.", "Redirects: a redirect within the same root domain is reported as allowed. A redirect to another domain gets a warning, because version 1.1 allows only a single redirect off the original root domain.", "Duplicates: a record repeated with the same ad system, account ID and relationship is counted once and reported. Duplicates do no harm but make the file harder to maintain.", "OWNERDOMAIN: a file with seller records but no OWNERDOMAIN variable gets a note, because version 1.1 recommends declaring the business domain that owns the site.", "Missing file: a 404, an HTML page or an empty body is reported as No ads.txt. A 401, 403 or 429 means the server refused the automated request, so the tool cannot tell whether the file exists; open the file in a browser and paste the content in.", "Size: a file over 1.5 MB is validated only up to that point, and the result says so."],
+          },
+          {
+            h: "Example: what does the Ads.txt Checker report for a file with errors?",
+            p: ["The Ads.txt Checker's built-in test file has seven lines: a comment, OWNERDOMAIN=example.com, a google.com DIRECT record with a certification ID, an appnexus.com RESELLER record, a rubiconproject.com record with the relationship PARTNER, the text \"not a valid line\", and the google.com record again. Pasted into the tool, the file gives this result:"],
+            list: ["Seller records: 2, of which 1 is DIRECT and 1 is RESELLER, from 2 ad systems, google.com and appnexus.com.", "Invalid lines: 2. Line 5 fails because the relationship must be DIRECT or RESELLER, not PARTNER. Line 6 fails because a record needs at least three comma separated fields.", "Duplicates: 1. The second google.com record is counted once.", "Variables: ownerdomain, set to example.com.", "Verdict: Valid with errors, 2 lines need fixing."],
+          },
+          {
+            h: "What can the Ads.txt Checker not confirm?",
+            p: ["The Ads.txt Checker validates the format of an ads.txt file, not whether the sellers in it are genuine. Its limits:"],
+            list: ["Account IDs are not verified. Whether an account ID such as pub-1234567890123456 really belongs to the site owner is checked against each ad system's sellers.json file, which this tool does not read.", "One file per check. A SUBDOMAIN or INVENTORYPARTNERDOMAIN variable is listed, but the file it points to is not fetched.", "No seller records. A file with only comments or variables is reported as having no seller records. Version 1.1 of the specification says consuming systems should ignore an empty file after March 1, 2020, and asks sites with no authorised sellers to publish a placeholder record instead: placeholder.example.com, placeholder, DIRECT, placeholder. The checker counts that placeholder as one DIRECT record.", "One fetch. Some servers block automated requests or answer differently by location. If the fetch is refused, paste the content in."],
+          },
         ],
         faq: [
-          ["Where does ads.txt go?", "At the root of the domain, for example https://example.com/ads.txt, served as plain text. Subdomains need their own file unless the root file names them with a subdomain variable."],
-          ["What is the difference between DIRECT and RESELLER?", "DIRECT means the site owner controls the account named in the record. RESELLER means another company is authorised to sell the inventory through its own account."],
-          ["Does ads.txt affect SEO?", "No. It is an advertising standard and has no effect on rankings. It matters for ad revenue only."],
+          ["Where does the ads.txt file go?", "The ads.txt file goes at the root of the domain, at /ads.txt, for example https://example.com/ads.txt, served as plain text (Content-Type: text/plain). Version 1.1 of the IAB Tech Lab specification lets subdomains have their own file where needed, and a root file can point to a subdomain's file with the SUBDOMAIN variable."],
+          ["What is the difference between DIRECT and RESELLER in ads.txt?", "DIRECT means the publisher, the owner of the site, directly controls the account named in the record. RESELLER means the publisher has authorised another company to control that account and resell the advertising space. The Ads.txt Checker counts both and shows each record's relationship in the seller records table."],
+          ["What is the certification authority ID in ads.txt?", "The certification authority ID is the optional fourth field of an ads.txt record. It identifies the ad system within a certification authority such as the Trustworthy Accountability Group (TAG). Version 1.1 of the specification says the identifiers object in sellers.json supersedes it and that the field may be deprecated, so the Ads.txt Checker shows it but does not require it."],
+          ["What is app-ads.txt?", "App-ads.txt is the companion to ads.txt for apps sold through mobile and connected TV app stores, and it uses the same record format. To check one, choose app-ads.txt in the Ads.txt Checker's File menu and enter the domain of the app developer's website."],
+          ["Does ads.txt affect SEO?", "No. Ads.txt is an advertising standard from IAB Tech Lab, read by ad buyers rather than by search engines' ranking systems. A missing or broken file affects ad revenue only, because buyers that check ads.txt may skip inventory they cannot match to an authorised seller."],
         ],
       },
     },
@@ -1480,15 +2215,41 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against Google's Verify requests from Google crawlers and fetchers page and Google's IP range files dated December 21, 2026",
       guide: {
         about: [
-          "Anyone can send requests with Googlebot in the user agent, and scrapers often do to slip past firewalls. Google publishes the IP ranges its crawlers use, and its crawler addresses resolve to host names under googlebot.com or google.com. This tool checks an IP against the published range files and runs the reverse and forward DNS lookups Google recommends.",
-          "Use it when your logs show heavy Googlebot traffic and you want to know whether it is real before blocking or rate limiting it. An address that passes is safe to allow. An address that fails both tests is not Google, whatever its user agent says, and can be blocked without affecting your search presence.",
+          "The Googlebot IP Verifier is a free Passive Array tool, with no sign-up, that checks whether an IP address from your server logs really belongs to Google's crawlers. Anyone can put Googlebot in a request's user agent, so the user agent alone proves nothing. The tool checks the IP against the IP range files Google publishes and runs the reverse and forward DNS lookups that Google describes on its Verify requests from Google crawlers and fetchers page.",
+          "The Googlebot IP Verifier checks four of Google's range files: common crawlers such as Googlebot, special-case crawlers such as AdsBot, user-triggered fetchers that resolve to gae.googleusercontent.com host names, and user-triggered fetchers controlled by Google, which resolve to google.com host names. It then looks up the reverse DNS (PTR) host name of the IP, checks that the name ends in googlebot.com, google.com or googleusercontent.com, and confirms with a forward lookup that the name points back to the same IP.",
+          "The result shows a verdict, four figures (the IP address, whether it is in Google's ranges, the reverse DNS name and whether the forward lookup confirmed it), the checks, and a table of the range files checked with the number of ranges in each and the date each file was last updated.",
+        ],
+        how: [
+          "Copy the IP address of a request that claims to be Googlebot from your server access log, CDN log or firewall log.",
+          "Paste it into the IP address field. IPv4 addresses such as 66.249.66.1 and IPv6 addresses are both accepted.",
+          "Press Verify IP and read the verdict: Genuine Google crawler, Google address, not a listed crawler, or Not Googlebot.",
+          "Read the reverse DNS figure. A genuine Googlebot address usually shows a host name such as crawl-66-249-66-1.googlebot.com.",
+        ],
+        sections: [
+          {
+            h: "What do the Googlebot IP Verifier's verdicts mean?",
+            p: ["The Googlebot IP Verifier bases its verdict on Google's published range files first and uses DNS as supporting evidence. A reverse DNS name that points to a host outside Google is marked as a failed check, and a missing PTR record as a warning. The three verdicts:"],
+            list: ["Genuine Google crawler: the IP is inside a range in one of the four files, and the verdict names the file. When the file is a user-triggered fetcher list, a note explains that these fetchers act on a person's request; Google states that they ignore robots.txt rules.", "Google address, not a listed crawler: the IP is in no range file, but its reverse DNS name ends in a Google domain and the forward lookup confirms it. The host belongs to Google but is not one of the listed crawlers.", "Not Googlebot: the IP is in no range file and DNS does not confirm a Google host. Requests from this address that claim to be Googlebot use a fake user agent."],
+          },
+          {
+            h: "Example: checking 66.249.66.1 and 203.0.113.50",
+            p: ["On December 22, 2026, the Googlebot IP Verifier reported 66.249.66.1 as a Genuine Google crawler. The address is inside 66.249.66.0/27, a range in Google's common crawlers file; its reverse DNS name is crawl-66-249-66-1.googlebot.com, and the forward lookup of that name returned the same IP. The four range files checked held 317, 272, 1,096 and 504 ranges, all dated December 21, 2026.", "The same day, the Googlebot IP Verifier reported 203.0.113.50 as Not Googlebot: the address is in none of Google's ranges and has no PTR record. 203.0.113.0/24 is TEST-NET-3, a block that RFC 5737 reserves for documentation, so no real crawler uses it. A request from such an address with a Googlebot user agent is fake."],
+          },
+          {
+            h: "What are the limits of the Googlebot IP Verifier?",
+            p: ["The Googlebot IP Verifier checks one address at a time, against Google's lists only. Its limits:"],
+            list: ["One IP per check. For large numbers of log lines, Google recommends matching IPs automatically against its published range files.", "Google only. Lists from Bing, OpenAI and other crawler operators are not checked.", "Four of Google's files. Google also lists user-triggered-agents.json and a general list of Google IP addresses, goog.json, which covers other Google services such as Dialogflow webhooks. The tool does not check either.", "The lists change. Google updates its range files often, so read the dates in the Lists checked table and verify addresses close to the time they appear in your logs."],
+          },
         ],
         faq: [
-          ["How does Google say to verify Googlebot?", "Two ways: match the IP against the JSON range lists Google publishes, or do a reverse DNS lookup, check the host name ends in googlebot.com, google.com or googleusercontent.com, then confirm with a forward lookup. This tool does both."],
-          ["Why is fake Googlebot traffic common?", "Many sites exempt Googlebot from rate limits and paywalls, so scrapers copy its user agent. Verification by IP is the only reliable way to tell them apart."],
-          ["Does it verify Bingbot or other crawlers?", "No, only Google's lists are checked. Bing, OpenAI and others publish their own ranges, and the same reverse DNS method works for Bingbot with host names under search.msn.com."],
+          ["How does Google say to verify Googlebot?", "Google describes two methods on its Verify requests from Google crawlers and fetchers page. For one-off lookups, run a reverse DNS lookup on the IP, check that the host name is in googlebot.com, google.com or googleusercontent.com, then run a forward DNS lookup on that name and check that it returns the same IP. For large scale lookups, match the IP automatically against Google's published IP range files. The Googlebot IP Verifier does both."],
+          ["Why is fake Googlebot traffic common?", "Many sites exempt Googlebot from rate limits, firewalls and paywalls, so scrapers copy its user agent to get the same treatment. A user agent is text the client chooses to send, so only the IP address shows who really made the request."],
+          ["Can I block an IP that fails the Googlebot IP Verifier?", "An IP that is in none of Google's range files and has no confirmed Google reverse DNS name is not Google, whatever its user agent says, so blocking it does not stop Googlebot from crawling your site. The verdict covers only the address you entered, so check each address, or each range, before you block it."],
+          ["What host names do Google's crawlers use?", "According to Google, common crawlers such as Googlebot resolve to crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com, special-case crawlers resolve to rate-limited-proxy-***-***-***-***.google.com, and user-triggered fetchers resolve to ***-***-***-***.gae.googleusercontent.com or google-proxy-***-***-***-***.google.com."],
+          ["Does the Googlebot IP Verifier check Bingbot or AI crawlers?", "No, the Googlebot IP Verifier checks Google's lists only. Microsoft publishes Bingbot's IP ranges as a JSON file at bing.com/toolbox/bingbot.json, and Bing's own verification method is the same reverse and forward DNS check, with host names ending in search.msn.com. To see which AI crawlers a site's robots.txt lets in, use the AI Crawler Access Checker on Passive Array."],
         ],
       },
     },
@@ -1536,16 +2297,56 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the IndexNow documentation, FAQ and search engine list on indexnow.org and Google Search Central (checked December 23, 2026)",
       guide: {
         about: [
-          "IndexNow is a protocol for telling search engines the moment a page is added, changed or removed, so they do not have to discover it by crawling. Bing, Yandex, Naver, Seznam and Yep take part, and a submission to one is shared with the others. Google does not take part. This tool creates the key the protocol needs and sends your URLs to the shared IndexNow endpoint.",
-          "Ownership is proved with a key file: a text file named after your key, containing the key, at the root of your site. Leave the key field empty to generate one. After you upload the file, enter the key with your URLs and submit. The tool checks that the file is live before sending anything, and tells you exactly what is missing if it is not.",
+          "The IndexNow Submitter is a free Passive Array tool, with no sign-up, that creates an IndexNow key and sends new, changed or deleted URLs to the shared IndexNow endpoint at api.indexnow.org. IndexNow is an open protocol for telling search engines that content has changed, so they do not have to wait to discover the change by crawling. The indexnow.org FAQ says a submission is shared with all participating search engines and lists Amazon, Microsoft Bing, Naver, Seznam.cz, Yandex and Yep (checked December 23, 2026). Google is not on that list.",
+          "Ownership is proved with a key file. An IndexNow key is 8 to 128 characters made of letters, digits and dashes, and the key file is a UTF-8 text file named after the key, containing only the key, at the root of the site, for example https://example.com/your-key.txt. When the key field is empty, the IndexNow Submitter generates a 32 character key in your browser from 16 random bytes and offers the matching file as a download.",
+          "When you submit, Passive Array's server first fetches the key file at https://your-site/your-key.txt. The submission goes ahead only when that file answers 200 and its content matches the key. The tool then posts the host, the key, the key location and the URL list to api.indexnow.org and shows the answer.",
         ],
-        how: ["Enter your website and leave the key empty, then press the button to get a key and its file.", "Upload the file to the root of your site.", "Paste the key, add up to 100 URLs and press the button again."],
+        how: [
+          "Enter your website and leave the IndexNow key field empty, then press Generate key or submit to get a key and its file.",
+          "Upload the key file to the root of your site and open it in a browser to confirm it shows the key.",
+          "Paste the key into the IndexNow key field and add up to 100 URLs, one per line, all on the same website.",
+          "Press Generate key or submit again and read the verdict: Submitted, Not submitted (the key file check failed) or Rejected (IndexNow refused the request).",
+          "Keep the key and the key file in place, and reuse them for every later submission.",
+        ],
+        sections: [
+          {
+            h: "What do the IndexNow Submitter results mean?",
+            p: ["Before anything is sent, the IndexNow Submitter removes duplicate URLs, rejects a key that breaks the 8 to 128 character rule, refuses lists longer than 100 URLs, and leaves out any URL on another website, with a note that says how many were left out. Not submitted means the key file check failed, and the tool shows the address it checked and the status code that came back.", "After a submission, the tool shows a verdict and the status code that IndexNow returned, and counts 200 and 202 as Submitted. The meanings below come from the IndexNow documentation and match the tool's messages:"],
+            list: [
+              "200: URLs received.",
+              "202: URLs received, and IndexNow will validate the key shortly.",
+              "400: the request was not in a valid format.",
+              "403: the key was not accepted, for example because the key file is missing or does not match.",
+              "422: the URLs do not belong to the host, or the key does not match the protocol's rules.",
+              "429: too many requests. Wait before submitting again.",
+            ],
+          },
+          {
+            h: "Example: what happens when the key file is missing?",
+            p: ["Run on December 22 and again on December 23, 2026 with the tool's second test input (the website passivearray.com, the key 0123456789abcdef0123456789abcdef and three URLs: https://passivearray.com/, https://passivearray.com/pricing/ and https://example.com/other-site/), the IndexNow Submitter returned Not submitted. The key file check at https://passivearray.com/0123456789abcdef0123456789abcdef.txt answered 404, so nothing was sent to IndexNow, and a note said 1 URL was left out because it is not on passivearray.com.", "With the key field empty, the same tool returned Key generated, with a new 32 character key, the file name made from that key, the address the file must open at, and the file content as a download. The key is different on every run."],
+          },
+          {
+            h: "What are the limits of the IndexNow Submitter?",
+            p: ["The IndexNow Submitter notifies search engines. It does not control what they do next. Its limits:"],
+            list: [
+              "No guarantee of crawling or indexing. The indexnow.org FAQ says that submitting a URL does not guarantee immediate indexing, and each search engine decides whether to crawl it.",
+              "No Google. Google is not a participating search engine. For Google, Google Search Central lists two ways to ask for a recrawl: the URL Inspection tool for single URLs and a sitemap for many URLs.",
+              "100 URLs per run. The IndexNow protocol accepts up to 10,000 URLs in one POST request, but the tool caps each run at 100. Use a CMS plugin or a script for large batches.",
+              "40 submissions an hour. Passive Array's server accepts up to 40 IndexNow requests an hour from one connection, and answers Too many requests after that.",
+              "Root key file only. The tool checks the key file at the root of the host over https. The keyLocation option for a key file elsewhere on the host is not offered.",
+              "www and other subdomains. The tool treats www and non-www addresses as the same website, but the indexnow.org FAQ says each subdomain needs its own key file and key, so submit www URLs with the www host.",
+            ],
+          },
+        ],
         faq: [
-          ["Does IndexNow work for Google?", "No. Google has tested the protocol but does not use it. For Google, keep your sitemap current and use URL Inspection in Search Console for important pages."],
-          ["Does submitting guarantee indexing?", "No. It guarantees the search engines know the URL changed. They still decide whether and when to crawl and index it."],
-          ["How often can I submit?", "Submit when content really changes. Resubmitting unchanged pages has no benefit, and the endpoint answers 429 if you send too many requests."],
+          ["Does IndexNow work for Google?", "No. Google is not among the participating search engines listed on indexnow.org (checked December 23, 2026). For Google, keep the XML sitemap current and use the URL Inspection tool in Google Search Console for important pages, as Google Search Central recommends."],
+          ["Does submitting a URL guarantee indexing?", "No. The indexnow.org FAQ says that submitting a URL does not guarantee immediate indexing. A Submitted result in the IndexNow Submitter means the participating search engines were told that the URL changed. Each search engine still decides whether and when to crawl and index it."],
+          ["How often can I submit?", "Submit when content really changes. The indexnow.org FAQ says to submit only when content has changed, not to resubmit unchanged URLs, and to wait at least 5 minutes between updates of the same URL. Too many requests return status 429, after which the FAQ asks you to check the Retry-After header and wait at least 10 minutes, and it notes that repeated submissions of unchanged URLs can return 422."],
+          ["Which search engines receive an IndexNow submission?", "The indexnow.org FAQ lists Amazon, Microsoft Bing, Naver, Seznam.cz, Yandex and Yep as participating search engines, and the site's search engine list also includes the Internet Archive (checked December 23, 2026). A submission to the shared endpoint at api.indexnow.org is passed to all of them, so one submission is enough."],
+          ["Can I submit deleted pages?", "Yes. The IndexNow documentation recommends submitting URLs as soon as content is added, updated or deleted. A deleted page should answer with an error status such as 404 or 410, so the search engine finds the page gone when it fetches the URL."],
         ],
       },
       privacy: "Your key is generated in your browser. The key and URLs are sent to the IndexNow endpoint only when you submit, and we do not store them.",
@@ -1599,15 +2400,56 @@
           { note: (bad ? fmt(bad) + " lines did not match the log format and were skipped. " : "") + (capped ? "The log is longer than 300,000 lines, so only the first 300,000 were read. " : "") + "Crawlers are identified by user agent, which can be faked. Confirm suspicious Googlebot addresses with the Googlebot IP verifier." },
         ];
       },
+      guideUpdated: "December 2026 against the Apache HTTP Server and nginx log documentation and Google Search Central's Googlebot verification and Crawl Stats pages (checked December 22, 2026)",
       guide: {
         about: [
-          "Server logs are the only complete record of what crawlers do on a site. Search Console samples and summarises, while the access log lists every request with its time, URL, status code and user agent. This tool reads an Apache or Nginx log in the common or combined format and reports crawler activity: hits per bot, status codes, the URLs fetched most, and requests per day.",
-          "It recognises Googlebot, Bingbot, the main AI crawlers such as GPTBot, ClaudeBot and PerplexityBot, SEO tool bots and generic bots. Use it to see whether crawlers spend their visits on pages that matter, how many requests end in errors or redirects, and which AI bots read your content. The file is processed in your browser and never uploaded.",
+          "The Server Log File Analyzer is a free Passive Array tool, with no sign-up, that reads a web server access log and reports what crawlers did on the site: hits by crawler, status codes, the most requested URLs, errors and requests per day. An access log records every request the server answered, with the client IP address, the time, the request line, the status code and the response size, and in the combined format also the referrer and the user agent. The file is read in your browser and never uploaded.",
+          "The Server Log File Analyzer reads the common and combined log formats defined in the Apache HTTP Server documentation. nginx writes the combined format by default when no other format is set. Crawlers can be named only from the combined format, because the common format has no user agent field. The tool reads up to 300,000 lines in total: the uploaded file first, then any pasted lines.",
+          "Each request is matched to a crawler by its user agent. The tool names 21 crawlers plus a catch-all: search crawlers (Googlebot, Bingbot, Applebot, YandexBot, Baiduspider and DuckDuckBot), AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, Perplexity-User, Amazonbot, Bytespider and CCBot), SEO tool bots (AhrefsBot, SemrushBot, MJ12bot and DotBot), Meta crawlers, and Other bots for any user agent that looks automated.",
+        ],
+        how: [
+          "Download the access log from your host's control panel or server, or copy some lines from it.",
+          "Choose the file, or paste log lines into the box. Both can be used together.",
+          "Pick which requests the URL tables cover in Top URLs for: all crawlers (the default), Googlebot, Bingbot, AI crawlers or all requests.",
+          "Press Analyse log and read the six figures, the Hits by crawler table and the Findings.",
+          "Download the crawler hits, top URLs and errors tables as CSV files, then fix the URLs that return errors or redirects.",
+        ],
+        sections: [
+          {
+            h: "How does the Server Log File Analyzer flag crawl problems?",
+            p: ["The Server Log File Analyzer applies fixed thresholds from its code to the requests selected in Top URLs for. The tables show up to 100 most requested URLs, up to 25 error rows (status plus URL) and hits per day for the last 31 days in the log. The Findings rules:"],
+            list: [
+              "Errors: a warning when more than 10% of requests got a 4xx or 5xx response. Below that, the error share is shown as a pass.",
+              "Server errors: any 5xx response is a failure, because repeated server errors make crawlers slow down.",
+              "Redirects: a warning when more than 15% of requests were answered with a 3xx redirect, not counting 304 Not Modified.",
+              "Query parameters: a warning when more than 20% of requested URLs contain a query string, a sign that filters, sorting or tracking parameters create crawlable duplicates.",
+              "No user agent: a warning when the lines are in the common format, so crawlers cannot be named.",
+              "Googlebot summary: the number of Googlebot requests, the unique URLs it requested and when it was last seen.",
+            ],
+          },
+          {
+            h: "Example: what does the Server Log File Analyzer report for its 16 sample log lines?",
+            p: ["Run on December 22 and again on December 23, 2026 with its built-in sample of 16 log lines from December 7 and 8, 2026, the Server Log File Analyzer parsed 16 requests: 14 from crawlers (87.5%), 8 from Googlebot and 3 from AI crawlers, with 9 unique URLs crawled over 2 days. The Hits by crawler table listed Googlebot with 8 hits (57.1% of bot hits, 7 unique URLs, 72.0 KB served), Bingbot with 2 (14.3%), and GPTBot, ClaudeBot, PerplexityBot and AhrefsBot with 1 each (7.1%).", "For all crawlers, 11 requests got 200 OK (78.6%), and 1 each got 301, 404 and 500 (7.1% each). The Findings warned that 14.3% of crawler requests hit a 4xx or 5xx response, above the 10% threshold, failed the 500 error on /api/data, and reported that Googlebot made 8 requests to 7 unique URLs, last seen 2026-12-08 05:03:49. Redirects (7.1%) and URLs with query parameters (7.1%) stayed under their thresholds. The most requested URL was /blog/seo-guide/ with 4 hits (28.6%), one each from GPTBot, ClaudeBot, Googlebot and PerplexityBot."],
+          },
+          {
+            h: "What are the limits of the Server Log File Analyzer?",
+            p: ["The Server Log File Analyzer trusts what the log says. Its limits:"],
+            list: [
+              "User agents can be faked. A request that claims to be Googlebot may come from a scraper. Google Search Central's verification method is a reverse DNS lookup that must return googlebot.com, google.com or googleusercontent.com, confirmed by a forward DNS lookup, or a match against Google's published IP ranges. Passive Array's Googlebot IP Verifier checks one IP address.",
+              "Two formats only. JSON logs and CDN log formats are not parsed. Lines that do not match the common or combined format are counted and skipped.",
+              "300,000 lines. Longer logs are cut at the first 300,000 lines, so split a large file by day.",
+              "One server's view. A CDN or cache in front of the server can answer requests that never reach the origin log.",
+              "Ties. When several crawlers requested a URL equally often, the Main crawler column shows the first one seen.",
+              "Grouped crawler names. The Googlebot row also counts GoogleOther, Google-InspectionTool, AdsBot-Google, Mediapartners-Google and Storebot-Google requests, and Claude-SearchBot requests are counted under Claude-User.",
+            ],
+          },
         ],
         faq: [
-          ["Where do I find my access log?", "On most hosts it is in the control panel under Logs or Raw Access. On your own server, look in /var/log/apache2/access.log or /var/log/nginx/access.log. Some managed platforms and CDNs offer log exports instead."],
-          ["Which log formats are supported?", "The Apache and Nginx common and combined formats, which are the defaults. Crawler names need the combined format, because the common format has no user agent. JSON logs and CDN specific formats are not parsed."],
-          ["Is a hit from Googlebot always really Google?", "No. The user agent can be copied by any scraper. To be certain, check the IP address against Google's published ranges with the Googlebot IP verifier."],
+          ["Where do I find my access log?", "Apache HTTP Server writes the access log to the file set by its CustomLog directive, and nginx writes to logs/access.log in the combined format by default. Many hosts offer the file in the control panel under Logs or Raw Access, and some managed platforms and CDNs offer log exports or log streaming instead."],
+          ["Which log formats does the Server Log File Analyzer support?", "The common and combined log formats used by Apache HTTP Server and nginx. A combined line holds the IP address, two identity fields (usually dashes), the time in square brackets, the request line in quotes, the status code, the response size, and the referrer and user agent in quotes. Crawler names need the combined format, because the common format has no user agent."],
+          ["Is a hit from Googlebot always really Google?", "No. Any client can send the Googlebot user agent string. Google Search Central recommends a reverse DNS lookup on the IP address followed by a forward lookup, or a match against Google's published crawler IP ranges. Passive Array's Googlebot IP Verifier runs that check for an IP address taken from the log."],
+          ["How is a log file different from the Crawl Stats report in Google Search Console?", "The Crawl Stats report shows Google's own crawling of a site, such as total crawl requests, responses, file types and Googlebot type, and its example URLs are not comprehensive, according to Google's help page. A server log lists every request from every client, including Bingbot and AI crawlers such as GPTBot and ClaudeBot, which Search Console does not cover."],
+          ["Is my log file uploaded?", "No. The Server Log File Analyzer reads the file in your browser, and nothing is sent to Passive Array's server. Access logs contain visitor IP addresses, so keep the original file private."],
         ],
       },
       privacy: "Your log file is read in your browser. Nothing is uploaded to our server.",
@@ -1649,15 +2491,69 @@
           { note: "Scores come from the words in each path: 100 is an identical path, about 90 an identical final slug, lower scores share only some words. The tool cannot read page content, so two pages with different slugs about the same topic will not be matched. The Apache rules match on path only, not on query strings." },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Central's site move guide and the Apache HTTP Server 2.4 mod_alias documentation (checked December 23, 2026)",
       guide: {
         about: [
-          "When a site moves to new URLs, every old address needs a 301 redirect to its closest new equivalent, and building that list by hand is slow. This tool compares the words in each old path with the words in each new path and proposes the best match for every old URL, with a score that shows how sure it is.",
-          "Identical paths score 100 and identical final slugs score about 90. Weaker matches share only some words and are marked medium or low, so you know which rows to check. Anything under your chosen threshold is left for manual review or sent to a fallback page. Matching runs in your browser, on the URLs alone: it does not fetch pages or compare their content.",
+          "The Redirect Map Builder is a free Passive Array tool, with no sign-up, that matches a list of old URLs to a list of new URLs for a site migration and proposes one 301 redirect target for every old URL. Each pair gets a score from 0 to 100 and a confidence label, so the rows that need a human check stand out. Matching runs in your browser on the URL text alone; the tool does not fetch pages or compare their content.",
+          "A redirect map is the list of old addresses and the new address each one should redirect to. Google Search Central's guide to site moves with URL changes asks for that mapping before the move, recommends permanent server-side redirects such as 301 or 308, and says to keep them for as long as possible, generally at least 1 year.",
+          "The result shows five figures (old URLs, high confidence, medium, low and need manual review), a verdict, the redirect map table with the old URL, new URL, score, confidence, match type and the closest candidate for unmatched rows, and Apache Redirect 301 lines for every mapped URL. The table downloads as a CSV file and the Apache lines as a text file.",
+        ],
+        how: [
+          "Paste the old URLs in the first box and the new URLs in the second, one per line, up to 1,000 in each. Only the first value on each line is read, so a column copied from a spreadsheet or crawl export works, and repeated URLs are counted once.",
+          "Choose the lowest score to accept: 30 (loose), 50 (balanced, the default), 70 (strict) or 90 (same slug only).",
+          "Optionally enter a fallback URL, such as a category page, for old URLs with no match that scores high enough.",
+          "Press Build redirect map. The weakest matches are listed first, so start at the top of the table.",
+          "Check every Review, Low and Medium row, fix the targets in the CSV, then give the map to your developer or use the Apache lines.",
+        ],
+        sections: [
+          {
+            h: "How does the Redirect Map Builder score a match?",
+            p: ["The Redirect Map Builder compares paths only. It ignores the domain, query string and fragment, lowercases and decodes the path, drops file extensions such as .html, .php and .aspx, a final /index and the trailing slash, and splits the path into words. Very short filler words (the, and, a, of, to, for, in) are skipped, and longer words lose a plural s, so widgets matches widget. Each old URL is then scored against every new URL, and the best score wins:"],
+            list: [
+              "Same path: 100. The old and new paths are identical after that clean-up, as in /contact and /contact/.",
+              "Same slug: 82 to 92. The final path segments contain the same words. The score starts at 92 and loses 2 points for each level of folder depth that differs, up to 10 points.",
+              "Similar words: 0 to 88. The paths share only some words. The score weights the final segment at 65 percent and the whole path at 35 percent.",
+              "Confidence: High from 85, Medium from 60, Low below 60. A pair under the score you chose is labelled Review and gets the fallback URL, or no target if you set none.",
+            ],
+          },
+          {
+            h: "Example: six old URLs matched to a new site",
+            p: [
+              "The Redirect Map Builder's built-in sample has six old URLs on old.example.com and six new URLs on www.example.com. At the balanced setting of 50, with no fallback, the tool mapped 4 URLs with high confidence and left 2 for manual review.",
+              "The matches were /contact to /contact/ (100, same path), /products/blue-widgets/ to /shop/blue-widget/ (92, same slug), /services/web-design.html to /web-design/ (90, same slug, one level shallower) and /blog/2021/05/seo-tips-for-beginners to /blog/seo-tips-beginners/ (88, same slug, two levels shallower). The old /about-us.php scored 44 against /about/ because the word us is not in the new path, and /blog/2019/company-picnic scored 8 against /blog/. Both were labelled Review. At the loose setting of 30, /about-us.php was mapped to /about/ as Low; with the fallback set to the blog page, both Review rows pointed there instead.",
+            ],
+          },
+          {
+            h: "How do I use a redirect map in a site migration?",
+            p: [
+              "Use the redirect map as a checked list, not as final rules. Google Search Central's site move guide gives these rules for the redirects themselves, and the Redirect Map Builder's output fits them once each row has been reviewed:",
+            ],
+            list: [
+              "Redirect each old URL straight to its final new URL. Google advises redirecting to the final destination directly, and if a chain cannot be avoided, keeping it low, ideally no more than 3 and fewer than 5 redirects.",
+              "Use permanent server-side redirects, 301 or 308. Client-side redirects are a last resort.",
+              "Do not send many old URLs to one unrelated page such as the new home page. Google says that can confuse users and might be treated as a soft 404.",
+              "Let old URLs with no equivalent return 404 or 410 instead of redirecting them.",
+              "Keep the redirects for at least 1 year, and longer if visitors still use the old links.",
+            ],
+          },
+          {
+            h: "What are the limits of the Redirect Map Builder?",
+            p: ["The Redirect Map Builder reads words in URLs, so two pages about the same topic with unrelated slugs are not matched, and a pair with matching words can still be a poor match. Other limits:"],
+            list: [
+              "One target per old URL. When two new URLs score the same, the first one in the new list wins. Several old URLs can share a target, which the result notes and which is normal when pages are merged.",
+              "Apache Redirect lines match path prefixes. The Apache HTTP Server 2.4 documentation says a Redirect line also catches every address below its path, in complete path segments, and appends the rest of the path to the target; the first matching line wins. An old URL such as /blog in the list would also redirect /blog/any-post, so put specific paths first or use RedirectMatch with exact patterns.",
+              "Paths are matched as written. Apache matches the path case-sensitively and segment by segment, so /Blog does not catch /blog, and an old URL with a trailing slash does not catch the same address without one. A query string is not used for matching, and Apache passes it on to the new URL.",
+              "Apache only. Nginx, IIS, Cloudflare and most CMS redirect managers need the CSV rather than the Apache lines.",
+              "1,000 URLs per list. Split larger sites by section and run each one separately.",
+            ],
+          },
         ],
         faq: [
-          ["Where do I get the list of old URLs?", "Combine the old XML sitemap, a crawl of the old site, and the pages with traffic or backlinks from Search Console and your analytics. Our sitemap URL extractor gives you the first list."],
-          ["Should unmatched pages redirect to the homepage?", "No. Google treats irrelevant redirects to the homepage as soft 404s. Redirect to the closest category or parent page, or let the old URL return 404 or 410 if nothing comparable exists."],
-          ["How do I use the result?", "Download the CSV for review and for your developer, or use the Apache Redirect lines directly in .htaccess. After launch, run the old URLs through a status checker to confirm each one lands on a 200 page in one hop."],
+          ["Where do I get the list of old URLs?", "Google Search Central suggests four places: the XML sitemaps, server logs for URLs visited recently, the Links report in Search Console for pages with internal and external links, and analytics for the pages with the most traffic. The Sitemap URL Extractor turns the old sitemap into a list you can paste into the Redirect Map Builder."],
+          ["Should unmatched pages redirect to the homepage?", "No. Google's site move guide says redirecting many old URLs to one irrelevant page, such as the home page, can confuse users and might be treated as a soft 404. Redirect to the closest category or parent page, or let the old URL return 404 or 410 if nothing comparable exists."],
+          ["Which score threshold should I choose in the Redirect Map Builder?", "Start with 50 (balanced), the default. Use 70 or 90 when the new site kept most slugs and you want only near-certain matches, and 30 when slugs changed a lot and you plan to review every row. Any threshold leaves the final check to you, because the scores come from words in the URL, not from the page content."],
+          ["How long should I keep redirects after a migration?", "Keep redirects for as long as possible, and generally at least 1 year, according to Google Search Central's site move guide. Google adds that from users' point of view, redirects can be kept indefinitely, because old links and bookmarks keep working."],
+          ["How do I check the redirects after launch?", "Paste the old URLs into the HTTP Status Code Checker, up to 50 at a time, and open any doubtful address in the Redirect Chain Checker to see every hop. Each old URL should answer 301 or 308 and land on a new URL that returns 200 in one hop. Fix any old URL that ends on a 404, loops or passes through more than one redirect."],
         ],
       },
       privacy: "The URL lists are matched in your browser. Nothing is sent to our server.",
@@ -1717,15 +2613,43 @@
           { note: "Save the file as .htaccess in the site's root folder. It works on Apache and LiteSpeed, not on Nginx. If the site sits behind a proxy or CDN that connects to your server over http (for example Cloudflare Flexible SSL), the https rule causes a redirect loop: handle https at the proxy in that case. Place these rules above any WordPress block." },
         ];
       },
+      guideUpdated: "December 2026 against Apache HTTP Server 2.4 documentation: .htaccess files tutorial, mod_expires and mod_brotli (checked December 22, 2026)",
       guide: {
         about: [
-          "An .htaccess file holds per-folder settings for the Apache web server. A few lines in it handle the technical SEO basics: one preferred address for the site, compressed responses, long lived caching for static files and standard security headers. This tool writes those lines from the options you tick, with comments, ready to paste.",
-          "When you choose both https and a host name preference, the rules combine them into one redirect so no request takes two hops. Every block is wrapped in a module check, so a missing Apache module is skipped instead of causing a server error. Test on a staging copy first, and keep a backup: a syntax error in .htaccess takes the whole site down until it is fixed.",
+          "The Htaccess Generator is a free Passive Array tool, with no sign-up, that writes .htaccess rules for the Apache HTTP Server from the options you tick: force HTTPS, choose www or non-www, add or remove trailing slashes, compress text files, cache static files, send basic security headers, turn off directory listings and set a custom 404 page. An .htaccess file is a distributed configuration file. The Apache documentation describes it as a file placed in a document directory whose directives apply to that directory and all its subdirectories.",
+          "The result is the commented .htaccess code, ready to copy or to download as htaccess.txt, followed by a list titled What these rules do that explains each block and warns where a rule needs care. The rules are generated in your browser, and nothing is sent to Passive Array's server.",
+          "Each block is wrapped in an IfModule check, so a missing Apache module skips that block instead of causing a server error. When both Redirect http to https and a host name preference are chosen, the Htaccess Generator combines them into one 301 redirect, so no request takes two hops. A syntax error in .htaccess can take the whole site down, so keep a backup and test on a staging copy first.",
+        ],
+        how: [
+          "Tick Redirect http to https if the site has a working SSL certificate.",
+          "Choose a Host name preference (www or non-www) and a Trailing slash rule, or leave either as is.",
+          "Keep compression, browser caching, security headers and the directory listing switch ticked, or untick any block your host already handles.",
+          "Enter a Custom 404 page path such as /404.html if the site has one. Use a local path, not a full URL.",
+          "Back up the current .htaccess, paste the new rules above any WordPress block, then test the home page, an http address and a www address.",
+        ],
+        sections: [
+          {
+            h: "What does each block in the generated .htaccess file do?",
+            p: ["Each option in the Htaccess Generator adds one commented block. The blocks and their settings in the tool's code:"],
+            list: ["HTTPS and host name: mod_rewrite rules that send http requests, and requests to the host name you do not want, to the preferred https address with a 301 redirect.", "Trailing slash: Add puts a slash on addresses that are not files and have no file extension. Remove strips it, except on real directories. Both use 301 redirects.", "Directory listings: Options -Indexes stops Apache from listing the files in a folder that has no index page.", "Custom 404: ErrorDocument 404 with a local path, which keeps the 404 status. A full URL would turn the error into a redirect.", "Compression: mod_brotli (Apache 2.4.26 and later) compresses HTML, plain text, CSS, JavaScript, JSON, XML, RSS and SVG with Brotli where the module is installed, and mod_deflate uses gzip otherwise, for the same types plus TTF and OTF fonts.", "Browser caching: mod_expires sets CSS, JavaScript, JPEG, PNG, WebP, AVIF, SVG and ICO images and WOFF and WOFF2 fonts to 1 year, HTML to 0 seconds and every other type to 1 hour. mod_expires writes both the Expires header and the Cache-Control max-age directive.", "Security headers: X-Content-Type-Options nosniff, X-Frame-Options SAMEORIGIN, Referrer-Policy strict-origin-when-cross-origin, a Permissions-Policy that turns off camera, microphone and geolocation, and, when https is ticked, Strict-Transport-Security with max-age=31536000 (1 year)."],
+          },
+          {
+            h: "Example: the .htaccess file from the default settings",
+            p: ["With the default settings (https on, www redirected to non-www, trailing slash left as is, compression, caching, security headers and the listing switch on, no 404 page), the Htaccess Generator writes 5 blocks: the redirect, Options -Indexes, compression, browser caching and security headers. The What these rules do list shows 4 passes, 1 warning and 2 notes. The warning says the 1 year cache is safe only if file names change when the files change, for example style.3f2a.css or style.css?v=2. The notes say that HSTS makes browsers refuse http for a year, and that the Permissions-Policy line turns off camera, microphone and location.", "The redirect block handles http and www in one hop. The first two conditions match a request that uses http or the www host, joined by OR. The third condition captures the host name without www as %1, and the rule redirects to https://%1 plus the original path. A request for http://www.example.com/page/ therefore goes straight to https://example.com/page/. The four lines:"],
+            list: ["RewriteCond %{HTTPS} off [OR]", "RewriteCond %{HTTP_HOST} ^www\\. [NC]", "RewriteCond %{HTTP_HOST} ^(?:www\\.)?(.+)$ [NC]", "RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]"],
+          },
+          {
+            h: "What are the limits of the Htaccess Generator?",
+            p: ["The Htaccess Generator writes a starting file. It does not test the file on your server. Its limits:"],
+            list: ["Apache only. Nginx does not read .htaccess files. The tool's note says the file also works on LiteSpeed.", "AllowOverride must allow it. The Apache documentation says the default AllowOverride value is None, which means .htaccess files are ignored unless the server enables them for that directory.", "Proxies and CDNs. Behind a proxy that connects to the server over http, such as Cloudflare Flexible SSL, the https rule causes a redirect loop. Handle https at the proxy instead.", "The 1 year cache assumes versioned file names. Without a version or hash in the file name, visitors can keep old CSS and JavaScript for up to a year.", "Speed. The Apache documentation recommends putting configuration in the main server configuration file when you have access to it, because .htaccess files are read on every request."],
+          },
         ],
         faq: [
-          ["Where does the .htaccess file go?", "In the root folder of the site, usually public_html or www. The file name starts with a dot and has no extension. Rules apply to that folder and everything below it."],
-          ["Does .htaccess work on Nginx?", "No. Nginx ignores it. The same behaviour is set in the Nginx server block with return 301, gzip, expires and add_header directives."],
-          ["My site shows a 500 error after adding the rules. Why?", "Usually the host does not allow a directive, or it was pasted inside an existing block. Restore your backup, then add one section at a time to find the line that fails."],
+          ["Where does the .htaccess file go?", "The .htaccess file goes in the root folder of the site, usually public_html or www. The file name starts with a dot and has no extension, so rename the downloaded htaccess.txt to .htaccess. The rules apply to that folder and every folder below it."],
+          ["Does .htaccess work on Nginx?", "No. Nginx does not read .htaccess files. The same behaviour is set in the Nginx server block with return 301, gzip, expires and add_header directives."],
+          ["My site shows a 500 error after adding the rules. Why?", "A 500 Internal Server Error after an .htaccess change usually means the host does not allow one of the directives, or a line was pasted inside an existing block. Restore the backup, then add one block at a time to find the line that fails. Apache reads .htaccess on every request, so each change shows on the next page load."],
+          ["Is it safe to turn on HSTS?", "HSTS (Strict-Transport-Security) tells browsers to use only https for the host for the max-age period, which the Htaccess Generator sets to 31,536,000 seconds, 1 year. Turn it on only when every part of the site works on https, because browsers that have seen the header refuse http for the rest of that period, as the tool's note warns."],
+          ["Why does the generator combine the https and www redirects?", "Two separate rules would send http://www.example.com/ first to https://www.example.com/ and then to https://example.com/, a chain of two redirects. The Htaccess Generator writes one rule that goes straight to the final address in a single 301, which saves a request for visitors and crawlers."],
         ],
       },
       privacy: "The rules are generated in your browser. Nothing is sent to our server.",
@@ -1778,15 +2702,69 @@
           { title: "Nginx, example for all PDF files", code: 'location ~* \\.pdf$ {\n  add_header X-Robots-Tag "' + (bot === "robots" ? "" : bot + ": ") + content + '";\n}' },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Central's robots meta tag specification (checked December 23, 2026)",
       guide: {
         about: [
-          "The robots meta tag tells search engines what to do with a page after they fetch it: whether to index it, follow its links, show a snippet, and how large a preview to use. This tool builds the tag from the options you choose and gives you the same instruction as an X-Robots-Tag HTTP header, which is the form you need for PDFs, images and other files that have no HTML head.",
-          "The default for every page is index, follow, so a tag is only needed to restrict something. When several directives conflict, search engines apply the most restrictive one. A robots tag only works if the crawler can fetch the page, so never combine noindex with a robots.txt block for the same URL.",
+          "The Robots Meta Tag Generator is a free Passive Array tool, with no sign-up, that builds a robots meta tag and the matching X-Robots-Tag HTTP header from the options you choose. A robots meta tag tells search engines what to do with a page after they fetch it: whether to show it in search results, whether to follow its links, how long a text snippet may be and how large an image or video preview may be. The tag goes in the head of an HTML page; the X-Robots-Tag header carries the same rules for PDFs, images and other files that have no HTML head.",
+          "The Robots Meta Tag Generator writes the rules in a fixed order (noindex, nofollow, nosnippet, noarchive, noimageindex, notranslate, max-snippet, max-image-preview, max-video-preview, unavailable_after) and addresses them to all crawlers with the name robots, or to Googlebot, Bingbot or Googlebot-News only. When nothing restrictive is chosen, it writes index, follow and notes that the tag is optional, because Google Search Central describes no restrictions as the default.",
+          "The result shows the meta tag, the HTTP header line, a list of what the rules tell crawlers with warnings for risky or redundant choices, and ready-made examples that send the header for all PDF files from Apache (.htaccess) and from Nginx. Everything runs in your browser.",
+        ],
+        how: [
+          "Choose who the rules apply to: all crawlers, Googlebot only, Bingbot only or Googlebot-News only.",
+          "Set Indexing and Links. The form starts at noindex and follow, the common setting for a page that should stay out of search results; switch Indexing to Allow indexing for a normal page.",
+          "Optionally set the image preview size, the maximum snippet length in characters and the maximum video preview in seconds (-1 means no limit), tick nosnippet, noarchive, noimageindex or notranslate, and enter a Stop showing after date in YYYY-MM-DD form.",
+          "Copy the meta tag into the head of the page, or the X-Robots-Tag line into the server configuration for files without HTML.",
+          "Read the What it tells crawlers list, fix any warning, and check the live page afterwards with the Indexability Checker.",
+        ],
+        sections: [
+          {
+            h: "What does each robots meta directive do?",
+            p: ["The Robots Meta Tag Generator offers ten rules. The definitions below follow Google Search Central's robots meta tag specification; Google says that when rules conflict, the more restrictive rule applies."],
+            list: [
+              "noindex: do not show the page in search results. The page drops out after the next crawl.",
+              "nofollow: do not follow the links on the page, internal links included.",
+              "nosnippet: show no text snippet or video preview. Google says nosnippet also prevents the content from being used as a direct input for AI Overviews and AI Mode.",
+              "noarchive: Google says it no longer uses this rule, since cached page links were retired. Bing still honours it.",
+              "noimageindex: do not index the images on the page.",
+              "notranslate: do not offer a translation of the page in search results.",
+              "max-snippet: the longest text snippet, in characters. 0 means no snippet, the same as nosnippet; -1 lets Google choose.",
+              "max-image-preview: none, standard or large. Large allows a preview up to the width of the screen, which Google Discover uses for large images.",
+              "max-video-preview: the longest video preview, in seconds. 0 allows at most a still image; -1 means no limit.",
+              "unavailable_after: a date after which the page should no longer appear in search results.",
+            ],
+          },
+          {
+            h: "Example: two common robots meta tags",
+            p: [
+              "With the form's starting values (all crawlers, noindex, follow links), the Robots Meta Tag Generator writes a meta tag with name robots and content noindex, and the header line X-Robots-Tag: noindex. The list warns that the page will be dropped from search results once it is recrawled, and that the page must not also be blocked in robots.txt. This setting suits thank-you pages, internal search results and staging copies.",
+              "For a news article that should show full previews in Google only, choose Googlebot only, Allow indexing, max-image-preview large, a maximum snippet of 160 characters and a maximum video preview of -1. The tool then writes a meta tag with name googlebot and content max-snippet:160, max-image-preview:large, max-video-preview:-1, and the header line X-Robots-Tag: googlebot: max-snippet:160, max-image-preview:large, max-video-preview:-1. The list notes that other crawlers ignore a googlebot tag and follow any general robots tag instead.",
+            ],
+          },
+          {
+            h: "Should I use the meta robots tag or the X-Robots-Tag header?",
+            p: [
+              "Use the meta robots tag for HTML pages and the X-Robots-Tag header for everything else. Both accept the same rules, according to Google Search Central. The header is the only option for PDFs, images and video files, and it can apply one rule to many files at once from the server configuration, as the Robots Meta Tag Generator's Apache and Nginx examples do for every PDF file.",
+              "A header rule addressed to one crawler puts the crawler's name before the rules, as in X-Robots-Tag: googlebot: nofollow. Google treats the meta tag's name and content, and the header's name, user agent and values, as case-insensitive.",
+            ],
+          },
+          {
+            h: "What are the limits of the Robots Meta Tag Generator?",
+            p: ["The Robots Meta Tag Generator writes the rules; it does not check whether a page already has a robots tag or whether crawlers can reach it. Other limits:"],
+            list: [
+              "Crawlers must be able to fetch the page. Google says that if robots.txt blocks crawling, any indexing or serving rules on the page are not found and are ignored, so a blocked page with noindex can stay in the index.",
+              "Some rules are not offered: none (the same as noindex, nofollow), indexifembedded, which lets Google index a noindex page when it is embedded in another page, and the data-nosnippet attribute for parts of a page.",
+              "Four crawler names only. Google reads only the names robots, googlebot and googlebot-news in a meta tag and ignores other values. To address another crawler, edit the name by hand.",
+              "One date format. The Stop showing after field accepts YYYY-MM-DD only; a date in another form is left out with a warning, although Google also accepts formats such as RFC 822 and RFC 850.",
+              "Rules are requests. Search engines that follow the standard honour them; they do not hide a page from people or from crawlers that ignore them.",
+            ],
+          },
         ],
         faq: [
-          ["Where do I put the meta robots tag?", "Inside the head section of the page's HTML. Most CMSs and SEO plugins have a setting per page that writes it for you."],
-          ["What is the difference between noindex and nofollow?", "noindex keeps the page itself out of search results. nofollow asks crawlers not to follow the links on it. They are independent, and noindex, follow is a common pairing for pages such as internal search results."],
-          ["When should I use X-Robots-Tag?", "For anything that is not an HTML page, and when you want to apply a rule to many files at once from the server configuration. It accepts the same directives as the meta tag."],
+          ["Where do I put the meta robots tag?", "The meta robots tag goes inside the head section of the page's HTML. Most content management systems and SEO plugins have a per-page setting that writes it for you, and the X-Robots-Tag header goes in the server configuration instead."],
+          ["What is the difference between noindex and nofollow?", "noindex keeps the page itself out of search results, and nofollow asks crawlers not to follow the links on it. The two rules are independent: noindex with links followed is a common pairing for internal search results and thank-you pages, and it is the Robots Meta Tag Generator's starting setting."],
+          ["Does nosnippet keep a page out of AI Overviews?", "nosnippet stops Google from showing a text snippet and, according to Google Search Central, also prevents the page's content from being used as a direct input for AI Overviews and AI Mode. The page can still rank as a plain link. max-snippet:0 has the same effect."],
+          ["Can I use noindex and a robots.txt block together?", "No. Google says that when robots.txt blocks a page, the crawler never sees the page's robots rules, so noindex is ignored and the URL can stay in search results. Remove the robots.txt block until the page has dropped out, then decide whether to block it."],
+          ["Does noarchive still do anything?", "Not in Google Search, which says it no longer uses the noarchive rule. Bing still honours noarchive, and Bing's September 2023 announcement says the rule also keeps a page's content out of Bing's chat answers, now Copilot, while the page stays in search results."],
         ],
       },
       privacy: "The tag is generated in your browser. Nothing is sent to our server.",
@@ -1818,15 +2796,79 @@
           { note: "Matching runs in your browser's regex engine after RE2-only syntax is checked. The two engines agree on the syntax RE2 supports, with rare differences in Unicode handling." },
         ];
       },
+      guideUpdated: "December 2026 against Google's Search Console Help page Performance report (Search results): Advanced filtering and comparison, and the RE2 syntax reference (checked December 23, 2026)",
       guide: {
         about: [
-          "The Performance report in Google Search Console can filter queries and pages with a regular expression. It uses RE2, a regex engine that leaves out a few features found elsewhere: lookaheads, lookbehinds and backreferences. A pattern copied from another tool can therefore be rejected. This tester checks your pattern for those features and runs it against sample queries or URLs.",
-          "Paste a few real queries from your report, pick the filter type you plan to use, and the table shows which lines would stay in the report. Search Console matches the pattern anywhere in the text unless you anchor it with ^ for the start or $ for the end, and patterns can be up to 4,096 characters long.",
+          "The Regex Tester for Search Console is a free Passive Array tool, with no sign-up, that checks whether a regular expression uses only the RE2 syntax that Google Search Console accepts, then runs the pattern against sample queries or page URLs. Google's Search Console Help says the Custom (regex) filter in the Performance report uses RE2. RE2 leaves out several features that the regex engines in JavaScript, PCRE and Python support, so a pattern that works in another tool can be rejected by Search Console.",
+          "The Regex Tester for Search Console fails a pattern that uses any of five constructs the RE2 syntax reference marks as not supported: lookaheads, written (?= ) or (?! ); lookbehinds, written (?<= ) or (?<! ); backreferences such as \\1; atomic groups, written (?> ); and possessive quantifiers such as *+. A pattern longer than 4,096 characters, the limit Google has given for Search Console regex filters, also fails.",
+          "After the syntax checks, the tester runs the pattern on each test string with the browser's JavaScript regex engine. For every line it shows whether the pattern matches, the matched text, and whether the row would be shown or filtered out under the filter type you chose. Patterns and test strings stay in the browser and are not sent to a server.",
+        ],
+        how: [
+          "Type or paste the pattern into Regular expression.",
+          "Choose the Filter type you plan to use in Search Console: Matches regex keeps the rows that match, and Doesn't match regex keeps the rows that do not.",
+          "Paste test strings into Test strings, one per line: real queries copied from the Performance report, or full page URLs for a Page filter.",
+          "Read the verdict (Works in Search Console, Not RE2 compatible or Invalid pattern) and the syntax checks under it.",
+          "Check the results table. When a row is shown or filtered out by mistake, edit the pattern and test again before you paste it into Search Console.",
+        ],
+        sections: [
+          {
+            h: "What do the Regex Tester's results mean?",
+            p: ["The Regex Tester for Search Console shows four figures, a verdict, the syntax checks and a results table:"],
+            list: [
+              "Test strings: the number of non-empty lines in the test box. Spaces at the start and end of each line are removed.",
+              "Kept by the filter and Filtered out: how many test strings would stay in the report or drop out under the chosen filter type. Both read Not run when the pattern cannot be run.",
+              "Pattern length: the characters used, out of 4,096.",
+              "Works in Search Console: no unsupported construct was found and the pattern compiles.",
+              "Not RE2 compatible: the pattern uses a lookahead, lookbehind, backreference, atomic group or possessive quantifier, or is over 4,096 characters. The results table still runs in the browser, but Search Console will reject the pattern.",
+              "Invalid pattern: the browser's regex engine could not compile the pattern, for example because a bracket is not closed. The error message is shown.",
+              "Info notes: the pattern contains capital letters and does not start with (?i), or the pattern has no ^ or $ and so matches anywhere in the text, which is how Search Console applies it by default.",
+              "Results table: Match or No match, the matched text (the first match in the line), and Shown or Filtered out for the report. The table downloads as regex-test.csv.",
+            ],
+          },
+          {
+            h: "Example: what does the tester show for the starting pattern?",
+            p: [
+              "The Regex Tester for Search Console opens with the pattern ^(who|what|when|where|why|how|can|does|is|are)\\b, the Matches regex filter type and seven test queries. The pattern is 48 characters long and passes the syntax checks, so the verdict is Works in Search Console.",
+              "Four queries are kept: how to fix a redirect chain, what is crawl budget, is hreflang a ranking factor and why is my page not indexed. Three are filtered out because they do not start with a question word: redirect checker, best seo tools 2026 and xml sitemap generator free. Switching the filter type to Doesn't match regex swaps the two groups, which is how to see every query that is not a question.",
+            ],
+          },
+          {
+            h: "Where can the tester's result differ from Search Console?",
+            p: ["The Regex Tester for Search Console checks RE2 syntax with its own rules and then matches with JavaScript's regex engine, not with RE2 itself. The two give the same result for most filter patterns, but they differ in these cases, checked against Google's help page and the RE2 syntax reference on December 23, 2026:"],
+            list: [
+              "Case. Google's Search Console Help says default regex matching is not case-sensitive. The tester matches case sensitively unless the pattern starts with (?i), so a pattern with capital letters can show No match in the tester for a query or URL that Search Console would keep. Start the pattern with (?i) in the tester to see what Search Console shows.",
+              "The (?-i) prefix. Google documents (?-i) at the start of a pattern for case-sensitive matching, but the tester reports such a pattern as an Invalid pattern. Test the pattern without the prefix, because the tester already matches case sensitively.",
+              "Flags inside a pattern. RE2 accepts flags such as (?i) part way through a pattern. The tester reads only (?i) and (?s) at the very start, and reports flags elsewhere as an Invalid pattern. Other leading flags, such as U for ungreedy matching, are not applied, so the matched text can differ.",
+              "Counted repetition above 1,000. RE2 rejects a count such as x{1001}, and the tester runs it.",
+              "Unsupported escapes. RE2 rejects \\Z and other escapes it does not know. The browser reads \\Z as a plain letter Z, so the tester passes the pattern.",
+              "Whitespace. RE2's \\s matches only the space, tab, newline, carriage return and form feed, while JavaScript's \\s also matches Unicode spaces such as the non-breaking space.",
+              "POSIX classes such as [[:alpha:]], \\Q...\\E and \\p{...}. RE2 supports them, but the tester cannot run them, so it shows an info note and no results table.",
+            ],
+          },
+          {
+            h: "How do I exclude queries with a regex in Search Console?",
+            p: [
+              "To exclude queries in Google Search Console, write a plain pattern for the queries to remove and choose Doesn't match regex instead of Matches regex. A negative lookahead such as ^(?!brand) does the same job in other regex engines, but RE2 does not support lookaheads and Search Console rejects the pattern.",
+              "For example, brand|brnad with the Doesn't match regex filter type removes brand shoes and keeps nike. The Regex Tester for Search Console shows the same result: brand shoes reads Match and Filtered out, and nike reads No match and Shown. The Search Console Regex Generator writes brand patterns with every spelling you list.",
+            ],
+          },
+          {
+            h: "What can the Regex Tester for Search Console not do?",
+            p: ["The Regex Tester for Search Console tests a pattern on the lines you paste; it does not connect to Search Console. Its limits:"],
+            list: [
+              "No Search Console data. The tester does not read your queries or pages. Copy real rows from the Performance report, or use the Search Console Export Analyzer on an exported file.",
+              "Syntax rules, not a full RE2 parser. The checks catch the five constructs RE2 most often rejects and the length limit. The cases in the section above can still pass the tester and fail in Search Console, or the other way round.",
+              "First match only. The Matched text column shows the first match in each line, which is all a filter needs to decide whether a row is shown.",
+              "One pattern at a time. To compare two patterns, run them one after the other on the same test strings.",
+            ],
+          },
         ],
         faq: [
-          ["Why does Search Console reject my regex?", "Most often because it contains a lookahead such as (?!brand). RE2 does not support them. Use the Doesn't match regex option with a simple pattern like brand|brnad instead."],
-          ["Is Search Console regex case sensitive?", "Yes by default. Queries are reported in lower case, so write patterns in lower case. For page URLs with capitals, start the pattern with (?i) to ignore case."],
-          ["How do I match several words?", "Separate them with a pipe: word1|word2|word3. Wrap them in brackets when combining with anchors, as in ^(how|what|why)."],
+          ["Why does Search Console reject my regex?", "Search Console rejects a regex that uses syntax RE2 does not support: most often a lookahead such as (?!brand), a lookbehind or a backreference such as \\1. Paste the pattern into the Regex Tester for Search Console to see which construct causes the problem. To exclude terms, use a plain pattern such as brand|brnad with the Doesn't match regex option."],
+          ["Is Search Console regex case sensitive?", "No, not by default. Google's Search Console Help says default regex matching is not case-sensitive and that (?-i) at the start of the expression makes it case-sensitive, so (?-i)AAA matches https://example.com/AAA but not https://example.com/aaa. The Regex Tester for Search Console matches case sensitively unless the pattern starts with (?i), so add (?i) when you test a pattern with capital letters."],
+          ["Does Search Console match the whole query or part of it?", "Part of it. Google's help page says default matching is a partial match: the pattern can match anywhere in the query or URL unless it starts with ^ or ends with $. The pattern seo matches free seo tools, and ^seo$ matches only the query seo."],
+          ["How do I match several words in one Search Console filter?", "Separate the words with a vertical bar, as in crawl|index|sitemap. Put them in brackets when you add anchors or other parts, as in ^(how|what|why)\\b, because without brackets ^how|what|why anchors only the first word and matches what and why anywhere."],
+          ["Can I test page URLs as well as queries?", "Yes. Paste full page URLs, one per line, as they appear in the Page dimension, such as https://example.com/blog/post/. A ^ anchors at the start of the full URL including https://, so ^/blog/ never matches; use ^https?://[^/]+/blog/ instead, and escape dots in domain names with a backslash."],
         ],
       },
       privacy: "Patterns and test strings are processed in your browser. Nothing is sent to our server.",
@@ -1876,15 +2918,70 @@
           { note: "All patterns use RE2 syntax only. Search Console queries are lower case and matching is case sensitive, so the patterns are written in lower case. Word lists are starting points in English: edit them to fit your market." },
         ];
       },
+      guideUpdated: "December 2026 against Google's Search Console Help page Performance report (Search results): Advanced filtering and comparison, and the RE2 syntax reference (checked December 23, 2026)",
       guide: {
         about: [
-          "Regex filters turn the Search Console Performance report into a segmentation tool: questions only, brand against non-brand, long-tail queries, or one section of the site. Writing the patterns is the hard part, since Search Console uses RE2 syntax and rejects some common constructs. This generator writes working patterns for the most useful segments.",
-          "Choose a segment, add your own terms where needed, and paste the result into a Custom (regex) filter. Special characters in your terms are escaped for you. For the opposite segment, such as non-brand queries, use the same pattern with the Doesn't match regex option, because RE2 has no negative lookahead.",
+          "The Search Console Regex Generator is a free Passive Array tool, with no sign-up, that writes regular expressions for the Custom (regex) filter in the Google Search Console Performance report. A regular expression (regex) is a text pattern that matches many queries or page addresses at once, so one filter can show every question query, every non-brand query or every page in one section of a site. Google's Search Console Help says the filter uses RE2 syntax. RE2 is a regex engine from Google that leaves out lookaheads, lookbehinds and backreferences, so patterns copied from other regex tools are often rejected.",
+          "The Search Console Regex Generator offers 11 segments: question queries, brand queries (and non-brand), long queries, short queries, queries containing, starting with or ending with your words, commercial intent, transactional intent, local intent, and pages in URL folders. For the segments that use your own terms, the generator lowercases each term, removes duplicates and escapes regex special characters, so node.js becomes node\\.js and c++ becomes c\\+\\+. Brand names get optional spaces: passive array becomes passive\\s?array, which also matches passivearray.",
+          "Each result shows the pattern to paste, the filter settings to choose, the pattern's length against the 4,096 character limit for Search Console regex filters, a check of the pattern against example queries, and a table of 10 more ready patterns that can be downloaded as a CSV file. The pattern is built in the browser, and nothing is sent to a server.",
+        ],
+        how: [
+          "Choose What to filter, for example Question queries or Brand queries (and non-brand).",
+          "For the brand, containing, starting with, ending with and URL folder segments, enter your terms in Your terms, one per line or separated by commas. Add common misspellings of a brand name as separate terms.",
+          "For Long queries or Short queries, set Words to match, from 1 to 30. Long keeps queries with at least that many words, and short keeps queries with at most that many.",
+          "Copy the pattern under Regex to paste into Search Console, and check the example table to confirm that it matches what you expect.",
+          "In the Search Console Performance report, add a Query filter (or a Page filter for URL folders), choose Custom (regex), keep Matches regex or choose Doesn't match regex, and paste the pattern.",
+        ],
+        sections: [
+          {
+            h: "Which patterns does the Search Console Regex Generator create?",
+            p: ["The Search Console Regex Generator builds each pattern from a fixed rule. With the starting settings (5 words, and the terms passive array, passivearray and pasive array), the 11 segments give these patterns:"],
+            list: [
+              "Question queries: ^(who|what|when|where|why|how|which|whose|can|could|do|does|did|is|are|was|were|will|should|would)\\b, which keeps queries whose first word is one of 20 question words.",
+              "Brand queries: passive\\s?array|passivearray|pasive\\s?array, which keeps queries that contain any spelling of the brand. The same pattern with Doesn't match regex shows non-brand queries.",
+              "Long queries: ^(\\S+\\s+){4,}\\S+$, which keeps queries of 5 words or more.",
+              "Short queries: ^\\S+(\\s+\\S+){0,4}$, which keeps queries of 5 words or fewer. With Words to match set to 1, the pattern is ^\\S+$, single word queries only.",
+              "Queries containing your words: passive array|passivearray|pasive array, matched anywhere in the query.",
+              "Queries starting with your words: ^(passive array|passivearray|pasive array)\\b. Queries ending with your words use \\b(...)$ in the same way.",
+              "Commercial intent: 12 words such as best, top, vs, review, compare, alternative and cheapest, each wrapped in \\b word boundaries.",
+              "Transactional intent: 14 words and phrases such as buy, price, pricing, cost, discount, coupon, for sale, free trial and download.",
+              "Local intent: near me, nearby, near, closest, open now and in my area.",
+              "Pages in URL folders: with the terms blog and tools, ^https?://[^/]+/(blog|tools)(/|$), which keeps page addresses whose first folder is /blog/ or /tools/. Slashes typed around a folder name are removed.",
+            ],
+          },
+          {
+            h: "How do I see non-brand queries in Search Console?",
+            p: [
+              "To see non-brand queries in Google Search Console, generate the brand pattern with every spelling of the brand name and apply it with the Doesn't match regex option. RE2 does not support negative lookaheads, so a pattern such as ^(?!brand) is rejected. Google added the negative match option to the Performance report filter on June 2, 2021, after many requests for it.",
+              "The non-brand view is only as complete as the brand list. Look through the remaining queries for spellings the pattern missed, such as a brand name joined to a product name, add them as terms and generate the pattern again. The Search Console Regex Generator makes spaces inside brand names optional, so one term covers the spaced and joined forms.",
+            ],
+          },
+          {
+            h: "Is the Search Console regex filter case sensitive?",
+            p: [
+              "No. Google's Search Console Help page on advanced filtering, checked on December 23, 2026, says that default regex matching is not case-sensitive, and that (?-i) at the start of a pattern makes matching case-sensitive. The same page says the default matching is a partial match: a pattern can match anywhere in the query or address unless it uses ^ for the start or $ for the end.",
+              "The Search Console Regex Generator writes every pattern in lower case, so its patterns work with either setting. The note under the generator's result still describes Search Console matching as case sensitive; the Google help page is the current reference.",
+            ],
+          },
+          {
+            h: "What are the limits of the Search Console Regex Generator?",
+            p: ["The Search Console Regex Generator writes starting patterns, not a finished segmentation of your data. Its limits:"],
+            list: [
+              "English word lists. The question, commercial, transactional and local patterns use fixed English words. Edit the pattern for other languages and for your market.",
+              "Intent is guessed from wording. The commercial pattern also matches queries such as top of the page, and the comparison pattern in the More ready patterns table includes the word or, so it keeps queries such as black or white.",
+              "Word boundaries are ASCII only. RE2's \\b counts only ASCII letters, digits and the underscore as word characters, so a term that starts or ends with an accented letter, such as café, may not match with the starting with or ending with segments.",
+              "Containing matches inside longer words. The term art in the containing segment also matches start and party. Use the starting with segment, or add \\b before and after the term in the finished pattern by hand; a backslash typed in Your terms is escaped as a literal backslash.",
+              "Words are counted by spaces, so the long and short segments count a hyphenated term such as e-commerce as one word.",
+              "The example check runs in the browser's JavaScript regex engine, which gives the same result as RE2 for these patterns. To test a pattern you have edited, use the Regex Tester for Search Console.",
+            ],
+          },
         ],
         faq: [
-          ["How do I filter out branded queries?", "Generate the brand pattern with every spelling of your name, then apply it with Doesn't match regex. What remains is your non-brand traffic."],
-          ["Where is the regex filter in Search Console?", "Open Performance, click the plus button above the chart, choose Query or Page, then switch the dropdown from Queries containing to Custom (regex)."],
-          ["Can I combine two patterns?", "You can add one query filter and one page filter at the same time. To combine conditions on the same dimension, join the alternatives with a pipe in one pattern."],
+          ["Where is the regex filter in Search Console?", "The regex filter is in the Performance report of Google Search Console. Add a filter for Query or Page, choose Custom (regex), then keep Matches regex or choose Doesn't match regex and paste the pattern. Google's help page says that for several values you separate them with a vertical bar, as in crawl|index."],
+          ["How do I find question queries in Search Console?", "Use the Question queries segment of the Search Console Regex Generator. It writes a pattern that keeps queries whose first word is one of 20 question words, such as how, what, why, can and does. A query that puts the question word later, such as seo tools how to use, is not kept; remove the ^ at the start to match question words anywhere, which also catches more queries that are not questions."],
+          ["Can I combine two regex filters?", "A query filter and a page filter can be used together, and Search Console then shows only the rows that meet both. To match several alternatives on the same dimension, join them with a vertical bar in one pattern, as Google's help page does with New York|San Francisco."],
+          ["Why does Search Console reject my regex?", "Search Console rejects a pattern that uses syntax RE2 does not support, most often a lookahead such as (?!brand), a lookbehind or a backreference such as \\1. The patterns from the Search Console Regex Generator use none of these. To check a pattern you wrote or edited, paste it into the Regex Tester for Search Console."],
+          ["How long can a Search Console regex be?", "A Search Console regex filter can be up to 4,096 characters, a limit Google Search Advocate Daniel Waisberg has given. The Search Console Regex Generator shows each pattern's length against that limit. A brand list with hundreds of spellings is the most likely way to reach it."],
         ],
       },
       privacy: "Patterns are generated in your browser. Nothing is sent to our server.",
@@ -1917,15 +3014,46 @@
           { note: "This is a simple average. Real crawlers do not visit pages evenly: popular and frequently updated pages are fetched far more often than deep, static ones. Treat the result as an order of magnitude, not a schedule." },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Central's Large site owner's guide to managing your crawl budget and the Search Console Help page on the Crawl Stats report (both checked December 22, 2026)",
       guide: {
         about: [
-          "Crawl budget is the number of URLs a search engine is willing and able to fetch from a site in a given time. This calculator divides your page count by the crawl requests you receive each day to estimate how long one full pass of the site takes, and shows how that changes when part of the crawl is spent on things other than your indexable pages.",
-          "Take the daily request figure from the Crawl stats report in Search Console, or from your server logs. The share that reaches indexable pages is an estimate you can refine from the same report, which splits requests by file type and response code. The result is an average: in practice crawlers revisit important pages often and leave weak ones for months.",
+          "The Crawl Budget Calculator is a free Passive Array tool, with no sign-up, that estimates how long a search engine takes to recrawl every indexable page of a site, from four numbers: indexable pages, crawl requests per day, the share of requests that reach indexable pages, and pages added or updated per day. Crawl budget is what Google defines as the set of URLs that Google can and wants to crawl on a site, set by two things: the crawl capacity limit and crawl demand.",
+          "The Crawl Budget Calculator uses simple averages. Useful requests per day are crawl requests per day x the useful share, and wasted requests are the rest. Time to recrawl every page is indexable pages / useful requests per day, and With no waste is indexable pages / all crawl requests per day. After new and updated pages are fetched, the useful requests left over (useful requests minus pages changed per day) set how often the rest of the site is revisited.",
+          "Results under 1 day show as Under a day, results up to 60 days in days, up to 730 days in months of 30.4 days, and longer results in years. The calculation runs in your browser and sends nothing to a server.",
+        ],
+        how: [
+          "Open Google Search Console, click Settings, then Crawl stats, and note the average crawl requests per day. Server logs give the same figure for any crawler.",
+          "Enter the number of indexable pages: pages that return 200, are not noindexed and are the canonical version. The Page indexing report in Search Console or your XML sitemap gives a starting figure.",
+          "Estimate the share of requests that reach indexable pages. The Crawl stats report splits requests by response and by file type, so take redirects, errors, scripts, images and duplicate URLs out of the total.",
+          "Enter the pages added or updated per day, then read the verdict and the four checks under the figures.",
+        ],
+        sections: [
+          {
+            h: "Example: a 50,000 page site with 4,000 crawl requests a day",
+            p: ["The Crawl Budget Calculator's default example is a site with 50,000 indexable pages, 4,000 crawl requests per day, 60% of requests reaching indexable pages and 200 pages added or updated per day. The defaults are example inputs, not typical figures. The calculator's result:"],
+            list: ["Useful requests per day: 4,000 x 60% = 2,400. Wasted requests per day: 1,600.", "Time to recrawl every page: 50,000 / 2,400 = 20.8 days. With no waste: 50,000 / 4,000 = 12.5 days.", "Share of site crawled per day: 2,400 / 50,000 = 4.8%.", "New and updated pages use 200 / 2,400 = 8% of the useful crawl, which leaves about 2,200 useful requests a day for existing pages, so the rest of the site is revisited roughly every 22.7 days.", "Verdict: Comfortable. The crawl rate covers the site in 20.8 days."],
+          },
+          {
+            h: "How does the Crawl Budget Calculator decide whether crawl budget is a problem?",
+            p: ["The Crawl Budget Calculator gives one of three verdicts and four checks, with thresholds fixed in its code. Google's crawl budget guide (checked December 22, 2026) is written for sites with over 1 million unique pages whose content changes about once a week, sites with over 10,000 unique pages whose content changes daily, and sites with many URLs that Search Console reports as Discovered, currently not indexed. The calculator's size check approximates the first two groups. The thresholds:"],
+            list: ["Size: 1,000,000 pages or more, or 10,000 pages or more with at least 5% of pages changing per day, gets a warning that crawl budget is worth managing. Smaller sites pass.", "Waste: under 50% of requests reaching indexable pages gets a warning; 50% or more passes.", "Freshness: more pages changed per day than useful requests per day fails, because new content waits in a growing queue. New and updated pages taking over half of the useful crawl gets a warning.", "Full pass: a full recrawl that takes more than 90 days gets a warning, because changes to older pages may take that long to be seen.", "Verdict: Falling behind when content changes faster than useful requests arrive, Slow recrawl when a full pass takes over 90 days on a site that triggers the size warning, and Comfortable otherwise."],
+          },
+          {
+            h: "What wastes crawl budget, and how do you get more of it?",
+            p: ["Crawl budget is wasted on URLs that are not worth indexing. Google's crawl budget guide names duplicate content, unimportant URLs such as infinite scroll pages and sorted versions of the same page, noindexed pages (which Google still requests), removed pages that do not return 404 or 410, soft 404 pages, long redirect chains, outdated sitemaps and slow pages.", "No setting raises your crawl rate directly. According to the same guide, Google raises the crawl capacity limit when a site responds quickly and without server errors, and crawl demand depends on the site's size, how often it is updated, page quality and relevance. Removing waste makes the existing budget go further: in the default example, it cuts a full pass from 20.8 days to 12.5 days with no extra crawling."],
+          },
+          {
+            h: "What are the limits of the Crawl Budget Calculator?",
+            p: ["The Crawl Budget Calculator gives an order of magnitude, not a crawl schedule. Its limits:"],
+            list: ["Uneven crawling. Real crawlers fetch popular and frequently updated pages far more often than deep, static ones, so some pages wait much longer than the average.", "Mixed requests. The Crawl stats report counts every request, successful or not, including images, CSS and JavaScript and repeat requests for the same URL, which is why the useful share matters.", "One crawler at a time. Search Console reports Google's crawling only. Bingbot and AI crawlers have their own rates, which show in your server logs; the Server Log File Analyzer on Passive Array counts hits by bot and status code from an uploaded access log.", "Small sites. The Crawl Stats report's help page says a site with fewer than a thousand pages should not need that report."],
+          },
         ],
         faq: [
-          ["Do small sites need to worry about crawl budget?", "Generally no. Google states that crawl budget is mainly a concern for very large sites, or large sites whose content changes rapidly. If new pages are indexed within days, crawling is not your constraint."],
-          ["What wastes crawl budget?", "Faceted navigation and parameter URLs, duplicate pages, redirect chains, soft 404s, expired pages still linked internally, and slow server responses that make the crawler back off."],
-          ["How can I increase my crawl rate?", "You cannot set it directly. Faster and more reliable server responses raise the capacity side, and more demand comes from content that is popular and changes. Removing waste makes the existing budget go further."],
+          ["Do small sites need to worry about crawl budget?", "Generally no. Google's crawl budget guide is written for sites with over 1 million pages, or over 10,000 pages whose content changes daily, and the Crawl Stats report's help page says a site with fewer than a thousand pages should not need that report. If new pages are indexed within days, crawling is not the constraint."],
+          ["Where do I find my crawl requests per day?", "In Google Search Console, open Settings, then Crawl stats. The Total crawl requests chart counts every request Google made to the site in the period, successful or not. Divide the total by the number of days in the period to get the daily average to enter in the Crawl Budget Calculator."],
+          ["What wastes crawl budget?", "Duplicate URLs, parameter and sorted versions of the same page, noindexed pages, removed pages that do not return 404 or 410, soft 404 pages, long redirect chains, outdated sitemaps and slow server responses, according to Google's crawl budget guide."],
+          ["How can I increase my crawl rate?", "You cannot set Google's crawl rate directly. Google raises the crawl capacity limit for a site that responds quickly and reliably, and you can add server resources if the server is the bottleneck. Removing crawl waste makes the existing budget cover more of your indexable pages."],
+          ["Does noindex save crawl budget?", "No. Google's crawl budget guide says Google still requests noindexed pages before dropping them, so noindex does not stop the crawl. To keep crawlers off unimportant URLs, such as sorted or filtered versions of a page, block them in robots.txt instead."],
         ],
       },
       privacy: "The calculation runs in your browser. Nothing is sent to our server.",
@@ -1966,15 +3094,87 @@
           { title: "Checks", checks: checks },
         ];
       },
+      guideUpdated: "December 2026 against the WHATWG URL Standard, RFC 3986 (URI Generic Syntax) and Google Search Central's URL structure guide",
       guide: {
         about: [
-          "A URL packs several pieces of information into one line: the protocol, the host with any subdomain, an optional port, the path to the page, query parameters and a fragment. This tool separates them, decodes percent-encoded characters, lists each query parameter with its value and marks the ones that are only there for tracking.",
-          "It also flags the things that tend to cause duplicate content or broken links: capital letters in the path, encoded spaces, repeated parameters and tracking tags. The registrable domain is worked out with a short list of common two-part suffixes such as co.uk, so unusual suffixes may be split differently.",
+          "The URL Parser is a free Passive Array tool, with no sign-up, that splits one URL into its parts: protocol, host, subdomain, registrable domain, port, path, file name, query parameters and fragment. It reads the address with the URL API built into your browser, which implements the WHATWG URL Standard, the same parsing rules browsers use for links, so the parts match what a browser would request. Nothing is sent to a server.",
+          "Before the parts are shown, the URL API normalises the address. It lower-cases the host, writes internationalised domain names in punycode (xn--), removes a default port such as :443 on https, resolves dot segments such as /a/../b, and percent-encodes spaces in the path. An address typed without a scheme gets https:// in front. The URL Parser accepts only http and https addresses whose host name contains a dot, and anything else gets the verdict Not a URL.",
+          "The query string is split by the URL Parser itself rather than by the URL API. Each parameter is separated at the & signs and split into name and value at the first = sign, and both are decoded with decodeURIComponent, with + read as a space as in form data. A value with a broken percent sequence is shown as typed. Each parameter is labelled Tracking or Content, using the same list of campaign tags and click identifiers as the URL List Cleaner.",
+        ],
+        how: [
+          "Paste one URL into the box, with or without https://. The box starts with a sample address, and the result updates as you type.",
+          "Read the four figures at the top: Domain, Path depth, Parameters and Length.",
+          "Check the Parts table and, if the address has a query string, the Query parameters table. Both download as CSV files, url-parts.csv and url-parameters.csv.",
+          "Copy the version of the address without tracking parameters and fragment if you need a clean link or a canonical URL.",
+          "Work through the Checks list for anything that can cause duplicate URLs or broken links.",
+        ],
+        sections: [
+          {
+            h: "What does each part of a URL mean in the URL Parser?",
+            p: ["The URL Parser's Parts table lists every part of the address in the order it appears:"],
+            list: [
+              "Protocol: the scheme, http or https.",
+              "Host: the full host name, lower-cased and in punycode if it is internationalised.",
+              "Subdomain: everything in the host before the registrable domain, such as shop or www, or (none).",
+              "Registrable domain: the part a person or company registers, such as example.co.uk.",
+              "Top-level domain: the registrable domain without its first label, such as com or co.uk.",
+              "Port: the port written in the address, or 443 (default) for https and 80 (default) for http.",
+              "Origin: the scheme, host and any port together, such as https://shop.example.co.uk:8443.",
+              "Path and Path, decoded: the path as it is sent to the server, then the same path with percent sequences decoded.",
+              "Folders: the number of path segments, not counting a file name.",
+              "File name and Extension: the last path segment when it ends in a dot and 1 to 6 letters or digits, such as index.html, and its extension.",
+              "Query string and Fragment: everything from the ? and everything from the #, or (none).",
+              "User name: shown only when the address contains one. A password is never shown.",
+            ],
+          },
+          {
+            h: "What do the URL Parser's checks flag?",
+            p: ["The URL Parser's Checks list flags the parts of an address that tend to create duplicate URLs, broken links or untidy search results:"],
+            list: [
+              "Protocol: https passes, and http gets a warning because browsers mark it as not secure.",
+              "Capital letters in the path: a warning, because Google's URL structure guide says Google Search's URL handling is case sensitive, so /APPLE and /apple are distinct URLs.",
+              "Underscores in the path: a note, because Google recommends hyphens instead of underscores to separate words in URLs.",
+              "Encoded spaces: a warning when the path contains %20 or a plus sign. In a path, RFC 3986 treats + as a literal plus, not a space, so treat this warning as a prompt to check rather than proof of a space. Path, decoded also shows a + in the path as a space.",
+              "Tracking parameters: a note with the count, since they do not change the page.",
+              "Repeated parameters: a note naming any parameter that appears more than once, because servers differ on which value they use.",
+              "Fragment: a note, because the fragment is not sent to the server and Google's URL structure guide says Google Search generally does not support URL fragments.",
+              "Port: a note when the address names a port other than the default.",
+              "Length: a pass up to 115 characters, a note above 115 and a warning above 2,000. The thresholds are the tool's own. RFC 9110 recommends that software supports URIs of at least 8,000 octets, while the sitemaps.org protocol requires sitemap URLs to be under 2,048 characters.",
+              "Punycode: a note when the host is an internationalised domain shown in its xn-- form.",
+            ],
+          },
+          {
+            h: "What is the URL without tracking parameters and fragment?",
+            p: [
+              "The URL without tracking parameters and fragment is the URL Parser's suggestion for a clean link: the origin and path, followed by every parameter labelled Content in its original order, with the fragment, the tracking parameters and any user name removed. Kept names and values are encoded again with encodeURIComponent, so a space is written as %20 even if the original used +.",
+              "Google's guide to consolidating duplicate URLs says a rel=canonical link is a strong signal that the named URL should become canonical, so a page reached through tracking links should name the clean address in its canonical tag. Check that the clean address loads before you use it, because some sites need a parameter the list treats as tracking.",
+            ],
+          },
+          {
+            h: "Example: how does the URL Parser split its sample address?",
+            p: [
+              "The URL Parser's sample address is https://shop.example.co.uk:8443/Products/Blue%20Widgets/index.html?utm_source=newsletter&color=blue&size=10&color=navy#reviews, which is 126 characters long. The URL Parser reports the host shop.example.co.uk, the subdomain shop, the registrable domain example.co.uk, the top-level domain co.uk, port 8443, the path /Products/Blue%20Widgets/index.html (decoded: /Products/Blue Widgets/index.html), 2 folders, the file name index.html and the fragment #reviews.",
+              "The Query parameters table lists 4 parameters: utm_source=newsletter, labelled Tracking, and color=blue, size=10 and color=navy, labelled Content. The clean version is https://shop.example.co.uk:8443/Products/Blue%20Widgets/index.html?color=blue&size=10&color=navy. The Checks list passes https and warns about the capital letters and the encoded space in the path, then notes the tracking parameter, the repeated color parameter, the fragment, the non-standard port and the length of 126 characters.",
+            ],
+          },
+          {
+            h: "What can the URL Parser not do?",
+            p: ["The URL Parser reads one address as text and never requests it. Its limits:"],
+            list: [
+              "One URL per run: to tidy and de-duplicate a list, use the URL List Cleaner.",
+              "No live check: it does not show whether the address loads or redirects. The HTTP Status Code Checker and the Redirect Chain Checker do that.",
+              "A rough registrable domain: the WHATWG URL Standard works out the registrable domain with the Public Suffix List, but the URL Parser uses a short rule, the last two labels or the last three when the second to last label is co, com, org, net, gov, ac, edu, or, ne or go and the last label has two letters. A host under a suffix such as github.io is split as github.io, and an IP address is split like a domain name.",
+              "Only http and https: other schemes, and hosts without a dot such as localhost or an IPv6 address in brackets, get the verdict Not a URL.",
+              "Ampersands only: parameters separated by semicolons are shown as one parameter.",
+            ],
+          },
         ],
         faq: [
-          ["What is the difference between a query string and a fragment?", "The query string, after the question mark, is sent to the server and can change the page. The fragment, after the hash, stays in the browser and usually just scrolls to a section. Search engines ignore fragments for indexing."],
-          ["Are URLs case sensitive?", "The protocol and host are not. The path and query usually are, depending on the server, so /About and /about can load different pages or one can be a 404."],
-          ["Do tracking parameters hurt SEO?", "They create extra addresses for the same page. A canonical tag pointing to the clean URL tells search engines to combine them, which is why every page should have one."],
+          ["What is the difference between a query string and a fragment?", "The query string, after the question mark, is sent to the server and can change the page. The fragment, after the hash, stays in the browser and usually scrolls to a section of the page. Google's URL structure guide says Google Search generally does not support URL fragments, so content should never depend on one."],
+          ["Are URLs case sensitive?", "Partly. RFC 3986 says the scheme and host are case-insensitive and the other parts of a URL are case-sensitive unless a scheme defines otherwise. Google Search treats /About and /about as two URLs, so one can load a page while the other returns a 404. The URL Parser warns about capital letters in the path for that reason."],
+          ["Do tracking parameters hurt SEO?", "Tracking parameters create extra addresses for the same page, which search engines then have to consolidate. Google's guide to duplicate URLs names rel=canonical as a strong signal for the preferred address, so give every page a canonical tag that points to its clean URL. The URL Parser shows that clean version just above the Checks list."],
+          ["Does the URL Parser follow the WHATWG URL Standard or RFC 3986?", "The URL Parser uses the browser's URL API, so it follows the WHATWG URL Standard. That standard sets out to align RFC 3986 and RFC 3987 with what browsers actually do and to make them obsolete. The two differ mainly on unusual input, such as backslashes, stray spaces and non-ASCII host names, which the WHATWG URL Standard handles the way browsers do."],
+          ["What is a registrable domain?", "A registrable domain is the public suffix of a host plus the one label before it, for example example.co.uk for shop.example.co.uk, where co.uk is the public suffix. The WHATWG URL Standard works it out with the Public Suffix List. The URL Parser uses a shorter rule that handles common suffixes such as co.uk and com.au."],
         ],
       },
       privacy: "The URL is parsed in your browser. Nothing is sent to our server.",
@@ -2012,22 +3212,81 @@
           checks.length ? { title: "Notes", checks: checks } : null,
         ];
       },
+      guideUpdated: "December 2026 against RFC 3986 (URI Generic Syntax), the WHATWG URL Standard and MDN's reference for encodeURIComponent, encodeURI and decodeURIComponent",
       guide: {
         about: [
-          "URLs can only carry a limited set of characters. Anything else, such as spaces, accented letters, non-Latin scripts and symbols with a special meaning, is written as a percent sign followed by two hexadecimal digits for each byte of its UTF-8 form. A space becomes %20 and é becomes %C3%A9. This tool converts in both directions, one line at a time.",
-          "There are two encoding modes because they answer different needs. Encoding a value escapes everything reserved, which is right for text placed inside a query parameter. Encoding a full URL keeps the slashes, question mark and ampersands that hold the address together and only escapes characters that are never allowed.",
+          "The URL Encoder and Decoder is a free Passive Array tool, with no sign-up, that converts text to and from percent-encoding, the escaping scheme defined in RFC 3986 (URI Generic Syntax). Percent-encoding writes each byte of a character's UTF-8 form as a percent sign followed by two hexadecimal digits, so a space becomes %20 and é becomes %C3%A9. The tool converts every line of the box separately, with the JavaScript functions built into your browser, so nothing is sent to a server.",
+          "The Action menu chooses the JavaScript function. Decode uses decodeURIComponent, which decodes every percent sequence, including encoded slashes, question marks and ampersands (%2F, %3F and %26). Encode a value (all reserved characters) uses encodeURIComponent, which escapes everything except the letters A to Z and a to z, the digits 0 to 9 and the marks - _ . ! ~ * ' ( ). Encode a full URL (keep : / ? & =) uses encodeURI, which also leaves ; / ? : @ & = + $ , and # as they are, so the address keeps its structure. Both encoders write the hexadecimal digits in upper case, which RFC 3986 says URI producers should use.",
+          "Plus signs are left alone unless you tick Treat + as a space when decoding. Tick it for text from a submitted form or a query string in application/x-www-form-urlencoded format, where the WHATWG URL Standard writes a space as +. The encoders never write + for a space: they always write %20, which is valid anywhere in a URL.",
+        ],
+        how: [
+          "Choose the Action: Decode, Encode a value (all reserved characters) or Encode a full URL (keep : / ? & =).",
+          "If you are decoding form data or a query string where + stands for a space, tick Treat + as a space when decoding.",
+          "Paste the text or URLs into the box, one item per line. The box starts with two sample URLs, and the result updates as you type.",
+          "Copy the Decoded or Encoded result, or download it as urls.txt, then read the figures and the Notes under it.",
+        ],
+        sections: [
+          {
+            h: "What do the URL Encoder and Decoder's results and notes mean?",
+            p: [
+              "The URL Encoder and Decoder shows the converted text first, then five figures. Lines counts the lines that are not blank, Lines changed counts the lines the conversion altered, Characters in and Characters out compare the length before and after, and Percent sequences counts the %XX sequences in the input when decoding, or in the output when encoding. Blank lines stay in place, so the result lines up with the input row by row.",
+              "The Notes list explains anything unusual:",
+            ],
+            list: [
+              "Broken percent sequence (Decode): decodeURIComponent stops with a URIError when a % is not followed by two hexadecimal digits, or when the bytes do not form valid UTF-8, such as %E9 written by an old Latin-1 page. The tool then decodes each run of valid sequences on its own and leaves the rest as typed. A run that touches the broken byte stays encoded too, so caf%C3%A9%E9 comes back unchanged.",
+              "Unpaired character (Encode): a lone half of a UTF-16 surrogate pair, usually from a damaged emoji, makes encodeURIComponent and encodeURI throw a URIError, so that line is left unchanged.",
+              "Still contains percent sequences: shown when the input holds %25 followed by two hexadecimal digits, or when the decoded result still has %XX sequences. The usual cause is double encoding, so decode the result again. The same note follows a broken sequence that was left as typed, so read the warning above it first.",
+              "Full URL mode and Encode a value: each mode adds a reminder of which characters it leaves untouched or escapes.",
+              "Nothing to decode or Nothing needed encoding: the text had no percent sequences, or only characters that need no escaping.",
+            ],
+          },
+          {
+            h: "Should you encode a value or a full URL?",
+            p: [
+              "Encode a value when the text goes inside one part of a URL, such as a query parameter value or a single path segment, and encode a full URL only when the address already has its structure and just needs unsafe characters escaped. Encoding the value a b&c=d/é gives a%20b%26c%3Dd%2F%C3%A9, so the ampersand, equals sign and slash can no longer be mistaken for separators. Encoding https://example.com/a b?q=café as a full URL gives https://example.com/a%20b?q=caf%C3%A9, with the colon, slashes and question mark kept.",
+              "Full URL mode still escapes the percent sign itself. Run it on an address that is already encoded and every %20 turns into %2520, which is double encoding. RFC 3986 says implementations must not percent-encode or decode the same string more than once, so encode raw text only, and decode before you encode again.",
+            ],
+          },
+          {
+            h: "How does the URL Encoder and Decoder handle + and %20 for spaces?",
+            p: [
+              "The URL Encoder and Decoder writes a space as %20 and reads + as a plain plus sign unless you tick Treat + as a space when decoding. The two conventions come from different rules. In RFC 3986, + is a reserved character with no fixed meaning, and in a path such as /c++/ it is a literal plus. In application/x-www-form-urlencoded data, the format HTML forms use for query strings, the WHATWG URL Standard writes a space as + and percent-encodes every character except ASCII letters and digits and the four marks * - . and _.",
+              "The encoders follow encodeURIComponent and encodeURI, not the form format, so they never write + and they leave ! ' ( ) and ~ unescaped. To build form-encoded text, MDN suggests encoding with encodeURIComponent and then replacing each %20 with +.",
+            ],
+          },
+          {
+            h: "Does the URL Encoder and Decoder follow RFC 3986 exactly?",
+            p: [
+              "Nearly. encodeURIComponent leaves the characters ! ' ( ) and * unescaped, while RFC 3986 lists them among its reserved sub-delimiters, and MDN's reference notes the same gap. Browsers and servers accept these five characters in URLs, so the difference matters only when a system expects strict RFC 3986 output, for example when a request signature is computed over the encoded text. The tilde (~) is unreserved in RFC 3986, so leaving it unescaped is correct.",
+              "In the other direction, RFC 3986 treats upper and lower case hexadecimal digits in a percent sequence as equivalent, so %c3%a9 and %C3%A9 both decode to é.",
+            ],
+          },
+          {
+            h: "What can the URL Encoder and Decoder not do?",
+            p: ["The URL Encoder and Decoder converts text one level at a time, with UTF-8 as the only character set. Its limits:"],
+            list: [
+              "Other character sets: bytes from Latin-1 or Windows-1252 pages, such as %E9 for é, are not valid UTF-8 and are left encoded.",
+              "Domain names: encodeURI percent-encodes non-ASCII letters in a host name, but browsers write internationalised domain names in punycode instead, for example xn--caf-dma.com for café.com. The URL Parser shows the punycode form of a host.",
+              "Form encoding: the encoders always write %20 for a space, never +.",
+              "Line breaks inside a value: each line is converted on its own, so a value that spans several lines is split.",
+              "HTML entities: an ampersand written as &amp; in a sitemap or an HTML attribute is entity escaping, which the sitemaps.org protocol requires for five characters. It is not percent-encoding, and this tool does not convert entities.",
+              "Checking links: the tool only rewrites text. To see whether an encoded address loads, use the HTTP Status Code Checker.",
+            ],
+          },
         ],
         faq: [
-          ["What is the difference between %20 and + for a space?", "%20 is valid everywhere in a URL. The plus sign means a space only inside a query string submitted from a form. In a path, a plus is a literal plus. Tick the option if your text comes from form data."],
-          ["Why do I see %25 in my URL?", "%25 is an encoded percent sign. It appears when an already encoded URL is encoded again, turning %20 into %2520. Decode twice to recover the original, and fix the code that encodes twice."],
-          ["Should URLs with non-English characters be encoded?", "Browsers and servers encode them automatically, and search engines understand both forms. Use the encoded form in sitemaps, redirects and anywhere a tool expects plain ASCII."],
+          ["What is the difference between %20 and + for a space?", "%20 means a space anywhere in a URL. A + means a space only in form-encoded data, such as a query string submitted by an HTML form, and in a path it is a literal plus sign. The URL Encoder and Decoder always encodes a space as %20 and decodes + as a space only when you tick Treat + as a space when decoding."],
+          ["Why do I see %25 in my URL?", "%25 is an encoded percent sign. It appears when an address that is already encoded is encoded a second time, so %20 becomes %2520. Decode the address twice to recover the original, and fix the code or plugin that encodes it twice, since RFC 3986 says a string must not be encoded more than once."],
+          ["Should URLs with non-English characters be encoded?", "Yes, in the path and the query. Google's URL structure guide says characters in the non-ASCII range should be percent encoded, and browsers encode them automatically when they send a request. Use the encoded form in sitemaps, redirects and anywhere a system expects plain ASCII. Domain names are the exception: they use punycode, such as xn--caf-dma.com, not percent-encoding."],
+          ["What is the difference between encodeURI and encodeURIComponent?", "encodeURIComponent escapes every reserved character, including / ? & = and #, so it suits a single value placed inside a URL. encodeURI leaves ; / ? : @ & = + $ , and # untouched, so it suits a whole address. Neither escapes A to Z, a to z, 0 to 9 or - _ . ! ~ * ' ( ). In the URL Encoder and Decoder they are the Encode a value and Encode a full URL actions."],
+          ["Why does decoding fail with a malformed URI sequence error?", "decodeURIComponent throws that URIError when a % is not followed by two hexadecimal digits, or when the decoded bytes are not valid UTF-8. Common causes are a literal percent sign such as 100%, an address cut off in the middle of a sequence, and text encoded in Latin-1. The URL Encoder and Decoder catches the error, decodes the valid runs and leaves the rest as typed."],
         ],
       },
       privacy: "Text is converted in your browser. Nothing is sent to our server.",
     },
     {
       slug: "url-list-cleaner", name: "URL List Cleaner", kind: "C",
-      lead: "Clean a list of URLs in one pass: remove duplicates, strip tracking parameters and fragments, normalise case and trailing slashes, and sort.",
+      lead: "Clean a list of URLs in one pass: strip tracking parameters and fragments, switch to https, set www and trailing slashes, remove duplicates and sort.",
       fields: [
         { id: "urls", label: "URLs", hint: "one per line", type: "textarea", rows: 8, value: "https://Example.com/Blog/Post-One/?utm_source=x&utm_medium=email\nhttp://example.com/blog/post-one\nhttps://example.com/blog/post-two/#comments\nhttps://www.example.com/shop/?color=blue&fbclid=abc123\nhttps://example.com/blog/post-two/\nexample.com/about\nnot a url" },
         { id: "params", label: "Query parameters", type: "select", half: true, value: "tracking", options: [["keep", "Keep all"], ["tracking", "Remove tracking parameters"], ["all", "Remove all parameters"]] },
@@ -2075,15 +3334,75 @@
           { note: "The scheme and host are always lower-cased, since they are not case sensitive. Paths are only lower-cased if you tick the option, because /Page and /page can be different pages. Duplicates are found after the other changes are applied." },
         ];
       },
+      guideUpdated: "December 2026 against RFC 3986 (URI Generic Syntax), the WHATWG URL Standard and Google Search Central guidance on URL structure and duplicate URLs",
       guide: {
         about: [
-          "URL lists exported from crawlers, analytics, backlink tools and spreadsheets are full of near duplicates: the same page with and without tracking tags, with a fragment, in http and https, with different capitalisation of the domain. This tool normalises every line by the rules you choose and removes the duplicates that remain.",
-          "It recognises the common tracking parameters, including utm tags, gclid, fbclid and msclkid, and can strip only those or every parameter. Lines that are not web addresses are set aside and listed separately. Everything runs in your browser, so large lists are handled quickly and nothing is uploaded.",
+          "The URL List Cleaner is a free Passive Array tool, with no sign-up, that tidies a list of URLs line by line and then removes the duplicates that remain. Lists exported from crawlers, analytics, backlink tools and spreadsheets are full of near duplicates: the same page with and without utm tags, with a #fragment, in http and https, or with the domain in capitals. The tool runs in your browser, so nothing is uploaded and long lists are handled quickly.",
+          "Each line is read in the same way. Blank lines are skipped and spaces at either end are trimmed. Only the text before the first space or comma is used, so a spreadsheet row gives its first column, and quotation marks or angle brackets around the address are removed. A line with no scheme gets https:// in front. The line counts as a URL when the browser's URL API, which implements the WHATWG URL Standard, accepts it, the scheme is http or https and the host name contains a dot. Every other line is listed under Lines skipped because they are not URLs, up to 200 of them.",
+          "The URL API also normalises every address before your options apply, in the ways RFC 3986 describes for http URLs. It lower-cases the scheme and the host, writes internationalised domain names in punycode (xn--), drops a default port such as :443 on https, resolves dot segments so /x/../y becomes /y, gives a bare domain the path /, and percent-encodes spaces in the path. It never changes the case of the path or the query.",
+        ],
+        how: [
+          "Paste the URLs into the box, one per line. The box starts with a seven line sample, and the result updates as you change anything.",
+          "Choose what to do with Query parameters (Keep all, Remove tracking parameters or Remove all parameters), Trailing slash (Leave as is, Add or Remove), www (Leave as is, Remove www or Add www) and Order (Original order, A to Z, or By domain, then path).",
+          "Tick or untick the four switches: Change http to https, Remove fragments and Remove duplicates start ticked, and Lower-case the path starts unticked.",
+          "Read the figures, then copy the Clean list or download it as clean-urls.txt, and check the lines that were skipped.",
+        ],
+        sections: [
+          {
+            h: "What normalisation steps does the URL List Cleaner apply?",
+            p: ["The URL List Cleaner applies its steps in a fixed order, and duplicates are found only after every other change. With the default settings it switches to https, removes fragments and tracking parameters, and removes duplicates. The steps:"],
+            list: [
+              "Parse: the URL API lower-cases the scheme and host and applies the other fixed normalisation described under How the URL List Cleaner works.",
+              "Scheme: Change http to https rewrites every http address as https.",
+              "www: Remove www deletes a leading www. from any host. Add www puts www. in front only when the host is a bare registrable domain, such as example.com or example.co.uk, and never in front of another subdomain such as blog.example.com.",
+              "Fragment: Remove fragments deletes everything from the # onwards.",
+              "Parameters: Remove tracking parameters drops only the parameters whose decoded name is on the tracking list, ignoring letter case, and keeps the rest in their original order and encoding. Remove all parameters deletes the whole query string.",
+              "Path case: the path is lower-cased only when Lower-case the path is ticked. The query is never lower-cased.",
+              "Trailing slash: Add puts a / at the end of the path unless the last segment looks like a file name, meaning it ends in a dot and 1 to 6 letters or digits, as in /page.html. Remove deletes trailing slashes but keeps the single / of a homepage.",
+              "Duplicates: Remove duplicates keeps the first copy of each finished address and drops any later copy with exactly the same text.",
+              "Order: A to Z sorts by plain character codes, so capital letters come before small ones. By domain, then path sorts by host name with any www. ignored, then by path.",
+            ],
+          },
+          {
+            h: "Which parameters does the URL List Cleaner treat as tracking?",
+            p: [
+              "The URL List Cleaner treats a parameter as tracking when its name is on a fixed list of campaign tags and click identifiers. Google's URL structure guide calls referral parameters of this kind parameters that do not change the content and recommends trimming them. The list, as of December 2026, is: any name starting with utm_, pk_, mtm_ or piwik_, plus gclid, gclsrc, gbraid, wbraid, dclid, fbclid, msclkid, ttclid, twclid, li_fat_id, yclid, igshid, srsltid, mc_cid, mc_eid, _ga, _gl, _hsenc, _hsmi, __hssc, __hstc, __hsfp, hsctatracking, mkt_tok, oly_anon_id, oly_enc_id, s_cid, vero_id, vero_conv, ref_src, si, spm, scid, cmpid, zanpid and epik.",
+              "Parameters that can change what a page shows, such as page, color, size or q, are kept. A few names on the list, such as si, spm, scid and cmpid, are short enough that a site could use them for content, so choose Keep all if you are unsure what a parameter does on your own site.",
+            ],
+          },
+          {
+            h: "How does the URL List Cleaner decide that two URLs are duplicates?",
+            p: [
+              "The URL List Cleaner treats two URLs as duplicates only when the finished addresses are exactly the same text, letter for letter. Because the URL API has already lower-cased the scheme and host, Example.com and example.com match. The path and the query keep their case, so /Blog/ and /blog/ stay as two URLs. That follows RFC 3986, which says the scheme and host are case-insensitive and the other parts are case-sensitive, and Google, whose URL structure guide says Google Search treats /APPLE and /apple as distinct URLs.",
+              "Some addresses that point to the same page are not merged: the same parameters in a different order (?a=1&b=2 and ?b=2&a=1), percent sequences in different letter case (%c3%a9 and %C3%A9, which RFC 3986 calls equivalent), and versions with and without a trailing slash, www or https when those options are left as they are. Choose the www, Trailing slash and https options that match your site before you rely on the duplicate count.",
+            ],
+          },
+          {
+            h: "Example: what does the URL List Cleaner do with its sample list?",
+            p: [
+              "The URL List Cleaner's sample list has seven lines, and with the default settings the result is 7 lines in, 5 clean URLs out, 1 duplicate removed, 4 URLs changed, parameters stripped from 2 URLs and 1 line that is not a URL. The two utm tags are removed from the first line and its host is lower-cased, giving https://example.com/Blog/Post-One/. The http line becomes https://example.com/blog/post-one. The #comments fragment is removed, which makes https://example.com/blog/post-two/ appear twice, so the second copy is dropped. fbclid is removed from the shop address and color=blue is kept. example.com/about gets https:// in front, and the line not a url is skipped.",
+              "The first two clean URLs differ only in path case and a trailing slash, so they stay separate. Tick Lower-case the path and set Trailing slash to Remove, and they merge into one, but only do that if the site serves both versions as the same page.",
+            ],
+          },
+          {
+            h: "What can the URL List Cleaner not do?",
+            p: ["The URL List Cleaner rewrites text and never contacts the sites in the list. Its limits:"],
+            list: [
+              "No checks of the live pages: it does not test whether an address loads, follow redirects or read canonical tags. The HTTP Status Code Checker tests up to 50 URLs at a time.",
+              "No sorting of parameters and no percent-encoding normalisation, so URLs that differ only in parameter order or in the letter case of %XX sequences count as different.",
+              "One address per line: only the text before the first space or comma is read, so a second URL on the same line is ignored.",
+              "Only web addresses: schemes other than http and https, and hosts without a dot such as localhost, are skipped.",
+              "A rough registrable domain for Add www: the tool treats the last two labels as the domain, or the last three when the second to last label is co, com, org, net, gov, ac, edu, or, ne or go and the last label has two letters. Hosts under other multi-part suffixes may not get www.",
+              "File detection for Add: a last segment that ends in a dot and 1 to 6 letters or digits is treated as a file, so an address such as /v1.2 does not get a trailing slash.",
+            ],
+          },
         ],
         faq: [
-          ["Which parameters count as tracking?", "The utm family, click identifiers from Google, Meta, Microsoft, TikTok, LinkedIn and X, and tags from common email and analytics platforms such as HubSpot, Mailchimp and Matomo. Parameters that can change page content, like page or color, are kept."],
-          ["Is it safe to lower-case the path?", "Only if you know the site treats paths as case insensitive. On most servers a different case is a different URL, so the option is off by default."],
-          ["Does it check whether the URLs work?", "No. It only tidies the text. Paste the clean list into the HTTP status code checker to test the addresses."],
+          ["Which parameters count as tracking?", "Campaign tags and click identifiers: every utm_ parameter, click IDs such as gclid, fbclid, msclkid, ttclid and li_fat_id, email and analytics tags from platforms such as Mailchimp (mc_cid, mc_eid), HubSpot (_hsenc, __hstc) and Matomo (pk_ and mtm_), and a few others. Parameters that can change page content, like page or color, are kept."],
+          ["Is it safe to lower-case the path?", "Only when you know the site serves every letter case of a path as the same page. RFC 3986 treats the path as case-sensitive and Google Search treats /APPLE and /apple as distinct URLs, so the URL List Cleaner leaves Lower-case the path unticked by default."],
+          ["Does the URL List Cleaner check whether the URLs work?", "No. The URL List Cleaner only tidies the text and never requests the addresses. Paste the clean list into the HTTP Status Code Checker, which tests up to 50 URLs at a time and shows where each redirect ends."],
+          ["Does it treat www and non-www as the same URL?", "Only when you ask it to. With www set to Leave as is, https://www.example.com/ and https://example.com/ count as different URLs. Choose Remove www or Add www to match the version your site uses, and they become duplicates."],
+          ["How many URLs can the URL List Cleaner handle?", "The URL List Cleaner sets no fixed limit, because the list is processed in your browser. Very long lists depend on your device's memory. The list of skipped lines shows the first 200."],
         ],
       },
       privacy: "The list is cleaned in your browser. Nothing is sent to our server.",

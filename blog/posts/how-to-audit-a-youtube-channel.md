@@ -2,6 +2,7 @@
 title: How to audit a YouTube channel (yours or anyone's)
 description: A step-by-step YouTube channel audit with a 20-point scoring checklist: Studio checks for your channel, public-data checks for any other, and a report template.
 date: 2026-11-01
+updated: 2026-12-22
 keyword: how to do youtube channel audit
 category: Growth
 tools: youtube-channel-quality-checker, youtube-engagement-rate-calculator, youtube-channel-comparison
@@ -15,9 +16,9 @@ This guide gives you both versions as a step-by-step framework with a scoring ch
 
 If you only want to know which public numbers exist and how exact they are, start with [how to check any YouTube channel's stats](../how-to-check-any-youtube-channel-stats/). This article goes further: it turns those numbers, and Studio's private ones, into a repeatable audit.
 
-## What a YouTube channel audit covers
+## What does a YouTube channel audit cover?
 
-Every audit, inside or outside, answers the same six questions. Only the evidence changes.
+A YouTube channel audit answers six questions: is the channel in good standing, is YouTube showing the videos, do people click, do people keep watching, does the audience come back, and is the channel consistent and growing. Every audit, inside or outside, answers the same six; only the evidence changes.
 
 | Question | Own channel: where to look | Any channel: public evidence |
 |---|---|---|
@@ -30,9 +31,9 @@ Every audit, inside or outside, answers the same six questions. Only the evidenc
 
 The outside audit has real blind spots. Watch time, click-through rate, traffic sources, demographics and revenue are only in the owner's Studio. A good outside audit says so instead of pretending.
 
-## Before you start: set up a fair comparison
+## How do you set up a fair YouTube channel audit?
 
-Three rules keep an audit honest.
+A fair YouTube channel audit uses a fixed time window, compares the channel with itself before other channels, and audits Shorts and long-form videos separately.
 
 1. **Pick a fixed window.** For your own channel, compare the last 90 days with the 90 days before. For an outside audit, use the last 10 public uploads, which is what our tools use.
 2. **Compare the channel with itself first.** YouTube's Help page on click-through rate says half of all channels and videos fall between 2% and 10%, and advises looking at trends over time rather than single snapshots. The same goes for every metric: your channel's own median is a better baseline than someone else's channel.
@@ -42,7 +43,7 @@ One more thing to note for 2026: the YouTube Data API reference says that starti
 
 ## Part 1: auditing your own channel in YouTube Studio
 
-Work through these steps in order. Each ends with a score for the checklist further down.
+To audit your own YouTube channel, work through seven steps in YouTube Studio in order: standing and alerts, reach, packaging, retention, audience, content portfolio and consistency. Each step ends with a score for the checklist further down.
 
 ### Step 1: check standing and alerts
 
@@ -88,7 +89,7 @@ Count uploads per month over the window. YouTube says view growth is not correla
 
 ## Part 2: auditing any channel from public data
 
-Use this for a competitor, a creator you might sponsor, a client's channel before you get Studio access, or a channel you want to learn from. Everything here is public, through the official YouTube Data API.
+To audit any YouTube channel from public data, collect its numbers, check engagement, reach and growth, benchmark it against peers and look for distortions. Use this for a competitor, a creator you might sponsor, a client's channel before you get Studio access, or a channel you want to learn from. Everything here is public, through the official YouTube Data API.
 
 ### Step 1: collect the numbers
 
@@ -128,7 +129,7 @@ Put the channel next to two peers of similar size and topic in [compare YouTube 
 
 Before you trust the score, check for the things that bend it:
 
-- **One viral video in the last 10.** It inflates average views and can lower engagement. Look at the per-video table for an outlier.
+- **One viral video in the last 10.** It inflates average views and can lower engagement. Look at the per-video table for an outlier, or list up to 200 recent uploads with views, likes and comments in the [YouTube channel video exporter](../../creator-tools/youtube-channel-video-exporter/).
 - **A recent pause.** Consistency uses the last 10 upload dates, so check the date of the newest upload.
 - **Hidden numbers.** Comments turned off removes half the engagement formula.
 - **Mixed formats.** A switch between Shorts and long-form changes engagement and views per subscriber on its own.
@@ -137,7 +138,7 @@ If you are auditing a creator before paying for a sponsorship, [how to vet a cre
 
 ## The YouTube channel audit scoring checklist
 
-Score each line 0, 1 or 2 points. The thresholds are our suggested rules, not YouTube's, and they compare the channel mainly with itself.
+The YouTube channel audit scoring checklist has 10 lines worth 0, 1 or 2 points each, for a total out of 20. The thresholds are Passive Array's suggested rules, not YouTube's, and they compare the channel mainly with itself.
 
 ### Own channel (Studio data)
 
@@ -173,9 +174,9 @@ Add up the 10 lines for a score out of 20. As a rough guide: 16 to 20 is a healt
 
 ![Four cards explaining audit scores: 16 to 20 healthy, 10 to 15 one or two problems, under 10 rethink, repeat in 90 days](youtube-channel-audit-score-bands.webp "A rough guide to the 20-point audit score.")
 
-## A worked example
+## Worked example: an outside audit of an 80,000-subscriber channel
 
-Say you audit a channel from outside. These numbers are made up. It has 80,000 subscribers, the last 10 uploads average 6,000 views, engagement by views is 3.1%, and it posts about twice a month. Lifetime views divided by video count is 14,000.
+This worked example audits a made-up channel from outside. The channel has 80,000 subscribers, the last 10 uploads average 6,000 views, engagement by views is 3.1%, and it posts about twice a month. Lifetime views divided by video count is 14,000.
 
 - Engagement 3.1%: **1 point**.
 - Views per subscriber 7.5%: under 10%, and the channel is not search-driven, so **0 points**.
@@ -190,7 +191,7 @@ Total: 11 out of 20. The audit points to one finding: older videos carry the cha
 
 ## A YouTube channel audit report template
 
-Keep the report short enough to act on. One page is enough.
+A YouTube channel audit report needs six parts on one page, short enough to act on: the channel and window, the score, three findings, three actions, what the audit could not see, and the next audit date.
 
 1. **Channel and window.** Name, link, dates covered, own or outside audit.
 2. **Score.** Total out of 20 and the 10 line scores.
@@ -201,7 +202,9 @@ Keep the report short enough to act on. One page is enough.
 
 Once the audit has found the weak spot, [how to get more views on YouTube](../how-to-get-more-views-on-youtube/) groups fixes by the problem they solve.
 
-## Common audit mistakes
+## What are common YouTube channel audit mistakes?
+
+The common YouTube channel audit mistakes are comparing with famous channels, trusting one snapshot, treating estimates as data, auditing without fixing, and reading subscribers first:
 
 - **Comparing with famous channels.** Their numbers say nothing about your audience. Compare with your own median and with peers of a similar size.
 - **Trusting one snapshot.** One day's numbers can be distorted by a single video. Use a window.
