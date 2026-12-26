@@ -540,47 +540,66 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against Google Search Central's crawlable links and outbound link qualification documentation",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central's link best practices and its guide to qualifying outbound links",
+      guideSources: [
+        { name: "Google Search Central: SEO link best practices", url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable" },
+        { name: "Google Search Central: Qualify outbound links", url: "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" },
+      ],
       guide: {
         about: [
-          "The Link Extractor is a free Passive Array tool that fetches one live web page and exports every http and https link in its HTML as a table: the full destination URL, the anchor text, whether the link is internal or external, and its rel attribute, such as nofollow, sponsored or ugc. The same links are also given as a plain list of URLs, one per line. The tool suits SEOs, site owners and developers who need a page's links as data: to audit where a page sends visitors, to collect URLs for a status code check, or to see how another site links between its pages. It needs no account.",
-          "The Link Extractor reads the a elements that have an href attribute in the HTML the server returns, and turns relative addresses into full URLs. Links that only jump within the page, such as #top, and mailto, tel, sms, javascript and data links are skipped. A link counts as internal when it shares the page's registered domain, so a link from www.example.com to shop.example.com is internal. Google Search Central's crawlable links documentation says Google can generally crawl a link only when it is an a element with an href attribute, which is the same markup the Link Extractor reads.",
-          "The results show five counts (Links on page, Internal, External, External domains and Nofollow), a Links table that downloads as links.csv, and a Plain URL list that downloads as urls.txt. The Show menu and the Remove duplicate URLs box filter the table and the URL list, while the five counts always cover every link on the page. Passive Array's server fetches the page when you run the check and stores nothing.",
+          "This tool fetches a page and lists every link in its HTML: the full address, the anchor text, whether it stays on the same site, and any rel attributes such as nofollow. Filter to internal or external links, remove duplicates, and download the result as a CSV or a plain list of URLs.",
+          "It is useful for auditing where a page sends its visitors and its link value, for collecting URLs to feed into a status checker, and for studying how a competitor links between its pages.",
         ],
         how: [
-          "Enter the page address in Page URL, for example https://example.com/blog/raised-beds/.",
-          "Choose All links, Internal only or External only in Show. Changing Show after the first result runs the extraction again.",
-          "Leave Remove duplicate URLs ticked to list each destination once, or untick it to keep every occurrence, such as a Home link in both the menu and the footer.",
-          "Select Extract links.",
-          "Download links.csv for a spreadsheet, or copy the Plain URL list and paste up to 50 of the URLs into the HTTP Status Code Checker on Passive Array to find redirects and broken targets.",
+          "Enter the full address of a page, including https://. The tool fetches its HTML from this site's server and follows any redirects.",
+          "Choose what to Show: all links, internal only or external only. Leave Remove duplicate URLs ticked for a list of distinct addresses, or untick it to see every link, including repeats in menus and footers.",
+          "Read the stats row, then the table of URL, anchor text, type and rel value.",
+          "Download the CSV, or copy the plain URL list into a status code or broken link checker.",
         ],
         sections: [
           {
-            h: "What does the Link Extractor report for a sample page?",
-            p: ["On a sample blog post at https://example.com/blog/raised-beds/ with 13 links in its HTML, the Link Extractor counts 11, because the Back to top jump link and the mailto email link are skipped.", "With the default settings, All links and Remove duplicate URLs ticked, the Links table has 10 rows, because the Home link appears in both the menu and the footer. Internal only lists 6 rows and External only lists 4. The Instagram link in the footer wraps an image with no text, so its anchor text reads [image] Example on Instagram, taken from the image's alt text. The five counts, which stay the same whatever the settings:"],
-            list: ["Links on page: 11.", "Internal: 7, including a link to shop.example.com, which shares the example.com domain.", "External: 4, to rhs.org.uk, tools.example.net, forum.gardeners.org and instagram.com.", "External domains: 4.", "Nofollow: 1, a paid link marked rel=\"sponsored nofollow\". A forum link marked rel=\"ugc\" shows ugc in the Rel column but is not counted as nofollow."],
+            h: "What does the extractor count as a link?",
+            p: [
+              "It reads every a element with an href attribute, which is what Google crawls. Google's [link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) say that generally, Google can only crawl a link if it is an a HTML element with an href attribute, and that most links in other formats won't be parsed and extracted by its crawlers. Buttons and other elements that act as links through JavaScript are not listed, because they are not links in the HTML.",
+              "Relative addresses are resolved against the page address, and only http and https links are kept. Links that start with a hash are left out, and so are javascript, mailto, tel, sms and data links. A link is internal when it points to the same registrable domain, so links between www.example.com and blog.example.com count as internal. When a link wraps an image and has no text, its anchor text is shown as [image] followed by the image's alt text.",
+              "On the passivearray.com home page in December 2026, the extractor found:",
+            ],
+            table: {
+              head: ["Measure", "passivearray.com home page"],
+              rows: [
+                ["Links on the page", "202"],
+                ["Distinct URLs, with duplicates removed", "110"],
+                ["Internal", "202"],
+                ["External", "0"],
+                ["Marked nofollow", "9 links to 4 distinct URLs"],
+              ],
+            },
+            after: ["The nofollow links all lead to pages for signed in users: the dashboard, log in, sign up and account pages."],
           },
           {
-            h: "What do nofollow, sponsored and ugc mean in the Link Extractor's Rel column?",
-            p: ["The Rel column shows each link's rel attribute as written, in lower case, and the Link Extractor's Nofollow count includes only links whose rel contains nofollow. Google says several rel values can be combined in a space- or comma-separated list, that links marked with these values will generally not be followed, and that the linked pages may still be found through other means, such as sitemaps or links from other sites. To stop Google fetching a page on your own site, Google recommends a robots.txt disallow rule rather than nofollow on internal links.", "Google Search Central's guidance on qualifying outbound links defines the three values:"],
-            list: ["sponsored: links that are advertisements or paid placements.", "ugc: links in user-generated content, such as comments and forum posts.", "nofollow: other links where you would rather Google not associate your site with, or crawl the linked page from, your site."],
+            h: "How should you read anchor text?",
+            p: [
+              "Anchor text is the visible text of a link, and Google's guidance says it tells people and Google something about the page you're linking to. The same page asks for anchor text that is descriptive, reasonably concise, and relevant to the page that it's on and to the page it links to. Sort the CSV by anchor text to find links labelled click here or read more, bare URLs, and labels that say nothing about where they go.",
+              "The extractor shows the text exactly as it stands in the HTML, which can expose markup problems the eye skips over. On the passivearray.com home page a banner link with a New badge reads NewComment Audit, because the badge and the link text sit in neighbouring elements with no space between them. The browser draws them apart, but the text in the HTML runs them together.",
+              "Google also says it can use an image's alt text as anchor text when a link wraps an image. A row that shows [image] with nothing after it is a link with no text at all for readers or search engines to go on.",
+            ],
           },
           {
-            h: "When should I use the Link Extractor instead of the Anchor Text Extractor?",
-            p: ["Use the Link Extractor when you need the destinations: every URL with its type and rel value, ready to export. Use the Anchor Text Extractor on Passive Array when you need the wording: how often each anchor phrase repeats and which links use generic text such as click here. The Link Extractor shows each link's anchor text but does not count phrases or flag generic anchors, and the Anchor Text Extractor does not show where links point.", "Typical Link Extractor jobs are listing every external domain a page links to before a content review, checking that paid links carry rel=\"sponsored\", collecting a page's internal links to test for redirects or 404 errors, and exporting a competing page's internal links to see which pages it treats as important. Google's crawlable links documentation says every page you care about should have a link from at least one other page on your site, and that linking to other sites, for example to cite sources, is nothing to be scared of."],
-          },
-          {
-            h: "What are the limits of the Link Extractor?",
-            p: ["The Link Extractor lists one page's links as they appear in its HTML. Other limits:"],
-            list: ["Links added by JavaScript after the page loads are not in that HTML, so they are not listed, although Google says JavaScript-inserted links can be crawlable.", "Elements that act as links without an href attribute, such as an a element with only an onclick handler or a span with an href, are not listed. Google's crawlable links documentation says Google cannot reliably extract those either.", "Links are not tested: the Link Extractor does not report status codes, redirects or broken targets.", "Internal means the same registered domain, so links to other subdomains count as internal even when the site treats a subdomain as separate.", "Navigation, footer and body links are listed together, in page order.", "The table shows up to 500 rows on screen, and the CSV download has every row. Each request waits up to 9 seconds, follows up to 8 redirects and reads the first 1,500 KB of HTML."],
+            h: "What do the rel values mean?",
+            p: [
+              "The Rel column shows each link's rel attribute as written. Google's [guide to qualifying outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) recommends sponsored for paid and affiliate links and ugc for user generated content such as comments and forum posts, and says to use nofollow when other values don't apply and you'd rather Google not associate your site with, or crawl the linked page from, your site.",
+              "The same guide says that for links within your own site you should use the robots.txt disallow rule instead. Nofollow on internal links, like the account links above, is therefore not the documented way to keep those pages from being crawled: robots.txt is, and noindex on the pages themselves is the way to keep them out of the index.",
+              "The Nofollow figure in the stats counts links whose rel includes nofollow. It ignores a page wide nofollow set in the robots meta tag; the nofollow link checker reports that, along with separate counts of sponsored and ugc links.",
+            ],
           },
         ],
         faq: [
-          ["What counts as an internal link?", "The Link Extractor counts a link as internal when it points to the same registered domain as the page, including its subdomains. A link from blog.example.com to www.example.com is internal, and a link to example.net is external."],
-          ["Why are some links missing from the Link Extractor?", "The Link Extractor reads the HTML the server sends. Links added by JavaScript after the page loads, links without an href attribute, in-page jump links such as #top, and mailto, tel, sms, javascript and data links are not listed."],
-          ["Do the counts change when I filter the list?", "No. Links on page, Internal, External, External domains and Nofollow always count every link on the page, including duplicates. The Show menu and the Remove duplicate URLs box change only the Links table and the Plain URL list."],
-          ["Does the Link Extractor count sponsored and ugc links as nofollow?", "Only when the rel attribute also contains nofollow. A link with rel=\"sponsored\" or rel=\"ugc\" alone appears in the Rel column but not in the Nofollow count. Google's outbound link guidance says links marked with any of the three values will generally not be followed."],
-          ["Is there a limit on how many links the Link Extractor lists?", "The Link Extractor lists every link in the first 1,500 KB of a page's HTML, which covers thousands of links on most pages. The table shows the first 500 rows on screen, and the links.csv download holds all of them."],
+          ["What counts as an internal link?", "A link to the same registrable domain, including its subdomains. A link from blog.example.com to www.example.com is counted as internal."],
+          ["Why are some links missing?", "Links added by JavaScript after the page loads are not in the HTML the server sends, so they are not listed. Email, phone and in-page anchor links are left out on purpose."],
+          ["Is there a limit on links?", "No. Very large pages are read up to 1.5 MB of HTML, which covers thousands of links."],
+          ["Why do the stats show more links than the table?", "The stats count every link on the page, repeats included. With Remove duplicate URLs ticked the table lists each address once, which turned the 202 links on the passivearray.com home page into 110 rows. Untick the option to see every link."],
+          ["Does the tool open the links it finds?", "No. It reads one page and lists its links without visiting them. To check that they work, paste the plain URL list into a status code or broken link checker."],
         ],
       },
     },
@@ -1440,7 +1459,7 @@
     },
     {
       slug: "meta-description-generator", name: "Meta Description Generator", kind: "AI", button: "Generate descriptions",
-      lead: "Write meta description options for a page from a few facts about it, each checked against a 70 to 160 character range.",
+      lead: "Write meta description options for a page from a few facts about it, each checked against the length Google shows.",
       fields: [
         { id: "kw", label: "Main keyword or topic", type: "text", placeholder: "e.g. standing desk for small spaces", half: true },
         { id: "brand", label: "Brand name", hint: "optional", type: "text", half: true },
@@ -1468,42 +1487,67 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against Google Search Central's snippet documentation, Google's SEO Starter Guide and Google's September 2009 statement on meta tags in ranking",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central documentation on meta descriptions and snippets",
+      guideSources: [
+        { name: "Google Search Central: How to write meta descriptions", url: "https://developers.google.com/search/docs/appearance/snippet" },
+      ],
       guide: {
         about: [
-          "The Meta Description Generator is a free Passive Array tool that writes meta description options for a web page from four inputs: the main keyword or topic, an optional brand name, a one-line summary of what the page offers, and a call to action. A meta description is the HTML meta tag that summarises a page, and Google sometimes shows it as the snippet under the page's search result. Each option is listed with its character count and a Fits label. The tool suits site owners, writers and SEOs writing descriptions for new pages or replacing weak ones, and it needs no account.",
-          "The Meta Description Generator always builds options from six built-in templates, or from three when What the page offers is left empty. When Passive Array's AI writing service is available, AI-written options are listed first: the service is asked for six descriptions of 120 to 158 characters that contain the keyword once, state what the page offers using only the summary given, and end with the call to action. The note under the results says whether AI options are included.",
-          "The results are a Description options table with three columns, Description, Characters and Fits, which downloads as meta-descriptions.csv, and a note reminding you to keep only claims that are true for the page. Fits reads Yes from 70 to 160 characters, Short under 70 characters and Too long over 160 characters.",
+          "A meta description is the short summary of a page written into its HTML head, and Google sometimes shows it as the snippet under the result. This generator takes the page's main keyword, an optional brand name, a one line summary of what the page offers and a call to action, then writes several descriptions to choose from, each with its length and a fit check.",
+          "When the AI writer is available, it is asked for six descriptions of 120 to 158 characters that use the keyword once, state only what your summary says and end with your call to action. Template versions built from the same facts are always added: six when you describe the page, three when you leave that box empty. Duplicates are removed, so you see up to 12 options.",
+          "The Fits column marks anything over 160 characters as Too long and anything under 70 as Short. Those are this tool's working thresholds, since Google sets no length limit of its own.",
         ],
         how: [
-          "Enter the search phrase in Main keyword or topic, for example standing desk for small spaces.",
-          "Add a Brand name if you want it in some options. The brand is optional.",
-          "Describe the page in What the page offers with specific facts, for example 12 compact desks tested for stability, noise and price. Numbers and named features give better options than adjectives.",
-          "Choose a Call to action: Read the guide, Shop now, Compare prices, Get a free quote, Book online, Try it free or Learn more.",
-          "Select Generate descriptions, pick an option marked Yes, and edit it so every claim is true for the page.",
+          "Enter the Main keyword or topic the way a searcher would type it, such as standing desk for small spaces.",
+          "Describe the page in What the page offers with facts rather than adjectives: numbers, named features, what was tested or what is included.",
+          "Add a Brand name if you want it in some versions, and pick the Call to action that matches what the page lets people do.",
+          "Press Generate descriptions and read each option against the page. Drop any claim the page does not back up.",
+          "Polish your favourite so it reads naturally, paste it into your CMS's meta description field, and download the CSV to keep the alternatives.",
         ],
         sections: [
           {
-            h: "What does the Meta Description Generator write for a sample page?",
-            p: ["With the keyword standing desk for small spaces, the brand Northfield, the summary 12 compact desks tested for stability, noise and price, and the call to action Read the guide, the Meta Description Generator's templates return six options of 117 to 160 characters, all marked Yes. With What the page offers left empty, the same keyword and brand give three options of 95, 67 and 104 characters, and the 67-character option, the one that starts Northfield explains, is marked Short.", "The templates insert the keyword exactly as typed, so some options need a light edit: Everything you need to know about standing desk for small spaces and Northfield explains standing desk for small spaces both read better with the plural standing desks. The option that starts Compare your options adds Clear, current and free to use, wording the template writes for every page, so delete it unless it is true. The six options and their character counts:"],
-            list: ["Looking for a standing desk for small spaces? 12 compact desks tested for stability, noise and price. Read the guide. (117 characters)", "12 compact desks tested for stability, noise and price. Find the right standing desk for small spaces without the guesswork. Read the guide. (140 characters)", "Standing desk for small spaces: 12 compact desks tested for stability, noise and price. Read the guide at Northfield. (117 characters)", "Everything you need to know about standing desk for small spaces, in one place. 12 compact desks tested for stability, noise and price. Read the guide. (151 characters)", "Northfield explains standing desk for small spaces: 12 compact desks tested for stability, noise and price. Read the guide. (123 characters)", "Compare your options for standing desk for small spaces. 12 compact desks tested for stability, noise and price. Clear, current and free to use. Read the guide. (160 characters)"],
+            h: "How long should a meta description be?",
+            p: [
+              "There is no required length. Google's documentation on [writing meta descriptions](https://developers.google.com/search/docs/appearance/snippet) says there is no limit on how long one can be, but the snippet is truncated in search results as needed, typically to fit the device width. In practice about 150 to 160 characters usually shows in full on a desktop result, and less on a narrow phone, which is why this tool marks anything over 160 as Too long.",
+              "Use that as a reason to put the important words first, not as a target to fill. Place the facts that earn the click early, so a cut on mobile costs you only the call to action. The table shows template output for the tool's own example: keyword standing desk for small spaces, summary 12 compact desks tested for stability, noise and price, and call to action Read the guide.",
+            ],
+            table: {
+              head: ["Description", "Characters", "Fits"],
+              rows: [
+                ["Looking for a standing desk for small spaces? 12 compact desks tested for stability, noise and price. Read the guide.", "117", "Yes"],
+                ["12 compact desks tested for stability, noise and price. Find the right standing desk for small spaces without the guesswork. Read the guide.", "140", "Yes"],
+                ["Compare your options for standing desk for small spaces. 12 compact desks tested for stability, noise and price. Clear, current and free to use. Read the guide.", "160", "Yes, at the limit"],
+                ["Standing desks reviewed. Read the guide.", "40", "Short"],
+              ],
+            },
+            after: [
+              "The last line is a hand written example, not generator output. At 40 characters it says almost nothing about the page, which gives Google little reason to prefer it over a sentence taken from the page itself.",
+            ],
           },
           {
-            h: "What makes a good meta description, according to Google?",
-            p: ["Google's SEO Starter Guide says a good meta description is short, unique to one particular page and includes the most relevant points of the page, and describes it as typically a one- or two-sentence summary. Google Search Central's snippet documentation says snippets are primarily created from the page content itself, and that Google sometimes uses the meta description when it might give users a more accurate description of the page.", "The same snippet documentation says identical or similar descriptions on every page of a site are not helpful when individual pages appear in search results, and that descriptions made of long strings of keywords do not give users a clear idea of the page's content. Google says a product page's meta description can bring together key facts, such as price, age and manufacturer, that are scattered through the page, and that for large database-driven sites, where hand-written descriptions can be impossible, programmatic generation can be appropriate and is encouraged. Google said in September 2009 that it does not use the description meta tag in ranking, so a meta description earns its place through clicks, not rankings."],
+            h: "Will Google use the meta description I write?",
+            p: [
+              "Not always. Google says snippets are primarily created from the page content itself, and that it uses the meta description when that gives searchers a more accurate summary than text taken from the page. Because snippets are chosen to suit each search, one page can show your description for one query and a sentence from its body for another.",
+              "You improve the odds by describing the specific page accurately. Google asks for a unique description on each page, says identical or similar descriptions across a site are not helpful, and warns that descriptions made of long strings of keywords give users no clear idea of the page. For large database driven sites it encourages descriptions generated from page specific data, such as price, size or author, which is the approach this generator's templates take.",
+              "The same Google page explains how to show less: the nosnippet and max-snippet robots meta tags, and the data-nosnippet attribute for keeping parts of a page out of snippets.",
+            ],
           },
           {
-            h: "What are the limits of the Meta Description Generator?",
-            p: ["The Meta Description Generator writes from the facts you enter. It does not read the page, so it cannot check that a description matches the content. Other limits:"],
-            list: ["Fits counts characters only, against a 70 to 160 character range that is a Passive Array rule of thumb. Google sets no length limit and truncates snippets as needed to fit the device width. To measure an option in pixels for desktop and mobile results, paste it into the Meta Description Length Checker on Passive Array.", "The templates insert the keyword and the summary as typed, so grammar, articles and capital letters need checking.", "Two templates add fixed wording, without the guesswork and Clear, current and free to use, that is not true of every page.", "AI-written options appear only when Passive Array's AI writing service is available, and they still need checking against the page.", "The generator does not check whether another page on your site already uses the same description. To find repeats across up to 40 pages, use the Duplicate Title and Meta Description Finder on Passive Array."],
+            h: "Writing a description that earns the click",
+            p: [
+              "Lead with the answer to the search. For a comparison page, say how many options and what was compared; for a service page, say what, where and for whom. Use the keyword once so the searcher can see the page matches; repeating it adds nothing.",
+              "Make every claim true for the page. A description that promises a free quote on a page with no quote form, or 12 desks on a page that reviews 10, sends people straight back to the results. The generator only works from the facts you type, and the AI is told to use only your summary, but read every option before you publish it.",
+              "Edit for grammar. The templates drop your keyword into fixed sentences, so a keyword without an article can read awkwardly, as in Everything you need to know about standing desk for small spaces. Fix such lines by hand rather than bending the keyword to suit a template.",
+            ],
           },
         ],
         faq: [
-          ["What makes a meta description effective?", "An effective meta description is short, specific to one page and states the page's most relevant points, which is how Google's SEO Starter Guide describes a good one. Concrete facts, such as the number of products tested or a price, tell searchers more than adjectives. The Meta Description Generator builds its options from the facts you enter in What the page offers."],
-          ["Should the keyword be in the meta description?", "Using the main keyword once, naturally, keeps the description clearly matched to the search. Google's snippet documentation warns that descriptions made of long strings of keywords do not give users a clear idea of the page's content. Each template option from the Meta Description Generator contains the keyword once."],
-          ["Can I use the same meta description on several pages?", "No. Google Search Central's snippet documentation says identical or similar descriptions on every page of a site are not helpful when individual pages appear in search results. Write one description per page, and use the Duplicate Title and Meta Description Finder on Passive Array to catch repeats."],
-          ["Will Google show the meta description I write?", "Not always. Google's snippet documentation says snippets are primarily created from the page content, and that Google sometimes uses the meta description when it might describe the page more accurately. A specific, accurate description gives Google a better candidate to show."],
-          ["How long should a generated meta description be?", "Google sets no length limit and truncates snippets to fit the device width. The Meta Description Generator marks options from 70 to 160 characters as Yes, a Passive Array rule of thumb, and asks its AI writing service for 120 to 158 characters. Check the final choice in pixels with the Meta Description Length Checker on Passive Array."],
+          ["Should the keyword be in the meta description?", "Yes, once and naturally, so a searcher can see the page matches what they typed. Repeating it does not help, and Google warns that strings of keywords give users no clear idea of what the page is about."],
+          ["Can I use the same description on several pages?", "No. Google's guidance says identical or similar descriptions across a site are not helpful when pages appear in results. Write one for each page, and if time is short, start with the home page and your most visited URLs."],
+          ["Why does Google show different text from my meta description?", "Google builds most snippets from the page content and picks the text that best fits each search. It uses your description when it judges that more accurate, so an accurate, page specific description is the main lever you have."],
+          ["Is it fine to use AI written meta descriptions?", "Yes, if a person checks them. Google encourages generating descriptions programmatically where writing each by hand is impractical, as long as they are readable, varied and specific to the page. Check every claim before you publish."],
+          ["What makes a meta description effective?", "It says what is on this particular page, includes a specific fact or number, matches what the searcher wants and ends with a clear next step. Vague text that could describe any page gives Google little reason to show it."],
         ],
       },
     },

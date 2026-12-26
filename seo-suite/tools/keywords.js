@@ -36,7 +36,7 @@
   /* A suggestion tool built from an engine and a function that turns the seed into the queries to send. */
   function sugTool(o) {
     return {
-      slug: o.slug, name: o.name, kind: "A", button: o.button || "Get suggestions", lead: o.lead, guide: o.guide, guideUpdated: o.guideUpdated,
+      slug: o.slug, name: o.name, kind: "A", button: o.button || "Get suggestions", lead: o.lead, guide: o.guide, guideUpdated: o.guideUpdated, guideSources: o.guideSources, checkedOn: o.checkedOn,
       fields: [Object.assign({}, SEED, o.seed || {})].concat(o.fields || [F_GL, F_HL]),
       test: { q: o.testQ || "standing desk" },
       run: function (v, ctx) {
@@ -230,60 +230,69 @@
     sugTool({
       slug: "amazon-keyword-tool", name: "Amazon Keyword Tool", engine: "amazon", label: "Amazon suggestions", fields: [], testQ: "desk lamp",
       seed: { label: "Product keyword", placeholder: "e.g. desk lamp" },
-      lead: "Find the product searches Amazon.com suggests for a keyword and 12 extensions of it, for listings, ads and product research. Free, no sign-up.",
+      lead: "Find the product searches Amazon suggests for a keyword, for listings, ads and product research.",
       qs: function (s) { return [s, s + " ", s + " for", s + " with", s + " set", s + " small", s + " large", s + " a", s + " b", s + " c", s + " s", s + " m", s + " p", s + " w"]; },
       note: "Results are from Amazon.com in the United States.",
-      guideUpdated: "December 2026 against Amazon's Selling Partner API list of marketplace IDs",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Amazon's Sell on Amazon SEO guide and the Amazon Ads keyword targeting guide",
+      guideSources: [
+        { name: "Sell on Amazon: Amazon SEO, 7 ways to improve your product's search rankings", url: "https://sell.amazon.com/blog/amazon-seo" },
+        { name: "Amazon Ads: What is keyword targeting?", url: "https://advertising.amazon.com/library/guides/keyword-targeting" },
+      ],
       guide: {
         about: [
-          "The Amazon Keyword Tool from Passive Array is a free keyword research tool that collects the search suggestions Amazon.com shows shoppers for a product keyword and its extensions, and merges them into one deduplicated list to copy or download. Amazon's search box completes what a shopper types, so the list shows the product words buyers use: features, sizes, materials, uses and brands.",
-          "The Amazon Keyword Tool sends 13 queries for each seed: the seed on its own; the seed followed by for, with, set, small and large; and the seed followed by each of the letters a, b, c, s, m, p and w. Passive Array's server asks Amazon's completion service for up to 11 suggestions per query and removes duplicates and the seed itself, so one run lists at most 143 phrases.",
-          "Every query goes to the Amazon.com marketplace in the United States, marketplace ID ATVPDKIKX0DER in Amazon's Selling Partner API documentation. The Amazon Keyword Tool has no country menu, and a note under the results repeats that they come from Amazon.com in the United States. Passive Array stores nothing you type.",
+          "Shoppers on Amazon search differently from people on Google: the phrases are short, product led and close to a purchase. Amazon's search box suggests completions as shoppers type, so those suggestions show the words buyers actually use for a product.",
+          "This tool sends your product keyword to Amazon's suggestion service 14 times: on its own, with a trailing space, with for, with, set, small and large added, and followed by the letters a, b, c, s, m, p and w. Each request returns up to 11 suggestions. Duplicates and your seed are removed, and the rest are listed with their word count and the query that found them.",
+          "Results come from Amazon.com in the United States. They show what shoppers type, not how many of them type it, because the suggestion service returns phrases without search volumes.",
         ],
         how: [
-          "Type a Product keyword, such as desk lamp. A generic product name returns more than a brand or model number.",
-          "Press Get suggestions, or Try an example to run desk lamp.",
-          "Read the tiles: Suggestions (unique phrases), Average words, and Long-tail (phrases of four words or more).",
-          "Scan the table: Keyword is the suggested search, Words is its length, and Found by typing shows the query that produced it.",
-          "Download the CSV, or the Plain list as a text file with one keyword per line.",
+          "Type a Product keyword of one to three words, such as desk lamp.",
+          "Press Get suggestions.",
+          "Read the stats row: how many suggestions came back, their average length, and how many are long tail phrases of four words or more.",
+          "Scan the Found by typing column. Suggestions found through for describe buyers and uses, and those found through with describe features.",
+          "Download the CSV, or copy the plain list into your listing notes or campaign plan.",
         ],
         sections: [
           {
-            h: "What does the Amazon Keyword Tool return for desk lamp?",
+            h: "What does Amazon suggest for desk lamp?",
             p: [
-              "In a test on 22 December 2026, the Amazon Keyword Tool's example seed desk lamp returned 113 unique suggestions from 13 queries. Amazon sent 10 suggestions for 12 of the queries and 7 for desk lamp large. The phrases averaged 3.9 words, and 69 of them had four words or more.",
-              "The first rows, from the seed itself, included desk lamps for home office, small desk lamp, led desk lamp, desk lamps for office, rechargeable desk lamp and nail desk lamp. Those rows name a place (home office), a size (small), a technology (led, rechargeable) and a use most sellers would not guess (nail). Each kind of word is a candidate for a title, a bullet point or an ad group.",
+              "Run on 20 December 2026, the tool's test keyword desk lamp returned 112 unique suggestions, averaging 3.9 words, with 67 of them four words or longer. Grouped by the query that found them, they answer the questions a listing has to answer.",
+            ],
+            table: {
+              head: ["Query", "Example suggestions", "What it tells you"],
+              rows: [
+                ["desk lamp for", "desk lamp for kids, desk lamp for nail tech, desk lamp for home office, desk lamp for dorm, desk lamp for reading", "Who buys it and where it goes"],
+                ["desk lamp with", "desk lamp with wireless charger, desk lamp with magnifying glass, desk lamp with swing arm, desk lamp with remote", "Features shoppers look for"],
+                ["desk lamp set", "desk lamp set of 2, desk lamp set of 3, desk lamp set of 2 gold", "Pack sizes and finishes"],
+                ["desk lamp", "led desk lamp, rechargeable desk lamp, desk lamp with clamp", "The main product types"],
+              ],
+            },
+            after: [
+              "Suggestions shift with seasons and stock, so the same keyword returns a slightly different list next month. Rerun the tool before a listing refresh rather than reusing an old export.",
             ],
           },
           {
-            h: "How do you use Amazon keyword suggestions in a listing?",
-            p: ["Amazon keyword suggestions are the wording shoppers use, so they belong where both Amazon search and shoppers read them. Amazon's own rules for each listing field are in Seller Central help; check them before you publish. A common way to place the list:"],
-            list: [
-              "Put the main product phrase and the most important feature near the start of the title.",
-              "Work sizes, materials and uses from the list into the bullet points in plain sentences.",
-              "Use the remaining relevant words, such as synonyms and alternative spellings, in the backend search terms field.",
-              "Use the list as a starting set for a Sponsored Products campaign, then keep the search terms that convert.",
-              "Leave out other brands' names unless you sell that brand.",
+            h: "How to use Amazon suggestions in a product listing",
+            p: [
+              "Amazon's own [guide to Amazon SEO](https://sell.amazon.com/blog/amazon-seo) puts the product title character limit at 200 and recommends no more than 60, and names the product type, brand name and descriptive details such as colour or size as the things a title should highlight. Choose the one or two suggestions that best describe your product for the title, and keep the rest for the bullet points and description.",
+              "Only use a suggestion that is true of your product. A lamp without a clamp gains nothing from desk lamp with clamp in its copy, and shoppers who searched for that feature leave without buying.",
+              "Phrases found through for often make the best bullet point openers, because they name the buyer: one line saying a lamp suits a home office, a dorm and late night reading speaks to three audiences at once.",
             ],
           },
           {
-            h: "What are the limits of the Amazon Keyword Tool?",
-            p: ["The Amazon Keyword Tool shows what Amazon suggests, not how often shoppers search. It has these limits:"],
-            list: [
-              "No search volume, sales or ranking data. The order of suggestions is Amazon's choice, not a popularity ranking.",
-              "Amazon.com in the United States only. Spelling and wording differ on other Amazon marketplaces, so adapt them for each country.",
-              "Thirteen fixed queries. For a wider sweep, run the tool again on more specific seeds, such as led desk lamp.",
-              "Suggestions change with seasons and trends, so save the CSV if you need a record.",
-              "If one query gets no answer from Amazon, its rows are simply missing; the tool reports an error only when every query fails.",
+            h: "Using the list for Sponsored Products campaigns",
+            p: [
+              "In Amazon's [keyword targeting guide](https://advertising.amazon.com/library/guides/keyword-targeting), broad match shows ads for searches related to your keyword in any order, including variations, synonyms and related terms, while negative keywords stop ads appearing for specific search terms. The suggestion list helps with both. Specific long tail phrases make good manual keywords, and suggestions for things you do not sell, such as nail desk lamp for an office lamp, belong in your negative list.",
+              "The same guide suggests letting a campaign run for a couple of weeks, then using the search term report to learn which keywords perform best. Treat this list as the starting set and the search term report as the judge.",
             ],
           },
         ],
         faq: [
-          ["How do I use these keywords in a listing?", "Put the most important phrase near the start of the title, work features and uses into the bullet points in plain language, and put the remaining relevant terms in the backend search terms field. Check Amazon's Seller Central rules for each field first."],
-          ["Which Amazon marketplace does the Amazon Keyword Tool use?", "Amazon.com in the United States, marketplace ID ATVPDKIKX0DER. Wording differs between marketplaces, so adapt spellings and terms for other countries."],
-          ["How many keywords does one run return?", "At most 143 before duplicates are removed: 13 queries with up to 11 suggestions each. In a test on 22 December 2026, the seed desk lamp returned 113 unique keywords."],
-          ["Are Amazon keywords useful outside Amazon?", "Yes. They show buying language for any e-commerce product page and give ideas for Google Shopping titles and product copy. For web searches on the same product, compare them with the Google Autocomplete Keyword Tool."],
-          ["Does the Amazon Keyword Tool show search volume?", "No. Amazon's suggestions carry no counts, so the list shows wording only. Sellers who run Sponsored Products ads can see the searches that triggered their own ads in the search term report in Amazon Ads."],
+          ["How do I use these keywords in a listing?", "Put the most important phrase in the title, which Amazon caps at 200 characters and recommends keeping to about 60, then work others into the bullet points and description where they are true of the product."],
+          ["Do the suggestions show search volume?", "No. Amazon's suggestion service returns phrases, not counts. For real figures, run a Sponsored Products campaign and read its search term report."],
+          ["Are these keywords useful outside Amazon?", "Yes. They show buying language for any e-commerce page, and they work as ideas for Google Shopping and product page copy."],
+          ["Which Amazon marketplace is used?", "Amazon.com in the United States. Wording differs between marketplaces, so adapt spellings and terms for other countries."],
+          ["Why do I get only a few suggestions?", "Very specific or new product terms have few completions. Try a shorter, more common seed, such as lamp instead of a long product name, then combine the results with your own terms."],
         ],
       },
     }),
@@ -1484,7 +1493,6 @@
     {
       slug: "typo-keyword-generator", name: "Typo Keyword Generator", kind: "C",
       lead: "Generate the common misspellings of a keyword or brand name: missed, doubled and swapped letters, nearby keyboard keys and missing or extra spaces. Free, no sign-up.",
-      guideUpdated: "December 2026 against Google Ads Help on close variants and the Google Ads policies on trademarks and unacceptable business practices",
       fields: [{ id: "kw", label: "Keyword or brand", type: "text", value: "northfield" }, { id: "skip", label: "Missed letters", type: "checkbox", value: true, half: true }, { id: "dbl", label: "Doubled letters", type: "checkbox", value: true, half: true }, { id: "swap", label: "Swapped letters", type: "checkbox", value: true, half: true }, { id: "near", label: "Nearby keys", type: "checkbox", value: true, half: true }, { id: "space", label: "Missing and extra spaces", type: "checkbox", value: true, half: true }],
       run: function (v) {
         var k = v.kw.toLowerCase().replace(/\s+/g, " ").trim();
@@ -1502,6 +1510,7 @@
         if (v.space) { if (k.indexOf(" ") > -1) add(k.replace(/ /g, ""), "Missing space"); else for (var j = 3; j < k.length - 2; j++) if (j === Math.round(k.length / 2)) add(k.slice(0, j) + " " + k.slice(j), "Extra space"); }
         return [{ stats: [["Misspellings", rows.length]].concat(PA.count(rows.map(function (r) { return r[1]; })).map(function (c) { return [c[0], c[1]]; })) }, { title: "Misspellings of \"" + k + "\"", csv: "typos.csv", table: { head: ["Misspelling", "Type"], rows: rows, max: 1000 } }, { title: "Plain list", code: rows.map(function (r) { return r[0]; }).join("\n"), download: "typos.txt" }, { note: "Nearby keys are based on a QWERTY keyboard, and the first letter is left alone because people rarely mistype it. Search engines correct most misspellings, so do not write misspelt words into your pages." }];
       },
+      guideUpdated: "December 2026 against Google Ads Help on close variants and the Google Ads policies on trademarks and unacceptable business practices",
       guide: {
         about: [
           "The Typo Keyword Generator from Passive Array is a free tool, with no sign-up, that lists the likely misspellings of a keyword or brand name. People mistype in predictable ways: they miss a letter, hit one twice, swap two neighbouring letters, strike the key beside the one they meant, or join or split words. The Typo Keyword Generator applies each of those mistakes to every letter of your keyword and lists every unique result.",
@@ -1676,7 +1685,6 @@
     {
       slug: "search-operator-query-builder", name: "Search Operator Query Builder", kind: "C",
       lead: "Build advanced Google and Bing searches from a form: site:, intitle:, inurl:, exact phrases, OR, exclusions, file types and dates, plus recipes for SEO tasks.",
-      guideUpdated: "December 2026 against Google Search Help on refining searches, Google Search Central's overview of search operators and Microsoft's Bing advanced search help",
       fields: [{ id: "all", label: "Words to find", type: "text", value: "leather care", half: true }, { id: "exact", label: "Exact phrase", type: "text", value: "", half: true }, { id: "any", label: "Any of these words", hint: "space separated", type: "text", value: "", half: true }, { id: "none", label: "Exclude words", hint: "space separated", type: "text", value: "", half: true }, { id: "site", label: "On this site", type: "text", value: "", half: true, placeholder: "example.com" }, { id: "xsite", label: "Not on this site", type: "text", value: "", half: true, placeholder: "pinterest.com" }, { id: "intitle", label: "In the title", type: "text", value: "write for us", half: true }, { id: "inurl", label: "In the URL", type: "text", value: "", half: true }, { id: "filetype", label: "File type", type: "select", half: true, value: "", options: [["", "Any"], "pdf", "doc", "xls", "ppt", "txt", "csv"] }, { id: "after", label: "Published after", hint: "YYYY-MM-DD", type: "text", value: "", half: true }],
       run: function (v) {
         var q = [], t = function (s) { return String(s || "").trim(); }, host = function (s) { return t(s).replace(/^https?:\/\//i, "").replace(/\/+$/, ""); }, quote = function (s) { return /\s/.test(s) ? '"' + s + '"' : s; };
@@ -1699,6 +1707,7 @@
           { note: "Google treats operators as hints and can ignore them, and the result counts it reports are rough estimates. site: shows a sample of indexed pages, not a complete list; use Search Console for exact indexing data. The after: operator and filetype: also work in Bing with small differences." },
         ];
       },
+      guideUpdated: "December 2026 against Google Search Help on refining searches, Google Search Central's overview of search operators and Microsoft's Bing advanced search help",
       guide: {
         about: [
           "The Search Operator Query Builder from Passive Array is a free tool, with no sign-up, that writes an advanced search query from a form, so you do not have to remember operator syntax. Search operators are short commands typed into a search box that narrow the results: site: limits results to one website, a minus sign excludes a word, and quotation marks ask for an exact phrase. You fill in the boxes you need, and the Search Operator Query Builder joins them into one query you can copy or open in Google or Bing.",
@@ -2065,7 +2074,6 @@
     {
       slug: "seed-keyword-generator", name: "Seed Keyword Generator", kind: "AI", button: "Generate seed keywords",
       lead: "Get seed keywords for any niche in topic groups, such as buying, comparing, learning and problems, to start keyword research. No search volumes. Free, no sign-up.",
-      guideUpdated: "December 2026 against the tool's built-in templates and AI instructions, and Google Ads Help on Keyword Planner",
       fields: [{ id: "niche", label: "Niche, product or business", type: "text", placeholder: "e.g. handmade leather wallets", half: true }, { id: "audience", label: "Audience", hint: "optional", type: "text", placeholder: "e.g. men buying gifts", half: true }],
       test: { niche: "handmade leather wallets" },
       run: function (v, ctx) {
@@ -2083,6 +2091,7 @@
           ];
         });
       },
+      guideUpdated: "December 2026 against the tool's built-in templates and AI instructions, and Google Ads Help on Keyword Planner",
       guide: {
         about: [
           "The Seed Keyword Generator from Passive Array is a free tool, with no sign-up, that turns a niche, product or business into a list of seed keywords grouped by topic. Seed keywords are the short, broad phrases that keyword research starts from: you expand each seed in a suggestion or volume tool to find the longer phrases people search. The Seed Keyword Generator gives you a wide first set, so your research does not start from one angle only.",

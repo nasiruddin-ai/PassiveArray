@@ -734,6 +734,7 @@
         return ctx.lib("qrcode").then(function () {
           var make = typeof qrcode === "function" ? qrcode : (typeof window !== "undefined" && window.qrcode); // eslint-disable-line no-undef
           if (!make) throw new Error("The QR library did not load. Reload the page and try again.");
+          if (make.stringToBytesFuncs && make.stringToBytesFuncs["UTF-8"]) make.stringToBytes = make.stringToBytesFuncs["UTF-8"]; // the default keeps only the low byte of each character
           var qr = make(0, v.ec);
           qr.addData(text, "Byte"); qr.make();
           var n = qr.getModuleCount(), quiet = 4, total = n + quiet * 2, path = "";
@@ -751,83 +752,72 @@
           ];
         }, function () { return [{ note: "The QR code is drawn in your browser. If it does not appear, reload the page." }]; });
       },
-      guideUpdated: "December 2026 against the qrcode-generator library (version 2.0.4), Denso Wave's QR code pages and Google Business Profile Help on review links",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Denso Wave's QR code documentation and Google Business Profile Help",
+      guideSources: [
+        { name: "DENSO WAVE: QR Code standardization", url: "https://www.qrcode.com/en/about/standards.html" },
+        { name: "DENSO WAVE: Error correction feature", url: "https://www.qrcode.com/en/about/error_correction.html" },
+        { name: "DENSO WAVE: Information capacity and versions of QR Code", url: "https://www.qrcode.com/en/about/version.html" },
+        { name: "DENSO WAVE: Point for determining the code area", url: "https://www.qrcode.com/en/howto/code.html" },
+        { name: "Google Business Profile Help: Tips to get more reviews", url: "https://support.google.com/business/answer/3474122?hl=en" },
+      ],
       guide: {
         about: [
-          "The QR Code Generator is a free Passive Array tool, with no sign-up, that turns a link or any short text into a QR code and gives it as a PNG image and an SVG file. The code is drawn in your browser with the open-source qrcode-generator library by Kazuhiko Arase, so the link or text you type is not sent to a server.",
-          "A QR code (Quick Response code) is a square two-dimensional barcode, developed by Denso Wave, that a phone camera can read. The pattern is a grid of dark and light squares called modules: version 1 has 21 x 21 modules and the largest, version 40, has 177 x 177. The QR Code Generator stores the text in byte mode, picks the smallest version that fits the text at the chosen error correction level, and adds the four-module quiet zone, the blank margin that Denso Wave says a QR code needs on all sides.",
-          "Every code from the QR Code Generator is static: the link itself is stored in the pattern, with no redirect service in between. A static code works for as long as the link works, with no subscription, expiry or scan limit, and nothing tracks who scans it. The trade-off is that the destination cannot be changed after printing and scans cannot be counted.",
+          "A QR code turns a link into a pattern a phone camera can read. Local businesses put them on counters, receipts, menus and vans to send people straight to a review form, booking page or website. This generator draws the code in your browser and gives you a PNG for screens and an SVG that stays sharp at any print size.",
+          "The code is static: it stores the link itself, with no redirect service in between. It works for as long as the link does, with no subscription and no scan limit. The trade-off is that you cannot change the destination later or count scans from the code alone.",
+          "The pattern grows with what you put in it. According to [Denso Wave](https://www.qrcode.com/en/about/version.html), which invented the QR code, there are 40 versions, from 21 by 21 modules (the small squares) at Version 1 to 177 by 177 at Version 40, adding 4 modules per side at each step. The generator picks the smallest version that holds your text at the error correction level you choose.",
         ],
         how: [
-          "Type or paste the link or text into Link or text, for example a review link, a booking page or an online menu. The code updates as you type.",
-          "Choose the Size in pixels: 256, 512, 1024 or 2048. Choose 1024 or 2048 for print.",
-          "Choose the Error correction: Low, Medium, High or Highest. Medium is the default.",
-          "Optionally change the Colour and Background, written as hex codes such as #000000 and #ffffff.",
-          "Press Download PNG for screens and documents, or download qr-code.svg from the SVG, for print box for print work.",
-          "Scan the code with two or three different phones before printing, and check that it opens the right page.",
+          "Paste the full link, including https://, into Link or text. A shorter link gives a smaller, easier to scan pattern.",
+          "Choose Size in pixels: 512 suits screens and documents, 2048 suits large prints. The SVG download is a vector, so it scales to any size.",
+          "Pick an error correction level. Medium is the default; choose Highest if the code will be small, outdoors or partly covered by a logo.",
+          "Keep the code colour much darker than the background. The tool warns when the contrast looks too low for phone cameras.",
+          "Scan the result with two different phones, then download the PNG or copy the SVG.",
         ],
         sections: [
           {
-            h: "What does the QR Code Generator give you?",
-            p: ["The QR Code Generator shows a preview of the code, three figures and two download files:"],
-            list: [
-              "Preview: the code as it will look, in the colours you chose.",
-              "Modules: the size of the grid, such as 25 x 25 for a short link at Medium error correction. More text or a higher error correction level gives more modules.",
-              "Characters: the length of the text you typed.",
-              "Error correction: the level used, shown as L, M, Q or H.",
-              "Download PNG: a qr-code.png image. Each module is drawn as a whole number of pixels, so the image is the chosen size or slightly smaller, for example 495 x 495 pixels when 512 is chosen for a 25 x 25 code.",
-              "SVG, for print: the SVG code to copy, and a qr-code.svg download. The SVG is a vector file that stays sharp at any size.",
-              "Low contrast: a warning when the code colour is not much darker than the background.",
-            ],
-          },
-          {
-            h: "Which error correction level should you choose?",
+            h: "Which QR code error correction level should I choose?",
             p: [
-              "Error correction lets a phone read a QR code that is partly dirty, damaged or covered. The QR code standard has four levels, L, M, Q and H, which can restore roughly 7%, 15%, 25% and 30% of the code's data. The QR Code Generator labels them Low (smallest code), Medium, High and Highest (best with a logo or wear). Denso Wave says level M, at 15%, is the level most often chosen.",
-              "A higher level adds modules, so the same text gives a denser code. For the link https://example.com/review, the QR Code Generator makes a 25 x 25 code at Low and Medium, 29 x 29 at High and 33 x 33 at Highest. Choose Highest for a code that will be printed outdoors, handled often or partly covered by a logo, and Low or Medium for a long link that must stay easy to scan at a small size.",
+              "Error correction is extra data that lets a scanner rebuild a code that is dirty, scratched or partly covered. Denso Wave's [standards page](https://www.qrcode.com/en/about/standards.html) says the four levels restore about 7% (L), 15% (M), 25% (Q) and 30% (H) of the codewords, and its [error correction page](https://www.qrcode.com/en/about/error_correction.html) notes that Level M is the one most often chosen. The menu here labels them Low, Medium, High and Highest.",
+              "More correction costs space. The same link needs more modules at a higher level, so each module prints smaller at a fixed width. The table shows the grid this generator draws for a 50 character and a 100 character link, before the margin is added.",
             ],
-          },
-          {
-            h: "How much text can a QR code hold?",
-            p: [
-              "A code from the QR Code Generator holds at most 2,953 characters at Low, 2,331 at Medium, 1,663 at High and 1,273 at Highest, the byte mode limits of the largest QR code, version 40. These limits count single-byte characters: plain letters, digits and the symbols used in web addresses.",
-              "Shorter is better in practice. A short link gives fewer, larger modules, which scan faster, from further away and at a smaller printed size. A long web address with tracking parameters can often be shortened by removing the parameters the page does not need.",
+            table: {
+              head: ["Level", "Restores about", "50 character link", "100 character link"],
+              rows: [
+                ["L, Low", "7%", "29 x 29, Version 3", "37 x 37, Version 5"],
+                ["M, Medium", "15%", "33 x 33, Version 4", "41 x 41, Version 6"],
+                ["Q, High", "25%", "37 x 37, Version 5", "49 x 49, Version 8"],
+                ["H, Highest", "30%", "41 x 41, Version 6", "57 x 57, Version 10"],
+              ],
+            },
+            after: [
+              "Denso Wave suggests Q or H where codes get dirty, such as a factory floor, and L for clean surfaces carrying a lot of data. For a sticker on a counter or a table tent, M is enough. For a code with a logo over its centre, or one that will live outdoors, use H.",
             ],
           },
           {
             h: "How big should a printed QR code be?",
             p: [
-              "The QR Code Generator's own note recommends printing a code at least 2 cm (0.8 in) wide and testing it with a phone before printing. A code that people scan from further away, such as on a van, a shop window or a poster, needs to be larger.",
-              "Keep the blank margin around the code. The PNG and SVG files already include the four-module quiet zone, so do not crop it or put text or graphics inside it. For print, use the SVG file or the 2048 pixel PNG. For a website, an email or a slide, the 512 or 1024 pixel PNG is enough.",
+              "Work it out from the module size. Denso Wave's [sizing guide](https://www.qrcode.com/en/howto/code.html) requires a clear margin, the quiet zone, four modules wide on every side. The printed width is therefore the module count plus 8, multiplied by the width of one module. This generator always includes that margin, so do not crop it away.",
+              "Take the default example, https://example.com/review, at Medium: 25 by 25 modules, or 33 with the margin. Printed 2 cm wide, the smallest size the tool suggests, each module is about 0.6 mm. A 100 character link at Highest is 57 modules, 65 with the margin, so at the same 2 cm each module shrinks to about 0.3 mm. To keep 0.6 mm modules, print that code about 4 cm wide, or shorten the link.",
+              "Distance matters as much as size: a poster read from across a room needs a far larger code than a business card read at arm's length. Test the printed proof at the real distance.",
+              "The PNG is drawn with a whole number of pixels per module, so it can come out slightly under the size you pick. At 512 pixels the default example is 495 pixels wide, 15 per module. Use the SVG for print work.",
             ],
           },
           {
-            h: "How do I make a QR code for Google reviews?",
+            h: "Static and dynamic QR codes",
             p: [
-              "Copy your Google review link, paste it into the QR Code Generator and download the code. Google Business Profile Help gives the official route to the link as of December 2026: open your Business Profile, click Read reviews, choose Get more reviews, then copy the link or save Google's own QR code, which can only be generated in a computer browser. The Google Review Link Generator in this toolkit builds a review link from a Place ID instead.",
-              "Google's rules apply to how the code is used. Google Maps' user contributed content policy prohibits offering incentives such as payment, discounts or free goods for reviews, and prohibits selectively soliciting positive reviews, so show the same code to every customer, for example on receipts, a counter card or a thank-you email.",
-            ],
-          },
-          {
-            h: "What can the QR Code Generator not do?",
-            p: ["The QR Code Generator makes static codes from the text you type. Its limits:"],
-            list: [
-              "No editing after printing. The destination is stored in the pattern, so a new link needs a new code. Point the code at a page you control if the destination may change.",
-              "No scan counts. Add campaign parameters to the link, such as utm_source=qr, and read the visits in your analytics instead.",
-              "No logo. The code is plain squares. Add a logo in a design app, keep it small and choose Highest error correction.",
-              "Plain characters only. Each character is stored as one byte, so emoji, symbols such as the euro sign and letters outside Western European alphabets are not encoded correctly, and accented letters such as é use the older ISO-8859-1 encoding, which some scanner apps read differently. Keep the text to plain letters, digits and web address symbols.",
-              "Text over the limit gives no code. Above 2,331 characters at Medium, or the limit for the chosen level, the preview disappears without a message. Shorten the text or choose Low.",
-              "Colours must be hex codes in the form #rgb or #rrggbb. Any other value falls back to black for the code or white for the background.",
-              "Links are not checked. The QR Code Generator does not test whether the link works, so open it yourself first.",
+              "A static code, the kind made here, carries your link in the pattern. It never expires, needs no account, cannot be switched off by anyone else, and records nothing about who scans it. It is also fixed: to change where it points you print a new code, so encode a link you control, such as a page on your own site that you can redirect later.",
+              "A dynamic code carries a short link on a service that forwards each scan to your real address. That lets you change the destination and count scans, but the code stops working if the subscription lapses or the service closes.",
+              "Plain text works as well as links. The generator encodes it as UTF-8, so accented letters, other scripts and emoji survive, though phones only offer to open text that is a web address. Denso Wave gives the largest capacity as 2,953 bytes of binary data, which fills a 177 by 177 grid.",
             ],
           },
         ],
         faq: [
-          ["Do QR codes from this generator expire?", "No. The QR Code Generator makes static codes that hold the link itself, so a code works for as long as the link does, with no subscription or scan limit. Codes that stop working are usually dynamic codes, which route through a paid redirect service."],
-          ["What is the difference between a static and a dynamic QR code?", "A static QR code stores the link or text directly in the pattern, so it cannot be changed or tracked but never depends on a service. A dynamic QR code stores a short link to a redirect service, which lets the owner change the destination and count scans, and it stops working if the service or subscription ends. The QR Code Generator makes static codes only."],
-          ["Should I download the PNG or the SVG?", "Use the SVG for print, signs and anything that may be enlarged, because a vector file stays sharp at any size. Use the PNG for websites, emails, documents and slides, and choose 1024 or 2048 pixels if the image will be printed."],
-          ["Can I change the colours of a QR code?", "Yes. Set the Colour and Background as hex codes. Keep the code colour much darker than the background: the QR Code Generator warns Low contrast when the difference is small or the code is lighter than the background, because many phone cameras then fail to read it."],
-          ["Is the QR Code Generator free and private?", "Yes. The QR Code Generator is free, needs no sign-up and draws the code in your browser, so the link or text you type is not sent to Passive Array or anyone else."],
+          ["Do these QR codes expire?", "No. The link is encoded in the pattern itself, so the code works for as long as the link does. Codes that expire are dynamic codes that route through a paid service."],
+          ["Can I put a logo in the middle of a QR code?", "Yes, if you choose Highest error correction and keep the logo small. A logo hides modules, and the code only scans while the hidden part is within what error correction can rebuild. Test the finished design on several phones before printing."],
+          ["How do I make a QR code for Google reviews?", "[Google Business Profile Help](https://support.google.com/business/answer/3474122?hl=en) suggests asking customers to visit a Google link or scan a QR code to leave a review. Copy the review link from your Business Profile, or build one with the review link generator in this toolkit, paste it here and print the code where customers finish their visit."],
+          ["Can I count how many people scan my code?", "Not from the code itself, because a static code has no service in between. Add UTM parameters to the link before you generate the code, for example utm_source=qr and utm_medium=print, and the visits show up in your analytics under that source."],
+          ["Why will my QR code not scan?", "The usual causes are low contrast, a light code on a dark background that some scanners cannot read, a margin cropped away, or modules printed too small. Make the code dark on light, keep the white border, print it larger, or shorten the link so the pattern is less dense."],
         ],
       },
     },
@@ -934,7 +924,7 @@
     },
     {
       slug: "coordinates-finder", name: "Latitude and Longitude Finder", kind: "A", button: "Find coordinates",
-      lead: "Find the latitude and longitude of any address or place from OpenStreetMap, with GeoCoordinates markup ready for LocalBusiness schema.",
+      lead: "Find the latitude and longitude of any address or place, with the GeoCoordinates markup for your schema.",
       fields: [{ id: "q", label: "Address or place", type: "text", placeholder: "10 Downing Street, London" }],
       test: { q: "10 Downing Street, London" },
       run: function (v, ctx) {
@@ -942,92 +932,76 @@
         if (!q) throw new Error("Type an address or place name.");
         return ctx.up("nominatim", { q: q }).then(function (d) {
           if (!d.results || !d.results.length) return [{ verdict: ["warn", "Not found", "OpenStreetMap has no match for \"" + q + "\". Try a simpler form: street, town and country."] }];
-          var r = d.results[0], lat = +r.lat.toFixed(6), lon = +r.lon.toFixed(6);
+          /* Keep six decimals as written: Google's LocalBusiness geo needs at least five, and Number() would drop trailing zeros. */
+          var r = d.results[0], lat = r.lat.toFixed(6), lon = r.lon.toFixed(6);
           return [
             { stats: [["Latitude", lat], ["Longitude", lon], ["Country", r.countryCode || r.country || "Unknown"]] },
             { title: "Best match", text: r.name },
-            { title: "Matches", csv: "coordinates.csv", table: { head: ["Place", "Latitude", "Longitude", "Type", "Map"], rows: d.results.map(function (x) { return [x.name, +x.lat.toFixed(6), +x.lon.toFixed(6), x.type, { href: "https://www.openstreetmap.org/?mlat=" + x.lat + "&mlon=" + x.lon + "#map=17/" + x.lat + "/" + x.lon, text: "View" }]; }) } },
-            { title: "Schema markup for the best match", code: JSON.stringify({ geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lon } }, null, 2).replace(/^\{\n|\n\}$/g, "").replace(/^  /gm, "") },
+            { title: "Matches", csv: "coordinates.csv", table: { head: ["Place", "Latitude", "Longitude", "Type", "Map"], rows: d.results.map(function (x) { return [x.name, x.lat.toFixed(6), x.lon.toFixed(6), x.type, { href: "https://www.openstreetmap.org/?mlat=" + x.lat + "&mlon=" + x.lon + "#map=17/" + x.lat + "/" + x.lon, text: "View" }]; }) } },
+            { title: "Schema markup for the best match", code: '"geo": {\n  "@type": "GeoCoordinates",\n  "latitude": ' + lat + ',\n  "longitude": ' + lon + '\n}' },
             { title: "Decimal pair", code: lat + ", " + lon },
             { note: "Geocoding by OpenStreetMap Nominatim. Data © OpenStreetMap contributors. Check the pin on the map: a match can land on the street or postcode centre instead of the building." },
           ];
         });
       },
-      guideUpdated: "December 2026 against Google Search Central's LocalBusiness structured data guide, Google Maps Help on coordinates and the OpenStreetMap Foundation's Nominatim usage policy",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central's LocalBusiness structured data documentation and the Nominatim usage policy",
+      guideSources: [
+        { name: "Google Search Central: LocalBusiness structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/local-business" },
+        { name: "OpenStreetMap Foundation: Nominatim usage policy", url: "https://operations.osmfoundation.org/policies/nominatim/" },
+      ],
       guide: {
         about: [
-          "The Latitude and Longitude Finder is a free Passive Array tool, with no sign-up, that looks up an address or place name in OpenStreetMap and returns its latitude and longitude in decimal degrees, with GeoCoordinates markup ready to paste into LocalBusiness structured data. The lookup is live, and nothing is stored.",
-          "Latitude is the north-south position, from -90 at the South Pole to 90 at the North Pole. Longitude is the east-west position, from -180 to 180, measured from the prime meridian at Greenwich. Several local SEO tasks need the pair: the geo property in LocalBusiness markup, geo meta tags and store locator data.",
-          "The Latitude and Longitude Finder sends the search to Nominatim, the geocoding service of OpenStreetMap, and asks for up to 5 matches with English place names. The first match becomes the best match, and its coordinates are rounded to 6 decimal places.",
+          "Latitude and longitude pin a location exactly, and several SEO tasks need them: the geo property in LocalBusiness markup, geo meta tags, and store locator data. This tool looks up an address or place name in OpenStreetMap and returns the coordinates in decimal degrees, ready to paste.",
+          "Always check the result on the map. Free geocoders sometimes resolve an address to the middle of the street or postcode. For a shopfront, a few metres can matter, and you can read the exact position by right-clicking the building in any map application.",
         ],
         how: [
-          "Type an address or place name, such as 10 Downing Street, London. A full address with the town and country gives the most precise match.",
-          "Press Find coordinates, or press Try an example to look up 10 Downing Street.",
-          "Check the Best match line, then open View in the Matches table to see the pin on the OpenStreetMap map.",
-          "If the pin sits on the street or the postcode centre, find the building on a map and read its exact position there instead. In Google Maps on a computer, right-click the building and the latitude and longitude appear at the top of the menu.",
-          "Copy the decimal pair, or the GeoCoordinates markup, into your LocalBusiness schema, geo meta tags or store locator.",
+          "Type an address or place name. A full postal address works best, and landmarks and business names often work too. The test address, 10 Downing Street, London, returns 51.503488, -0.127696.",
+          "Press Find coordinates. The best match comes first, and up to five matches are listed with their type and a link to view each one on OpenStreetMap.",
+          "Open the View link for the best match and check that the pin sits on the building, not in the middle of the street or the postcode area.",
+          "Copy the schema snippet into your LocalBusiness markup, or copy the decimal pair for a map embed, a spreadsheet or a store locator.",
         ],
         sections: [
           {
-            h: "What do the Latitude and Longitude Finder results mean?",
-            p: ["The Latitude and Longitude Finder returns six parts for each search:"],
-            list: [
-              "Latitude, Longitude and Country: the coordinates of the best match in decimal degrees, and its two-letter country code, such as GB.",
-              "Best match: the full OpenStreetMap name of the first result, with street, district, city, region, postcode and country.",
-              "Matches: a table of up to 5 results with their coordinates, the OpenStreetMap type of each place, such as house or government, and a View link to the map. The table downloads as coordinates.csv.",
-              "Schema markup for the best match: a geo property holding a GeoCoordinates object, ready to paste inside LocalBusiness JSON-LD.",
-              "Decimal pair: latitude and longitude separated by a comma, the format most map applications and spreadsheets accept.",
-              "Not found: when OpenStreetMap has no match, the tool says so and suggests a simpler form, such as street, town and country.",
-            ],
-          },
-          {
-            h: "Example: what are the coordinates of 10 Downing Street?",
+            h: "What precision does LocalBusiness markup need?",
             p: [
-              "The Latitude and Longitude Finder's built-in example, 10 Downing Street, London, returned one match in December 2026: latitude 51.503488 and longitude -0.127696, country GB, with the OpenStreetMap type government. The GeoCoordinates markup for that match is a geo property with @type GeoCoordinates, latitude 51.503488 and longitude -0.127696.",
-              "OpenStreetMap is edited continuously by its contributors, so the same search can return slightly different coordinates, or more matches, at a later date.",
+              "Google's [LocalBusiness structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/local-business) lists geo as GeoCoordinates, with geo.latitude and geo.longitude as numbers, and for each one says the precision must be at least 5 decimal places. The tool always writes six. A degree of latitude is about 111 kilometres, so the fifth decimal place is worth about 1.1 metres and the sixth about 11 centimetres, which is finer than any geocoder's pin.",
+              "The six places are kept exactly as written, trailing zeros included. The Eiffel Tower geocodes to 48.858260, 2.294501. Converted to an ordinary number the latitude would lose its last zero and read 48.85826, which still has five places, but a coordinate ending in two zeros would drop to four and miss Google's rule. JSON allows trailing zeros in a number, so the snippet keeps them.",
             ],
+            table: {
+              head: ["Decimal places", "Example latitude", "Roughly how precise"],
+              rows: [
+                ["2", "51.50", "1.1 km"],
+                ["3", "51.503", "110 m"],
+                ["4", "51.5035", "11 m"],
+                ["5", "51.50349", "1.1 m"],
+                ["6", "51.503488", "11 cm"],
+              ],
+            },
+            after: ["These distances are for latitude. A degree of longitude narrows towards the poles, so at London's latitude each place of longitude is about 60 percent as wide."],
           },
           {
-            h: "How many decimal places do latitude and longitude need?",
+            h: "Why does the pin land in the wrong place?",
             p: [
-              "Five decimal places locate a point to about 1.1 metres, and six decimal places to about 11 centimetres, because one degree of latitude spans about 111 kilometres. One degree of longitude spans the same distance at the equator and less towards the poles, so the same number of decimals is even more precise for longitude away from the equator.",
-              "Google's LocalBusiness structured data guide, as of December 2026, says the latitude and longitude in the geo property must have a precision of at least 5 decimal places. The Latitude and Longitude Finder rounds to 6 decimal places but drops trailing zeros, so a value such as 51.50340 shows as 51.5034. In that case, add the zero back before publishing the markup.",
+              "Geocoding matches text against a database, and OpenStreetMap's coverage of house numbers varies from country to country and town to town. When there is no exact number it falls back to the street, the postcode area or the town, and returns the centre of that shape. The Type column shows what kind of feature matched, so a road or a whole town in that column means the pin is only approximate.",
+              "For a shopfront, correct the position by hand. Open the View link, find the building, and read its coordinates from the map, or right click the entrance in any map application. Use the entrance or the middle of the building, and use the same pair everywhere the business appears: the website markup, the business profile and directory listings.",
+              "Latitude comes first and is negative south of the equator; longitude is negative west of Greenwich. Swapping them is the most common mistake: 51.503488, -0.127696 is in Westminster, while -0.127696, 51.503488 is in the Indian Ocean.",
             ],
           },
           {
-            h: "Which comes first, latitude or longitude?",
-            p: ["Latitude comes first in most formats, including the decimal pair the Latitude and Longitude Finder shows, Google Maps and geo meta tags. Negative latitude is south of the equator and negative longitude is west of the prime meridian, so London has a negative longitude and Sydney a negative latitude. The main exception is GeoJSON, which lists longitude first."],
-          },
-          {
-            h: "How do I add coordinates to LocalBusiness schema?",
+            h: "How does the tool use OpenStreetMap?",
             p: [
-              "Add the geo property to the existing LocalBusiness JSON-LD block, at the same level as name and address. The Latitude and Longitude Finder's markup output is the geo property itself, a GeoCoordinates object with latitude and longitude as numbers, so it can be pasted straight after the address property, with a comma between the two.",
-              "Google lists geo as a recommended LocalBusiness property, not a required one, as of December 2026. The coordinates should match the address in the markup, the address shown on the page and the pin on the Google Business Profile. The Geo Meta Tag Generator in this toolkit turns the same coordinates into geo meta tags.",
-            ],
-          },
-          {
-            h: "Why is an address not found, or found in the wrong place?",
-            p: [
-              "OpenStreetMap coverage of house numbers varies by country and town, so the Latitude and Longitude Finder may return no match, or a match on the street or postcode centre instead of the building. Try the street and town alone, a postcode or a nearby landmark, then check the pin on the map.",
-              "A geocoder can also resolve an ambiguous name to the wrong town. Adding the region and country to the search reduces wrong matches, and the Matches table shows up to 5 candidates to compare.",
-            ],
-          },
-          {
-            h: "What can the Latitude and Longitude Finder not do?",
-            p: ["The Latitude and Longitude Finder looks up one place at a time from OpenStreetMap data. Its limits:"],
-            list: [
-              "Only the first match becomes markup. When several places share a name, compare the Matches table and copy the right row by hand.",
-              "Searches are cut to 250 characters.",
-              "Coordinates are not compared with Google Maps. OpenStreetMap data can place a pin a few metres from the pin on a Google Business Profile.",
-              "Bulk geocoding is not supported. The OpenStreetMap Foundation's Nominatim usage policy limits the public service to an absolute maximum of 1 request per second and restricts bulk geocoding, so the tool takes one address per search.",
-              "The data belongs to OpenStreetMap. Data is © OpenStreetMap contributors under the Open Database Licence (ODbL), and the attribution is shown under every result.",
+              "Lookups go to Nominatim, OpenStreetMap's geocoder, from this site's server. The [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) sets an absolute maximum of 1 request per second, asks for a User-Agent that identifies the application, asks for attribution to be clearly displayed, and says bulk geocoding of larger amounts of data is not encouraged and results must be cached. The tool sends an identifying User-Agent, shows the OpenStreetMap credit with every result, and caches each answer for an hour.",
+              "That makes it the right tool for looking up a handful of locations, not for geocoding a spreadsheet of thousands of addresses. For bulk work use a commercial geocoding service or run your own Nominatim server, and keep the OpenStreetMap credit wherever you publish its data.",
             ],
           },
         ],
         faq: [
-          ["Is the Latitude and Longitude Finder free?", "Yes. The Latitude and Longitude Finder is free, needs no sign-up or API key, and uses the public Nominatim service of OpenStreetMap."],
-          ["What format are the coordinates in?", "The Latitude and Longitude Finder gives decimal degrees, such as 51.503488, -0.127696, the format used in schema.org markup, Google Maps and most spreadsheets. Coordinates in degrees, minutes and seconds need converting to decimal degrees before they go into LocalBusiness markup."],
-          ["How do I find the coordinates of my business on Google Maps?", "Open Google Maps in a desktop browser and right-click the building. A pop-up shows the latitude and longitude in decimal format at the top, and clicking them copies the pair, according to Google Maps Help as of December 2026."],
+          ["How many decimal places do I need?", "Google's LocalBusiness markup needs at least five, which is about a metre. The tool gives six, about 11 centimetres, and keeps them even when the last digits are zeros."],
+          ["Which comes first, latitude or longitude?", "Latitude, the north-south value, is written first. Negative latitude is south of the equator and negative longitude is west of Greenwich."],
+          ["Why is my address not found?", "OpenStreetMap coverage of house numbers varies. Try the street and town alone, or a nearby landmark, then fine-tune on the map."],
+          ["Can I paste the schema snippet straight into my markup?", "Yes, inside the object that describes your business, next to properties such as name, address and telephone in a LocalBusiness block. The snippet is a single geo property, not a complete JSON-LD script, so it needs a comma before or after it."],
+          ["Do I need to credit OpenStreetMap?", "The Nominatim usage policy asks for clear attribution, which is why every result carries the OpenStreetMap credit. Coordinates for your own business in your own markup need nothing extra; if you publish maps or data built from OpenStreetMap, credit its contributors."],
         ],
       },
     },

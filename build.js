@@ -256,10 +256,19 @@ try { fs.writeFileSync(DATES_FILE, JSON.stringify(nextDates, null, 1) + "\n"); }
 // and feed readers (Google uses submitted RSS feeds alongside sitemaps for fast discovery).
 const xmlEsc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const rfcDate = (iso) => new Date((iso || today) + "T12:00:00Z").toUTCString();
+// Blog items carry the full post (content:encoded), so feed readers and AI systems that read feeds get
+// the same text as the page, not just a summary. Relative links and image paths are made absolute
+// against the post's URL, because a feed item has no base URL of its own.
+const absUrls = (html, base) => html.replace(/\s(href|src)="([^"]*)"/g, (m, attr, url) => {
+  if (!url || /^(#|mailto:|tel:|data:)/i.test(url)) return m;
+  try { return ` ${attr}="${new URL(url, base).href}"`; } catch (_) { return m; }
+});
+const cdata = (s) => "<![CDATA[" + String(s).replace(/]]>/g, "]]]]><![CDATA[>") + "]]>";
 const rssBlogItems = posts.slice(0, 40).map((p) => ({
   title: p.title,
   link: `${site.SITE}/blog/${p.slug}/`,
   desc: p.description || p.title,
+  content: absUrls(p.html || "", `${site.SITE}/blog/${p.slug}/`),
   date: p.updated || p.date || today,
   category: (p.category && (p.category.label || p.category)) || "Blog",
 }));
@@ -275,7 +284,7 @@ const rssItems = [...rssBlogItems, ...rssToolItems]
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
   .slice(0, 60);
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>${xmlEsc(site.BRAND)}</title>
   <link>${site.SITE}/</link>
@@ -289,7 +298,8 @@ ${rssItems.map((it) => `  <item>
     <guid isPermaLink="true">${it.link}</guid>
     <pubDate>${rfcDate(it.date)}</pubDate>
     <category>${xmlEsc(it.category)}</category>
-    <description>${xmlEsc(it.desc)}</description>
+    <description>${xmlEsc(it.desc)}</description>${it.content ? `
+    <content:encoded>${cdata(it.content)}</content:encoded>` : ""}
   </item>`).join("\n")}
 </channel>
 </rss>

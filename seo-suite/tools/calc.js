@@ -912,52 +912,76 @@
     },
     {
       slug: "percentage-change-calculator", name: "Percentage Change Calculator", kind: "C",
-      lead: "Calculate the percentage change between two numbers, with the absolute change, the multiple and the average compound change per period, for traffic, clicks or revenue.",
+      lead: "Calculate the percentage change between two numbers, for month over month and year over year traffic, clicks or revenue.",
       fields: [{ id: "old", label: "Earlier value", type: "number", value: 8200, half: true }, { id: "now", label: "Later value", type: "number", value: 9750, half: true }, { id: "periods", label: "Periods between them", hint: "optional, for the average rate per period", type: "number", value: 12, half: true, min: 1 }],
       run: function (v) {
         var a = num(v.old, NaN), b = num(v.now, NaN), n = num(v.periods, 1);
         if (isNaN(a) || isNaN(b)) return { note: "Enter both values." };
         if (a === 0) return { verdict: ["warn", "No percentage", "Percentage change from zero is undefined. The absolute change is " + fmt(b, 2) + "."] };
-        var ch = ((b - a) / Math.abs(a)) * 100, st = [["Change", (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%"], ["Absolute change", (b - a >= 0 ? "+" : "") + fmt(b - a, 2)], ["Multiple", (b / a).toFixed(2) + "x"]];
+        var ch = ((b - a) / Math.abs(a)) * 100, st = [["Change", (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%"], ["Absolute change", (b - a >= 0 ? "+" : "") + fmt(b - a, 2)]];
+        /* A multiple only means something when both values are zero or above: -200 to 100 is not "-0.5 times". */
+        if (a > 0 && b >= 0) st.push(["Multiple", (b / a).toFixed(2) + "x"]);
         if (n > 1 && a > 0 && b > 0) st.push(["Average per period", ((Math.pow(b / a, 1 / n) - 1) * 100 >= 0 ? "+" : "") + ((Math.pow(b / a, 1 / n) - 1) * 100).toFixed(2) + "%", "compound, over " + n + " periods"]);
         var back = ((a - b) / Math.abs(b || 1)) * 100;
         return [{ stats: st }, { verdict: ch >= 0 ? ["ok", "Increase", "Up " + ch.toFixed(2) + "% from " + fmt(a, 2) + " to " + fmt(b, 2) + "."] : ["bad", "Decrease", "Down " + Math.abs(ch).toFixed(2) + "% from " + fmt(a, 2) + " to " + fmt(b, 2) + "."] }, b ? { note: "Formula: (later - earlier) / earlier x 100. To get back from " + fmt(b, 2) + " to " + fmt(a, 2) + " would take a " + (back >= 0 ? "+" : "") + back.toFixed(2) + "% change, which is why a 50% drop needs a 100% rise to recover." } : null];
       },
-      guideUpdated: "December 2026",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Search Console Help on comparing date ranges in the Performance report and this calculator's own formulas",
+      guideSources: [
+        { name: "Search Console Help: Performance report, advanced filtering and comparison", url: "https://support.google.com/webmasters/answer/17011165" },
+      ],
       guide: {
         about: [
-          "The Percentage Change Calculator is a free Passive Array tool that works out how much a number has grown or fallen between two dates, as a percentage of the earlier value. Percentage change is the figure behind month over month and year over year lines in SEO and analytics reports: traffic, clicks, impressions, conversions or revenue.",
-          "The Percentage Change Calculator uses the standard formula: percentage change = (later value - earlier value) / earlier value x 100. It also shows the absolute change (later minus earlier) and the multiple (later / earlier). With Periods between them above 1 and both values above zero, it adds the average compound change per period: ((later / earlier) to the power of 1 / periods, minus 1) x 100.",
-          "Under the figures, a verdict reads Increase or Decrease, and a note gives the reverse change: the percentage needed to get from the later value back to the earlier one, (earlier - later) / later x 100.",
+          "Percentage change is the difference between two values divided by the earlier one, times 100. It is the figure behind every month over month and year over year line in an SEO report. Enter the two numbers; add the number of periods between them and the calculator also gives the average compound change per period.",
+          "Compare like with like. Search traffic is seasonal, so year over year, the same month against the same month, is usually a fairer comparison than month over month.",
         ],
         how: [
-          "To use the Percentage Change Calculator, enter the Earlier value, such as organic clicks for a month last year.",
-          "Enter the Later value for the same metric and a period of the same length.",
-          "Optionally, enter Periods between them, such as 12 for two monthly figures a year apart, to see the average compound change per period.",
-          "Read Change first, then the absolute change and the multiple, then the reverse change in the note.",
+          "Enter the earlier value and the later value, such as clicks last March and clicks this March. The sample compares 8,200 with 9,750.",
+          "Optionally enter the number of periods between them, such as 12 for twelve months, to get the average compound change per period.",
+          "Read the change, the absolute change and the multiple, then the note, which shows the change needed to get back to the earlier value.",
+          "Copy the figures into your report together with both raw numbers, so readers can check them.",
         ],
         sections: [
           {
-            h: "What does the default percentage change example show?",
-            p: ["The Percentage Change Calculator's default example shows a rise of 18.90% from 8,200 to 9,750 over 12 periods. The defaults are example inputs. The arithmetic:"],
-            list: ["Change: (9,750 - 8,200) / 8,200 x 100 = +18.90%.", "Absolute change: 9,750 - 8,200 = +1,550.", "Multiple: 9,750 / 8,200 = 1.19x.", "Average per period: (9,750 / 8,200) to the power of 1/12, minus 1, = +1.45% compound per period. Twelve rises of 1.4532%, the unrounded rate, compound to the full 18.90%; a simple 18.90 / 12 = 1.58% a period, compounded 12 times, would overshoot it.", "Reverse change: (8,200 - 9,750) / 9,750 x 100 = -15.90%, the fall that would take 9,750 back to 8,200."],
+            h: "How is percentage change calculated?",
+            p: [
+              "Subtract the earlier value from the later one, divide by the earlier value, and multiply by 100. For the sample, 9,750 minus 8,200 is 1,550, and 1,550 divided by 8,200 is 0.189, so the change is plus 18.90 percent and the later value is 1.19 times the earlier one. These are the results for five inputs:",
+            ],
+            table: {
+              head: ["Earlier", "Later", "Periods", "Change", "Average per period"],
+              rows: [
+                ["8,200", "9,750", "12", "+18.90%", "+1.45%, compound"],
+                ["1,200", "900", "3", "-25.00%", "-9.14%, compound"],
+                ["100", "50", "1", "-50.00%", ""],
+                ["50", "100", "1", "+100.00%", ""],
+                ["0", "40", "1", "No percentage", ""],
+              ],
+            },
+            after: ["The average per period is the steady rate that, applied every period, turns the earlier value into the later one. For the sample, 1.45 percent a month for 12 months gives 18.90 percent. Dividing 18.90 by 12 would give 1.58 percent, which overstates the monthly rate because it ignores compounding."],
           },
           {
-            h: "Why do a percentage rise and fall of the same size not cancel out?",
-            p: ["A percentage change is always taken from the starting value, so a rise and a fall of the same percentage do not cancel out. From 100, a 50% fall gives 50, and a 50% rise from 50 gives only 75; getting back to 100 needs a 100% rise. The Percentage Change Calculator's note shows the reverse figure for every pair: in the default example, an 18.90% rise is undone by a 15.90% fall.", "Percent and percentage points are different measures. When a conversion rate or click-through rate moves from 2% to 3%, it rose by 1 percentage point, which is a 50% increase. Enter 2 and 3 in the Percentage Change Calculator to get the 50%; the percentage point change is the absolute change, +1.00.", "Compare like with like. Organic search traffic is often seasonal, so year over year, the same month against the same month a year earlier, is usually a fairer comparison than month over month."],
+            h: "Why does a fall need a bigger rise to recover?",
+            p: [
+              "Each percentage is taken from its own starting point. From 100, a 50 percent fall leaves 50, and getting from 50 back to 100 needs a 100 percent rise. The note under every result shows this return figure: going from 9,750 back to 8,200 would be a 15.90 percent fall, smaller than the 18.90 percent rise because the base is larger.",
+              "Rates need extra care. If a click through rate goes from 2 percent to 3 percent, it rose by one percentage point, which is a 50 percent increase. Both statements are true, so say which one you mean: calling it a 50 percent rise when readers expect points makes a small change sound large.",
+              "When the earlier value is negative, such as a loss of 200 that becomes a profit of 100, the calculator divides by the size of the earlier value and reports plus 150 percent. That follows a common convention, but percentages across zero are easy to misread, so report the absolute change alongside them. The multiple is hidden in that case because it has no sensible meaning.",
+            ],
           },
           {
-            h: "What are the limits of the Percentage Change Calculator?",
-            p: ["The Percentage Change Calculator compares two numbers; it does not explain why they changed. Other limits:"],
-            list: ["No percentage from zero. With an earlier value of 0, the calculator shows \"No percentage\" and gives only the absolute change.", "The average per period needs both values above zero and periods above 1; otherwise that line is left out.", "Negative earlier values are divided by their absolute value, so -200 to 100 shows +150% and a multiple of -0.50x. Percentages across a change of sign are hard to read; report the absolute change instead.", "Two points only. The average per period assumes steady compound growth between the two values, while real monthly traffic rises and falls in between."],
+            h: "How should SEO reports compare periods?",
+            p: [
+              "Search demand is seasonal, so compare like with like: this month against the same month last year, unless you are watching a short term change such as a site migration. Google's Search Console help on [advanced filtering and comparison](https://support.google.com/webmasters/answer/17011165) describes comparing different time periods, such as this week versus last week, and when comparing two date ranges suggests the weekly or monthly granularity option, because aggregating by week or month neutralizes the day of the week effect.",
+              "In a Performance report comparison the results table shows a Difference column. Use this calculator when you need the percentage for a summary, a slide or a client email, or the compound monthly rate across a longer span.",
+              "Small numbers swing wildly in percentage terms. A page that goes from 4 clicks to 10 is up 150 percent, yet six extra clicks can be chance. Quote the raw numbers with every percentage, and treat large percentages on small bases with caution.",
+            ],
           },
         ],
         faq: [
-          ["How do you calculate percentage change?", "Subtract the earlier value from the later value, divide by the earlier value and multiply by 100: from 8,200 to 9,750 is (9,750 - 8,200) / 8,200 x 100 = 18.90%. The Percentage Change Calculator also shows the absolute change, the multiple and the average change per period."],
-          ["How do I calculate year over year growth?", "Divide the difference between this year's value and last year's value by last year's value, and multiply by 100. For monthly SEO data, compare the same month in both years so seasonal swings cancel out, and enter the two values in the Percentage Change Calculator."],
-          ["Why is a 50% drop not undone by a 50% rise?", "The second percentage is taken from a smaller base. From 100, a 50% drop gives 50, and a 50% rise from 50 gives only 75. Recovering a 50% drop needs a 100% rise, a figure the Percentage Change Calculator shows in its note for any pair of values."],
-          ["What is the difference between percent and percentage points?", "Percentage points measure the simple difference between two rates; percent measures that difference relative to the starting rate. A rate going from 2% to 3% rose by 1 percentage point, which is a 50% increase. Say which you mean in a report."],
-          ["What is the average monthly growth rate between two numbers?", "The average monthly growth rate is the compound rate that turns the first value into the second over the months between them: ((later / earlier) to the power of 1 / months, minus 1) x 100. From 8,200 to 9,750 over 12 months it is 1.45% a month. Enter the months in the Percentage Change Calculator's Periods between them field, then use the rate in the Traffic Forecast Calculator to project forward."],
+          ["How do I calculate year over year growth?", "Subtract last year's value from this year's, divide by last year's, and multiply by 100."],
+          ["Why is a 50% drop not undone by a 50% rise?", "Because the second percentage is taken from a smaller base. From 100 down 50% is 50; up 50% from there is only 75."],
+          ["What is the difference between percent and percentage points?", "A rate going from 2% to 3% rose by one percentage point, which is a 50% increase. Say which you mean."],
+          ["What is the compound average per period?", "The single rate that, repeated every period, takes the earlier value to the later one. It is shown when you enter more than one period and both values are above zero."],
+          ["Why is there no result when the earlier value is zero?", "A change from zero cannot be expressed as a percentage, because any increase from nothing is infinitely large in relative terms. The calculator shows the absolute change instead."],
         ],
       },
     },

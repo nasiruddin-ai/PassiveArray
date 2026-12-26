@@ -278,3 +278,180 @@ test("redirect chain ending on a 403 is a warning, not Broken", async () => {
   assert.equal(v[1], "Blocked or restricted");
   assert.ok(v[2].includes("403") && v[2].includes("open the address in a browser"), v[2]);
 });
+
+test("MX lookup accepts a mail server that only has an IPv6 address", async () => {
+  const ans = (name, type, data) => ({ status: 0, answers: data ? [{ name, type, data, ttl: 300 }] : [] });
+  const ctx = { progress: noop, dns: (name, type) => Promise.resolve(
+    type === "MX" ? ans(name, "MX", "10 mx6.example.net.") :
+    type === "AAAA" ? ans(name, "AAAA", "2001:db8::25") : ans(name, "A")) };
+  const out = await tool("mx-lookup").run({ domain: "example.com" }, ctx);
+  const table = out.filter((b) => b && b.table)[0].table;
+  assert.equal(table.rows[0][2], "2001:db8::25");
+  const checks = out.filter((b) => b && b.checks)[0].checks;
+  assert.equal(checks[0][0], "pass", JSON.stringify(checks[0]));
+});
+
+test("QR code generator encodes non-Latin text as UTF-8", async () => {
+  require("./tools/local.js");
+  const qrcode = require("qrcode-generator");
+  global.qrcode = qrcode;
+  try {
+    const out = await tool("qr-code-generator").run({ text: "日本 café 🙂", size: "512", ec: "M", fg: "#000000", bg: "#ffffff" }, { lib: () => Promise.resolve(), progress: noop });
+    const svg = out.filter((b) => b && b.code)[0].code;
+    // Reference: the UTF-8 bytes fed one per character through the plain byte encoder.
+    const saved = qrcode.stringToBytes;
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs["default"];
+    const q = qrcode(0, "M");
+    q.addData(String.fromCharCode.apply(null, Array.from(Buffer.from("日本 café 🙂", "utf8"))), "Byte"); q.make();
+    qrcode.stringToBytes = saved;
+    let path = ""; const n = q.getModuleCount();
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) path += "M" + (c + 4) + " " + (r + 4) + "h1v1h-1z";
+    assert.ok(svg.includes('d="' + path + '"'), "pattern matches the UTF-8 bytes");
+  } finally { delete global.qrcode; }
+});
+
+test("favicon guidance follows Google's current size rule, not the old multiple of 48", () => {
+  const g = guideText(tool("favicon-generator"));
+  assert.ok(!/multiple of 48/i.test(g));
+  assert.ok(g.includes("at least 8 by 8 pixels"));
+  assert.ok(!/multiple of 48/i.test(String(tool("favicon-generator").run)));
+});
+
+test("Markdown contents links follow GitHub's heading anchor rules", () => {
+  require("./tools/content.js");
+  const src = "## Setup\n\n## FAQ: Pricing & plans\n\n## Setup\n\n## Café menu";
+  const out = tool("table-of-contents-generator").run({ src, levels: "2-3", out: "md", ordered: false }, { parse: () => null });
+  const toc = out.filter((b) => b && b.code)[0].code;
+  assert.ok(toc.includes("[Setup](#setup)"), toc);
+  assert.ok(toc.includes("[FAQ: Pricing & plans](#faq-pricing--plans)"), toc);
+  assert.ok(toc.includes("[Setup](#setup-1)"), toc);
+  assert.ok(toc.includes("[Café menu](#café-menu)"), toc);
+});
+
+test("HTML contents ids stay clean slugs, numbered from 2 when repeated", () => {
+  require("./tools/content.js");
+  const out = tool("table-of-contents-generator").run({ src: "## Setup\n\n## Setup", levels: "2-3", out: "html", ordered: false }, { parse: () => null });
+  const toc = out.filter((b) => b && b.code)[0].code;
+  assert.ok(toc.includes('href="#setup"') && toc.includes('href="#setup-2"'), toc);
+});
+
+test("Subdomain finder counts each certificate once, not each precertificate and certificate pair", async () => {
+  const { UP } = require("../lib/api-seo.js");
+  const rows = [
+    { issuer_ca_id: 1, serial_number: "aa", name_value: "www.example.com", not_before: "2026-10-01T00:00:00" },
+    { issuer_ca_id: 1, serial_number: "aa", name_value: "www.example.com", not_before: "2026-10-01T00:00:00" },
+    { issuer_ca_id: 2, serial_number: "bb", name_value: "shop.example.com\n*.example.com", not_before: "2026-11-02T00:00:00" },
+  ];
+  const real = global.fetch;
+  global.fetch = async () => new Response(JSON.stringify(rows), { status: 200 });
+  try {
+    const d = await UP.crtsh({ domain: "example.com" });
+    assert.equal(d.certificates, 2);
+    assert.deepEqual(d.names.map((n) => n.name), ["example.com", "shop.example.com", "www.example.com"]);
+  } finally { global.fetch = real; }
+});
+
+test("Coordinates keep six decimal places, as Google's LocalBusiness geo needs at least five", async () => {
+  require("./tools/local.js");
+  const ctx = { up: () => Promise.resolve({ results: [{ name: "Somewhere", lat: 51.5001, lon: -0.12, type: "house", countryCode: "GB" }] }) };
+  const out = await tool("coordinates-finder").run({ q: "Somewhere" }, ctx);
+  const codes = out.filter((b) => b && b.code).map((b) => b.code);
+  const geo = codes.find((c) => /GeoCoordinates/.test(c));
+  assert.ok(geo.includes("51.500100") && geo.includes("-0.120000"), geo);
+  assert.equal(JSON.parse("{" + geo + "}").geo.latitude, 51.5001);
+  assert.ok(codes.includes("51.500100, -0.120000"), codes.join(" | "));
+});
+
+test("Passive voice checker looks past not yet and knows prefixed irregular participles", () => {
+  require("./tools/content.js");
+  const rows = (text) => tool("passive-voice-checker").run({ text }).find((b) => b && b.table).table.rows.map((r) => r[0]);
+  assert.deepEqual(rows("The results are not yet published."), ["are not yet published"]);
+  assert.deepEqual(rows("The page is being rebuilt."), ["is being rebuilt"]);
+  assert.deepEqual(rows("The old guide was rewritten last week."), ["was rewritten"]);
+  assert.deepEqual(rows("She was tired after the launch."), []);
+  assert.deepEqual(rows("The cause is unknown and she is outspoken."), []);
+});
+
+test("FAQ generator does not report an answer length for template prompts", async () => {
+  require("./tools/content.js");
+  const out = await tool("faq-generator").run({ topic: "solar panel installation", audience: "homeowners" }, { ai: () => Promise.resolve(null) });
+  const stats = Object.fromEntries(out.find((b) => b && b.stats).stats);
+  assert.equal(stats["Source"], "Template");
+  assert.equal(stats["Average answer"], "Not written yet");
+  assert.ok(!out.some((b) => b && b.title === "FAQPage structured data"), "no schema for placeholder answers");
+});
+
+test("RDAP tells an unregistered domain from an extension with no RDAP service", async () => {
+  const { UP } = require("../lib/api-seo.js");
+  const real = global.fetch;
+  const reply = (status, body) => { global.fetch = async () => new Response(body, { status, headers: { "Content-Type": "application/rdap+json" } }); };
+  try {
+    reply(404, "");
+    assert.deepEqual(await UP.rdap({ domain: "this-domain-should-not-exist-9x7q.com" }), { ok: true, domain: "this-domain-should-not-exist-9x7q.com", found: false, noService: false });
+    reply(404, JSON.stringify({ errorCode: 404, title: "No RDAP service is available for this resource" }));
+    const de = await UP.rdap({ domain: "nic.de" });
+    assert.equal(de.found, false);
+    assert.equal(de.noService, true);
+    reply(503, "");
+    await assert.rejects(UP.rdap({ domain: "example.com" }), /answered 503/);
+  } finally { global.fetch = real; }
+});
+
+test("Domain expiry checker labels unregistered names and missing RDAP services separately", async () => {
+  const replies = { "free-name.com": { ok: true, found: false, noService: false }, "nic.de": { ok: true, found: false, noService: true } };
+  const ctx = { up: (a, p) => Promise.resolve(replies[p.domain]), progress: () => {} };
+  const out = await tool("domain-expiry-checker").run({ domains: "free-name.com\nnic.de" }, ctx);
+  const rows = Object.fromEntries(out.find((b) => b && b.table).table.rows.map((r) => [r[0], r[1].text]));
+  assert.equal(rows["free-name.com"], "Not registered");
+  assert.equal(rows["nic.de"], "No RDAP service");
+});
+
+test("Markdown links and images keep balanced parentheses in the address", () => {
+  require("./tools/content.js");
+  const html = (src) => tool("markdown-to-html-converter").run({ dir: "md", src }, {}).find((b) => b && b.code).code;
+  assert.equal(html("See [Python](https://en.wikipedia.org/wiki/Python_(programming_language)) now."), '<p>See <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Python</a> now.</p>');
+  assert.equal(html("![chart](https://example.com/a_(1).png)"), '<p><img src="https://example.com/a_(1).png" alt="chart"></p>');
+  assert.equal(html("[a](https://example.com/x) and (aside)"), '<p><a href="https://example.com/x">a</a> and (aside)</p>');
+  assert.equal(html("[click](javascript:alert(1))"), '<p><a href="#">click</a></p>');
+  assert.equal(html("[n](https://example.com/a_(b_(c)))"), '<p><a href="https://example.com/a_(b_(c))">n</a></p>');
+  assert.equal(html("[n](https://example.com/a_(b_(c_(d))))"), '<p><a href="https://example.com/a_(b_(c_(d)))">n</a></p>');
+});
+
+test("Percentage change shows no multiple when a value is negative", () => {
+  require("./tools/calc.js");
+  const stats = (v) => Object.fromEntries([].concat(tool("percentage-change-calculator").run(v)).find((b) => b && b.stats).stats.map((s) => [s[0], s[1]]));
+  const neg = stats({ old: -200, now: 100, periods: 1 });
+  assert.equal(neg["Change"], "+150.00%");
+  assert.ok(!("Multiple" in neg), JSON.stringify(neg));
+  assert.equal(stats({ old: 8200, now: 9750, periods: 12 })["Multiple"], "1.19x");
+});
+
+test("URL parser does not turn mailto and other scheme:value text into a login address", () => {
+  assert.equal(PA.url("mailto:a@b.co"), null);
+  assert.equal(PA.url("tel:+441234567890"), null);
+  assert.equal(String(PA.url("example.com:8080/x")), "https://example.com:8080/x");
+  assert.equal(String(PA.url("https://user@example.com/")), "https://user@example.com/");
+  assert.equal(String(PA.url("example.com")), "https://example.com/");
+});
+
+test("Bulk URL opener resumes from the first tab the pop-up blocker stopped", () => {
+  const { JSDOM } = require("jsdom");
+  const w = new JSDOM('<div id="r"></div>').window, opened = [];
+  let allow = 1;
+  w.open = (u) => { if (opened.length >= allow) return null; opened.push(u); return {}; };
+  const root = w.document.getElementById("r");
+  let msg = "";
+  tool("bulk-url-opener").mount(root, {}, { msg: (m) => { msg = m; } });
+  const area = root.querySelector("#buo-urls"), btn = root.querySelector("button.btn");
+  area.value = ["https://example.com/a", "https://example.com/b", "https://example.com/c", "https://example.com/d", "https://example.com/e"].join("\n");
+  root.querySelector("#buo-size").value = "3";
+  area.dispatchEvent(new w.Event("input"));
+  btn.click();
+  assert.deepEqual(opened, ["https://example.com/a"]);
+  assert.match(root.querySelector("p.note").textContent, /^Opened 1 of 5 URLs\./);
+  assert.match(msg, /blocked 2 of 3/);
+  assert.equal(btn.textContent, "Open next 3");
+  allow = 99;
+  btn.click();
+  assert.deepEqual(opened, ["https://example.com/a", "https://example.com/b", "https://example.com/c", "https://example.com/d"]);
+});

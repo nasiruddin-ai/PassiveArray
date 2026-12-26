@@ -364,7 +364,7 @@
     },
     {
       slug: "domain-expiry-checker", name: "Domain Expiry Checker", kind: "A", button: "Check expiry dates",
-      lead: "Check when up to 20 domains expire, straight from each registry's RDAP record, sorted by days left so none of them lapses by accident.",
+      lead: "Check when up to 20 domains expire, sorted by the days left, so none of them lapses by accident.",
       fields: [{ id: "domains", label: "Domains", hint: "one per line, up to 20", type: "textarea", rows: 6, placeholder: "example.com\nexample.org" }],
       test: { domains: TEST_DOMAIN + "\nwordpress.org" },
       run: function (v, ctx) {
@@ -375,7 +375,7 @@
         return PA.pool(list, 4, function (dm) { return ctx.up("rdap", { domain: dm }).then(function (d) { ctx.progress("Checked " + (++done) + " of " + list.length); return d; }); }).then(function (res) {
           var rows = res.map(function (d, i) {
             if (d.error) return { dm: list[i], left: null, state: "Lookup failed", badge: "warn", note: d.error };
-            if (!d.found) return { dm: list[i], left: null, state: "No record", badge: "warn", note: "Not registered, or the extension has no RDAP service." };
+            if (!d.found) return d.noService ? { dm: list[i], left: null, state: "No RDAP service", badge: "warn", note: "This extension's registry publishes no RDAP record, so the expiry date cannot be read here. Check with the registrar." } : { dm: list[i], left: null, state: "Not registered", badge: "warn", note: "The registry has no record of this name, so it is probably available to register." };
             var left = daysTo(d.expires);
             return { dm: list[i], left: left, exp: day(d.expires), registrar: d.registrar, state: left == null ? "No expiry date published" : left < 0 ? "Expired" : left < 30 ? "Under 30 days" : left < 90 ? "Under 90 days" : "OK", badge: left == null ? "warn" : left < 30 ? "bad" : left < 90 ? "warn" : "ok" };
           }).sort(function (a, b) { return (a.left == null ? 1e9 : a.left) - (b.left == null ? 1e9 : b.left); });
@@ -387,75 +387,67 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against ICANN's Expired Registration Recovery Policy, ICANN's registrant FAQ on domain name renewals and expiration, and the grace and pending period terms in ICANN's gTLD registry agreements",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against ICANN's RDAP page, ICANN's Expired Registration Recovery Policy, RFC 9083 and live RDAP lookups",
+      guideSources: [
+        { name: "ICANN: Registration Data Access Protocol (RDAP)", url: "https://www.icann.org/rdap" },
+        { name: "ICANN: Expired Registration Recovery Policy", url: "https://www.icann.org/resources/pages/errp-2013-02-28-en" },
+        { name: "RFC 9083: JSON Responses for the Registration Data Access Protocol", url: "https://www.rfc-editor.org/rfc/rfc9083.html" },
+      ],
       guide: {
         about: [
-          "The Domain Expiry Checker is a free Passive Array tool, with no sign-up, that shows when up to 20 domains expire and sorts them by the days left. For each domain it reads the expiry date and the registrar from the registry's public registration record, then marks anything under 30 days in red, anything under 90 days in amber and everything else as OK. A domain that expires takes its website and its email down with it, and once the registry deletes the name, anyone can register it.",
-          "The dates come from RDAP, the Registration Data Access Protocol, which ICANN describes as the replacement for WHOIS. Each lookup goes through RDAP.org, which forwards it to the RDAP server listed with IANA for the domain's extension, normally the registry's own. Up to 4 domains are looked up at the same time, and a progress line counts them off.",
-          "Only the registrable domain has an expiry date, so a subdomain such as shop.example.com is checked as example.com, and duplicates are removed before the lookup. The result shows four figures (domains checked, expiring within 30 days, expiring within 90 days, and the soonest expiry date with its domain) and an Expiry dates table with one row per domain, which can be downloaded as domain-expiry.csv.",
+          "A domain that expires takes the website and the email with it, and a lapsed name can be bought by someone else. This tool looks up the registry record for up to 20 domains at once and sorts them by days left, with anything under 30 days marked in red and anything under 90 in amber.",
+          "It reads the expiry date the registry publishes through RDAP. Some country extensions do not publish an expiry date, or have no RDAP service, and those rows say so instead of guessing.",
         ],
         how: [
-          "Type or paste the domains into the Domains box, one per line, up to 20. Full addresses such as https://www.example.com/page work too, because the tool keeps only the host name. Only the first item on each line is read, so put comma separated lists on separate lines.",
-          "Press Check expiry dates and wait for the progress line to reach the last domain.",
-          "Read the four figures first: Expiring within 30 days and Expiring within 90 days show at a glance whether anything needs attention.",
-          "Go down the Expiry dates table, which lists the soonest expiry first and puts domains with no known date at the bottom. The last column names the registrar.",
-          "Renew every red or amber domain at its registrar, or confirm that auto renew is on, then download the CSV to keep a record or to set calendar reminders.",
+          "Paste up to 20 domains, one per line. Full addresses are fine: https://shop.example.co.uk/page is checked as example.co.uk, and repeats are checked once.",
+          "Press Check expiry dates. Four lookups run at a time, and the progress line counts them off.",
+          "Read the table, sorted with the soonest expiry first. Red means under 30 days or already expired, amber means under 90 days.",
+          "Download the CSV and put the dates in a calendar, or confirm with each registrar that automatic renewal is switched on and the payment card is current.",
         ],
         sections: [
           {
-            h: "What does each status in the Domain Expiry Checker mean?",
+            h: "Where do the expiry dates come from?",
             p: [
-              "The Domain Expiry Checker gives every domain one of seven statuses, based on the whole days left between now and the expiry date in the registry record. The Expiring within 30 days and Expiring within 90 days figures include domains that have already expired, and Soonest expiry shows the earliest date among the domains that have one.",
+              "Each date is read from the registry's RDAP record. ICANN's [RDAP page](https://www.icann.org/rdap) describes RDAP as the replacement for the WHOIS protocol, and says all gTLD registries and registrars are required to provide RDAP services, while as of 28 January 2025 they are no longer required to provide WHOIS services, except for .com, .name and .post. An RDAP record lists events with dates, and the expiry date is the event named expiration in the format set by [RFC 9083](https://www.rfc-editor.org/rfc/rfc9083.html).",
+              "The tool asks rdap.org, which forwards each query to the right registry. A registry with no record of the name answers not found, and the tool shows that as Not registered. Some country code registries run no RDAP service at all; for those the tool says No RDAP service rather than guessing, and you need to ask the registrar. Any other failure, such as a busy registry, is shown as Lookup failed with the reason, so a temporary error is never mistaken for an unregistered name.",
+              "These were the results for six names on 20 December 2026:",
             ],
-            list: [
-              "OK (green): 90 days or more are left.",
-              "Under 90 days (amber): 30 to 89 days are left. Check that auto renew is on and that the payment card at the registrar is still valid.",
-              "Under 30 days (red): fewer than 30 days are left. Renew now.",
-              "Expired (red): the expiry date has passed. The domain may keep working for a few days, but the registrar can switch it off at any time.",
-              "No expiry date published (amber): the registry has a record for the domain but shows no expiry date, which happens with some country extensions.",
-              "No record (amber): the registry has no public record. The domain is not registered, or its extension has no RDAP service listed with IANA.",
-              "Lookup failed (amber): the RDAP service did not answer or returned an error. Run the check again later.",
+            table: {
+              head: ["Domain", "Status", "Expires on", "Days left"],
+              rows: [
+                ["google.co.uk", "Under 90 days", "2027-02-14", "56"],
+                ["example.com", "OK", "2027-08-13", "235"],
+                ["bbc.co.uk", "OK", "2034-12-13", "2,914"],
+                ["wordpress.org", "OK", "2035-03-28", "3,019"],
+                ["nic.de", "No RDAP service", "", ""],
+                ["this-domain-should-not-exist-9x7q.com", "Not registered", "", ""],
+              ],
+            },
+            after: ["An amber row is not a problem in itself. A domain on automatic renewal with a valid payment method renews whatever the date; what matters is that renewal is set up, not how far away the date is."],
+          },
+          {
+            h: "What happens after a domain expires?",
+            p: [
+              "For generic extensions, ICANN's [Expired Registration Recovery Policy](https://www.icann.org/resources/pages/errp-2013-02-28-en) sets the minimum. Registrars must send at least two reminders, one approximately one month and one approximately one week before expiration. After expiry the registrar may delete the registration, but for at least the last eight consecutive days that the owner can still renew, it must interrupt the domain's DNS resolution, which takes the website and email offline.",
+              "Deletion is not the end. The same policy says all gTLD registries, except sponsored ones, must offer a Redemption Grace Period of 30 days immediately following deletion, during which the registration may be restored; the registry disables DNS resolution and blocks transfers during that time. Restoring costs more than renewing, and registrars must publish their renewal and post expiration fees. Country code extensions set their own rules, so check with the registrar for those.",
+              "When a name is finally released anyone can register it, including someone who wants its old links and traffic. That is why a spreadsheet of renewal dates is worth less than automatic renewal with a valid payment method on every important domain.",
             ],
           },
           {
-            h: "What happens when a domain expires?",
+            h: "Why is a date in the past or missing?",
             p: [
-              "An expired domain on a generic extension such as .com, .net or .org does not disappear on the expiry date. ICANN's Expired Registration Recovery Policy and the grace periods in ICANN's registry agreements set the minimum steps, and each registrar adds its own deadlines and fees on top. Country code extensions such as .uk or .de follow their own registry's rules, so check the registrar's terms for those.",
-            ],
-            list: [
-              "Before expiry: the registrar must send renewal reminders about one month and about one week before the expiry date.",
-              "Just after expiry: the registrar must send another notice within five days. Where the registry allows it, the registrar must also interrupt the domain's DNS for at least the last eight days in which the owner can still renew, so the website and email stop working.",
-              "Auto renew grace period: at the registry, an expired name is renewed for a year automatically, and the registrar has up to 45 days to keep or delete it. Registrars set their own, often shorter, deadline for renewing at the normal price.",
-              "Redemption grace period: once the registrar deletes the name, the registry holds it for 30 days with DNS switched off. The previous owner can still restore it through the registrar, usually for a restore fee.",
-              "Pending delete: if nobody restores the name, it stays in pending delete for 5 days and is then released for anyone to register.",
-            ],
-          },
-          {
-            h: "Why does an expiry date jump a year ahead, or stay in the past while the site still works?",
-            p: [
-              "The expiry date in the registry record does not always match what the owner has paid for. When a registry renews names automatically at expiry, the date can move forward a year on the expiry day even though the owner has not paid the registrar, because the registrar can still delete the name during the 45 day auto renew grace period. A date that moved forward is a good sign, not proof that the domain is safe: the registrar account shows the real state.",
-              "The opposite also happens: a date in the past for a domain that still works. The registry may be holding the name in a grace period, or a renewal has not been recorded yet. Lookups are cached for up to an hour, so a renewal made a few minutes ago may not show either. If it is your domain, check the registrar account the same day.",
-            ],
-          },
-          {
-            h: "What can the Domain Expiry Checker not tell you?",
-            p: ["The Domain Expiry Checker reads one public date per domain, so some questions stay open:"],
-            list: [
-              "Auto renew and payment: the registry record does not show whether auto renew is on or whether the card on file will work. Check both in the registrar account.",
-              "Extensions without RDAP: a country extension with no RDAP service listed with IANA returns No record even when the domain exists. Check that country's registry website instead.",
-              "Registrable domain guess: the tool keeps the last two labels of a name, or three for endings such as co.uk and com.au, so a rare suffix outside those patterns can be cut in the wrong place.",
-              "20 domains per check: a longer list is refused with a message, so split it into batches of 20.",
-              "No alerts: the tool checks dates only when you press the button and sends no reminders. Keep the CSV and set calendar reminders, and watch for the registrar's renewal notices.",
-              "SSL certificates: a certificate has its own end date, unrelated to the domain's. Check it with the SSL Certificate Checker.",
+              "A past date on a name that still works usually means the renewal has not reached the registry record yet, or the registry is in an automatic renewal window and will update the date shortly. If it is your domain, check the registrar's control panel the same day rather than waiting.",
+              "A missing date has three causes. The registry may publish the record without an expiration event, the extension may have no RDAP service, or the name may not be registered. The Status column tells these apart, and the registrar can always tell you the real date for a domain you own.",
             ],
           },
         ],
         faq: [
-          ["How do I check when a domain expires?", "Enter the domain in the Domain Expiry Checker and press Check expiry dates. The tool reads the expiry date from the registry's RDAP record and shows it with the days left and the registrar. For one domain with its full record, including status codes and nameservers, the WHOIS Lookup shows the same date alongside the other fields."],
-          ["Can I check subdomains?", "Expiry belongs to the registrable domain, not to its subdomains. If you enter blog.example.com, the Domain Expiry Checker checks example.com, and two subdomains of the same domain are checked once."],
-          ["How long after expiry can I still renew a domain?", "It depends on the registrar and the extension. For generic extensions, ICANN's Expired Registration Recovery Policy lets the owner renew from the expiry date through the period in which the registrar has switched off the domain's DNS, and registrars publish their own deadlines on top of that. After the registrar deletes the name, it can usually still be restored during the 30 day redemption grace period, for a restore fee."],
-          ["Does an expired domain hurt SEO?", "An expired domain hurts SEO once the website stops loading. After expiry the registrar interrupts the domain's DNS, so visitors and search engine crawlers cannot reach the site, and pages that stay unreachable can drop out of search results. If the name is released and someone else registers it, the new owner gets the traffic from every link that still points to it."],
-          ["Is my list of domains stored?", "No. The Domain Expiry Checker sends each domain to the RDAP lookup and shows the result in your browser, and nothing is stored. Lookups can be cached for up to an hour, so the same domain checked twice in that time gives the same answer."],
+          ["What happens when a domain expires?", "For most generic extensions the site and email stop working within days, then there is a grace period in which the owner can renew at the normal price, followed by a redemption period with a restore fee. After that the name is released."],
+          ["Why is a date in the past shown for a domain that still works?", "Registries often keep a domain live for a while after the date, and auto renewal can be recorded a little late. Check with the registrar straight away if it is your domain."],
+          ["Can I check subdomains?", "Expiry belongs to the registrable domain. If you enter a subdomain, the tool checks the domain it sits under."],
+          ["What does Not registered mean?", "The registry has no record of the name, so it is probably available. Some names are reserved or held back by the registry, so confirm with a registrar before you rely on it."],
+          ["Why does it say No RDAP service?", "Some country code registries do not run an RDAP service, so there is no public record for the tool to read. Ask the registrar, or look on the registry's own website for a lookup."],
         ],
       },
     },
@@ -691,15 +683,16 @@
           if (r.status === 3) return [{ verdict: ["bad", "No such domain", host + " does not exist in DNS, so it cannot receive email."] }];
           if (!mx.length) return [{ verdict: ["warn", "No MX records", host + " has no MX records. Mail servers will fall back to the domain's A record if there is one, and most mail will not be delivered."] }];
           if (mx.length === 1 && (mx[0].host === "" || mx[0].host === ".")) return [{ verdict: ["warn", "Mail refused", host + " publishes a null MX record, which states that the domain accepts no email."] }];
-          return PA.pool(mx.slice(0, 8), 4, function (m) { return ctx.dns(m.host, "A"); }).then(function (as) {
+          // A mail server needs an A or AAAA record (RFC 5321, section 5.1), so try AAAA when there is no A.
+          return PA.pool(mx.slice(0, 8), 4, function (m) { return ctx.dns(m.host, "A").then(function (a) { return typed(a, "A").length ? a : ctx.dns(m.host, "AAAA").then(function (b) { return typed(b, "AAAA").length ? b : a; }, function () { return a; }); }); }).then(function (as) {
             var providers = PA.uniq(mx.map(function (m) { return mailProvider(m.host); }).filter(Boolean));
-            var rows = mx.map(function (m, i) { var a = as[i], ips = a && !a.error ? typed(a, "A").map(function (x) { return x.data; }) : []; m.ips = ips; return [m.pri, m.host, ips.join("\n") || (i < 8 ? "Does not resolve" : "Not checked"), mailProvider(m.host) || "", ttl(m.ttl)]; });
+            var rows = mx.map(function (m, i) { var a = as[i], ips = a && !a.error ? typed(a, "A").concat(typed(a, "AAAA")).map(function (x) { return x.data; }) : []; m.ips = ips; return [m.pri, m.host, ips.join("\n") || (i < 8 ? "Does not resolve" : "Not checked"), mailProvider(m.host) || "", ttl(m.ttl)]; });
             var dead = mx.slice(0, 8).filter(function (m) { return !m.ips.length; }), pris = PA.uniq(mx.map(function (m) { return m.pri; }));
             return [
               { stats: [["Mail servers", mx.length], ["Email provider", providers.join(", ") || "Not recognised"], ["Lowest priority value", mx[0].pri, "tried first"]] },
               { title: "MX records for " + host, csv: "mx-records.csv", table: { head: ["Priority", "Mail server", "IP address", "Provider", "TTL"], rows: rows } },
               { title: "Checks", checks: [
-                dead.length ? ["fail", plural(dead.length, "mail server") + " did not resolve to an IPv4 address: " + dead.map(function (m) { return m.host; }).join(", ") + ".", "An MX record must point to a host name that has an A or AAAA record."] : ["pass", "Every mail server resolves to an IP address."],
+                dead.length ? ["fail", plural(dead.length, "mail server") + " did not resolve to an IP address: " + dead.map(function (m) { return m.host; }).join(", ") + ".", "An MX record must point to a host name that has an A or AAAA record."] : ["pass", "Every mail server resolves to an IP address."],
                 mx.length === 1 ? ["info", "There is one mail server. That is fine with a hosted provider, which balances load behind a single name."] : ["pass", mx.length + " mail servers give a fallback if one is unreachable."],
                 mx.some(function (m) { return isIp4(m.host); }) ? ["fail", "An MX record points to an IP address. It must point to a host name."] : ["pass", "All MX records point to host names."],
                 pris.length < mx.length && mx.length > 1 ? ["info", "Servers that share a priority value are used in turn to spread the load."] : null,
@@ -708,66 +701,66 @@
           });
         });
       },
-      guideUpdated: "December 2026 against RFC 5321 (SMTP, locating the mail server), RFC 7505 (null MX), RFC 2181 (MX targets must not be aliases) and Google Workspace's MX record setup pages",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against RFC 5321 (SMTP), RFC 7505 (null MX) and RFC 2181 (DNS clarifications)",
+      guideSources: [
+        { name: "RFC 5321: Simple Mail Transfer Protocol, section 5.1", url: "https://www.rfc-editor.org/rfc/rfc5321#section-5.1" },
+        { name: "RFC 7505: A Null MX No Service Resource Record for Domains That Accept No Mail", url: "https://www.rfc-editor.org/rfc/rfc7505" },
+        { name: "RFC 2181: Clarifications to the DNS Specification, section 10.3", url: "https://www.rfc-editor.org/rfc/rfc2181#section-10.3" },
+      ],
       guide: {
         about: [
-          "The MX Lookup is a free Passive Array tool, with no sign-up, that lists the mail servers of a domain in the order other servers use them, resolves each one to its IP address and names the email provider when it recognises the host names. MX (mail exchanger) records are the DNS records that tell sending mail servers where to deliver email for a domain. Each record has a priority number and a host name, and senders try the lowest number first, moving on only when that server cannot be reached.",
-          "The records are fetched live through Cloudflare's 1.1.1.1 resolver over DNS over HTTPS. The MX Lookup then looks up the IPv4 address of up to 8 mail servers, 4 at a time, and matches the host names against 22 known email and filtering services, among them Google Workspace or Gmail, Microsoft 365, Zoho Mail, Proton Mail, Fastmail, Proofpoint, Mimecast and Namecheap email.",
-          "The result shows three figures (the number of mail servers, the email provider and the lowest priority value, which is tried first), a table of every MX record with its priority, mail server, IP addresses, provider and TTL, which can be downloaded as mx-records.csv, and a list of checks. Use it to confirm a mail migration, to find out why mail to a domain bounces, or to see which provider a company uses.",
+          "MX records name the servers that accept email for a domain. Each record has a priority number, and sending servers try the lowest number first. This tool looks up a domain's MX records through Cloudflare's public DNS resolver, lists them in priority order, resolves each mail server to its IP addresses and names common providers, such as Google Workspace and Microsoft 365, from the server names.",
+          "You can type a bare domain or paste a whole email address, since everything up to the @ is ignored. The result shows each record's TTL, offers a CSV download, and checks that every server resolves, that there is a fallback, and that no record points at an IP address.",
+          "It reads DNS only. It does not connect to the mail servers, test that they accept mail, or check SPF, DKIM and DMARC; the SPF, DKIM and DMARC checkers in this category cover those.",
         ],
         how: [
-          "Type the domain into the Domain box, such as example.com. An email address works too: everything up to the @ is removed.",
+          "Type the domain, such as example.com, or paste an email address.",
           "Press Look up mail servers.",
-          "Check the Email provider figure to see who handles the domain's mail, and the table to see the mail servers in priority order.",
-          "Read the checks: every mail server should resolve to an IP address, and every MX record should point to a host name.",
-          "After you change MX records, run the lookup again. If the old servers still show, wait for the time in the TTL column to pass and check once more.",
+          "Read the stats row: how many mail servers there are, which provider runs them, and the lowest priority value, which senders try first.",
+          "Look down the table for any server marked Does not resolve, and compare the server names with the ones your email provider asked you to set.",
+          "Work through Checks. A fail needs fixing in your DNS; an info line describes a setup that is valid.",
         ],
         sections: [
           {
-            h: "What do the MX Lookup results and checks mean?",
+            h: "How do sending servers use MX priority?",
             p: [
-              "The MX Lookup shows a single warning in place of the table when a domain cannot receive mail normally: No such domain when the domain does not exist in DNS, No MX records when the domain exists but publishes none, and Mail refused when the domain publishes a null MX record. Otherwise it lists the records and runs these checks:",
-            ],
-            list: [
-              "Every mail server resolves to an IP address (pass), or a named server did not resolve to an IPv4 address (fail). A mail server with no address cannot receive mail, which often means an old record was left behind after a change of provider.",
-              "One mail server (info) or several (pass). A single record is normal with hosted providers: Google Workspace's current setup, for example, is one record, smtp.google.com, with priority 1.",
-              "All MX records point to host names (pass), or one points to an IP address (fail). RFC 5321 requires the MX record to contain a domain name that has its own A or AAAA record.",
-              "Servers share a priority value (info): RFC 5321 tells senders to pick among them at random to spread the load.",
-            ],
-          },
-          {
-            h: "What does MX priority mean?",
-            p: [
-              "MX priority, also called preference, sets the order in which sending servers try a domain's mail servers. RFC 5321 says lower numbers are more preferred than higher ones, so the lowest value is tried first, and servers with the same value share the load. Only the order matters, not the size of the numbers: priorities 1 and 5 behave the same as 10 and 50.",
-              "Google Workspace's older setup shows the pattern. ASPMX.L.GOOGLE.COM has priority 1, two ALT servers have priority 5 and two more have priority 10, so mail goes to the first server and falls back to the others only when it cannot be reached. Google says domains that use those five records and receive mail normally need not change them, while new setups use the single smtp.google.com record.",
+              "[RFC 5321](https://www.rfc-editor.org/rfc/rfc5321#section-5.1), the standard for sending email, says lower preference numbers are more preferred. A sending server tries the lowest number first and moves down the list only when delivery there fails. Where several records share a number, the sender must choose between them at random to spread the load.",
+              "Take a domain with three records: 10 mx1.example.com, 10 mx2.example.com and 20 backup.example.com. Senders split their mail between mx1 and mx2 at random, and use backup only when neither can be reached. The numbers mean nothing beyond their order, so 1, 5 and 10 behave exactly like 10, 50 and 100.",
+              "The same section requires an MX record to hold a domain name, not an address, and that name must return at least one A or AAAA record. [RFC 2181](https://www.rfc-editor.org/rfc/rfc2181#section-10.3) adds that the name must not be an alias, so pointing an MX at a CNAME falls outside the standard even where some senders cope with it.",
             ],
           },
           {
             h: "What happens when a domain has no MX records?",
             p: [
-              "A domain with no MX records falls back to its own address. RFC 5321 tells senders to treat the domain as if it had an implicit MX record pointing to itself, so mail goes to the server in the domain's A or AAAA record. Few websites run a mail server on that address, so in practice senders keep retrying, typically for about a week according to RFC 7505, and the mail then bounces. The MX Lookup reports such a domain as No MX records.",
-              "A domain that should never receive email can say so with a null MX record, defined in RFC 7505: a single MX record with priority 0 and a single dot as the host name, with no other MX records beside it. Senders then fail at once instead of retrying. The MX Lookup reports such a domain as Mail refused.",
+              "With no MX records at all, RFC 5321 tells senders to treat the domain itself as an implicit mail server with priority 0 and deliver to its A or AAAA address. Mail then arrives only if a mail server happens to run at the domain's web address, which is rare, so this tool warns when MX records are missing.",
+              "A domain that should never receive mail can say so with a null MX, defined in [RFC 7505](https://www.rfc-editor.org/rfc/rfc7505): a single MX record with preference 0 and a lone dot as the server name, written 0 . in a zone file. A domain with a null MX must not publish any other MX record. The RFC explains that this lets a mail system report the failure as soon as someone sends to the domain, rather than hours or days later, and this tool shows it as Mail refused rather than as an error.",
             ],
+            table: {
+              head: ["What the lookup finds", "What senders do", "What this tool shows"],
+              rows: [
+                ["One or more MX records", "Try the lowest number first, at random among equals", "The table, provider and checks"],
+                ["No MX records", "Fall back to the domain's own A or AAAA address", "No MX records warning"],
+                ["A single MX of 0 .", "Do not deliver; the domain accepts no mail", "Mail refused"],
+                ["The domain does not exist", "Report an error", "No such domain"],
+              ],
+            },
           },
           {
-            h: "What can the MX Lookup not check?",
-            p: ["The MX Lookup checks that MX records exist and resolve. It does not test delivery, so some problems stay hidden:"],
-            list: [
-              "No connection to the mail servers: the tool does not open an SMTP connection or send a test message, so a server that resolves but refuses connections still passes.",
-              "IPv4 only: mail servers are resolved by their A record, so a server reachable only over IPv6 is reported as not resolving.",
-              "Up to 8 servers resolved: a domain with more than 8 MX records shows Not checked for the rest.",
-              "No alias check: RFC 2181 says the host name in an MX record must not be an alias (CNAME). The tool follows an alias to its address without flagging it.",
-              "Failed lookups: when the DNS resolver returns a server failure instead of an answer, the tool can show No MX records. Run the check again, or compare the result in the DNS Record Lookup.",
-              "Sending side: MX records cover incoming mail only. Whether your outgoing mail is trusted depends on SPF, DKIM and DMARC, which the SPF Record Checker, DKIM Record Checker and DMARC Record Checker test.",
+            h: "Limits of this MX check",
+            p: [
+              "Only the first eight mail servers are resolved. Each is looked up for IPv4 addresses first and for IPv6 addresses when it has no IPv4 address, so a server reachable only over IPv6 still counts as resolving.",
+              "Providers are recognised from patterns in the server names. A provider the tool does not know shows as Not recognised, and a filtering service in front of the real mailbox, such as Proofpoint or Mimecast, shows the filter rather than the mailbox behind it.",
+              "The lookup is a snapshot from one resolver. After a change, resolvers that cached the old records keep using them until their TTL runs out, which the TTL column shows, so another tool may briefly report something different.",
             ],
           },
         ],
         faq: [
-          ["How do I find the mail server of a domain?", "Enter the domain in the MX Lookup. The mail servers are the host names in the domain's MX records, listed from the lowest priority value, which is tried first. The Email provider figure names the company behind them when the host names match a known service, such as smtp.google.com for Google Workspace."],
-          ["Can a domain receive email without MX records?", "Only in theory. RFC 5321 lets senders fall back to the domain's A or AAAA record, but few domains run a mail server there, so mail fails in practice. Set MX records for any domain that should receive email, and a null MX record for any domain that should not."],
-          ["How long do MX record changes take to apply?", "Until the old records' TTL runs out at each resolver that cached them. The TTL column in the MX Lookup shows how long each record may be cached. Google says new Google Workspace MX records can take up to 72 hours to be recognised, so keep the old mailbox running during the switch so nothing is lost."],
-          ["Can an MX record point to an IP address or a CNAME?", "No. RFC 5321 requires an MX record to contain a domain name with its own A or AAAA record, and RFC 2181 says that name must not be an alias (CNAME). The MX Lookup fails a record that points to an IP address."],
-          ["Why does the MX Lookup show a different provider from the one I use?", "The provider is worked out from the MX host names only. A domain that filters mail through a security service such as Proofpoint, Mimecast or Barracuda shows that service, because its servers receive the mail first and pass it on to the mailbox provider. A host name the tool does not know shows Not recognised."],
+          ["What does MX priority mean?", "It sets the order in which sending servers try your mail servers. Lower numbers are tried first, and servers that share a number are picked at random so the load is shared."],
+          ["Can a domain receive email without MX records?", "Technically yes, because senders fall back to the domain's A or AAAA address. Few domains run a mail server there, so in practice mail fails. Set MX records for any domain that should receive email, and a null MX for one that should not."],
+          ["How long do MX changes take to apply?", "Until the old records' TTL expires at each resolver that cached them, shown in the TTL column. Lower the TTL a day before a planned move, and keep the old mailbox running until mail stops arriving there."],
+          ["Can an MX record point to an IP address?", "No. RFC 5321 requires the MX value to be a host name with an A or AAAA record. Create a name such as mail.example.com that points to the server's address and set the MX to that name. This tool flags any MX that holds an IP address."],
+          ["How can I tell which email provider a domain uses?", "The server names usually say. Names ending in google.com or googlemail.com belong to Google Workspace or Gmail, and names ending in protection.outlook.com belong to Microsoft 365. The Provider column names these and other common services."],
         ],
       },
     },
@@ -1394,7 +1387,7 @@
     },
     {
       slug: "what-is-my-ip", name: "What Is My IP Address", kind: "A",
-      lead: "See the public IP address your connection shows to websites, with its version (IPv4 on this site) and the approximate city, region and country linked to it.",
+      lead: "See your public IP address, whether it is IPv4 or IPv6, and the approximate location your connection appears to come from.",
       fields: [{ id: "details", label: "Show browser and language details", type: "checkbox", value: true }],
       privacy: "Your address is read from this one request to show it to you. It is not saved.",
       run: function (v, ctx) {
@@ -1411,67 +1404,71 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against Vercel's request headers documentation, RFC 1918 (private addresses) and RFC 6598 (shared address space for carrier-grade NAT)",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the IETF address standards (RFC 791, RFC 8200, RFC 1918, RFC 6598 and RFC 4193) and Vercel's request header documentation",
+      guideSources: [
+        { name: "RFC 791: Internet Protocol", url: "https://www.rfc-editor.org/rfc/rfc791" },
+        { name: "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification", url: "https://www.rfc-editor.org/rfc/rfc8200" },
+        { name: "RFC 1918: Address Allocation for Private Internets", url: "https://www.rfc-editor.org/rfc/rfc1918" },
+        { name: "RFC 6598: IANA-Reserved IPv4 Prefix for Shared Address Space", url: "https://www.rfc-editor.org/rfc/rfc6598" },
+        { name: "RFC 4193: Unique Local IPv6 Unicast Addresses", url: "https://www.rfc-editor.org/rfc/rfc4193" },
+        { name: "Vercel: Request headers", url: "https://vercel.com/docs/headers/request-headers" },
+      ],
       guide: {
         about: [
-          "The What Is My IP Address tool is a free Passive Array page, with no sign-up, that shows the public IP address your connection presents to websites. Your public IP address is assigned by your internet provider, mobile network or VPN, and every device behind the same router shares it. When the page opens, it sends one request to the Passive Array server, which reads the address from that request and sends it straight back with its version and an approximate location.",
-          "The address comes from the x-real-ip header that Vercel, the platform hosting passivearray.com, adds to every request, with the first entry of the x-forwarded-for header as a fallback. Vercel's documentation says both carry the public IP address of the client and that Vercel overwrites any x-forwarded-for value a visitor sends, to prevent spoofing. The city, region, country, coordinates and time zone come from Vercel's geolocation headers, which estimate a location for the address, so no outside IP database is called.",
-          "With Show browser and language details ticked, the table also lists your browser's user agent string and its Accept-Language header, the languages your browser asks websites for. Your browser sends both with every request, and the box only controls whether they are shown.",
+          "Your public IP address is the address the rest of the internet sees when you connect. It belongs to whoever connects you: your broadband provider, your mobile network, your workplace or a VPN. This page reads it from the request your browser made to load the result, then shows it with its version, IPv4 or IPv6, and the place that address is associated with.",
+          "The location comes from the geolocation headers that [Vercel](https://vercel.com/docs/headers/request-headers), which hosts this site, adds to each request: country, region, city, coordinates and time zone. It describes where the address is routed, not where you are sitting, so it is often the nearest large city or your provider's hub. Nothing here reveals a street address.",
+          "Leave Show browser and language details ticked to add the user agent string your browser sent and its preferred languages, which helps when a support team asks what browser you are using.",
         ],
         how: [
-          "Open the page. Your address appears in the result as soon as the page has loaded, with no button to press.",
-          "Read the three figures: Your IP address, Version and Location.",
-          "Copy the address from the Your address box when a support team, a firewall rule or an allowlist asks for it.",
-          "Untick Show browser and language details to hide the user agent and language rows, for example before sharing a screenshot. The result reloads when the box changes.",
-          "Turn a VPN on or off and reload the page to see which address websites see in each case.",
+          "Open the page. Your address appears as soon as it loads, with no button to press.",
+          "Read Version. An address written with dots, such as 203.0.113.9, is IPv4; one written with colons, such as 2001:db8::1, is IPv6.",
+          "Copy the address from the Your address box when a support team, a firewall allowlist or a hosting panel asks for it.",
+          "Check Connection details for the estimated location and time zone.",
+          "Turn a VPN on or off and reload to see which address websites see in each case.",
         ],
         sections: [
           {
-            h: "What does the What Is My IP Address result show?",
-            p: ["The What Is My IP Address result has three figures, a copy box and a Connection details table. Rows with no data are left out:"],
-            list: [
-              "IP address: the public address the Passive Array server saw for this request.",
-              "Version: IPv4 or IPv6, worked out from the address itself.",
-              "City, region and country: Vercel's estimate for the address. The region is the code of the first-level subdivision, such as CA for California, and the country is a two-letter code such as US.",
-              "Coordinates and time zone: the estimated latitude and longitude for the address, and its time zone name, such as America/Chicago.",
-              "Browser (user agent) and Languages: shown when the details box is ticked. The user agent is cut to 300 characters and the language list to 100.",
+            h: "What is the difference between IPv4 and IPv6?",
+            p: [
+              "An IPv4 address is 32 bits long, as [RFC 791](https://www.rfc-editor.org/rfc/rfc791) defines it, and is written as four numbers from 0 to 255 separated by dots. That allows about 4.3 billion addresses, far fewer than the devices now online, which is why providers share them. IPv6, specified in [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200), raises the size from 32 to 128 bits and is written as groups of hexadecimal digits separated by colons, with a run of zero groups shortened to a double colon.",
+              "Many connections now have both. Your browser picks one for each site, usually preferring IPv6 when both work, so this page may show an IPv6 address while another site shows your IPv4 one. Neither is better for browsing. What matters is that a firewall rule, allowlist or game server uses the version it will actually see.",
             ],
           },
           {
-            h: "Why does What Is My IP Address show IPv4 and not IPv6?",
+            h: "Why is this IP address different from the one on my computer or router?",
             p: [
-              "The What Is My IP Address tool shows the address your browser used to reach passivearray.com, and passivearray.com is reachable over IPv4 only. When we checked on 23 December 2026, the domain had an A record, for IPv4, and no AAAA record, for IPv6, so every browser connects over IPv4 and the result shows an IPv4 address even when your connection also has an IPv6 address.",
-              "On an IPv6-only mobile network, the request reaches the site through the carrier's translation gateway, so the result shows the carrier's shared IPv4 address. To see your IPv6 address, use a test page that is served over IPv6, or look in your device's network settings, where the IPv6 address is listed with the others.",
+              "Your computer's network settings usually show a private address, such as 192.168.1.20. Private ranges, reserved by [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918), are reused in millions of homes and offices and never appear on the public internet. Your router translates between them and the single public address your provider gives it, and that public address is what websites, and this page, see.",
+              "Sometimes even the router's outside address is not public. Mobile networks and some broadband providers put many customers behind one shared address using carrier grade NAT, and [RFC 6598](https://www.rfc-editor.org/rfc/rfc6598) reserves 100.64.0.0/10 for the link between your router and that equipment. If your router reports an address from 100.64 to 100.127, the address shown here belongs to your provider and is shared with other customers, which is why forwarding a port to a home camera or game server may not work.",
             ],
+            table: {
+              head: ["Range", "What it is", "Defined in"],
+              rows: [
+                ["10.0.0.0/8", "Private IPv4, often used by large networks", "RFC 1918"],
+                ["172.16.0.0/12", "Private IPv4, 172.16 to 172.31", "RFC 1918"],
+                ["192.168.0.0/16", "Private IPv4, common on home routers", "RFC 1918"],
+                ["100.64.0.0/10", "Shared address space for carrier grade NAT", "RFC 6598"],
+                ["127.0.0.0/8", "Loopback, the device talking to itself", "RFC 1122"],
+                ["fc00::/7", "Unique local IPv6, for private networks", "[RFC 4193](https://www.rfc-editor.org/rfc/rfc4193)"],
+                ["fe80::/10", "Link-local IPv6, one network segment only", "RFC 4291"],
+              ],
+            },
           },
           {
-            h: "Why is the location wrong?",
+            h: "How accurate is IP address location?",
             p: [
-              "IP location is an estimate for the address, not a reading of where you are. Databases that map address ranges to places are usually right about the country and less reliable about the city. Mobile networks route many customers through a few gateways, so a phone can appear in a city hundreds of kilometres away, and a VPN shows the location of its server.",
-              "The Website IP and Hosting Lookup uses a different database, ipwho.is, so the two Passive Array tools can place the same address in different cities. Neither one reveals a street address.",
-            ],
-          },
-          {
-            h: "What is the difference between a public and a private IP address?",
-            p: [
-              "A private IP address is used only inside a local network, and a public IP address is the one the internet sees. RFC 1918 reserves three IPv4 ranges for private networks: 10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255 and 192.168.0.0 to 192.168.255.255. A home router gives each device a private address such as 192.168.1.20 and shares one public address among them, and the public address is the one What Is My IP Address shows.",
-              "If your router's settings show an internet address between 100.64.0.0 and 100.127.255.255, your provider uses carrier-grade NAT. That range is the shared address space set aside by RFC 6598, and many customers share one public address behind it, so the address on this page will differ from the one in the router.",
-            ],
-          },
-          {
-            h: "Does What Is My IP Address store your address?",
-            p: [
-              "The What Is My IP Address tool does not save your address with the result. The server reads the address from the request and returns it to your browser with a no-store caching header, and the tool's code writes it to no database or file.",
-              "As on every page of the site, two things still touch the address. Every request to the Passive Array tools counts toward an hourly rate limit kept per IP address, a counter that expires after one hour. And every website you visit, this one included, receives your IP address as part of the connection.",
+              "IP location is an estimate made by matching address ranges to places, and it is more reliable for the country than for the city. Providers move address blocks between regions, mobile networks route traffic through a few large hubs, and VPNs and privacy relays show the location of their own servers. A result in the wrong city, or in the right country but hundreds of kilometres away, is normal.",
+              "Websites use the same kind of estimate to choose a language, a currency or local results. If a site keeps showing the wrong country, check here first: if this page shows a VPN server or a distant hub, the site is seeing that too. Switch the VPN off, or ask your provider whether your address is registered to the right region.",
+              "For SEO work, remember that searches from your own connection reflect the location your address suggests. When you need results for a particular city, use a rank checker that sets the location explicitly rather than trusting your own browser.",
             ],
           },
         ],
         faq: [
-          ["Why does my IP address change?", "Most internet providers assign public addresses dynamically, so the address can change when the router reconnects or the provider renews the assignment. Mobile networks and VPNs change it far more often, and a VPN gives you a different address each time you pick another server."],
-          ["Can someone find my home address from my IP address?", "Not from the address alone. A website sees the same kind of estimate What Is My IP Address shows: a city or region and the provider's name. Only your internet provider can link an address to a subscriber account, and it does not publish that link."],
-          ["How do I hide my IP address?", "Use a VPN, a proxy or the Tor Browser. Websites then see the address of that service instead of yours, and What Is My IP Address shows the service's address and location. Your internet provider can still see that you connect to the service."],
-          ["What do websites use my IP address for?", "Websites need your public IP address to send their replies back to you. Many also use it to estimate your country for language, prices or content rights, to limit how many requests one connection can make and to block abuse. Office networks, servers and admin panels are often protected by allowlists of public IP addresses."],
-          ["Do all devices in my home have the same IP address?", "They share one public IP address, while each device has its own private address inside the network. A phone on mobile data has a different public address, assigned by the mobile network."],
+          ["Can someone find my home address from my IP address?", "Not from the address alone. Public databases link it to an area, usually a city or region, and to your provider. Only the provider knows which customer used an address at a given time, and it normally discloses that only when the law requires it."],
+          ["Why does my IP address change?", "Most providers assign addresses dynamically, so yours can change when your router reconnects or restarts. Mobile networks and VPNs change it far more often."],
+          ["Does a VPN hide my IP address?", "From websites, yes. They see the VPN server's address and location instead of yours, as this page will if you reload it with the VPN on. Your provider can still see that you are connected to a VPN, and the VPN service sees your real address."],
+          ["Why does this page show IPv6 when I expected IPv4?", "Your connection has both, and your browser reached this site over IPv6. Sites that only support IPv4 see your IPv4 address instead. If an allowlist needs your IPv4 address, check your router's status page or ask your provider."],
+          ["Is my IP address stored?", "This tool reads it from the single request that loads the result, shows it to you and does not save it. As with any website, the hosting platform's standard request logs may record it for a short time."],
         ],
       },
     },
@@ -1565,7 +1562,7 @@
     },
     {
       slug: "subdomain-finder", name: "Subdomain Finder", kind: "A", button: "Find subdomains",
-      lead: "List the subdomains of a domain that appear in public certificate transparency logs, searched through crt.sh, with the date of each name's latest certificate.",
+      lead: "List the subdomains of a domain that appear in public certificate transparency logs, with the date of the latest certificate.",
       fields: [{ id: "domain", label: "Domain", type: "text", placeholder: "example.com" }],
       test: { domain: TEST_DOMAIN },
       run: function (v, ctx) {
@@ -1584,66 +1581,67 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against RFC 6962 (Certificate Transparency), Chrome's Certificate Transparency policy and Sectigo's crt.sh status posts",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against RFC 6962 (Certificate Transparency), the Chrome Certificate Transparency policy, live crt.sh results and Google Search Central's noindex documentation",
+      guideSources: [
+        { name: "RFC 6962: Certificate Transparency", url: "https://www.rfc-editor.org/rfc/rfc6962.html" },
+        { name: "Chrome Certificate Transparency Policy", url: "https://googlechrome.github.io/CertificateTransparency/ct_policy.html" },
+        { name: "crt.sh certificate search", url: "https://crt.sh/" },
+        { name: "Google Search Central: Block search indexing with noindex", url: "https://developers.google.com/search/docs/crawling-indexing/block-indexing" },
+      ],
       guide: {
         about: [
-          "The Subdomain Finder is a free Passive Array tool, with no sign-up, that lists the subdomains of a domain found in public certificate transparency logs. Certificate transparency (CT), defined in RFC 6962, is a system of public, append-only logs that record TLS certificates as certificate authorities issue them. Chrome requires every publicly trusted TLS certificate issued after April 30, 2018 to be logged, so nearly every subdomain that has served HTTPS with a public certificate since then has a record, and each record names the hosts the certificate covers.",
-          "The Subdomain Finder does not read the logs one by one. It searches crt.sh, a free certificate search service run by Sectigo that indexes the logs, for every name ending in the domain, waits up to 25 seconds for the answer, and keeps each name that belongs to the domain together with the issue date, the not before date, of its newest certificate. A leading *. is removed, so a wildcard certificate for *.shop.example.com lists shop.example.com, and email addresses found in certificates are skipped.",
-          "The search is passive. Nothing is sent to the domain or to the hosts it names, and the Subdomain Finder uses no word list and makes no DNS guesses, so every name in the result comes from a certificate record. The registrable domain is searched: shop.example.com or https://www.example.com/page searches example.com, and the domain itself is left out of the results. The search counts toward an hourly limit of 40 heavy lookups per connection, shared with the site's other slow tools.",
+          "Every publicly trusted HTTPS certificate is recorded in certificate transparency logs, and each record names the host it was issued for. Searching those logs for a domain reveals the subdomains that have had certificates: staging sites, old campaign pages, help centres, shops and forgotten test servers. This tool runs that search through crt.sh and lists each name with the date of its most recent certificate.",
+          "It is a passive lookup: nothing is sent to the domain itself. It is not a complete inventory. Subdomains covered only by a wildcard certificate, internal names and hosts without HTTPS never appear, and an old name may no longer exist. The source is a free public service that is often slow or briefly offline, in which case the tool asks you to try again.",
         ],
         how: [
-          "Enter a domain, such as example.com. A full URL or a subdomain is trimmed to the registrable domain.",
-          "Press Find subdomains and wait. The crt.sh search can take up to 25 seconds.",
-          "Read the four figures: Subdomains found, Certificates on record, Latest certificate and Seen since last year, shown as Seen since 2025 during 2026.",
-          "Work through the Subdomains table, newest certificate first. Each name links to its https address, so you can open it and see whether it still answers.",
-          "Download the table as subdomains.csv, or the Plain list as subdomains.txt, to check the names with other tools.",
+          "Type a domain. Any address on the site works, because the tool reduces it to the registrable domain: blog.example.co.uk is searched as example.co.uk.",
+          "Press Find subdomains and allow up to 25 seconds. crt.sh is a free service, and domains with thousands of certificates take longest.",
+          "Read the stats, then the table, which lists the newest certificates first. Each name links to its HTTPS address so you can open it.",
+          "Download the CSV or the plain list, then check each name that matters: does it still load, and should it appear in search results?",
         ],
         sections: [
           {
-            h: "What do the Subdomain Finder results mean?",
-            p: ["The Subdomain Finder reports four figures and two lists, each built only from the certificate records crt.sh returned:"],
-            list: [
-              "Subdomains found: the number of distinct names under the domain, after the domain itself is removed.",
-              "Certificates on record: the number of certificate records crt.sh returned for the search. One certificate can name many subdomains, so the two counts differ.",
-              "Latest certificate: the issue date of the newest certificate found for any subdomain, as year, month and day.",
-              "Seen since: how many subdomains had a certificate issued in the current or the previous calendar year. A name whose newest certificate is older is more likely to be retired.",
-              "Subdomains table: up to 1,000 names, newest certificate first, each with the date its latest certificate was issued. It downloads as subdomains.csv.",
-              "Plain list: every name found, one per line, ready to download as subdomains.txt. The server returns at most 2,000 names, in alphabetical order.",
-            ],
-          },
-          {
-            h: "Why is a subdomain missing from the Subdomain Finder, or why does a listed one not load?",
-            p: ["A certificate log shows which names have had public certificates, not which hosts exist today. The common reasons for a gap or a dead link:"],
-            list: [
-              "Wildcard certificates: a certificate for *.example.com covers every first-level subdomain without naming them, so subdomains served only under that wildcard never appear.",
-              "No public HTTPS: hosts that serve only HTTP, internal names and hosts with certificates from a private or company authority are not in the public logs.",
-              "Older certificates: certificates issued before Chrome's requirement began on April 30, 2018 may never have been logged.",
-              "Retired names: a name stays in the logs after the host is shut down, because the logs are append-only. A listed subdomain may no longer resolve, or may point somewhere else. The DNS Record Lookup shows whether a name still resolves.",
-              "Very large domains: the server returns only the first 2,000 names in alphabetical order, and the table shows the newest 1,000 of them.",
-              "Shared platform domains: the registrable domain is worked out from the last two labels, or the last three for endings such as co.uk and com.au, so a site at name.blogspot.com is searched as blogspot.com.",
-            ],
-          },
-          {
-            h: "What happens when crt.sh is slow or down?",
+            h: "Where do the subdomain names come from?",
             p: [
-              "When crt.sh does not answer within 25 seconds, or answers with an error, the Subdomain Finder shows Source not answering with the error crt.sh reported. Nothing is wrong with the domain in that case. Sectigo, which runs crt.sh, said in May 2026 that the service had been struggling for some time with HTTP 50x errors, connection failures and slow responses, and announced changes to its search index.",
-              "An empty result is not proof either. In testing on 23 December 2026, one search for passivearray.com returned no records, a direct query to crt.sh minutes later returned one Let's Encrypt certificate for www.passivearray.com, and later requests failed with 502 Bad Gateway. If None found looks wrong, wait a few minutes and search again in a private window, because your browser can keep an answer for up to 30 minutes.",
+              "Certificate transparency is a public record of TLS certificates. [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) describes it as a protocol for publicly logging the existence of TLS certificates as they are issued or observed, in a manner that allows anyone to audit certificate authority activity. Browsers enforce it, so the record covers nearly every public site: the [Chrome Certificate Transparency policy](https://googlechrome.github.io/CertificateTransparency/ct_policy.html) says that in CT enforcing versions of Chrome, all publicly trusted TLS certificates are required to be CT compliant to validate.",
+              "Each log entry lists the host names its certificate covers. The tool asks [crt.sh](https://crt.sh/), a free search engine over those logs, for every certificate that names the domain or any name under it, then keeps the distinct host names and the issue date of the newest certificate for each. A wildcard entry such as *.example.com says nothing about individual hosts, so it is folded into the domain itself and not listed.",
+              "crt.sh shows many certificates twice: once as a precertificate, the copy logged just before issue, and once as the final certificate. The tool counts each certificate once, by its issuer and serial number. This is what a search for python.org returned in December 2026:",
+            ],
+            table: {
+              head: ["Measure", "python.org"],
+              rows: [
+                ["Log rows returned by crt.sh", "4,022"],
+                ["Distinct certificates", "2,583"],
+                ["Certificates listed twice, as precertificate and final", "1,439"],
+                ["Subdomains found", "73"],
+                ["Subdomains with a certificate issued since 1 January 2025", "51"],
+              ],
+            },
+          },
+          {
+            h: "What can a subdomain list tell you for SEO?",
+            p: [
+              "Every subdomain is a separate host that search engines can crawl and index on its own, so a forgotten one can duplicate the main site or show visitors something stale. Typical finds are staging and development copies, old campaign microsites, a help centre or shop on a hosted platform, and test servers. Open each name that matters and ask two questions: should it still exist, and should it be in search results?",
+              "A staging copy that anyone can reach is the classic problem, because it repeats the live pages. Google's [noindex documentation](https://developers.google.com/search/docs/crawling-indexing/block-indexing) explains that noindex is a rule set with a meta tag or an HTTP response header to prevent indexing, and that the page must not be blocked by robots.txt, or the crawler never sees the rule. For a staging site, password protection is often simpler, because it keeps out people as well as crawlers.",
+              "For competitor research the same list shows how another business splits its web presence across a blog, shop, documentation, app and regional sites. Reading public logs is fine; scanning or probing hosts you do not own is a different matter.",
             ],
           },
           {
-            h: "How do you use a subdomain list for SEO?",
+            h: "Why is a subdomain missing or out of date?",
             p: [
-              "A subdomain list shows parts of a site that search engines can crawl separately from the main site. Staging and development copies such as staging.example.com can end up indexed and compete with the live pages when they are open to the public. Old campaign sites, help centres and shops on separate subdomains can hold links and traffic, or broken pages.",
-              "Check each name that matters with other Passive Array tools: the HTTP Status Code Checker for whether it still answers, the Indexability Checker for noindex and robots rules, and the DNS Record Lookup for where it points. For a competitor, the Subdomain Finder maps the blog, shop, help and app subdomains they run.",
+              "The list holds names that once had their own publicly trusted certificate. Three kinds of host never appear: names covered only by a wildcard certificate, names served without HTTPS or with a private certificate, and internal names that never needed a public one.",
+              "Old names stay in the logs for good, because RFC 6962 logs are append only. A listed name may no longer resolve, or may now point somewhere else, so read the date column as the last time a certificate was issued for the name, not as proof that the host is live. Open the link or run a DNS lookup to check.",
+              "crt.sh is a free community service that is often slow or briefly offline. When it fails, the tool says so instead of reporting zero subdomains; wait a minute and search again. Results are cached for 30 minutes, so a repeat search soon after returns the same list.",
             ],
           },
         ],
         faq: [
-          ["Is it legal to look up subdomains this way?", "Certificate transparency logs are public by design, so that anyone can audit which certificates exist, and the Subdomain Finder only reads them through crt.sh. It sends nothing to the domain. Probing or scanning a host you discover is a different matter: only test systems you own or have permission to test."],
-          ["Can I hide a subdomain from certificate transparency logs?", "Not once a public certificate has been issued for it, because the logs are append-only and entries are not removed. To keep future names out of the logs, serve them under a wildcard certificate, which names only *.example.com, or use a certificate from a private authority for internal hosts. A hidden name is not a security control: protect staging sites with a login or an IP allowlist."],
-          ["Does the Subdomain Finder check whether each subdomain is live?", "No. The Subdomain Finder lists names from certificate records and does not resolve them or request their pages. Open a name from the table, or check a batch with the HTTP Status Code Checker, to see which still answer."],
-          ["How is the Subdomain Finder different from a DNS brute force tool?", "A DNS brute force tool guesses names from a word list, such as mail, dev and shop, and asks DNS whether each exists, so it can find names that never had a certificate, but only names on its list. The Subdomain Finder makes no guesses: it lists names that certificate records show existed, including unusual ones no word list would contain. Each method misses names the other finds."],
-          ["Is the date shown the certificate's expiry date?", "No. The date is when the newest certificate for that name was issued, its not before date. To see the certificate a live subdomain serves now and when it expires, check the subdomain with the SSL Certificate Checker."],
+          ["Why would I look for subdomains for SEO?", "To find hosts that duplicate or compete with the main site, such as staging copies and old microsites, and decide which to remove, redirect or keep out of search results. It is also a quick way to map how a competitor splits its site."],
+          ["Is it legal to look up subdomains this way?", "The logs are public by design, so anyone can read them, and this tool only reads the logs. What you do with a discovered host is subject to the usual rules: do not probe systems you have no permission to test."],
+          ["Why is a subdomain I know about missing?", "It is probably covered by a wildcard certificate, which names *.example.com instead of each host, or it has never had its own publicly trusted certificate. Neither leaves a name in the logs, so no log search can find it."],
+          ["Does the tool contact the domain?", "No. It only searches the public certificate logs through crt.sh, so the site's owner sees no request from this tool. Opening a link from the results is an ordinary visit."],
+          ["Why is Certificates on record lower than the count on crt.sh?", "crt.sh lists many certificates twice, once as a precertificate and once as the final certificate, and the tool counts each certificate once by its issuer and serial number. For python.org that turned 4,022 log rows into 2,583 certificates."],
         ],
       },
     },

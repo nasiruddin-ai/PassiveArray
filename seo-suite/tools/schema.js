@@ -29,7 +29,7 @@
     return [{ title: "Checks", checks: c }, { title: "JSON-LD", code: script(ld), download: file + ".html" }, { note: (note ? note + " " : "") + "Paste the code into the page's HTML, in the head or the body. The markup must describe content that visitors can see on that page." }];
   }
   function gen(o) {
-    return { slug: o.slug, name: o.name, kind: "C", lead: o.lead, fields: o.fields, guide: o.guide, guideUpdated: o.guideUpdated, run: function (v) { var c = []; var ld = clean(o.build(v, c)); return result(ld, c, o.slug.replace(/-generator$/, ""), o.note); } };
+    return { slug: o.slug, name: o.name, kind: "C", lead: o.lead, fields: o.fields, guide: o.guide, guideUpdated: o.guideUpdated, guideSources: o.guideSources, checkedOn: o.checkedOn, run: function (v) { var c = []; var ld = clean(o.build(v, c)); return result(ld, c, o.slug.replace(/-generator$/, ""), o.note); } };
   }
   var F = function (id, label, value, extra) { var f = { id: id, label: label, type: "text", value: value || "", half: true }; if (extra) Object.keys(extra).forEach(function (k) { f[k] = extra[k]; }); return f; };
   var address = function (v) { return { "@type": "PostalAddress", streetAddress: v.street, addressLocality: v.city, addressRegion: v.region, postalCode: v.postal, addressCountry: v.country }; };
@@ -168,6 +168,11 @@
         });
       },
       guideUpdated: "December 2026 against Google Search Central documentation on structured data (the introduction, the general guidelines, the testing tools page and the page on JavaScript-generated structured data), the Search Central documentation changelog and the schema.org vocabulary",
+      guideSources: [
+        { name: "Google Search Central: Intro to structured data", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" },
+        { name: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies" },
+        { name: "Schema.org vocabulary", url: "https://schema.org/docs/full.html" },
+      ],
       guide: {
         about: [
           "The Schema Markup Validator is a free Passive Array tool, with no sign-up, that checks JSON-LD structured data for syntax errors and for the properties Google requires for rich results. Enter a page URL, or paste JSON-LD into the second box, and press Validate. Pasted code takes priority: whenever that box holds anything, the URL is ignored. The result shows four counts (items, errors, warnings and JSON-LD blocks), a one line verdict, and a numbered list of checks for every item found.",

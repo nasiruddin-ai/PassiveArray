@@ -132,6 +132,11 @@ const DEEP = [
   "pagespeed-checker", "core-web-vitals-checker", "image-compressor", "webp-converter", "word-counter",
   "dns-record-lookup", "whois-lookup", "ssl-certificate-checker", "cms-detector", "google-autocomplete-keyword-tool",
   "faq-schema-generator", "schema-validator", "ai-crawler-access-checker", "llms-txt-generator", "search-console-export-analyzer",
+  "character-counter", "qr-code-generator", "what-is-my-ip", "meta-description-generator", "mx-lookup",
+  "text-summarizer", "grammar-checker", "amazon-keyword-tool", "image-resizer", "favicon-generator",
+  "case-converter", "table-of-contents-generator", "headline-analyzer", "html-to-text-converter", "lorem-ipsum-generator",
+  "subdomain-finder", "coordinates-finder", "passive-voice-checker", "faq-generator", "link-extractor",
+  "domain-expiry-checker", "markdown-to-html-converter", "sitemap-finder", "percentage-change-calculator", "bulk-url-opener",
 ];
 const guideText = (t) => { const g = t.guide || {}; return [].concat(g.about || [], g.how || [], ...(g.sections || []).map((s) => [s.h].concat(s.p || [], s.list || [])), ...(g.faq || []).map((f) => f)).join(" "); };
 const shingles = (s) => { const w = s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean), out = new Set(); for (let i = 0; i + 5 <= w.length; i++) out.add(w.slice(i, i + 5).join(" ")); return out; };
@@ -179,4 +184,25 @@ test("the Search Console tools render a working Try an example button", () => {
     assert.ok(render(t).includes("data-example"), slug);
     assert.ok(suite.exampleOf(t).paste, slug + " example fills the paste field");
   }
+});
+
+test("guide text is escaped and only http(s) Markdown links become anchors", () => {
+  assert.equal(suite.rich('a < b & "c"'), "a &lt; b &amp; &quot;c&quot;");
+  assert.equal(suite.rich("See [RFC 7505](https://www.rfc-editor.org/rfc/rfc7505)."), 'See <a href="https://www.rfc-editor.org/rfc/rfc7505" rel="noopener">RFC 7505</a>.');
+  assert.equal(suite.rich("[x](javascript:alert(1))"), "[x](javascript:alert(1))");
+  assert.ok(!suite.rich('[x](https://e.com/"onmouseover=1)').includes('"onmouseover'));
+});
+
+test("guide sections can carry a table and text after it, rendered on the page", () => {
+  const t = { ...TOOLS.find((x) => x.slug === "character-counter") };
+  t.guide = { about: ["A"], sections: [{ h: "Sec", p: ["Intro"], table: { head: ["K", "V"], rows: [["<b>", "[Doc](https://example.com/doc)"]] }, after: ["Then"] }], faq: [["Q", "[A](https://example.com/a)"]] };
+  const g = suite.guideOf(t);
+  assert.deepEqual(g.guide[1].table.rows, [["&lt;b&gt;", '<a href="https://example.com/doc" rel="noopener">Doc</a>']]);
+  assert.deepEqual(g.guide[1].after, ["Then"]);
+  const html = render(t);
+  assert.ok(html.includes('<td>&lt;b&gt;</td><td><a href="https://example.com/doc" rel="noopener">Doc</a></td>'));
+  assert.ok(html.includes("<p>Then</p>"));
+  const faq = html.split("<script type=\"application/ld+json\">").find((b) => b.includes("FAQPage")).split("</script>")[0];
+  assert.ok(faq.includes("\"text\":\"A\""), faq);
+  assert.ok(!/href|\\u003ca/i.test(faq), "FAQ schema keeps plain text");
 });

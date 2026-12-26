@@ -110,8 +110,14 @@
   PA.url = function (s) {
     s = String(s || "").trim();
     if (!s) return null;
-    if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)) s = "https://" + s;
-    try { var u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.indexOf(".") > 0 ? u : null; } catch (e) { return null; }
+    var added = !/^[a-z][a-z0-9+.\-]*:\/\//i.test(s);
+    if (added) s = "https://" + s;
+    try {
+      var u = new URL(s);
+      /* "mailto:a@b.co" with https:// in front parses as user "mailto" at host b.co: refuse credentials we did not see typed. */
+      if (added && (u.username || u.password)) return null;
+      return /^https?:$/.test(u.protocol) && u.hostname.indexOf(".") > 0 ? u : null;
+    } catch (e) { return null; }
   };
   PA.host = function (s) { var u = PA.url(s); return u ? u.hostname.replace(/^www\./, "").toLowerCase() : ""; };
   /* domain("https://www.a.example.co.uk/x") -> "a.example.co.uk" (hostname without www). */

@@ -230,6 +230,11 @@
         });
       },
       guideUpdated: "December 2026 against RFC 9110 (HTTP Semantics) and Google Search Central documentation on HTTP status codes and redirects",
+      guideSources: [
+        { name: "RFC 9110: HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110" },
+        { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
+        { name: "Google Search Central: Redirects and Google Search", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" },
+      ],
       guide: {
         about: [
           "The HTTP Status Code Checker is a free Passive Array tool, with no sign-up, that shows the three digit code a web server sends back when an address is requested. Paste up to 50 URLs and the checker requests each one, then reports the first code the server answered with, what that code means and, when the URL redirects, the address where the redirects end and the code returned there.",
@@ -323,6 +328,11 @@
         });
       },
       guideUpdated: "December 2026 against Google Search Central documentation on redirects, HTTP status codes and crawl budget, and RFC 9110 (HTTP Semantics)",
+      guideSources: [
+        { name: "Google Search Central: Redirects and Google Search", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" },
+        { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
+        { name: "RFC 9110: HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110" },
+      ],
       guide: {
         about: [
           "The Redirect Chain Checker is a free Passive Array tool, with no sign-up, that follows one URL through every redirect until it reaches a real page and lists each hop. The tool requests the address, reads the Location header in the reply, requests that address, and repeats, recording the status code and time of every hop. The check stops when a server answers without redirecting, when an address comes round a second time (a loop), or after 8 redirects.",
@@ -478,6 +488,10 @@
         });
       },
       guideUpdated: "December 2026 against Google Search Central documentation on crawlable links, HTTP status codes and redirects",
+      guideSources: [
+        { name: "Google Search Central: Link best practices", url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable" },
+        { name: "Google: How HTTP status codes affect Google's crawlers", url: "https://developers.google.com/search/docs/crawling-indexing/http-network-errors" },
+      ],
       guide: {
         about: [
           "The Passive Array Broken Link Checker is a free tool, with no sign-up, that finds the links on one web page that lead to an error instead of a working page. Enter a page address and the checker downloads that page, collects every link in its HTML, requests each linked address and reports what came back. Broken links are sorted to the top of the table, followed by links that were blocked, links that redirect, and links that work.",
@@ -739,7 +753,7 @@
     },
     {
       slug: "sitemap-finder", name: "Sitemap Finder", kind: "F", button: "Find sitemaps",
-      lead: "Find any website's XML sitemap: the Sitemap Finder reads the Sitemap lines in robots.txt, tests 14 common addresses and shows what each sitemap holds.",
+      lead: "Find the XML sitemap of any website by reading its robots.txt and testing the common sitemap locations.",
       fields: [{ id: "domain", label: "Website", type: "text", placeholder: "example.com" }],
       test: { domain: "passivearray.com" },
       run: function (v, ctx) {
@@ -771,82 +785,70 @@
                   { verdict: keep.length ? ["ok", plural(keep.length, "sitemap") + " found", "Listed below with what each one contains."] : ["warn", "No sitemap found", "Nothing in robots.txt and nothing at the " + COMMON_SITEMAPS.length + " usual paths. The site may have no sitemap, or keep it at a custom address."] },
                   { title: "Sitemaps", csv: "sitemaps.csv", empty: "No sitemap found.", table: { head: ["Sitemap", "Found via", "Type", "Contains"], rows: keep.map(function (o) { return [{ href: o.r.finalUrl, text: o.r.finalUrl }, o.r.declared ? "robots.txt" : "Common path", o.x.error ? "Could not be read" : o.x.kind, o.x.error ? "" : o.x.count]; }) } },
                   { title: "Checks", checks: checks },
-                  { note: "Paths tested on " + base + ": " + COMMON_SITEMAPS.join(", ") },
+                  { note: (found.length > 6 ? "The first 6 sitemaps were opened to count their entries; the rest are listed as Not opened. " : "") + "Paths tested on " + base + ": " + COMMON_SITEMAPS.join(", ") },
                 ];
               });
             });
           });
         });
       },
-      guideUpdated: "December 2026 against the sitemaps.org protocol and Google Search Central's Build and submit a sitemap and Learn about sitemaps pages (checked December 23, 2026)",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the Sitemaps protocol, RFC 9309 (Robots Exclusion Protocol) and Google Search Central's guide to building and submitting a sitemap",
+      guideSources: [
+        { name: "sitemaps.org: Sitemaps XML format", url: "https://www.sitemaps.org/protocol.html" },
+        { name: "RFC 9309: Robots Exclusion Protocol", url: "https://www.rfc-editor.org/rfc/rfc9309.html" },
+        { name: "Google Search Central: Build and submit a sitemap", url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" },
+      ],
       guide: {
         about: [
-          "The Sitemap Finder is a free Passive Array tool, with no sign-up, that finds a website's sitemaps from the outside, the way a crawler would. A sitemap is a file that lists the pages a site wants search engines to crawl. The sitemaps protocol sets no fixed address for it, so the Sitemap Finder checks the two places sitemaps are usually found: the Sitemap lines in the site's robots.txt file, and a list of 14 common addresses.",
-          "The Sitemap Finder first requests the address you enter and follows any redirects, so a domain that redirects to https://www.example.com/ is checked on www.example.com. It then reads /robots.txt on that host and collects every line that starts with Sitemap:, up to 20 addresses. Next it requests the common paths that robots.txt did not already list: /sitemap.xml, /sitemap_index.xml, /sitemap-index.xml, /wp-sitemap.xml, /sitemap.xml.gz, /sitemaps.xml, /sitemap/sitemap.xml, /sitemap/, /sitemap.txt, /news-sitemap.xml, /post-sitemap.xml, /page-sitemap.xml, /product-sitemap.xml and /sitemap1.xml.",
-          "An address counts as a sitemap when it answers with status 200, after any redirects, and an XML, plain text, gzip or binary content type. Addresses that redirect to the same file are listed once. The Sitemap Finder then opens up to 6 of the sitemaps found and reports whether each is a sitemap index, a URL sitemap or a text sitemap, and how many entries it holds. A file that opens but contains no sitemap entries is left out.",
+          "An XML sitemap lists the pages a site wants crawled. There is no fixed address for it, so finding one means looking where sites usually put it. This tool reads the Sitemap lines in robots.txt, which is the standard way to declare one, and then tests a list of common paths such as /sitemap.xml, /sitemap_index.xml and /wp-sitemap.xml.",
+          "For each sitemap that loads it reports whether it is a sitemap index or a list of URLs, and how many entries it holds. It is useful for checking your own setup and for studying how a competitor's site is organised. A sitemap at an unusual address that is only submitted in Search Console cannot be found from outside.",
         ],
         how: [
-          "Enter the website, such as example.com. A full URL also works; only its host is used.",
-          "Press Find sitemaps.",
-          "Read the verdict and the Sitemaps table: each sitemap's address, whether it was found via robots.txt or a common path, its type and what it contains. The table downloads as sitemaps.csv.",
-          "Read the Checks: whether robots.txt declares a sitemap, whether every declared sitemap loads, and whether a sitemap was found only at a common path.",
-          "To list every URL in a sitemap, open it in the Sitemap URL Extractor; to test the status of those URLs, use the Sitemap Status Checker.",
+          "Type a website: a domain such as example.com or any address on the site. The tool follows redirects from the home page to find the real origin first.",
+          "Press Find sitemaps. It reads robots.txt, then checks 14 common sitemap paths in one go.",
+          "Read the table: each sitemap that loads is listed with how it was found, whether it is a sitemap index or a list of URLs, and how many entries it holds.",
+          "Check the list under Checks. A sitemap declared in robots.txt that does not load is marked as a failure, and one found only at a common path is flagged so you can declare it.",
         ],
         sections: [
           {
-            h: "What do the Sitemap Finder's results mean?",
-            p: ["The Sitemap Finder reports a verdict, a table of sitemaps and a list of checks:"],
-            list: [
-              "Verdict: the number of sitemaps found, or No sitemap found when robots.txt declares none and none of the 14 common paths returns one.",
-              "Found via robots.txt: the sitemap is declared with a Sitemap line, a method that both the sitemaps.org protocol and Google describe.",
-              "Found via Common path: the sitemap was found by testing addresses. Crawlers that look only at robots.txt may not know about it unless it is submitted in Google Search Console or Bing Webmaster Tools.",
-              "Sitemap index: a sitemap that lists other sitemaps. Contains shows the number of child sitemaps, not the number of URLs.",
-              "URL sitemap or Text sitemap: an XML list of pages, or a text file with one URL per line. Contains shows the number of URLs, followed by or more when the file is larger than 1.5 MB and only its first part was read.",
-              "Compressed (.gz): a gzip sitemap that was found but not opened, so it has no count.",
-              "Not opened: a sitemap found after the first 6, listed without a type or count. Could not be read: a sitemap that failed when it was opened.",
-              "Checks: pass when robots.txt declares at least one sitemap; warn when robots.txt has no Sitemap line or no robots.txt file was found; fail for every declared sitemap that does not load, with its status; info when a sitemap was found at a common path but is not declared in robots.txt.",
-            ],
-          },
-          {
-            h: "Example: what does the Sitemap Finder show for passivearray.com?",
+            h: "How does the tool find a sitemap?",
             p: [
-              "On December 23, 2026, the Sitemap Finder found 1 sitemap for passivearray.com: https://passivearray.com/sitemap.xml, found via robots.txt, a sitemap index containing 3 sitemaps. The only check read robots.txt declares 1 sitemap.",
-              "None of the other 13 common paths returned a sitemap, so the table has a single row. To see the pages in the 3 child sitemaps, the next step is to open the index in the Sitemap URL Extractor.",
+              "First it reads robots.txt. The [Sitemaps protocol](https://www.sitemaps.org/protocol.html) says you can specify the location of the sitemap using a robots.txt file by adding a line with the full URL, such as Sitemap: https://www.example.com/sitemap.xml, and that the line is independent of any user agent group. The robots.txt standard, [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), leaves room for it: crawlers may interpret other records that are not part of the robots.txt protocol, and it names Sitemaps as the example.",
+              "Then it tests 14 common paths, such as /sitemap.xml, /sitemap_index.xml and /wp-sitemap.xml, all at once. A path counts only if it answers 200 with an XML, plain text or compressed file type, so an HTML error page served with status 200 is not mistaken for a sitemap. Each sitemap found is opened to tell an index from a URL list and to count its entries; the first six are opened, and any beyond that are listed as Not opened.",
+              "Two real results from December 2026:",
             ],
+            table: {
+              head: ["Site", "Found", "What robots.txt declares"],
+              rows: [
+                ["passivearray.com", "1 sitemap index holding 3 sitemaps", "The same index, at /sitemap.xml"],
+                ["wordpress.org", "9 sitemaps: 5 indexes, 1 news sitemap with 1 URL, and 3 not opened", "All 9, one per section of the site"],
+              ],
+            },
+            after: ["wordpress.org keeps a separate sitemap for each section, such as /plugins/, /themes/ and /news/, and lists every one in robots.txt, so nothing depends on guessing paths."],
           },
           {
-            h: "Where should a sitemap be located?",
+            h: "Does every site need a sitemap, and where should it live?",
             p: [
-              "A sitemap can be anywhere on a site, but Google recommends the site root, because Google says a sitemap affects only descendants of its parent directory unless it is submitted through Search Console. The sitemaps.org protocol has the same rule: a sitemap at /catalog/sitemap.xml can list URLs under /catalog/ but not under /images/.",
-              "The robots.txt Sitemap line needs the full URL of the sitemap, can go anywhere in the file, and a robots.txt file can list more than one sitemap, according to the sitemaps.org protocol. The protocol also lets a site's robots.txt point to a sitemap on another host, which proves that the site owner controls both.",
+              "A sitemap helps search engines find pages, but it is only a suggestion. Google's [guide to building and submitting a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says submitting a sitemap is merely a hint: it doesn't guarantee that Google will download the sitemap or use it for crawling URLs on the site. Small sites whose pages are all reachable through internal links are usually crawled well without one; large sites, new sites with few links and sites with deep or orphaned pages gain the most.",
+              "Location matters more than the file name. The Sitemaps protocol says the location of a sitemap file determines the set of URLs that can be included in it, so a sitemap at /catalog/sitemap.xml can only list URLs that start with /catalog/. Keeping it at the root avoids that limit, and declaring it in robots.txt means every crawler that reads robots.txt can find it, not only the search engines where you submitted it.",
             ],
           },
           {
-            h: "How do I add a sitemap so search engines can find it?",
+            h: "What should you check inside a sitemap?",
             p: [
-              "To make a sitemap easy to find, add a Sitemap line with its full URL to robots.txt, for example Sitemap: https://example.com/sitemap.xml, and submit the sitemap in the Sitemaps report of Google Search Console and in Bing Webmaster Tools. Google lists the Sitemaps report, the Search Console API and the robots.txt line as the ways to submit a sitemap.",
-              "Google calls a submitted sitemap merely a hint: submitting one does not guarantee that Google downloads it or uses it for crawling. Google's Learn about sitemaps page says a site of about 500 pages or fewer, with good internal links and few media or news pages, might not need a sitemap at all.",
-            ],
-          },
-          {
-            h: "What can the Sitemap Finder not find?",
-            p: ["The Sitemap Finder sees only what any visitor can request. Its limits:"],
-            list: [
-              "Submitted-only sitemaps. A sitemap at a custom address that is submitted in Search Console or Bing Webmaster Tools, but not declared in robots.txt, cannot be found from outside, because those lists are private.",
-              "Other addresses. A sitemap at a path outside the 14 tested, such as a name generated by a plugin, is found only when robots.txt declares it. Only the first 20 Sitemap lines in robots.txt are checked.",
-              "HTML sitemap pages and feeds. An address that returns an HTML page, such as a /sitemap/ page for visitors, is not counted. RSS and Atom feeds, which Google accepts as sitemaps, are not recognised and are left out.",
-              "Declared files with the wrong type. A sitemap declared in robots.txt that answers status 200 but is served as an HTML page, or that holds no entries, is left out without a warning. Open it in the Sitemap URL Extractor to see what it returns.",
-              "Contents. Compressed .gz sitemaps are listed but not opened, and the child sitemaps of an index are counted but not read. The finder does not check XML errors, lastmod dates, or the limit of 50,000 URLs and 50 MB per sitemap.",
-              "Blocked requests. The requests come from Passive Array's server with its own user agent. A firewall that blocks it can make a site's sitemaps look missing.",
+              "Size comes first. A single sitemap can hold no more than 50,000 URLs and must be no larger than 50MB uncompressed, per both the protocol and Google; a larger site splits its URLs across several sitemaps and lists them in a sitemap index, which is what both example sites above do.",
+              "Then accuracy. List only canonical URLs that return 200 and that you want indexed, not redirects, error pages or pages marked noindex. Google says it ignores the priority and changefreq values, and uses the lastmod value only if it is consistently and verifiably accurate, so set lastmod to the date the page content really changed, or leave it out.",
+              "Finally, keep robots.txt and the sitemap in step. A Sitemap line that points to a missing file wastes a crawler's request and hides the sitemap you meant to share; this tool reports that as a failure.",
             ],
           },
         ],
         faq: [
-          ["How do I find a website's sitemap?", "Open the robots.txt file at the root of the site, such as https://example.com/robots.txt, and look for lines that start with Sitemap:. If there are none, try /sitemap.xml, /sitemap_index.xml and /wp-sitemap.xml. The Sitemap Finder does both steps at once and tests 14 common addresses."],
-          ["What is a sitemap index?", "A sitemap index is a sitemap that lists other sitemaps instead of pages. The sitemaps.org protocol limits a sitemap to 50,000 URLs and 50 MB uncompressed, and a sitemap index to 50,000 sitemaps, so large sites split their URLs across several sitemaps and list them in one index. The Sitemap Finder shows how many child sitemaps an index lists, and the Sitemap URL Extractor reads them."],
-          ["Does every site need a sitemap?", "No. Google's Learn about sitemaps page says a site might not need one if it has about 500 pages or fewer, is comprehensively linked internally, and has few videos, images or news pages to show in search. A sitemap helps more on large sites, new sites with few external links, and sites with a lot of video, image or news content."],
-          ["Why does robots.txt list a sitemap that does not load?", "A declared sitemap that returns an error usually means the sitemap moved, a plugin changed its address, or the file was deleted while robots.txt still points to it. The Sitemap Finder reports each one as a failed check with its status. Update the Sitemap line in robots.txt or restore the file."],
-          ["Can a sitemap be a text file?", "Yes. Google accepts a text sitemap with one URL per line and nothing else, saved with a .txt extension; the file name can be anything. The Sitemap Finder tests /sitemap.txt and reports a text sitemap with its number of URLs."],
+          ["Where should a sitemap be located?", "Anywhere on the site, though the root is the convention. What matters is that robots.txt declares it or it is submitted in Search Console and Bing Webmaster Tools."],
+          ["What is a sitemap index?", "A sitemap that lists other sitemaps. Large sites use one because a single sitemap is limited to 50,000 URLs and 50 MB uncompressed."],
+          ["Does every site need a sitemap?", "Small sites with good internal linking are crawled fine without one. A sitemap helps most on large sites, new sites with few links and sites with pages that are hard to reach."],
+          ["Why does the tool find no sitemap when I know one exists?", "It is probably at an unusual address and only submitted in Search Console, which cannot be seen from outside. Add a Sitemap line to robots.txt with its full URL and run the tool again."],
+          ["Can a sitemap list URLs on another domain?", "Only with proof that you control both. The Sitemaps protocol allows it when the other host's robots.txt declares the sitemap, which is how one sitemap host can serve several sites."],
         ],
       },
     },
@@ -874,6 +876,10 @@
         });
       },
       guideUpdated: "December 2026 against the sitemaps.org protocol and Google Search Central documentation on building, submitting and splitting large sitemaps",
+      guideSources: [
+        { name: "sitemaps.org protocol", url: "https://www.sitemaps.org/protocol.html" },
+        { name: "Google Search Central: Build and submit a sitemap", url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" },
+      ],
       guide: {
         about: [
           "The Sitemap URL Extractor is a free Passive Array tool, with no sign-up, that downloads an XML sitemap and lists every page address inside it. For each URL it shows the lastmod date and the sitemap file the URL came from, in a table you can download as CSV, and it adds a plain list with one URL per line to copy or download as a text file. Passive Array's server fetches the sitemap when you press Extract URLs and stores nothing.",
@@ -3403,7 +3409,7 @@
     },
     {
       slug: "bulk-url-opener", name: "Bulk URL Opener", kind: "C",
-      lead: "Open a list of URLs in new browser tabs with one click, in batches of up to 50. Adds https where missing and skips duplicates and lines that are not URLs.",
+      lead: "Open a list of URLs in new browser tabs with one click, in batches you control.",
       mount: function (root, ctx, ui) {
         var doc = root.ownerDocument, win = doc.defaultView, next = 0, last = "";
         var el = function (tag, props, kids) { var n = doc.createElement(tag); Object.keys(props || {}).forEach(function (k) { if (k === "text") n.textContent = props[k]; else n.setAttribute(k, props[k]); }); (kids || []).forEach(function (c) { n.appendChild(c); }); return n; };
@@ -3429,12 +3435,13 @@
         size.addEventListener("input", refresh);
         resetBtn.addEventListener("click", function () { next = 0; refresh(); ui.msg(""); status.textContent = "Ready to start from the first URL."; });
         openBtn.addEventListener("click", function () {
-          var list = refresh(), batch = list.urls.slice(next, next + batchSize(size.value)), blocked = 0;
-          batch.forEach(function (u) { var w = win.open(u, "_blank"); if (w) { try { w.opener = null; } catch (e) { /* cross-origin */ } } else blocked++; });
-          next += batch.length;
+          var list = refresh(), batch = list.urls.slice(next, next + batchSize(size.value)), blocked = 0, firstBlocked = -1;
+          batch.forEach(function (u, i) { var w = win.open(u, "_blank"); if (w) { try { w.opener = null; } catch (e) { /* cross-origin */ } } else { blocked++; if (firstBlocked < 0) firstBlocked = i; } });
+          /* Resume from the first tab the pop-up blocker stopped, so allowing pop-ups and pressing again opens the rest. */
+          next += firstBlocked < 0 ? batch.length : firstBlocked;
           refresh();
           status.textContent = "Opened " + next + " of " + list.urls.length + " URLs." + (list.bad.length ? " " + list.bad.length + " line(s) are not URLs and were skipped." : "");
-          ui.msg(blocked ? "Your browser blocked " + blocked + " of " + batch.length + " tabs. Allow pop-ups for this site in the address bar, press Start over and try again." : "", blocked ? "bad" : "");
+          ui.msg(blocked ? "Your browser blocked " + blocked + " of " + batch.length + " tabs. Allow pop-ups for this site in the address bar, then press the button again to open the rest." : "", blocked ? "bad" : "");
         });
         refresh();
       },
@@ -3445,44 +3452,70 @@
         if (batchSize("0") !== 1 || batchSize("999") !== 50 || batchSize("") !== 10 || batchSize("7") !== 7) return "batchSize limits are wrong";
         return true;
       },
-      guideUpdated: "December 2026 against Google Chrome Help, Block or allow pop-ups in Chrome (checked December 22, 2026)",
       guide: {
         about: [
-          "The Bulk URL Opener is a free Passive Array tool, with no sign-up, that opens a list of URLs in new browser tabs, a batch per click. Paste the addresses one per line, set how many tabs each click opens (10 by default, up to 50), and press the button until every URL is open. The tool suits SEO checks that need a person to look at each page, such as reviewing URLs from a crawl report, a sitemap or a list of backlinks.",
-          "The Bulk URL Opener cleans the list before opening it. An address without http:// or https:// gets https:// added, so example.com/page opens as https://example.com/page. Only the first word of each line is read, so a URL followed by a space or a comma and a note still works. Duplicates are opened once, and lines that are not web addresses, such as plain text, ftp:// links or host names with no dot such as localhost, are skipped and counted.",
-          "The Bulk URL Opener runs in your browser. The list is not sent to Passive Array's server, each tab is opened by your browser as if you had clicked a link, and the new tabs get no reference back to the tool's page.",
+          "Checking a batch of pages by hand means opening each one, and pasting addresses one at a time is tedious. This tool takes a list of URLs and opens them in new tabs, a batch per click. Addresses without http or https get https added, duplicates are opened once, and lines that are not URLs are skipped.",
+          "Browsers only allow a page to open several tabs when you have permitted pop-ups for it. The first time, usually just one tab opens and an icon in the address bar offers to allow pop-ups for this site. Allow it and press the button again; the tool carries on from the first tab that was blocked. Batches are capped at 50 tabs per click, since each tab uses memory.",
         ],
         how: [
-          "Paste your URLs into the box, one per line.",
-          "Set Tabs per click. The default is 10, any number from 1 to 50 is accepted, and a higher number is treated as 50.",
-          "Press Open URLs. The first time, your browser will usually block all but one tab: allow pop-ups for passivearray.com from the icon in the address bar, then press Start over.",
-          "Press the button again to open the next batch. The button shows how many tabs the next click opens, and the line under it shows how many URLs have been opened so far.",
-          "Press Start over to go back to the first URL. Editing the list also starts again from the top.",
+          "Paste the URLs, one per line. Anything after the first space or comma on a line is ignored, so a list with notes after each address works.",
+          "Set Tabs per click. Ten is the default and 50 the maximum.",
+          "Press Open. The first time, your browser will probably open one tab and block the rest; allow pop-ups for this site, then press the button again.",
+          "Keep pressing Open next until the button says All opened, or press Start over to begin again from the first URL.",
         ],
         sections: [
           {
-            h: "Example: opening 25 URLs 10 at a time",
-            p: ["With 25 valid URLs pasted and Tabs per click left at 10, the Bulk URL Opener opens the whole list in three clicks. The button label changes after each click:"],
-            list: ["Before the first click, the button reads Open 10 of 25 URLs.", "After the first click, 10 tabs are open, the status line reads Opened 10 of 25 URLs, and the button reads Open next 10.", "After the second click, 20 tabs are open and the button reads Open next 5.", "After the third click, all 25 are open, and the button reads All opened and can no longer be pressed.", "If the list also contains lines that are not URLs, the status line adds how many were skipped, for example: 2 line(s) are not URLs and were skipped."],
+            h: "How does the opener read your list?",
+            p: [
+              "It takes the first word of each line and turns it into a full web address, adding https:// when the scheme is missing. Addresses are compared after that clean up, so example.com/pricing/ and https://example.com/pricing/ count as one and open once. Lines that are not web addresses are skipped and counted: plain words, email and phone links, and local names without a dot such as localhost.",
+              "For this 12 line list the opener found 8 addresses to open:",
+            ],
+            table: {
+              head: ["Line", "What happens"],
+              rows: [
+                ["example.com/pricing/", "Opened as https://example.com/pricing/"],
+                ["https://example.com/pricing/", "Skipped as a duplicate of the line above"],
+                ["https://example.com/blog/ (check title)", "Opened; the note after the space is ignored"],
+                ["blog.example.com/post-1", "Opened as https://blog.example.com/post-1"],
+                ["not a url", "Skipped and counted as not a URL"],
+                ["mailto:hello@example.com", "Skipped and counted as not a URL"],
+                ["An empty line", "Ignored"],
+                ["https://example.com/contact/ and four example.org pages", "Opened"],
+              ],
+            },
+            after: ["With Tabs per click set to 3, the button reads Open 3 of 8 URLs, then Open next 3, then Open next 2, then All opened, and the status line notes that 2 lines were skipped."],
           },
           {
-            h: "Why does the Bulk URL Opener open only one tab?",
-            p: ["The Bulk URL Opener opens only one tab when the browser's pop-up blocker stops the rest. Google Chrome blocks pop-ups by default, according to Chrome Help (checked December 22, 2026), so a page that opens several tabs from one click needs your permission first. When tabs are blocked, the Bulk URL Opener shows how many, for example: Your browser blocked 9 of 10 tabs.", "To allow pop-ups in Chrome on a computer, click the Pop-up blocked icon in the address bar, choose Always allow pop-ups and redirects from the site, and click Done. Then press Start over in the Bulk URL Opener, because URLs that were blocked still count as opened and the next click would move on to the next batch."],
+            h: "Why does the browser block most of the tabs?",
+            p: [
+              "Browsers limit how many windows one click can open. MDN's [window.open reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/open) says modern browsers have strict popup blocker policies: popup windows must be opened in direct response to user input, and a separate user gesture event is required for each call. One press of the button is one gesture, so until you allow pop-ups the browser usually lets the first tab through and blocks the rest.",
+              "Chrome's help page on [blocking and allowing pop-ups](https://support.google.com/chrome/answer/95472) says Chrome blocks pop-ups by default, and that when one is blocked the address bar is marked Pop-up blocked. Click that mark and choose to always allow pop-ups from this site, or add the site under Privacy and security, Site settings, Pop-ups and redirects.",
+              "The tool can tell when this happens, because MDN notes that the call returns null if the browser fails to open the new browsing context, for example because a popup blocker stopped it. It counts the blocked tabs, says so, and keeps its place at the first blocked address, so once pop-ups are allowed the next press opens exactly the tabs that were missed.",
+            ],
           },
           {
-            h: "What are the limits of the Bulk URL Opener?",
-            p: ["The Bulk URL Opener opens addresses; it does not test or change them. Its limits:"],
-            list: ["No status check. A URL that returns a 404 error or redirects still opens in a tab. To test a list first, use the HTTP Status Code Checker on Passive Array.", "Little clean-up. Tracking parameters, fragments and trailing slashes are kept, and http:// addresses stay http://. The URL List Cleaner on Passive Array strips tracking parameters and normalises a list before you open it.", "Memory. Each open tab uses memory, which is why one click opens at most 50 tabs. A smaller batch, such as the default 10, is easier to review.", "Nothing is saved. Reloading the page clears the list and the count."],
+            h: "Is it safe to open many tabs at once?",
+            p: [
+              "Each new tab is cut off from this page as soon as it opens: the tool clears the tab's link back to the page that opened it, the same protection MDN describes for the noopener feature, under which the new window will not have access to the originating window. A page you open cannot redirect or script the tab you opened it from.",
+              "Memory is the practical limit. Every tab loads a full page with its scripts and images, so a batch of 50 heavy pages can slow a laptop. Ten to twenty per click is comfortable for most people, and the list stays in place between clicks.",
+              "Only open lists you trust. The tool opens addresses exactly as given, so a list from an unknown source can open pages you would not choose to visit. The list itself never leaves your browser.",
+            ],
           },
         ],
         faq: [
-          ["How many URLs can I open at once with the Bulk URL Opener?", "The Bulk URL Opener opens up to 50 tabs per click. The list itself has no fixed length: press the button again to open the next batch until the button reads All opened."],
-          ["Why did only one tab open?", "Your browser's pop-up blocker stopped the others. Allow pop-ups for passivearray.com from the icon in the address bar, then press Start over, because blocked URLs are counted as opened."],
-          ["Are my URLs sent anywhere?", "No. The Bulk URL Opener runs in your browser and sends nothing to Passive Array's server. Each address is opened directly by your browser, the same as clicking a link."],
-          ["Does the Bulk URL Opener open URLs without https?", "Yes. A line such as example.com/page opens as https://example.com/page. Addresses that start with http:// open as they are, and other schemes such as ftp:// are skipped."],
-          ["Can I open the URLs in a sitemap?", "Yes, in two steps: extract the URLs with the Sitemap URL Extractor on Passive Array, then paste them into the Bulk URL Opener. For more than a few dozen pages, check the status codes first with the HTTP Status Code Checker, so you open only the pages that need a look."],
+          ["Why did only one tab open?", "Your browser's pop-up blocker stopped the others. Click the blocked pop-up icon in the address bar, choose to always allow pop-ups from this site, then press the button again: the tool continues from the first tab that was blocked."],
+          ["How many URLs can I open at once?", "Up to 50 per click. Ten to twenty is comfortable on most computers. For longer lists, keep pressing the button to open the next batch."],
+          ["Are my URLs sent anywhere?", "No. The list stays in your browser, and each address is opened directly by your browser, the same as clicking a link."],
+          ["Can I paste URLs from a spreadsheet?", "Yes. Copy a column and paste it, and each cell becomes a line. Text after a space, tab or comma on the same line is ignored, so a second column of notes does no harm."],
+          ["Why were some lines skipped?", "They are not web addresses the tool can open: plain words, email and phone links, or local names without a dot such as localhost. The status line says how many were skipped."],
         ],
       },
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against MDN's window.open reference, Google Chrome Help on pop-ups and this tool's own code",
+      guideSources: [
+        { name: "MDN Web Docs: Window.open()", url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/open" },
+        { name: "Google Chrome Help: Block or allow pop-ups in Chrome", url: "https://support.google.com/chrome/answer/95472" },
+      ],
       privacy: "Your URLs stay in your browser. Nothing is sent to our server.",
     },
   ]);

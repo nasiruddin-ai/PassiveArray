@@ -1404,7 +1404,7 @@
     },
     {
       slug: "image-resizer", name: "Image Resizer", kind: "C", button: "Resize image",
-      lead: "Resize or crop an image to exact pixel dimensions in your browser, keep its proportions or fill a new shape, and save it as JPG, PNG or WebP. No upload.",
+      lead: "Resize or crop an image to exact pixel dimensions in your browser, and save it as JPG, PNG or WebP.",
       fields: [IMG_FIELD(false), { id: "w", label: "Width in pixels", type: "number", value: "1200", half: true, min: 1 }, { id: "h", label: "Height in pixels", hint: "leave empty to keep the proportions", type: "number", value: "", half: true, min: 1 }, { id: "fit", label: "If the shape differs", type: "select", half: true, value: "cover", options: [["cover", "Crop to fill"], ["contain", "Fit inside, with padding"], ["stretch", "Stretch"]] }, { id: "fmt", label: "Save as", type: "select", half: true, value: "image/jpeg", options: [["image/jpeg", "JPG"], ["image/webp", "WebP"], ["image/png", "PNG"]] }, { id: "q", label: "Quality", type: "number", value: "85", half: true, min: 1 }, { id: "bg", label: "Padding colour", type: "text", value: "#ffffff", half: true }],
       run: function (v) {
         var f = v.files;
@@ -1427,64 +1427,66 @@
           });
         });
       },
-      guideUpdated: "December 2026 against web.dev's guide to serving images with correct dimensions and Facebook's Images in Link Shares guide",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Lighthouse's properly size images audit, Google's Discover image guidance and Meta's link share image guidance",
+      guideSources: [
+        { name: "Chrome for Developers: Properly size images (Lighthouse)", url: "https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images" },
+        { name: "Google Search Central: Get on Discover", url: "https://developers.google.com/search/docs/appearance/google-discover" },
+        { name: "Meta for Developers: Images in link shares", url: "https://developers.facebook.com/docs/sharing/webmasters/images" },
+      ],
       guide: {
         about: [
-          "The Image Resizer is a free Passive Array tool, with no sign-up, that changes an image to the exact width and height you set and saves it as a JPG, PNG or WebP file. Choose one JPG, PNG, WebP or SVG image, enter the new size and press Resize image; the Image Resizer shows the original and new dimensions and file sizes, a preview and a download button. The Image Resizer runs in your browser, so the image is never uploaded.",
-          "Resizing matters for page speed because a browser downloads the whole file even when it displays the image smaller. web.dev's guide to serving images with correct dimensions says an image that was not scaled down before being added to the page wastes users' data and hurts page performance, and Lighthouse lists such images under Properly size images.",
-          "The Image Resizer draws the image onto a browser canvas at the new size with high-quality smoothing, then saves it in the chosen format. JPG and WebP use the Quality setting, from 1 to 100 with 85 as the default; PNG is lossless and ignores it. The new file is named after the original with the size added, for example photo-1200x800.jpg.",
+          "An image should be no larger than the biggest size it is shown at. This tool resizes an image to the width and height you set, crops or pads it to fit a different shape, and saves it as JPG, WebP or PNG, all in your browser, so the file is never uploaded.",
+          "Leave Height empty to keep the original proportions: a 4,000 by 3,000 photo set to 1,200 wide becomes 1,200 by 900. Give both a width and a height to force a shape, then choose what happens if it differs from the original: crop to fill, fit inside with padding, or stretch.",
+          "The result shows the old and new dimensions and file sizes, warns if you have enlarged the image, and offers a download named after the original with the new size added, such as photo-1200x900.jpg.",
         ],
         how: [
-          "Choose an image with the Image field. JPG, PNG, WebP and SVG files work.",
-          "Enter the new width in pixels. Leave the height empty to keep the original proportions, or enter both to get an exact size.",
-          "If the new shape differs from the original, choose Crop to fill, Fit inside with padding, or Stretch, and set the padding colour if you choose Fit inside.",
-          "Choose Save as JPG, WebP or PNG and, for JPG or WebP, a quality from 1 to 100.",
-          "Press Resize image, check the preview and the new file size, then press the download button.",
+          "Choose an image file: JPG, PNG, WebP or SVG.",
+          "Enter the Width in pixels, and a Height only if you need an exact shape.",
+          "Pick what happens If the shape differs. Crop to fill suits social images and thumbnails; Fit inside keeps the whole picture and pads the rest with the Padding colour.",
+          "Choose Save as: JPG for photos, WebP for smaller files, PNG for graphics with sharp edges or transparency. Leave Quality at 85 unless the file is still too big.",
+          "Press Resize image, compare the sizes in the stats row, and download the result.",
         ],
         sections: [
           {
-            h: "What do Crop to fill, Fit inside and Stretch do?",
-            p: ["The If the shape differs setting matters only when the new width and height have a different aspect ratio from the original image. For a 4,000 by 3,000 pixel photo resized to 1,200 by 630 pixels, the three choices give these results:"],
-            list: [
-              "Crop to fill scales the photo to 1,200 by 900 pixels, so that it covers the whole area, then trims 135 pixels from the top and 135 from the bottom, keeping the centre. Nothing is stretched, but the edges of the photo are lost.",
-              "Fit inside, with padding scales the photo to 840 by 630 pixels, so that all of it fits, and fills a 180 pixel band on the left and on the right with the padding colour, white by default.",
-              "Stretch scales the width and the height separately to 1,200 by 630 pixels, which squashes the photo. Use Stretch only for textures or patterns where distortion does not show.",
-            ],
-          },
-          {
-            h: "What size should website images be?",
+            h: "What size should a website image be?",
             p: [
-              "A website image should be about as wide as the largest size it is displayed at, doubled for sharpness on high-density screens if that matters, and no larger. A photo 4,000 by 3,000 pixels shown at 800 by 600 pixels carries 25 times as many pixels as the space can show.",
-              "Find the displayed size in the Elements panel of Chrome DevTools, as web.dev suggests, then resize to that width or twice it. For an Open Graph image shared on Facebook, Facebook's Images in Link Shares guide recommends at least 1,200 by 630 pixels, as of December 2026. For images that appear at different sizes on phones and desktops, make several widths and serve them with srcset; the Srcset Generator on Passive Array writes that code.",
+              "As large as it is displayed, and no larger. Lighthouse's [properly size images](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images) audit compares each image's rendered size, adjusted for the screen's device pixel ratio, with its actual size, and flags it when the rendered version would be at least 4 KiB smaller. A 4,000 pixel photo in an 800 pixel column fails that check by a wide margin.",
+              "Device pixel ratio is why many sites store images at about twice their display width: an 800 pixel column on a screen with a ratio of 2 shows 1,600 real pixels. When one image has to serve phones and desktops, export several widths and let srcset pick; the srcset generator in this toolkit writes that markup.",
             ],
+            table: {
+              head: ["Use", "Size to export", "Why"],
+              rows: [
+                ["Facebook and other link previews", "1200 x 630", "[Meta](https://developers.facebook.com/docs/sharing/webmasters/images) recommends at least 1200 x 630 and a ratio as close to 1.91:1 as possible"],
+                ["Google Discover", "At least 1200 wide", "[Google](https://developers.google.com/search/docs/appearance/google-discover) asks for large images at least 1200 px wide, with max-image-preview:large set"],
+                ["Image in an 800 pixel content column", "1600 wide", "Twice the column, for screens with a device pixel ratio of 2"],
+                ["Thumbnail or card image", "Twice its displayed size", "Crop to fill keeps the centre of the picture"],
+              ],
+            },
           },
           {
-            h: "Will resizing an image reduce its file size?",
+            h: "Crop to fill, fit inside or stretch?",
             p: [
-              "Resizing a large photo to a smaller size usually cuts the file size sharply, and the Image Resizer shows the change as a percentage next to the original and new sizes. The file can grow instead when the image is enlarged, when a JPG is saved as PNG, or when the quality is set higher than the original's.",
-              "For the smallest file at a given size, save photos as WebP or JPG at a quality of about 75 to 85, and keep PNG for graphics with sharp edges or transparency. The Image Compressor on Passive Array compresses up to 20 images at once, and the WebP Converter turns them into WebP files.",
+              "Crop to fill scales the image until it covers the whole target, then trims the overflow equally from both sides, keeping the centre. A 4,000 by 3,000 photo cropped to 1,200 by 630 is scaled to 1,200 by 900 and loses 135 pixels from the top and the bottom, so keep the subject in the middle band of the frame.",
+              "Fit inside keeps the whole picture and fills the leftover space with the padding colour. The same photo fitted inside 1,200 by 630 becomes an 840 by 630 picture with 180 pixel bands on the left and right.",
+              "Stretch forces the image into the new shape and distorts it. Use it only when the target shape is almost the same as the original. JPG has no transparency, so a transparent image saved as JPG gets the padding colour behind it, white unless you change it.",
             ],
           },
           {
-            h: "What are the limits of the Image Resizer?",
-            p: ["The Image Resizer handles one image at a time in your browser. Its limits:"],
-            list: [
-              "One image per run. To scale down up to 20 images at once, use the maximum width option in the Image Compressor.",
-              "Each side can be up to 8,000 pixels, and you must enter a width, a height or both.",
-              "Enlarging cannot add detail. When the new width or height is larger than the original, the Image Resizer shows an Enlarged warning, because the result will look soft.",
-              "Transparency: JPG has no transparency, so transparent areas become the padding colour. Fit inside also fills its padding with that colour in PNG and WebP; enter an eight-digit colour ending in 00, such as #ffffff00, to keep the padding transparent.",
-              "Metadata is removed. The image is redrawn on a canvas, so the saved file carries no EXIF data such as camera details or GPS location.",
-              "An SVG is turned into a raster image at the size you set, and an animated GIF or WebP is saved as a single still frame.",
-              "WebP needs Chrome, Edge or Firefox. Safari, and most browsers on iPhone and iPad, cannot create WebP files from a canvas, so the Image Resizer shows an error there; choose JPG or PNG instead.",
+            h: "Enlarging, formats and quality",
+            p: [
+              "Making an image larger cannot add detail that was never captured, so an enlarged image looks soft; the tool warns when either new side is bigger than the original. Start from the largest original you have.",
+              "JPG and WebP use the Quality setting, from 1 to 100 with 85 as the default. PNG ignores it because PNG is lossless. Each side can be up to 8,000 pixels.",
+              "Resizing cuts the number of pixels, which often shrinks a file more than any compression setting can. To squeeze the resized file further, run it through the image compressor or the WebP converter in this toolkit.",
             ],
           },
         ],
         faq: [
-          ["Does the Image Resizer upload my image?", "No. The Image Resizer runs in your browser: the image is read, resized and saved on your device, and nothing is sent to a server."],
-          ["How do I resize an image without stretching it?", "Leave the height empty and the Image Resizer keeps the original proportions. If you need an exact width and height in a different shape, choose Crop to fill to trim the edges or Fit inside, with padding to add bands; only Stretch distorts the image."],
-          ["What size should a social sharing image be?", "Facebook's Images in Link Shares guide recommends at least 1,200 by 630 pixels for sharp display on high-resolution screens, and 600 by 315 pixels as the minimum for a large link preview, as of December 2026. Enter 1200 and 630 in the Image Resizer and choose Crop to fill."],
-          ["Which format should I save a resized image in?", "Save photos as WebP or JPG, which use the Quality setting and give smaller files. Save logos, screenshots and graphics with transparency as PNG, which is lossless. WebP files can only be created in Chrome, Edge or Firefox."],
-          ["Why does my resized image look blurry?", "A resized image looks blurry when it was enlarged beyond its original size, which the Image Resizer flags with an Enlarged warning, or when it is displayed larger than its pixel size on a high-density screen. Start from a larger original, or resize to twice the displayed width."],
+          ["What size should website images be?", "Match the largest size they are displayed at, doubled for high density screens if sharpness matters. Lighthouse flags an image when its rendered size would be at least 4 KiB smaller than the file it downloaded."],
+          ["What does crop to fill do?", "It scales the image to cover the whole target size and trims whatever overflows, keeping the centre. Nothing is stretched."],
+          ["Can I make a small image larger?", "You can, but it will look blurred, because the missing detail cannot be recovered. Use a larger original."],
+          ["What size is a Facebook or Open Graph image?", "Meta recommends at least 1200 by 630 pixels, as close to a 1.91:1 ratio as possible, with 600 by 315 as the minimum for larger previews and a file no bigger than 8 MB."],
+          ["Is my image uploaded?", "No. The image is decoded, resized and saved by your browser, and nothing leaves your device."],
         ],
       },
     },
@@ -1588,7 +1590,7 @@
     },
     {
       slug: "favicon-generator", name: "Favicon Generator", kind: "C", button: "Generate favicons",
-      lead: "Create a full favicon set from one image in your browser: favicon.ico, PNG icons, the Apple touch icon, a web app manifest and the HTML tags.",
+      lead: "Create a full favicon set from one image: favicon.ico, PNG icons, the Apple touch icon and the HTML tags.",
       fields: [IMG_FIELD(false), { id: "name", label: "Site name", hint: "for the web app manifest", type: "text", value: "My Site", half: true }, { id: "theme", label: "Theme colour", type: "text", value: "#ffffff", half: true }, { id: "pad", label: "Add padding around the image", type: "checkbox", value: false, half: true }],
       selftest: function () { var f = ico([{ size: 16, bytes: new Uint8Array([1, 2, 3]) }, { size: 32, bytes: new Uint8Array([4, 5]) }]); return f.length === 6 + 32 + 5 && f[2] === 1 && f[4] === 2 && f[6] === 16 && f[22] === 32 && f[18] === 38 ? true : "ico header is wrong"; },
       run: function (v) {
@@ -1619,89 +1621,69 @@
               { html: '<p style="text-align:center">' + made.filter(function (m) { return m.size <= 180; }).map(function (m) { return '<img src="' + esc(URL.createObjectURL(m.blob)) + '" width="' + Math.min(m.size, 96) + '" height="' + Math.min(m.size, 96) + '" alt="' + m.size + ' pixel icon" style="margin:0 8px;vertical-align:bottom;border:1px solid #ddd;border-radius:4px">'; }).join("") + "</p>" },
               { title: "Checks", checks: checks },
               { title: "Files", table: { head: ["File", "Size", "Bytes", "Download"], rows: rows } },
-            ].concat(code, [{ note: "Upload the files to the root folder of your site and add the tags to every page. Google shows a favicon in search results when it is a multiple of 48 pixels square, which favicon.ico covers. Made in your browser; nothing is uploaded." }]);
+            ].concat(code, [{ note: "Upload the files to the root folder of your site and add the tags to every page. Google Search accepts a square favicon of at least 8 by 8 pixels and recommends one larger than 48 by 48, which the 180 pixel Apple touch icon covers. Made in your browser; nothing is uploaded." }]);
           });
         });
       },
+      checkedOn: "2026-12-20",
       guideUpdated: "December 2026 against Google Search Central's favicon guidelines and web.dev's guide to the web app manifest",
+      guideSources: [
+        { name: "Google Search Central: Define a favicon to show in search results", url: "https://developers.google.com/search/docs/appearance/favicon-in-search" },
+        { name: "web.dev: Add a web app manifest", url: "https://web.dev/articles/add-manifest" },
+      ],
       guide: {
         about: [
-          "The Favicon Generator is a free Passive Array tool, with no sign-up, that turns one image into the standard set of favicon files a website needs, together with the HTML tags and a web app manifest. A favicon is the small icon shown in browser tabs, bookmarks, phone home screens and next to a site's name in Google Search results. The Favicon Generator works in your browser, so the image is never uploaded.",
-          "From one JPG, PNG, WebP or SVG image the Favicon Generator makes six files: favicon.ico, which holds 16, 32 and 48 pixel icons in one file, favicon-16x16.png, favicon-32x32.png, a 180 by 180 pixel apple-touch-icon.png, and android-chrome-192x192.png and android-chrome-512x512.png for the web app manifest. It also writes site.webmanifest and the tags to paste inside the head of every page.",
-          "Each icon is scaled to fit inside its square without stretching and is centred, with a transparent background. The Apple touch icon is the exception: the Favicon Generator fills it with the Theme colour and leaves a 6% margin around the image. Ticking Add padding around the image gives every icon a 10% margin instead.",
-          "Before making the files, the Favicon Generator checks the source image. It warns when the image is not square, because the icon is then centred with empty space at the sides, and when the image is smaller than 512 pixels, because the largest icons are then enlarged and may look soft.",
+          "A favicon is the small icon in browser tabs, bookmarks and beside your site in Google's results. Different places want different sizes. This generator takes one image and produces the standard set: a favicon.ico holding 16, 32 and 48 pixel versions, PNG icons, a 180 pixel Apple touch icon, and 192 and 512 pixel icons for Android, together with the HTML tags and a web app manifest.",
+          "Start from a simple, square image of at least 512 pixels. Fine detail disappears at 16 pixels, so a bold mark or a single letter works better than a full logo. Everything is drawn in your browser and nothing is uploaded.",
         ],
         how: [
-          "Under Image, choose a square image of 512 pixels or more. A bold mark or a single letter works better than a full logo, because fine detail disappears at 16 pixels.",
-          "Type the Site name. It becomes the name in site.webmanifest, and its first 12 characters become the short name.",
-          "Enter the Theme colour as a hex code such as #1a73e8. It is used for the theme-color tag, the manifest colours and the Apple touch icon background. Anything other than a hex code is replaced by #ffffff.",
-          "Tick Add padding around the image if your mark touches the edges of the picture.",
-          "Press Generate favicons, check the preview, and download each file from the Files table and site.webmanifest from its code box.",
-          "Upload all the files to the root folder of your site, so that favicon.ico opens at /favicon.ico, and paste the tags inside the head of every page.",
+          "Choose a square image of 512 pixels or more.",
+          "Enter the Site name for the web app manifest, and a Theme colour, which also fills the background of the Apple touch icon.",
+          "Tick Add padding around the image if your mark touches the edges and looks cramped.",
+          "Press Generate favicons, check the previews at each size, and read the Checks.",
+          "Download every file into your site's root folder, save the manifest as site.webmanifest, and paste the tags inside the head of every page.",
         ],
         sections: [
           {
-            h: "Which favicon files does a website need?",
-            p: [
-              "Most websites need a favicon.ico, two small PNG icons, an Apple touch icon and two larger icons listed in a web app manifest, which is the set the Favicon Generator makes. Each file has its own job:",
-            ],
-            list: [
-              "favicon.ico (16, 32 and 48 pixels in one file): the classic icon for browser tabs, linked with sizes 48x48.",
-              "favicon-32x32.png and favicon-16x16.png: PNG icons for browsers that pick a PNG of the right size from the tags.",
-              "apple-touch-icon.png (180 by 180 pixels): the icon iPhones and iPads use when someone adds the site to the home screen, linked with rel apple-touch-icon.",
-              "android-chrome-192x192.png and android-chrome-512x512.png: the icons listed in site.webmanifest, used when the site is added to an Android home screen or installed as an app.",
-              "site.webmanifest: the web app manifest, linked with rel manifest, plus a theme-color meta tag with your Theme colour.",
-            ],
-          },
-          {
-            h: "What favicon size does Google Search need?",
-            p: [
-              "Google Search needs a square favicon of at least 8 by 8 pixels, and Google's favicon guidelines recommend one larger than 48 by 48 pixels so it looks good on various surfaces. The Favicon Generator's 180, 192 and 512 pixel icons are all larger than that, and favicon.ico includes a 48 pixel image.",
-              "Google's favicon guidelines list the formats Google Search supports: BMP, GIF, ICO, PNG, JPEG, PPM and TIFF. Google reads the favicon from a link tag with rel icon, shortcut icon, apple-touch-icon or apple-touch-icon-precomposed, and all the tags the Favicon Generator writes use those values.",
-              "Google Search supports one favicon per site, where a site is a host name, and reads it from the home page. https://www.example.com and https://shop.example.com are separate sites, and a folder such as https://example.com/news cannot have its own favicon in Google Search.",
+            h: "What files does the favicon generator make?",
+            p: ["One upload gives you six image sizes in five image files, plus the HTML tags and a web app manifest."],
+            table: {
+              head: ["File", "Size in pixels", "Used by"],
+              rows: [
+                ["favicon.ico", "16, 32 and 48 in one file", "Browsers and tools that request /favicon.ico by default"],
+                ["favicon-16x16.png, favicon-32x32.png", "16 and 32", "Browser tabs and bookmarks"],
+                ["apple-touch-icon.png", "180, on the theme colour", "iPhone and iPad home screens"],
+                ["android-chrome-192x192.png, android-chrome-512x512.png", "192 and 512", "The web app manifest, for installed sites and Android"],
+                ["site.webmanifest", "None", "Names the site and lists the two large icons"],
+              ],
+            },
+            after: [
+              "The two large icons follow web.dev's guide to the [web app manifest](https://web.dev/articles/add-manifest), which says that for Chromium you must provide at least a 192 by 192 pixel icon and a 512 by 512 pixel icon, and that Chrome scales those two to fit the device. The Apple touch icon is drawn on a solid background of your theme colour with a small margin.",
             ],
           },
           {
-            h: "Why is my favicon not showing in Google?",
+            h: "How do I get my favicon to show in Google Search?",
             p: [
-              "A new favicon often takes time to appear because Google has to crawl the home page and the icon again; Google's favicon guidelines say crawling can take anywhere from several days to several weeks. Check these points while you wait:",
-            ],
-            list: [
-              "The link tag is on the home page of the host name, not only on inner pages.",
-              "Googlebot-Image can crawl the favicon file and Googlebot can crawl the home page: neither is blocked in robots.txt or by a login.",
-              "The favicon is square and at least 8 by 8 pixels, in a format Google supports, such as ICO or PNG.",
-              "The favicon URL is stable; Google's guidelines say it must not change frequently.",
-              "The favicon represents the site's brand. Google does not show favicons it deems inappropriate, and its guidelines add that a favicon is not guaranteed to appear even when every guideline is met.",
+              "Google's [favicon guidelines](https://developers.google.com/search/docs/appearance/favicon-in-search) ask for a square icon at least 8 by 8 pixels and recommend one larger than 48 by 48 so it looks good on various surfaces. It must be referenced with a link tag on the home page, Googlebot must be able to crawl the home page, and Googlebot-Image must be able to crawl the icon. Google accepts BMP, GIF, ICO, PNG, JPEG, PPM and TIFF files, and asks for a favicon URL that does not change often.",
+              "Google reads the icon, shortcut icon, apple-touch-icon and apple-touch-icon-precomposed rel values, so the tags this tool writes give it a 48 pixel favicon.ico and a 180 pixel Apple touch icon, both within the guidelines. Google supports one favicon per hostname: www.example.com and shop.example.com can have different icons, but example.com/shop cannot have its own.",
+              "Changes are not instant. Google says crawling can take from several days to several weeks, and that a favicon is not guaranteed to appear even when every guideline is met. You can ask for the home page to be recrawled with the URL Inspection tool in Search Console.",
             ],
           },
           {
-            h: "What are the Apple touch icon and the web app manifest for?",
+            h: "Designing a favicon that works at 16 pixels",
             p: [
-              "The Apple touch icon is the picture an iPhone or iPad puts on the home screen when someone adds the site there. The Favicon Generator makes it 180 by 180 pixels and fills its background with the Theme colour, so it has no transparent areas.",
-              "The web app manifest is a small JSON file that tells browsers how the site should look when it is added to a home screen. web.dev's manifest guide says that for Chromium you must provide at least a 192 by 192 pixel icon and a 512 by 512 pixel icon, which is why the Favicon Generator lists exactly those two. It also says theme_color sets the colour of the toolbar and background_color is used on the splash screen when the app first launches on mobile; the Favicon Generator sets both to the Theme colour and sets display to standalone.",
-              "The generated manifest covers the name, icons and colours only. A site meant to be installed as a full progressive web app needs more fields, such as start_url, which web.dev's manifest guide describes.",
-            ],
-          },
-          {
-            h: "What are the limits of the Favicon Generator?",
-            p: [
-              "The Favicon Generator resizes one image; it does not redesign it. Its limits:",
-            ],
-            list: [
-              "No simplification. Fine detail and thin text in the source image become unreadable at 16 pixels; simplify the image before you generate the set.",
-              "Transparent backgrounds stay transparent. Every icon except the Apple touch icon keeps the source image's transparency, so a dark mark can be hard to see in a dark browser tab.",
-              "PNG and ICO output only. The Favicon Generator does not make an SVG favicon, a maskable icon or a dark-mode version.",
-              "Root paths. The tags point to files at the root of the site, such as /favicon.ico; if you upload the files to another folder, edit the paths in the tags and in site.webmanifest.",
-              "Hex colours only. A Theme colour written as a name or in rgb() form is replaced by #ffffff.",
+              "At 16 by 16 there are only 256 pixels to work with. Words shrink to a smudge, thin lines vanish, and a detailed logo becomes a coloured blob. Use the boldest part of your brand: a letter, a monogram or a simple shape.",
+              "Check the previews the tool shows at 16, 32, 48 and 180 pixels against both a light and a dark browser tab. If the mark touches the edges, tick Add padding, which leaves a 10% margin on every side.",
+              "The source image should be square. A wide logo is centred with empty space above and below, and the tool warns you; crop it square first with the image resizer in this toolkit.",
             ],
           },
         ],
         faq: [
-          ["What size should a favicon be?", "Start from a square image of 512 pixels or more. From it the Favicon Generator makes 16, 32 and 48 pixel icons for browsers, a 180 pixel Apple touch icon and 192 and 512 pixel icons for the web app manifest. Google Search needs a square favicon of at least 8 pixels and recommends one larger than 48 pixels."],
-          ["Do I still need favicon.ico?", "favicon.ico is still the safest fallback. Many browsers and other tools look for /favicon.ico at the site root even when no tag points to it, and Google Search supports the ICO format. The Favicon Generator's favicon.ico holds 16, 32 and 48 pixel icons in one file."],
-          ["Does the Favicon Generator upload my image?", "No. The Favicon Generator draws every icon in your browser, and the image never leaves your device."],
-          ["How long does Google take to show a new favicon?", "Google's favicon guidelines say crawling can take anywhere from several days to several weeks. Keep the link tag on the home page and make sure robots.txt does not block the icon or the home page."],
-          ["Can I use an SVG image?", "Yes, as the source image. The Favicon Generator draws the SVG and saves the icons as PNG and ICO files. An SVG favicon is not on the list of formats Google's favicon guidelines say Google Search supports, so the PNG and ICO files are the ones to link."],
+          ["What size favicon does Google need?", "Square and at least 8 by 8 pixels, according to Google's favicon guidelines, which recommend going larger than 48 by 48. The 180 pixel Apple touch icon this tool makes meets that recommendation."],
+          ["Do I still need favicon.ico?", "It is the safest fallback. Browsers and other tools request /favicon.ico by default even without a tag, so having it there avoids a missing file request."],
+          ["Why is my favicon not showing in Google?", "Google has to recrawl your home page first, which can take days to weeks, and even then a favicon is not guaranteed. Check that the link tag is on the home page, that robots.txt blocks neither the page nor the icon, and that the icon URL stays the same."],
+          ["What is the web app manifest for?", "It tells browsers the site's name, colours and large icons, which are used when someone installs the site or adds it to a home screen. Save it as site.webmanifest in the root folder; the tags link to it."],
+          ["Can I use an SVG favicon?", "Browsers can show one, but SVG is not on Google Search's list of supported favicon formats. Keep the ICO and PNG files this tool makes even if you add an SVG icon as well."],
         ],
       },
     },

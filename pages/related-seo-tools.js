@@ -153,4 +153,4 @@ function listSection(heading, list) {
   return `<section class="card related-posts" data-links><h2>${esc(heading)}</h2><div class="rp-list">${list.map((t) => `<a href="/${t.slug}/">${esc(t.name)}</a>`).join("")}<a href="/seo-tools/">All free SEO tools</a></div></section>`;
 }
 
-module.exports = { forPost, forCreatorTool, forClassic, blogSection, listSection, HOME: HOME.map((s) => BY_SLUG.get(s)), CREATOR_TOOLS, CATEGORY_POOLS, CLASSIC };
+module.exports = { forPost, forCreatorTool, forClassic, blogSection, listSection, HOME: HOME.map((s) => BY_SLUG.get(s)), CREATOR_TOOLS, CATEGORY_POOLS, CLASSIC, SUITE_COUNT: PA.tools.length };

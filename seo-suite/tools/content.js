@@ -26,7 +26,10 @@
   var BE = setOf("am is are was were be been being isn't aren't wasn't weren't");
   var IRREG = setOf("arisen awoken beaten become begun bent bet bitten blown bought bound bred broken brought built burnt caught chosen cut dealt done drawn driven drunk dug eaten fallen fed felt found forbidden forgiven forgotten fought frozen given gone gotten grown heard held hidden hit hung hurt kept known laid led left lent lit lost made meant met mistaken overcome overtaken paid proven put read ridden risen run rung said sent set sewn shaken shed shot shown shut slept sold sought spent split spoken spread stolen struck stuck sung sunk swept sworn swum taken taught thought thrown told torn understood undertaken withdrawn withheld woken won worn written seen born borne built bought brought");
   var NOT_PART = setOf("need indeed hundred red bed speed feed seed breed bleed weed greed exceed proceed succeed shed sacred naked wicked rugged tired excited interested bored worried pleased delighted scared married ashamed aged talented gifted beloved");
-  var FILLER = setOf("not never also always often usually already just still really very quite rarely sometimes now then even only ever being been");
+  var FILLER = setOf("not never also always often usually already just still really very quite rarely sometimes now then even only ever yet being been");
+  /* Irregular participles with a prefix, such as rebuilt, rewritten, misled and overpaid. Un- and out- are left out
+     because they mostly make adjectives: unknown, unwritten, outspoken. */
+  function irregular(c) { var m = /^(re|mis|over|under)(.+)$/.exec(c); return !!(IRREG[c] || (m && IRREG[m[2]])); }
   function passiveIn(sentence) {
     var w = PA.words(sentence), hits = [];
     for (var i = 0; i < w.length; i++) {
@@ -37,7 +40,7 @@
       while (j < w.length && skipped < 2 && (FILLER[lc(w[j])] || /ly$/.test(lc(w[j])))) { j++; skipped++; }
       if (j >= w.length) continue;
       var c = lc(w[j]);
-      if (IRREG[c] || (/ed$/.test(c) && c.length > 3 && !NOT_PART[c])) { hits.push(w.slice(i, j + 1).join(" ")); i = j; }
+      if (irregular(c) || (/ed$/.test(c) && c.length > 3 && !NOT_PART[c])) { hits.push(w.slice(i, j + 1).join(" ")); i = j; }
     }
     return hits;
   }
@@ -64,6 +67,9 @@
         ];
       },
       guideUpdated: "December 2026 against Google Search Central documentation on creating helpful, reliable, people-first content and Brysbaert's 2019 meta-analysis of reading rate",
+      guideSources: [
+        { name: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
+      ],
       guide: {
         about: [
           "The Word Counter is a free Passive Array tool, with no sign-up, that counts the words, characters, sentences and paragraphs in any text you paste or type. The totals update as you type, with no button to press. Counting runs in your browser, so drafts, client copy and anything under embargo never leave your device.",
@@ -132,76 +138,75 @@
         return [
           { stats: [["Characters", fmt(n)], ["Without spaces", fmt(chars(t.replace(/\s/g, "")))], ["Words", fmt(PA.words(t).length)], ["Lines", fmt(t.split(/\r?\n/).length)], ["Size in UTF-8", PA.bytes(utf8Bytes(t))]] },
           { title: "Common limits", table: { head: ["Where", "Limit", "Left", "Fits", "Kind of limit"], rows: LIMITS.map(function (l) { var left = l[1] - n; return [l[0], fmt(l[1]), fmt(left), { badge: left >= 0 ? "ok" : "bad", text: left >= 0 ? "Fits" : "Over by " + fmt(-left) }, l[2]]; }) } },
-          { note: "Each emoji or accented letter is counted as one character. Some platforms count differently: X counts every link as 23 characters and most emoji as 2, and an SMS with emoji or non-Latin letters holds 70 characters, not 160. Limits change, so check the platform when a few characters matter." },
+          { note: "Most letters and emoji count as one character here, but flags and joined emoji, such as a family, count as several. Some platforms count differently: X counts every link as 23 characters and every emoji as 2, and an SMS with emoji or non-Latin letters holds 70 characters, not 160. Limits change, so check the platform when a few characters matter." },
         ];
       },
-      guideUpdated: "December 2026 against Google Search Central's title link and snippet documentation and each platform's own help or developer pages",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central, Google Ads Help, YouTube Help, the X developer documentation and Twilio's SMS documentation",
+      guideSources: [
+        { name: "Google Search Central: Influencing title links in Google Search", url: "https://developers.google.com/search/docs/appearance/title-link" },
+        { name: "Google Search Central: How to write meta descriptions", url: "https://developers.google.com/search/docs/appearance/snippet" },
+        { name: "Google Ads Help: About text ads", url: "https://support.google.com/google-ads/answer/1704389?hl=en" },
+        { name: "YouTube Help: Edit video settings", url: "https://support.google.com/youtube/answer/57404?hl=en" },
+        { name: "X Developer Platform: Counting characters", url: "https://docs.x.com/resources/fundamentals/counting-characters" },
+        { name: "Twilio: How long can a message be?", url: "https://www.twilio.com/docs/glossary/what-sms-character-limit" },
+      ],
       guide: {
         about: [
-          "The Character Counter is a free Passive Array tool, with no sign-up, that counts the characters in any text you paste or type and checks the count against 11 common limits, from title tags and meta descriptions to Google Ads, X posts, SMS, Instagram captions and YouTube descriptions. The counts update as you type, with no button to press, and everything runs in your browser, so nothing you type is sent anywhere.",
-          "The first row of results gives five figures: Characters, Without spaces, Words, Lines and Size in UTF-8, the number of bytes the text takes up when saved or sent as UTF-8. Below it, the Common limits table lists each limit with the characters left, a Fits or Over by badge, and the kind of limit.",
-          "The Common limits table mixes two kinds of limit and labels them. A hard limit is enforced by the platform, which refuses or cuts longer text: Google Ads headlines and descriptions, YouTube titles and descriptions, Instagram captions, LinkedIn posts and Pinterest pin descriptions. A guide is a convention rather than a rule: 60 characters for a title tag and 160 for a meta description, because Google truncates both to fit the screen rather than at a fixed count. The X post row applies to standard accounts and the SMS row to a single message in the GSM alphabet.",
+          "A character counter measures text in letters, digits, spaces and symbols rather than words, which is how most length limits are set. Paste or type into the box and this tool shows the total with and without spaces, plus words, lines and the size of the text in UTF-8 bytes, all updating as you type.",
+          "Under the totals, a table checks your count against 11 limits: a title tag, a meta description, a Google Ads headline and description, an X post, a single SMS, a Pinterest pin description, a YouTube title and description, an Instagram caption and a LinkedIn post. Each row says how many characters you have left, or how many to cut.",
+          "Counting happens in your browser, so nothing you type is sent anywhere.",
         ],
         how: [
-          "Paste or type your text into the Your text box. The box opens with a sample sentence; select it all and delete it first.",
-          "Read Characters for the total, or Without spaces if a brief sets its limit that way.",
-          "Find your platform in the Common limits table. Left shows how many characters remain, and a red Over by badge shows how many to cut.",
-          "Check the Kind of limit column: cut text that is over a hard limit, and treat a guide as a target for search snippets rather than a rule.",
-          "Edit in the box until the row you need shows Fits, then copy the text back to where it will be published.",
+          "Paste your text into the Your text box. It opens with a 137 character sample sentence so you can see the table working; clear it first.",
+          "Read Characters for the figure almost every limit uses. Use Without spaces only when a brief asks for that number.",
+          "Find your platform in the Common limits table. Fits means you are within the limit, and Over by tells you how many characters to remove.",
+          "Check the last column before you cut. A hard limit is enforced by the platform, while a guide is a convention that text can run slightly past.",
+          "Edit in the box until the row you care about says Fits, then copy the text back to wherever it is going.",
         ],
         sections: [
           {
-            h: "What does the Character Counter show for its sample text?",
-            p: ["The Character Counter's sample sentence, Count characters as you type and see at a glance whether your text fits a title tag, a meta description, a social post or an ad headline., gives 137 characters, 111 without spaces, 27 words, 1 line and 137 B in UTF-8. Against the Common limits table:"],
-            list: [
-              "Over: title tag by 77, Google Ads headline by 107, Google Ads description by 47 and YouTube title by 37.",
-              "Fits: meta description with 23 left, X post with 143 left, a single SMS with 23 left, Pinterest pin description with 363 left, and the Instagram caption, LinkedIn post and YouTube description with thousands left.",
-            ],
-          },
-          {
-            h: "How does the Character Counter count characters?",
+            h: "Which character limits are hard and which are only guides?",
             p: [
-              "The Character Counter counts Unicode code points, so every letter, digit, space, line break and punctuation mark adds one. An accented letter typed as one character, such as é, counts as one. Some emoji are built from several code points and count as more: a flag counts as 2, and an emoji with a skin tone, such as a thumbs up, counts as 2 as well.",
-              "Without spaces leaves out every kind of white space, tabs and line breaks included. Words counts unbroken runs of letters or digits, with hyphenated words and contractions such as well-known and don't counted once. Lines counts every line, blank ones too, so a line break at the very end adds a line.",
-              "Size in UTF-8 counts bytes: 1 for each basic Latin letter, digit or space, 2 for most accented letters, 3 for most Chinese, Japanese and Korean characters and symbols such as the euro sign, and 4 for most emoji. Sizes from 1,024 bytes up are shown in KB.",
+              "Google Ads and YouTube state their limits outright. [Google Ads Help](https://support.google.com/google-ads/answer/1704389?hl=en) allows 30 characters for each headline, 90 for each description and 15 for each display path, and counts every character in a double width language such as Korean, Japanese or Chinese as two. [YouTube Help](https://support.google.com/youtube/answer/57404?hl=en) caps a video title at 100 characters and a description at 5,000.",
+              "Title tags and meta descriptions work differently. Google's page on [title links](https://developers.google.com/search/docs/appearance/title-link) says there is no limit on how long a title element can be, and its page on [meta descriptions](https://developers.google.com/search/docs/appearance/snippet) says the same of descriptions: both are cut in search results as needed, typically to fit the width of the device. The 60 and 160 in this tool are working guides for what usually shows in full. A 64 character title is not an error; it only risks losing its last few words on a narrow screen.",
             ],
+            table: {
+              head: ["Where", "Limit used here", "Kind", "Source"],
+              rows: [
+                ["Title tag", "60", "Guide", "Google truncates to fit the device width"],
+                ["Meta description", "160", "Guide", "Google truncates to fit the device width"],
+                ["Google Ads headline", "30", "Hard", "Google Ads Help"],
+                ["Google Ads description", "90", "Hard", "Google Ads Help"],
+                ["X post", "280, weighted", "Hard", "X developer documentation"],
+                ["Single SMS", "160, or 70 with emoji", "Longer text is split", "Twilio, after GSM 03.38"],
+                ["YouTube title", "100", "Hard", "YouTube Help"],
+                ["YouTube description", "5,000", "Hard", "YouTube Help"],
+              ],
+            },
           },
           {
-            h: "Why do X, Google Ads and SMS count differently from the Character Counter?",
+            h: "Why does X or my phone count differently from this tool?",
             p: [
-              "Some platforms weight characters instead of counting each one once, so their counter can disagree with the Character Counter even when both are right.",
-            ],
-            list: [
-              "X: X's developer documentation says posts can contain up to 280 characters, every link counts as 23 characters whatever its length, every emoji counts as 2, and Chinese, Japanese and Korean characters count as 2.",
-              "Google Ads: Google Ads Help gives responsive search ads up to 30 characters per headline and 90 per description, and each character in double-width languages such as Chinese, Japanese and Korean counts as 2 toward those limits.",
-              "SMS: a single message holds 160 characters only when every character is in the GSM-7 alphabet. One emoji, smart quote or non-Latin letter switches the message to UCS-2, which holds 70 characters, and longer messages are split into parts of 153 or 67 characters (Twilio documentation).",
+              "This tool counts Unicode code points, the same way for every row. Most letters, digits and common emoji are one code point, so they count as one. A national flag is two code points, a family emoji built from four people and three invisible joiners is seven, and an accented letter typed as a plain letter plus a separate accent mark is two. Apps that count what you see rather than what is stored show lower numbers for these.",
+              "X has its own weighted count, set out in its [developer documentation](https://docs.x.com/resources/fundamentals/counting-characters). Latin letters and punctuation weigh 1, every emoji weighs 2 however it is built, and every link counts as 23 because X shortens it. Take the post New guide on title tags, then a pointing emoji, then the 53 character address of this page. This tool counts 79 characters. X counts 27 for the words and emoji plus 23 for the link, 50 in all, leaving 230 of its 280.",
+              "SMS is limited by encoding. According to [Twilio](https://www.twilio.com/docs/glossary/what-sms-character-limit), a message written only in the GSM-7 alphabet holds 160 characters, but a single character outside it, such as an emoji, switches the whole message to UCS-2, which holds 70. Longer messages travel in parts of 153 or 67 characters. A 100 character appointment reminder goes as one text; add a smiley and it goes as two.",
             ],
           },
           {
-            h: "Are the character limits in the table current?",
+            h: "What does Size in UTF-8 mean?",
             p: [
-              "Most limits in the Character Counter's table match the platforms' own documentation as of December 2026. YouTube Help gives video titles up to 100 characters and descriptions up to 5,000. LinkedIn Help says posts can contain up to 3,000 characters. Meta's Instagram Graph API reference sets a 2,200 character maximum for captions. The Google Ads and X figures are covered in the section above.",
-              "The Pinterest row is stricter than Pinterest itself. The table uses 500 characters for a pin description, while Pinterest's Pin specs page says a description can be up to 800 characters, so text between 501 and 800 characters is marked Over but Pinterest accepts it.",
-              "The title tag and meta description rows are guides. Google Search Central says there is no limit on how long a title element or a meta description can be, and that Google truncates title links and snippets as needed, typically to fit the device width. Google also writes snippets mainly from the page content and uses the meta description only sometimes, so a description that fits is not always the one shown.",
-            ],
-          },
-          {
-            h: "What are the limits of the Character Counter?",
-            p: ["The Character Counter counts text exactly as typed. Its limits:"],
-            list: [
-              "One count for every platform. The table compares the same plain count with every limit, so a post full of links or emoji can fit here and still be over on X, and Chinese, Japanese or Korean ad text uses Google Ads limits twice as fast.",
-              "No SMS encoding check. The SMS row assumes the GSM alphabet; if the text has an emoji or a non-Latin letter, the real single-message limit is 70.",
-              "Characters, not pixels. Title tags and meta descriptions are cut by width, so for search snippets use the Title Tag Length Checker and the Meta Description Length Checker, which estimate pixel width.",
-              "Limits change. Platforms raise and lower limits, and paid tiers can differ, so check the platform when a few characters matter.",
+              "Size in UTF-8 is the number of bytes the text takes when it is saved or sent in UTF-8, the encoding used by most of the web. Plain English letters, digits and punctuation take 1 byte each, accented Latin letters such as é take 2, most Chinese, Japanese and Korean characters take 3, and emoji take 4. A 50 character line of English is 50 bytes; a 50 character line of Japanese is about 150.",
+              "Bytes matter where a system reserves a fixed amount of space rather than a fixed number of characters, as some database columns, push notification services and older APIs do. If a field rejects text that looks short enough, compare its limit with the byte figure instead of the character count.",
             ],
           },
         ],
         faq: [
-          ["Is a space a character?", "Yes. Spaces, line breaks and punctuation all count as characters on nearly every platform, and the Character Counter includes them in Characters. Without spaces leaves out all white space, for briefs that set a limit that way."],
-          ["How many characters should a meta description be?", "Google sets no limit: Google Search Central says there is no limit on how long a meta description can be, but snippets are truncated to fit the device width. The Character Counter uses 160 characters as its guide, with about 120 on mobile, and Google often writes its own snippet from the page content anyway."],
-          ["How many characters fit in one text message?", "160 characters, if every character is in the GSM-7 alphabet. One emoji or non-Latin letter switches the whole message to UCS-2, which holds 70, and longer messages are split into parts of 153 or 67 characters, each counted as a message."],
-          ["Why does X show a different count from the Character Counter?", "X weights characters. X's documentation says every link counts as 23 characters, and every emoji and every Chinese, Japanese or Korean character counts as 2. The Character Counter counts each code point once, so a flag shows as 2 in both, but a link or a single-code-point emoji does not."],
-          ["Is my text stored or sent anywhere?", "No. The Character Counter runs entirely in your browser, and nothing you type or paste is sent to a server or stored."],
+          ["Is a space a character?", "Yes. Spaces, line breaks and punctuation count on nearly every platform. The Without spaces figure leaves all white space out, for the occasional brief that asks for it."],
+          ["How many characters can a Google Ads headline have?", "30 characters for each headline and 90 for each description, according to Google Ads Help. Characters in Korean, Japanese and Chinese count as two there, which this tool does not do, so halve your allowance in those languages."],
+          ["Why does X show a different count from this tool?", "X weights characters. Every link counts as 23 and every emoji as 2, while this tool counts each code point once. A post with a long link can be well over 280 here and still fit on X."],
+          ["How many characters is a meta description?", "Google sets no limit and cuts snippets to fit the screen. Around 150 to 160 characters usually shows in full on a desktop result and fewer on a phone, so put the words that matter first."],
+          ["Are emoji counted as one character?", "Most are, here. Flags count as 2 because each is built from two letter symbols, and joined emoji such as a family count every part plus the joiners between them. X counts any emoji as 2, and one emoji in an SMS cuts the single message limit from 160 to 70."],
         ],
       },
     },
@@ -387,7 +392,7 @@
     },
     {
       slug: "passive-voice-checker", name: "Passive Voice Checker", kind: "C",
-      lead: "Find the sentences written in the passive voice, see the phrase that triggered each flag, and check what share of your text they make up.",
+      lead: "Find sentences written in the passive voice and see what share of your text they make up.",
       fields: [{ id: "text", label: "Your text", type: "textarea", rows: 10, value: SAMPLE, placeholder: "Paste your text" }],
       run: function (v) {
         if (!v.text.trim()) return { note: "Paste some text to check it for passive voice." };
@@ -403,70 +408,67 @@
           { note: "This check is rule based: it looks for a form of \"to be\" followed by a past participle. It will miss some passives, such as those formed with \"get\", and will flag some adjectives, such as \"the shop is closed\". Treat each flag as a prompt to look, not a mistake." },
         ];
       },
-      guideUpdated: "December 2026 against the tool's detection rule and the Yoast SEO passive voice guideline of 10% of sentences",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the Google developer documentation style guide's page on active voice and this tool's own detection rules",
+      guideSources: [
+        { name: "Google developer documentation style guide: Active voice", url: "https://developers.google.com/style/voice" },
+      ],
       guide: {
         about: [
-          "The Passive Voice Checker is a free Passive Array tool, with no sign-up, that finds likely passive constructions in English text, lists each sentence that contains one together with the phrase that triggered the flag, and reports the share of sentences affected. In a passive sentence the thing acted on becomes the subject and the actor moves to the end or disappears: \"the report was written by the team\" instead of \"the team wrote the report\". The check runs in your browser, so the text you paste is not uploaded.",
-          "The Passive Voice Checker works by rule, not by understanding grammar. It splits the text into sentences at a full stop, question mark, exclamation mark or ellipsis followed by a capital letter, a digit, a quote mark or a bracket, then looks in each sentence for a form of \"to be\" followed by a past participle.",
-          "The forms of \"to be\" it looks for are am, is, are, was, were, be, been and being, the negatives isn't, aren't, wasn't and weren't, and the contractions it's, he's, she's, that's, there's, what's, who's, they're, we're and you're. Up to two words in between are skipped if they end in -ly or come from a short list such as not, never, also, often, already, just and very. The next word counts as a past participle if it is one of 108 irregular participles, such as written, made, given, taken and shown, or if it ends in -ed, has more than 3 letters and is not one of 34 exceptions, such as tired, interested, bored, worried, married, need and hundred.",
-          "The result shows four figures: Sentences; With passive voice, the sentences with at least one flag; Share, that number as a percentage of all sentences; and Passive phrases, every flag, so a sentence with two passives counts twice. Under them come a verdict and a Sentences flagged table with the triggering phrase and the full sentence, which downloads as passive-voice.csv.",
+          "In a passive sentence the thing acted on comes first and the actor is pushed to the end or left out: \"the report was written by the team\" instead of \"the team wrote the report\". This checker finds likely passive constructions, lists the sentences that contain them, and reports the share of sentences affected.",
+          "It works by rule, not by understanding grammar. It looks for a form of \"to be\" (is, are, was, were, been, being) followed by a past participle, either a word ending in -ed or one from a list of irregular participles such as written, made and given. That catches most passives but not all, and it sometimes flags a description that is not passive.",
         ],
         how: [
-          "Paste your text into the box. The box opens with a sample text about writing good content; select it all and delete it first.",
-          "Read the Share figure and the verdict, which update as you type. Above 10% the verdict is Above the usual guideline, and 10% or less is Mostly active.",
-          "Go through the Sentences flagged table. For each flag, decide whether the sentence really is passive and whether the actor matters.",
-          "Rewrite the sentences where an active verb is clearer: name the actor and make it the subject. Then check the new share.",
+          "Paste your text. The sample is a short passage about writing web content with four passive sentences in it.",
+          "Read the stats: sentences, how many contain a passive construction, their share, and the number of passive phrases.",
+          "Work through Sentences flagged. For each one decide whether the passive is a choice or an accident, and rewrite only the accidents.",
+          "Paste the revised text back in to check the share again, and download the flagged sentences as a CSV if someone else is editing with you.",
         ],
         sections: [
           {
-            h: "What does the Passive Voice Checker get wrong?",
-            p: ["The Passive Voice Checker's rule catches the common pattern, but it has known false positives and false negatives, tested against its code in December 2026. Treat each flag as a prompt to look, not as a mistake:"],
+            h: "How does the checker spot passive voice?",
+            p: [
+              "It reads each sentence word by word. When it meets a form of to be, including am, is, are, was, were, be, been, being and contractions such as it's and they're, it skips up to two small words such as not, yet, often or any word ending in ly, then tests the next word. The phrase counts as passive if that word is an irregular past participle from a built in list, such as written, given or made, or one of those with re, mis, over or under in front, such as rewritten or misled. A word of four letters or more ending in ed also counts, unless it is on a list of common adjectives and look alikes such as tired, bored, need and hundred.",
+              "On the built in sample, 4 of 11 sentences are flagged, a share of 36.4 percent. Each can be made active:",
+            ],
+            table: {
+              head: ["Phrase found", "Sentence", "Active rewrite"],
+              rows: [
+                ["be given", "The answer should be given in the first paragraph, because most readers scan before they commit.", "Give the answer in the first paragraph, because most readers scan before they commit."],
+                ["are often skipped", "Long introductions are often skipped.", "Readers often skip long introductions."],
+                ["were invented", "Headings were invented to break a topic into parts, so use them to label each section honestly.", "Headings exist to break a topic into parts, so use them to label each section honestly."],
+                ["was written", "A page that was written carefully will still be useful a year from now.", "A carefully written page will still be useful a year from now."],
+              ],
+            },
+            after: ["The last rewrite keeps written as an adjective in front of the noun, which is not passive and is not flagged."],
+          },
+          {
+            h: "When is passive voice the right choice?",
+            p: [
+              "Style guides prefer the active voice but do not ban the passive. The [Google developer documentation style guide](https://developers.google.com/style/voice) asks writers to prioritize active voice so that it is clear who is performing the action, and says passive voice can be acceptable when emphasizing the object, de-emphasizing the subject, or when the actor is irrelevant.",
+              "That covers sentences such as the bridge was built in 1890, where nobody needs the builder's name, and messages such as the file was not saved, where the reader cares about the file. It does not cover sentences that hide who is responsible. Mistakes were made leaves the reader asking by whom, which is the confusion the Google guide warns about when it says passive voice can make it difficult to understand who is responsible for an action.",
+              "The 10 percent figure in the verdict is a convention used by readability tools, not a search engine rule. Use it as a prompt to reread, not as a limit to hit: a legal notice or a lab method may need more passives, and a sales page usually needs far fewer.",
+            ],
+          },
+          {
+            h: "What does a rule based check get wrong?",
+            p: [
+              "A participle after to be is often an adjective that describes a state rather than an action done to someone, so some flags are false. Common adjectives such as tired, excited and married are on an exclusion list, but no list can be complete. Some real passives are missed as well: those built with get, those with more than two words between the verb and the participle, and those whose irregular participle is not on the list. These test sentences show both kinds of error:",
+            ],
             list: [
-              "Adjectives that look like participles are flagged. \"The shop is closed\", \"the office is based in London\" and \"she was surprised\" are all reported, although closed and surprised describe a state here.",
-              "Contractions of has are flagged. \"He's finished the draft\" and \"she's gone home\" are reported as passive, because 's is read as is, not has.",
-              "Common emotion adjectives are skipped on purpose. \"She was tired\", \"he was bored\" and \"she is interested in art\" are not flagged, because tired, bored and interested are on the exceptions list.",
-              "Passives with get are missed. \"He got fired\" is not flagged, because get is not a form of \"to be\".",
-              "I'm is missed. \"I'm told it works\" is not flagged, while \"I am told it works\" is.",
-              "Irregular participles that are not on the list are missed, such as flown in \"the letter was flown to Paris\".",
-              "More than two words between the verb and the participle hide the passive. \"The report was not always clearly explained\" is not flagged.",
-              "Passives with no form of \"to be\" are missed, such as \"the figures quoted above\".",
-            ],
-          },
-          {
-            h: "How much passive voice is too much?",
-            p: [
-              "The Passive Voice Checker uses 10% of sentences as its guideline, the same maximum that the Yoast SEO plugin recommends in its readability analysis. Yoast describes the 10% figure as a guideline rather than a hard rule, and allows some passive sentences because certain sentences become awkward in the active voice.",
-              "The 10% figure is a style convention, not a search engine rule, and Google publishes no passive voice threshold. Some kinds of writing use more passive voice for good reasons, such as the method section of a scientific paper (\"the samples were heated to 60 degrees\") or technical and legal text where the actor is obvious or unknown.",
-            ],
-          },
-          {
-            h: "When is the passive voice the right choice?",
-            p: [
-              "The passive voice is the right choice when the actor is unknown, unimportant or obvious, or when the thing acted on is the topic of the passage: \"the bridge was built in 1890\", \"the data is encrypted in transit\". Rewriting those sentences in the active voice adds an actor nobody needs.",
-              "The passive voice works against the reader when it hides who is responsible or makes the sentence longer. \"Mistakes were made\" says less than \"the editor made mistakes\", and \"the decision was taken by the board to raise prices\" is longer than \"the board decided to raise prices\".",
-            ],
-          },
-          {
-            h: "Example: what does the Passive Voice Checker find in the sample text?",
-            p: [
-              "The Passive Voice Checker's sample text has 11 sentences about writing good content. It flags 4 of them, a share of 36.4%, so the verdict is Above the usual guideline. The four phrases are be given (\"the answer should be given in the first paragraph\"), are often skipped (\"long introductions are often skipped\"), were invented (\"headings were invented to break a topic into parts\") and was written (\"a page that was written carefully\").",
-              "Rewriting the first sentence as \"put the answer in the first paragraph\" and the second as \"readers often skip long introductions\" brings the share down to 18.2%, 2 sentences out of 11. The other two can stay: who invented headings does not matter, and \"written carefully\" describes the page, not a writer.",
-            ],
-          },
-          {
-            h: "Does passive voice affect SEO?",
-            p: [
-              "There is no evidence that passive voice is a ranking factor, and Google publishes no rule about it. The Passive Voice Checker measures readability, not rankings.",
-              "Active sentences are usually shorter and say who does what, which makes a passage easier for readers to follow and easier to quote on its own. Use the share as a prompt to tighten vague sentences, not as a score to push to zero.",
+              "Flagged and passive: mistakes were made; it is said that links matter; the report was written by Sam and was then sent to the client, which counts as two phrases.",
+              "Flagged but not passive: the shop is closed on Sundays; I am used to long reports.",
+              "Correctly ignored: she was tired after the launch; the team has finished the audit; the cause is unknown.",
+              "Missed: the post got shared a thousand times.",
             ],
           },
         ],
         faq: [
-          ["Is passive voice wrong?", "No. The passive voice is the right choice when the actor is unknown or unimportant, as in \"the bridge was built in 1890\". Overuse makes text vague and wordy, which is why style guides and readability tools suggest keeping it low."],
-          ["Why was a sentence flagged that is not passive?", "Some words ending in -ed are adjectives. \"The shop is closed\" matches the pattern of a form of \"to be\" plus a past participle but describes a state, so the Passive Voice Checker flags it. Common emotion adjectives such as tired, bored and interested are on an exceptions list and are not flagged."],
-          ["Does the Passive Voice Checker find passives with get?", "No. The Passive Voice Checker looks only for forms of \"to be\", so sentences such as \"he got fired\" or \"the post gets shared\" are not flagged. Check those by eye."],
-          ["Does the Passive Voice Checker work in other languages?", "No. The Passive Voice Checker's word lists are English, so the check is meant for English text only, and text in other languages gives meaningless results."],
-          ["How is the Passive Voice Checker different from a grammar checker?", "The Passive Voice Checker only finds passive constructions and measures their share. For spelling, grammar and punctuation, use the Grammar Checker, for long sentences the Sentence Length Checker, and for linking words the Transition Word Checker."],
+          ["Is passive voice wrong?", "No. It is the right choice when the actor is unknown or unimportant, as in \"the bridge was built in 1890\". Overuse makes text vague and wordy, which is why style guides suggest keeping it low."],
+          ["How much passive voice is too much?", "A common guideline is no more than 10 percent of sentences. It comes from readability tools, not from search engines, so treat it as a reason to reread rather than a hard limit."],
+          ["Why was a sentence flagged that is not passive?", "A word ending in ed after is or was is often an adjective. The shop is closed matches the pattern but describes a state, not an action. A rule based check cannot always tell these apart, so judge each flag yourself."],
+          ["Does passive voice affect SEO?", "Treat it as a readability question. The advice on passive voice comes from writing style guides, such as Google's developer documentation style guide, which favour the active voice for clarity. Clearer sentences help readers, and that is the reason to fix them."],
+          ["Does it work for languages other than English?", "No. The rules and word lists are English only, so text in other languages gives meaningless results."],
         ],
       },
     },
@@ -616,7 +618,7 @@
   PA.add("content", [
     {
       slug: "case-converter", name: "Case Converter", kind: "C",
-      lead: "Convert text to sentence case, title case, UPPER CASE, lower case, kebab-case, snake_case, camelCase and more, ready to copy.",
+      lead: "Convert text to sentence case, title case, upper case, lower case and more, ready to copy.",
       fields: [
         { id: "text", label: "Your text", type: "textarea", rows: 6, value: "the QUICK guide to writing page titles. keep it short and put the topic first.\nwhy does case matter? because readers notice.", placeholder: "Paste or type your text" },
         { id: "mode", label: "Convert to", type: "select", value: "sentence", options: [["sentence", "Sentence case"], ["title", "Title Case"], ["upper", "UPPER CASE"], ["lower", "lower case"], ["cap", "Capitalise Each Word"], ["alt", "aLtErNaTiNg cAsE"], ["swap", "Swap case"], ["kebab", "kebab-case (URL slug)"], ["snake", "snake_case"], ["camel", "camelCase"]] },
@@ -632,86 +634,71 @@
         var labels = { sentence: "Sentence case", title: "Title Case", upper: "UPPER CASE", lower: "lower case", cap: "Capitalise Each Word", alt: "aLtErNaTiNg cAsE", swap: "Swap case", kebab: "kebab-case", snake: "snake_case", camel: "camelCase" };
         var mode = fns[v.mode] ? v.mode : "sentence", out = fns[mode](t), letters = t.match(/\p{L}/gu) || [];
         var up = letters.filter(function (c) { return c !== c.toLowerCase(); }).length;
-        var notes = { sentence: "Sentence case lowers everything first, so names and acronyms such as London or SEO lose their capitals. Check those by hand.", title: "Title case keeps short words such as a, and, of and to in lower case unless they start or end the line. Style guides differ on the details.", kebab: "Each line becomes a lower-case slug: accents are removed and anything that is not a letter or digit becomes a hyphen." };
+        var notes = { sentence: "Sentence case lowers everything first, so names and acronyms such as London or SEO lose their capitals. Check those by hand.", title: "Title case keeps short words such as a, and, of and to in lower case unless they start or end the line. It lowers every word before capitalising it, so acronyms such as SEO come out as Seo. Style guides differ on the details.", kebab: "Each line becomes a lower-case slug: accents are removed and anything that is not a letter or digit becomes a hyphen." };
         return [
           { title: labels[mode], code: out, download: "converted.txt" },
           { stats: [["Characters", fmt(chars(t))], ["Words", fmt(PA.words(t).length)], ["Capital letters before", fmt(up)], ["Capital letters after", fmt((out.match(/\p{L}/gu) || []).filter(function (c) { return c !== c.toLowerCase(); }).length)]] },
           notes[mode] ? { note: notes[mode] } : null,
         ];
       },
-      guideUpdated: "December 2026 against Google Search Central's title link and URL structure documentation",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the Google developer documentation style guide, the Microsoft Writing Style Guide and Google Search Central's guidance on URL structure",
+      guideSources: [
+        { name: "Google developer documentation style guide: Capitalization", url: "https://developers.google.com/style/capitalization" },
+        { name: "Microsoft Writing Style Guide: Capitalization", url: "https://learn.microsoft.com/en-us/style-guide/capitalization" },
+        { name: "Google Search Central: URL structure best practices", url: "https://developers.google.com/search/docs/crawling-indexing/url-structure" },
+      ],
       guide: {
         about: [
-          "The Case Converter is a free Passive Array tool, with no sign-up, that changes the capitalisation of any text you paste or type and gives back the result ready to copy. It offers ten conversions: Sentence case, Title Case, UPPER CASE, lower case, Capitalise Each Word, aLtErNaTiNg cAsE, Swap case, and three formats used in web addresses and code: kebab-case, snake_case and camelCase. The conversion runs in your browser as you type, so nothing you paste is sent anywhere.",
-          "Each conversion follows a fixed rule rather than a dictionary. Sentence case lowers everything, then capitalises the first letter of the text, of each line and of each word after a full stop, question mark, exclamation mark or ellipsis, and turns a lone i into I. Title Case lowers everything, then capitalises every word except a, an, and, as, at, but, by, for, in, nor, of, on, or, the, to, vs and via, which stay lower case unless they start or end the line. Capitalise Each Word capitalises every word with no exceptions, including the second part of a hyphenated word.",
-          "The result box shows the converted text, which downloads as converted.txt. Under it come four figures: Characters, Words, Capital letters before and Capital letters after, which show how much the case changed. Sentence case, Title Case and kebab-case also add a short note on what to check by hand.",
+          "A case converter changes the capital letters in a piece of text without retyping it. Paste text, choose one of ten cases, and copy the result. Four are everyday writing cases: sentence case, Title Case, UPPER CASE and lower case. Three are for effect or repair: Capitalise Each Word, alternating case and swap case. The last three turn words into identifiers for addresses and code: kebab-case, snake_case and camelCase.",
+          "The conversion is mechanical and runs in your browser. It works line by line, so a list of headings stays a list, and it does not know which words are names. Only swap case keeps any trace of the capitals you typed. Every other mode sets each letter by rule, so London, iPhone and SEO lose their capitals in sentence case, title case and Capitalise Each Word, and need a quick check afterwards.",
         ],
         how: [
-          "Paste or type your text into the Your text box. The box opens with a sample sentence; select it all and delete it first.",
-          "Choose a case in Convert to. The result updates straight away, with no button to press.",
-          "Read the result for names and acronyms, such as London or SEO, that a mechanical conversion lowers, and fix them.",
-          "Copy the result or download converted.txt.",
-          "To try another case, change Convert to. Your original text stays in the box, so each conversion starts from it.",
+          "Paste or type into Your text. The sample is a short passage typed with stray capitals; replace it with your own.",
+          "Choose a case from Convert to. The result appears under the name of the case you picked.",
+          "Compare Capital letters before and after in the stats row. A big drop in sentence case is normal, but look for names and acronyms you expected to keep.",
+          "Restore proper nouns by hand, then copy the result or download it as a text file.",
         ],
         sections: [
           {
-            h: "What does each case in the Case Converter do?",
+            h: "Should headings use sentence case or title case?",
             p: [
-              "The list below shows each conversion of the first line of the Case Converter's sample text, the QUICK guide to writing page titles. keep it short and put the topic first. For the whole two-line sample, Capital letters before is 5, and Capital letters after is 4 in Sentence case, 19 in Title Case and 99 in UPPER CASE.",
+              "Both are correct, and search engines do not reward either. The choice is a house style, and two of the most widely used technical style guides have both picked sentence case. The [Google developer documentation style guide](https://developers.google.com/style/capitalization) says: \"In document titles and headings, use sentence case.\" The [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/capitalization) tells writers to use sentence style capitalization in most titles and headings, and names blog posts, documentation articles and press releases among them.",
+              "Sentence case is easier to apply consistently because there is no rule to remember about which small words stay low. Title case suits publications that already use it, such as many news sites and book titles. Whichever you choose, use it on every page: a mix of styles across a site's titles looks careless when they appear together in search results or a blog index.",
+              "On the sample text, the three writing styles give these first lines:",
             ],
-            list: [
-              "Sentence case: The quick guide to writing page titles. Keep it short and put the topic first.",
-              "Title Case: The Quick Guide to Writing Page Titles. Keep It Short and Put the Topic First.",
-              "UPPER CASE: THE QUICK GUIDE TO WRITING PAGE TITLES. KEEP IT SHORT AND PUT THE TOPIC FIRST.",
-              "lower case: the quick guide to writing page titles. keep it short and put the topic first.",
-              "Capitalise Each Word: The Quick Guide To Writing Page Titles. Keep It Short And Put The Topic First.",
-              "aLtErNaTiNg cAsE: tHe QuIcK gUiDe To WrItInG pAgE tItLeS. kEeP iT sHoRt AnD pUt ThE tOpIc FiRsT. The pattern starts lower case and counts letters across the whole text, skipping spaces and punctuation.",
-              "Swap case: THE quick GUIDE TO WRITING PAGE TITLES. KEEP IT SHORT AND PUT THE TOPIC FIRST.",
-              "kebab-case: the-quick-guide-to-writing-page-titles-keep-it-short-and-put-the-topic-first",
-              "snake_case: the_quick_guide_to_writing_page_titles_keep_it_short_and_put_the_topic_first",
-              "camelCase: theQuickGuideToWritingPageTitlesKeepItShortAndPutTheTopicFirst",
+            table: {
+              head: ["Case", "First sentence of the sample"],
+              rows: [
+                ["Sentence case", "The quick guide to writing page titles."],
+                ["Title Case", "The Quick Guide to Writing Page Titles."],
+                ["Capitalise Each Word", "The Quick Guide To Writing Page Titles."],
+              ],
+            },
+            after: ["Title case leaves the word to in lower case and Capitalise Each Word does not. On this line that is the only difference between them."],
+          },
+          {
+            h: "Which words stay lower case in title case?",
+            p: [
+              "The converter keeps seventeen short words in lower case unless they open or close the line: a, an, and, as, at, but, by, for, in, nor, of, on, or, the, to, vs and via. Every other word gets a capital first letter, including longer prepositions such as with, from and about. Style guides disagree about those longer words, so compare the result with the guide your publication follows.",
+              "Like sentence case, title case lowers each word before capitalising it, so text with acronyms comes out wrong. Converting seo tips for iPhone apps with SEO to title case gives Seo Tips for Iphone Apps With Seo, which needs three fixes by hand. Capitalise Each Word behaves the same way, so convert first and retype brand names and acronyms afterwards.",
             ],
           },
           {
-            h: "What is the difference between title case and sentence case?",
+            h: "Which case should a URL slug use?",
             p: [
-              "Title case capitalises the main words of a heading, as in How to Write a Page Title. Sentence case capitalises only the first word and proper nouns, as in How to write a page title. Style guides such as AP, Chicago and APA disagree on the details of title case, especially on which prepositions and conjunctions stay lower case, so the Case Converter uses one fixed list of 17 short words. Check its output against your house style.",
-              "Sentence case is easier to apply consistently, because the only judgement is which words are proper nouns. Title case looks more formal and suits book titles and some brand styles. Both are correct on the web, as long as a site uses one of them throughout.",
-            ],
-          },
-          {
-            h: "Should page titles and headings use title case or sentence case?",
-            p: [
-              "Either style works for page titles and headings. Google's title link documentation asks for descriptive and concise title elements and says nothing about capitalisation, so neither style ranks better. Pick one style for the site and use it for every title tag and heading, so pages look consistent in search results and in menus.",
-              "Avoid whole titles in UPPER CASE. Capital letters are wider than lower-case ones, so an all-capitals title runs out of room sooner in a title link that Google truncates to fit the device width, and it is harder to read.",
-            ],
-          },
-          {
-            h: "Which case should you use for URLs, file names and code?",
-            p: [
-              "Use lower-case kebab-case for URL slugs. Google's URL structure guidance recommends hyphens rather than underscores to separate words in URLs, because hyphens clearly signal a word boundary. The same guidance says Google treats URLs as case sensitive, so /APPLE and /apple are different addresses, and lower-case slugs avoid that duplication.",
-              "The Case Converter's kebab-case turns each line into a slug: accents are stripped, so café becomes cafe, an ampersand becomes and, and every run of characters other than a to z and 0 to 9 becomes one hyphen. Letters outside the basic Latin alphabet, such as Cyrillic, Greek or Chinese, are removed, and a German ß becomes a hyphen, so straße becomes stra-e. Google's guidance says non-ASCII characters in a URL should be percent encoded, so write a non-English slug by hand.",
-              "snake_case joins lower-case words with underscores, and camelCase joins them with every word after the first capitalised, two naming styles used for variables and files in code. Both split an existing camelCase word at each change from a lower-case letter to a capital, so getPageTitle becomes get_page_title, but a run of capitals stays together, so getHTTPResponse becomes get_httpresponse. Accented letters and apostrophes are kept, so remove apostrophes before using the result as an identifier.",
-            ],
-          },
-          {
-            h: "What are the limits of the Case Converter?",
-            p: ["The Case Converter applies rules to characters. It does not know what the words mean. Its limits:"],
-            list: [
-              "No dictionary of names. Sentence case and Title Case lower every word first, so names, brands and acronyms such as London, iPhone or SEO lose their capitals and need fixing by hand.",
-              "Abbreviations end sentences. Sentence case capitalises the word after any full stop and space, so e.g. the becomes e.g. The.",
-              "Title Case works line by line, not sentence by sentence, and leaves a word that starts with a quotation mark or bracket in lower case.",
-              "Hyphenated words: Title Case capitalises only the first part, as in First-time, while Capitalise Each Word capitalises both, as in First-Time.",
-              "UPPER CASE follows Unicode rules, so a German ß becomes SS and the text gets longer, and there are no language-specific rules, such as the Turkish dotted and dotless i.",
+              "Use kebab-case. Google Search Central's [URL structure guidance](https://developers.google.com/search/docs/crawling-indexing/url-structure) recommends hyphens to separate words in an address and says it does not recommend underscores, because hyphens clearly signal a word boundary. That rules out snake_case for page addresses, even though it is common in code.",
+              "The kebab-case mode makes one slug from each line. It removes accents, turns an ampersand into the word and, lowers every letter, and replaces any run of other characters with a single hyphen. Café & Bar: Top 10 Ideas (2026) becomes cafe-and-bar-top-10-ideas-2026. Keep slugs short and descriptive, and do not change the slug of a published page unless you also redirect the old address to the new one.",
+              "snake_case joins words with underscores, and camelCase joins them with a capital at the start of each new word, as in pageTitleLength. Both belong in code, such as variable names, database columns and JSON keys, where a hyphen could be read as a minus sign.",
             ],
           },
         ],
         faq: [
-          ["How do I fix text typed with caps lock on?", "Choose Sentence case in the Case Converter to turn the text back into normal sentences, then restore the capitals of names. If only the capitals and small letters are reversed, as in hELLO wORLD, Swap case turns it into Hello World."],
-          ["Does the Case Converter change anything other than letters?", "Only in the slug and code formats. Sentence case, Title Case, UPPER CASE, lower case, Capitalise Each Word, alternating and swapped case change letters only and keep every space, line break and punctuation mark. kebab-case, snake_case and camelCase rebuild each line from its words, so spaces and punctuation are replaced or removed."],
-          ["Is my text sent anywhere?", "No. The Case Converter runs entirely in your browser, and nothing you type or paste is sent to a server or stored."],
-          ["Does capitalisation affect SEO?", "Not in titles and headings: Google's title link documentation does not mention capitalisation. URLs are different, because Google treats them as case sensitive, so the same page reachable at an upper-case and a lower-case address has two URLs. Lower-case kebab-case slugs avoid that."],
-          ["What is the difference between kebab-case, snake_case and camelCase?", "All three join words without spaces. kebab-case uses hyphens (page-title), snake_case uses underscores (page_title) and camelCase capitalises each word after the first (pageTitle). kebab-case suits URLs, while snake_case and camelCase are naming styles for variables and files in code."],
+          ["What is the difference between title case and sentence case?", "Title case capitalises the main words of a heading: How to Write a Page Title. Sentence case capitalises only the first word and proper nouns: How to write a page title. Google and Microsoft both use sentence case for headings in their documentation."],
+          ["Does title case or sentence case help SEO?", "Neither. Search engines read the words, not the capitals. Choose one style for readability and brand consistency, and apply it to every title on the site."],
+          ["How do I fix text typed with caps lock on?", "Choose sentence case to turn shouting into normal text, then restore names and acronyms. If only the capitals and small letters are reversed, as in hELLO wORLD, swap case turns it back into Hello World in one step."],
+          ["Why did my acronyms turn into ordinary words?", "Sentence case, title case and Capitalise Each Word set each letter by rule and ignore the capitals you typed, so SEO becomes Seo or seo. Convert first, then retype acronyms and brand names such as iPhone by hand."],
+          ["Is my text sent anywhere?", "No. The conversion runs in your browser, and nothing you paste is uploaded or stored."],
         ],
       },
     },
@@ -747,79 +734,69 @@
           { note: "The score only adds up the rules shown. It does not predict clicks or rankings. Word types come from short fixed lists, so a word that is not on a list counts as other. The balance targets are conventions used by headline tools, not research findings." },
         ];
       },
-      guideUpdated: "December 2026 against Google Search Central's title link documentation and its guidance on creating helpful, reliable, people-first content",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central documentation on helpful content, title links and Google Discover, and this tool's own scoring code",
+      guideSources: [
+        { name: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
+        { name: "Google Search Central: Influencing title links in Google Search", url: "https://developers.google.com/search/docs/appearance/title-link" },
+        { name: "Google Search Central: Google Discover", url: "https://developers.google.com/search/docs/appearance/google-discover" },
+      ],
       guide: {
         about: [
-          "The Headline Analyzer is a free Passive Array tool, with no sign-up, that scores a headline or blog post title out of 100 against nine stated rules and shows the points for each rule, so every point in the score can be traced. The rules cover length in characters, length in words, a number, a question or other clear format, the share of common words, the share of uncommon words, an emotional word, a power word and shouting. The score updates in your browser as you type, and nothing you type is sent anywhere.",
-          "The Headline Analyzer puts each word of the headline in one of five groups, using short word lists built into the tool. Power words include free, new, proven, simple, best, quick, ultimate and essential. Emotional words include surprising, mistakes, worst, fail, success, honest and costly. Uncommon words are a list of typical headline nouns and verbs, such as guide, tips, ways, examples, people, money and time. Common words are everyday function words such as the, to, how and that. Any other word counts as other.",
-          "The result shows four figures (Score, Characters, Words and Pixel width), a verdict, the nine rules with the points each one earned under How the score is made, and a Word balance chart with the number of words in each group. Pixel width estimates how wide the headline is in 20 px Arial, and the tool's hint says about 600 px fits a Google desktop title.",
+          "A headline analyzer scores a title against fixed rules so you can compare drafts quickly. This one adds up nine rules to a score out of 100 and shows the points won on each, so nothing about the number is hidden. Two rules look at length, in characters and in words. Two reward a number and a clear format such as a question, a how to or a list. Four look at vocabulary using short word lists built into the tool, and the last checks that the headline is not shouting.",
+          "It also estimates how wide the headline would be in pixels at a typical search result font size. Treat the score as a checklist for drafts, not a forecast. It cannot tell whether a headline is true, whether it matches the page, or whether your readers care about the topic, and it does not predict clicks or rankings.",
         ],
         how: [
-          "Type or paste the headline into the Headline box. The box opens with a sample headline; select it and type over it.",
-          "Read the Score and the verdict: 70 or more is Strong on these rules, 45 to 69 is Room to improve, and under 45 is Weak on these rules.",
-          "Open How the score is made and look at the rules marked with a warning or a cross. Each line says how many points it earned out of how many.",
-          "Edit the headline and watch the score change. Try two or three versions and keep the one that is clearest and accurate, not simply the highest.",
+          "Type or paste a headline. The sample, 7 Simple Ways to Write Headlines That People Actually Read, scores 85.",
+          "Read the score and the verdict, then the list under How the score is made. Each line shows the points won out of the points available.",
+          "Rewrite to fix rules marked with a warning or a cross, but only where the change stays honest. Do not add a number or a power word that the page cannot back up.",
+          "Score two or three versions and keep the one that describes the page most accurately, even if another scores a little higher.",
         ],
         sections: [
           {
-            h: "How does the Headline Analyzer calculate the score?",
-            p: ["The Headline Analyzer adds up points from nine rules, for a maximum of 100:"],
-            list: [
-              "Length in characters, 20 points: 40 to 60 characters earns 20, 30 to 39 or 61 to 70 characters earns 10, and anything else earns 0.",
-              "Length in words, 15 points: 6 to 12 words earns 15, 5, 13 or 14 words earns 8, and anything else earns 0.",
-              "Number, 10 points: any digit, such as a count of tips or a year, earns 10.",
-              "Format, 10 points: a question mark at the end, a first word such as how, why, what, can, should or does, or a word such as guide, checklist, ways, tips, steps, examples, reasons, mistakes or vs earns 10.",
-              "Common words, 10 points: 20% to 30% of the words earns 10, and 10% to 40% earns 5.",
-              "Uncommon words, 10 points: 10% to 20% of the words earns 10, and any other share above 0 earns 5.",
-              "Emotional word, 10 points: at least one word from the emotional list earns 10.",
-              "Power word, 10 points: at least one word from the power list earns 10.",
-              "No shouting, 5 points: a headline in all capitals, or with repeated punctuation such as !! or ?!, earns 0, and any other headline earns 5.",
-            ],
-          },
-          {
-            h: "What do Headline Analyzer scores look like for real headlines?",
-            p: ["These five headlines were scored by the Headline Analyzer on December 23, 2026:"],
-            list: [
-              "7 Simple Ways to Write Headlines That People Actually Read, the tool's sample: 85 out of 100, Strong on these rules. It has 58 characters, 10 words, a number, a list format, 20% common words and the power word simple. It earns only 5 of 10 points because uncommon words (ways, people, actually) make up 30%, and 0 of 10 for having no emotional word.",
-              "How to Write a Meta Description: 9 Proven Tips for 2026: 80, Strong on these rules. Common words make up 36% and uncommon words 9%, so each of those rules earns 5 of 10, and there is no emotional word.",
-              "Why Your Blog Posts Fail and the Simple Fix That Works: 75, Strong on these rules. It has no number, and common words make up 45%, which earns 0 of 10.",
-              "THE BEST SEO GUIDE EVER!!: 48, Room to improve. It is 25 characters and 5 words long, has no number and no emotional word, and loses the 5 shouting points for its capitals and !!.",
-              "SEO Tips: 20, Weak on these rules. Only the format rule (tips), the uncommon word rule (5 points) and the capitalisation rule earn points.",
-            ],
-          },
-          {
-            h: "How long should a headline or page title be?",
+            h: "How is the headline score calculated?",
             p: [
-              "A page title of about 40 to 60 characters usually shows in Google results without being cut, which is why the Headline Analyzer gives full length points for that range. Google Search Central's title link documentation says there is no limit on how long a title element can be, but that the title link is truncated in Google Search results as needed, typically to fit the device width. Google publishes no character or pixel limit, so 40 to 60 characters and the 600 px desktop hint are rules of thumb.",
-              "Google can also write its own title link. The same documentation lists the sources Google uses, including the title element, the main visual title on the page, h1 headings, og:title and anchor text, so keep the title element and the main headline on the page saying the same thing.",
-              "Email subject lines, social posts and headings inside a page have different amounts of space, so a lower length score for those is not a problem in itself.",
+              "The nine rules and their points are fixed in the tool's code. Length earns 20 points for 40 to 60 characters, or 10 for 30 to 39 and 61 to 70. Word count earns 15 points for 6 to 12 words, or 8 for 5, 13 or 14. Any digit earns 10. A closing question mark, an opening word such as how, why or what, or a format word such as guide, tips, steps or vs earns 10.",
+              "The vocabulary rules use the word lists. Common words such as the, to and that earn 10 points when they make up 20 to 30 percent of the headline, or 5 between 10 and 40 percent. Uncommon words earn 10 at 10 to 20 percent, or 5 at any other share above zero. One word from the emotional list earns 10, one from the power list earns 10, and normal capitalisation without repeated punctuation earns the last 5. This is how the sample reaches 85:",
             ],
+            table: {
+              head: ["Rule", "Sample headline", "Points"],
+              rows: [
+                ["Length", "58 characters", "20 of 20"],
+                ["Word count", "10 words", "15 of 15"],
+                ["Number", "7", "10 of 10"],
+                ["Format", "ways, a list", "10 of 10"],
+                ["Common words", "20 percent: to, that", "10 of 10"],
+                ["Uncommon words", "30 percent: ways, people, actually", "5 of 10"],
+                ["Emotional word", "none", "0 of 10"],
+                ["Power word", "simple", "10 of 10"],
+                ["No shouting", "normal capitals", "5 of 5"],
+              ],
+            },
+            after: ["The targets for common and uncommon words are conventions shared by headline tools, not research findings. The lists are short, so a strong word that is not on one simply counts as other."],
           },
           {
-            h: "Are power words and emotional words clickbait?",
+            h: "What does a headline score miss?",
             p: [
-              "Power words and emotional words become clickbait when the page does not deliver what they promise. Google Search Central's guidance on creating helpful, reliable, people-first content asks whether the main heading or page title provides a descriptive, helpful summary of the content, and whether it avoids exaggerating or being shocking in nature. A word such as proven or ultimate is fine when it is true. The Headline Analyzer gives the same 10 points for one power word as for three, so there is no reason to stack them.",
-              "The common and uncommon word targets, 20% to 30% common and 10% to 20% uncommon, follow the word balance conventions popularised by CoSchedule's headline analyzer. The Headline Analyzer's own result note says these targets are conventions used by headline tools, not research findings.",
+              "Vocabulary rules are easy to satisfy without making a headline better. Changing the sample to 7 Simple Mistakes to Avoid When Writing Headlines adds a word from the emotional list and lifts the score to 90, yet that is only an improvement if the page really is about mistakes. In the other direction, How to Write Headlines scores 15 because it is short, has no number and uses none of the listed words, even though it is a clear and accurate title for a beginner's guide.",
+              "Google's own advice is about accuracy rather than word choice. Its guidance on [helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) asks whether the main heading or page title provides a descriptive, helpful summary of the content, and whether it avoids exaggerating or being shocking in nature. The [Google Discover guidance](https://developers.google.com/search/docs/appearance/google-discover) warns against clickbait and asks for page titles and headlines that capture the essence of the content. A high score here never outweighs those questions.",
             ],
           },
           {
-            h: "What are the limits of the Headline Analyzer?",
-            p: ["The Headline Analyzer scores the form of a headline, not its meaning. Its limits:"],
-            list: [
-              "No click or ranking prediction. The score only adds up the nine rules; it knows nothing about your audience, your topic or the results you compete with.",
-              "Fixed word lists. A word that is not on a list counts as other, and only the exact form counts, so fail is an emotional word but failed and fails are not.",
-              "English only. The word lists and the question openings are English.",
-              "A rough pixel width. The pixel figure is an estimate in 20 px Arial: in a browser it is measured with a canvas, and elsewhere it comes from a table of average character widths.",
-              "Accuracy is not checked. A headline that promises more than the page delivers can still score 100.",
+            h: "How long should a headline be for search results?",
+            p: [
+              "Google does not set a character limit. Its documentation on [title links](https://developers.google.com/search/docs/appearance/title-link) says there is no limit on how long a title element can be, but title links are truncated to fit the width of the device. It also asks for descriptive and concise titles without keyword stuffing or repeated boilerplate. The 40 to 60 character band in this tool is a rule of thumb that usually stays clear of the cut on desktop.",
+              "Because truncation depends on width rather than letter count, the tool also estimates the headline's width in pixels. The sample measures about 547. Treat roughly 600 pixels as a soft guide for desktop results: it is an approximation, not a published figure, and narrow letters such as i and l let a long headline fit where wide letters such as W and M would not.",
+              "Other places have other limits. The H1 on the page can be longer than the title element, and social posts and email subject lines follow their own conventions. Write the title element for search first, then adapt it.",
             ],
           },
         ],
         faq: [
-          ["What is a good headline score?", "A score of 70 or more is rated Strong on these rules by the Headline Analyzer. Do not chase 100: a clear, accurate headline that scores 60 is better than a contorted one that scores 90, because the score cannot judge whether a headline is true or interesting."],
-          ["How many words should a headline have?", "The Headline Analyzer gives full points to headlines of 6 to 12 words and partial points to 5, 13 or 14 words. For a page title, length in characters matters more than the word count, because Google truncates title links to fit the device width."],
-          ["Should a headline include a number?", "A number makes the promise specific, such as 7 ways or a year, and the Headline Analyzer gives 10 points for any digit. Use a number only when the page really is a list or the year matters, because a padded count disappoints readers."],
-          ["Does the headline have to match the title tag?", "No, but the two should agree. The headline is the visible h1 on the page, and the title tag is what Google usually shows as the title link. Google's title link documentation lists both the title element and h1 headings among its sources, so a title and headline that say the same thing give Google one clear message."],
-          ["Is my headline sent anywhere?", "No. The Headline Analyzer runs in your browser, and the headline you type is not sent to a server or stored."],
+          ["What is a good headline score?", "Seventy or more means the headline meets most of the nine rules. Do not chase 100: a clear, accurate headline that scores 60 serves readers better than a contorted one that scores 90."],
+          ["Does a higher score mean more clicks?", "No. The score only adds up the rules on the page. It has not been tested against click data, and it cannot see your audience, the other results on the page, or whether your article delivers what the headline promises."],
+          ["Are power words clickbait?", "They can be. Words such as proven, ultimate or free set an expectation the page must meet. Google's Discover guidance warns against clickbait and exaggerated preview text, so use these words only when they are literally true."],
+          ["Why does a headline with a number score higher?", "A number makes the promise specific, such as 7 ways or a 2026 checklist, and specific headlines are easier to judge before clicking. The rule gives points for any digit, so a year counts too; it does not check that the number means anything."],
+          ["Should the headline match the page title?", "They can differ. The title element is what search results usually show, and the H1 is what readers see on the page. Keep both about the same topic, so a reader who clicks finds what the result promised."],
         ],
       },
     },
@@ -1283,6 +1260,8 @@
     return round1(days / 365.25) + " years ago";
   }
   function uniqueId(text, used) { var base = PA.slugify(text) || "section", id = base, n = 2; while (used[id]) id = base + "-" + n++; used[id] = 1; return id; }
+  /* GitHub's heading anchors: lower case, spaces become hyphens, other punctuation is dropped, repeats get -1, -2. */
+  function githubId(text, used) { var base = String(text).toLowerCase().replace(/[^\p{L}\p{M}\p{N} _-]/gu, "").replace(/ /g, "-"), id = base, n = 1; while (used[id]) id = base + "-" + n++; used[id] = 1; return id; }
   function pad(n) { return new Array(n + 1).join("  "); }
 
   var SKIP_TAGS = setOf("script style noscript template head svg iframe canvas object select button input textarea");
@@ -1518,7 +1497,8 @@
         if (!hs.length) return { note: "No headings found. Use h1 to h6 tags in HTML, or lines starting with # in Markdown." };
         var lv = v.levels.split("-"), lo = +lv[0] || 2, hi = +lv[1] || 3, used = {}, stack = [];
         hs.forEach(function (h) { if (h.id) used[h.id] = 1; });
-        hs.forEach(function (h) { if (!h.id) h.id = uniqueId(h.text, used); });
+        var gh = !isHtml && v.out === "md";
+        hs.forEach(function (h) { if (!h.id) h.id = gh ? githubId(h.text, used) : uniqueId(h.text, used); });
         var items = hs.filter(function (h) { return h.level >= lo && h.level <= hi; });
         if (!items.length) return { note: "There are " + hs.length + " headings, but none at the levels you chose. Pick a wider range." };
         items.forEach(function (h) { while (stack.length && stack[stack.length - 1] >= h.level) stack.pop(); h.depth = stack.length; stack.push(h.level); });
@@ -1542,80 +1522,75 @@
           { title: "Table of contents", code: toc, download: v.out === "md" ? "contents.md" : "contents.html" },
           { title: "Headings with matching ids", code: idBlock },
           skipped ? { verdict: ["warn", "Skipped levels", skipped + " heading(s) jump more than one level, for example an H2 followed by an H4. The list still works, but the outline is uneven."] } : null,
-          { note: "Each link points to an id made from the heading text. The links only work if the headings on your page carry the same ids, so copy the second block too, or check that your editor creates ids in the same way. " + (isHtml ? "Ids already present in your HTML are kept." : v.out === "md" ? "Many Markdown renderers, GitHub included, create ids like these automatically. The {#id} form is an extension that only some renderers support." : "") },
+          { note: "Each link points to an id made from the heading text. The links only work if the headings on your page carry the same ids, so copy the second block too, or check that your editor creates ids in the same way. " + (isHtml ? "Ids already present in your HTML are kept." : v.out === "md" ? "The links follow GitHub's rules for heading anchors: lower case, spaces become hyphens, other punctuation is dropped, and a repeated heading gets -1, -2 and so on. Other Markdown renderers make ids their own way; the {#id} form sets them explicitly where it is supported." : "") },
         ];
       },
-      guideUpdated: "December 2026 against the tool's heading and id rules and Google's guidance on Read more deep links",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against GitHub's documentation on section links, the WHATWG HTML standard and Google Search Central's snippet documentation",
+      guideSources: [
+        { name: "GitHub Docs: Basic writing and formatting syntax, section links", url: "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" },
+        { name: "WHATWG HTML Living Standard: the id attribute", url: "https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute" },
+        { name: "Google Search Central: Read more deep links in snippets", url: "https://developers.google.com/search/docs/appearance/snippet" },
+      ],
       guide: {
         about: [
-          "The Table of Contents Generator is a free Passive Array tool, with no sign-up, that reads the headings of an article written in HTML or Markdown and builds a linked table of contents: a nested list in which each entry jumps to its section. It also gives every heading an id, the anchor a contents link points to, and prints the headings with those ids so the links work once they are in the page. Everything runs in your browser, so the article you paste is not uploaded.",
-          "The Table of Contents Generator first decides the format. If the text contains an HTML heading tag, h1 to h6, it is read as HTML, and every heading tag that has text is used in page order. Otherwise it is read as Markdown: a heading is a line that starts with one to six # signs and a space (up to three leading spaces are allowed and closing # signs are dropped), or an underlined heading, a line of = signs for level 1 or of two or more - signs for level 2, under a line of text that has a blank line before it. Lines inside fenced code blocks, opened with three backticks or three tildes, are skipped. In Markdown headings, asterisks, underscores and backticks are removed and a link keeps only its text.",
-          "Each id is made from the heading text by one rule: accents are removed (Café becomes cafe), letters are lower-cased, an ampersand becomes the word and, and every run of characters other than the letters a to z and the digits 0 to 9 becomes one hyphen, with hyphens trimmed from both ends. \"Café & Bar\" becomes cafe-and-bar and \"C# tips\" becomes c-tips. A heading with no Latin letters or digits, such as one written in Russian, Arabic or Chinese, gets the id section. When an id is already taken, by an earlier heading or by an id already in your HTML, a number is added: two headings called FAQ get faq and faq-2, and two Chinese headings get section and section-2. Ids already present in pasted HTML are kept as they are.",
-          "The result shows four figures: Headings found, In the contents list (the headings within the levels you chose), Source read as (HTML or Markdown) and Deepest level. Below them come the table of contents, which downloads as contents.html or contents.md, and a Headings with matching ids block. A Skipped levels warning appears when a heading in the list jumps more than one level, such as an H2 followed by an H4.",
+          "A table of contents generator reads the headings of an article and builds a nested list of links to its sections. Paste HTML or Markdown, choose which heading levels to include, and get the list back as HTML or as Markdown, with plain bullets or numbers.",
+          "Each link needs a target on the page, so the tool also gives every heading an id and prints the headings again with those ids attached. Ids already in your HTML are kept. For an HTML list, new ids are lower case slugs with accents removed, and a repeated heading gets -2, -3 and so on. For a Markdown list made from Markdown, the links follow the rules GitHub uses for heading anchors, so they work when the file is viewed on GitHub.",
         ],
         how: [
-          "Paste the HTML or Markdown of your article into the box, replacing the sample outline about starting a vegetable garden.",
-          "Choose which headings to include: H2 only, H2 and H3 (the default), H2 to H4, or All headings.",
-          "Choose the output, an HTML list or a Markdown list, and tick Numbered list if you want numbers instead of bullets. The result updates as you change the text or the options.",
-          "Copy or download the table of contents and paste it into the article, usually after the introduction.",
-          "Copy the Headings with matching ids block and use it to replace the headings in your page, or check that your editor gives headings the same ids, then click every contents link to test it.",
+          "Paste the article into Your article. HTML is read from its h1 to h6 tags, and Markdown from lines that start with hash marks or are underlined with = or - signs. Headings inside fenced code blocks are ignored.",
+          "Choose which levels to Include. H2 and H3 is the default and suits most articles; the H1 is usually the page title and does not belong in its own contents list.",
+          "Pick HTML list or Markdown list as the Output, and tick Numbered list for an ordered list.",
+          "Copy the contents list into the page, then replace your headings with the second block, Headings with matching ids, so every link has a target.",
+          "If the tool warns about skipped levels, fix the heading order in the article rather than editing the list.",
         ],
         sections: [
           {
-            h: "What does the Table of Contents Generator output?",
+            h: "How does the generator make heading ids?",
             p: [
-              "The HTML list is a nav element labelled Table of contents for screen readers, holding a nested bulleted list, or a numbered list when Numbered list is ticked, in which each sub-level sits inside its parent entry. The Markdown list indents each level by two spaces, or three for a numbered list, and writes every entry as a link such as [Raised beds](#raised-beds).",
-              "The Headings with matching ids block is HTML when the source is HTML or the output is an HTML list: each heading written as a heading tag with an id attribute, ready to paste over the old one. When both the source and the output are Markdown, the block uses the {#id} form, as in ## Raised beds {#raised-beds}. That form is an extension supported by some Markdown processors, such as Pandoc and PHP Markdown Extra, but not by standard CommonMark or by GitHub.",
+              "An id is the name a link uses to jump to an element, written after a hash at the end of the address. The [HTML standard](https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute) says the value must be unique amongst all the IDs in the element's tree, so two headings with the same text cannot share one. The generator solves this in two ways, because the two most common destinations disagree.",
+              "For an HTML list it slugifies the heading text: lower case, accents removed, an ampersand turned into the word and, and any other run of punctuation or spaces turned into one hyphen. A second heading with the same text gets -2. For a Markdown list it follows [GitHub's section link rules](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax): letters are converted to lower case, spaces are replaced by hyphens, other punctuation is removed, and a repeated heading gets a hyphen and a number counting from 1. Accented letters and letters from other alphabets are kept.",
+              "This example has four headings, two of them identical:",
             ],
+            table: {
+              head: ["Heading", "Id in an HTML list", "Link in a Markdown list"],
+              rows: [
+                ["Setup", "setup", "setup"],
+                ["FAQ: Pricing & plans", "faq-pricing-and-plans", "faq-pricing--plans"],
+                ["Setup, a second time", "setup-2", "setup-1"],
+                ["Café menu", "cafe-menu", "café-menu"],
+              ],
+            },
+            after: ["The double hyphen in faq-pricing--plans is what GitHub produces: the ampersand is removed, and the spaces on either side of it each become a hyphen."],
           },
           {
-            h: "Why do table of contents links not jump to the right section?",
-            p: ["A contents link jumps only when the page has an element with exactly the same id. The Table of Contents Generator cannot change your page, so links fail when the headings never received the ids from the second block, or when your editor makes its own ids by different rules:"],
-            list: [
-              "GitHub keeps accented and non-Latin letters, drops an ampersand instead of writing and, and numbers repeats -1, -2, so a second FAQ heading becomes faq-1 on GitHub but faq-2 here.",
-              "WordPress blocks, page builders and other editors may add their own ids or none at all. Check the id of a heading with your browser's inspect tool before you publish.",
-              "Ids are case sensitive, so a link to #Setup does not jump to a heading with the id setup.",
-              "Ids already in pasted HTML are kept even when two headings share one, so fix duplicate ids in the source first.",
-            ],
-          },
-          {
-            h: "Example: what does the Table of Contents Generator build from the sample?",
+            h: "Which headings belong in a table of contents?",
             p: [
-              "The sample is a Markdown outline for an article on starting a vegetable garden, with one H1, five H2 and six H3 headings. With the default settings, H2 and H3 as an HTML list, the Table of Contents Generator reports 12 headings found and 11 in the contents list, because the H1 title is outside the chosen levels, with the source read as Markdown and H3 as the deepest level.",
-              "The list has five top-level entries, Choose a site, Plan your beds, What to plant first, Watering and care and Common questions, with Sunlight and Soil and drainage nested under the first. Their ids are choose-a-site, sunlight, soil-and-drainage and so on, and no Skipped levels warning appears, because every H3 follows an H2.",
+              "Include the levels a reader would scan for. For a typical article that means the H2 sections and their H3 subsections. Going down to H4 makes the list nearly as long as the article itself, while H2 only suits long guides that have many short subsections.",
+              "The list mirrors the outline, so the outline has to be sound. Headings should step down one level at a time; an H2 followed directly by an H4 is a skipped level, and the tool warns about each one. The list still works, but a jump usually means a heading was chosen for its size rather than its place in the structure, which also makes the page harder to browse for people who move through it heading by heading with a screen reader.",
+              "On the built in sample, a Markdown article on starting a vegetable garden, the tool finds 12 headings and lists 11. The H1 title is left out at the default H2 and H3 setting, leaving five sections with their subsections.",
             ],
           },
           {
-            h: "Does a table of contents help SEO?",
+            h: "Does a table of contents help a page in search?",
             p: [
-              "A table of contents is not a ranking factor that Google documents. Its value is navigation: readers of a long page can see what it covers and jump to the section they need. Google can show links to sections of a page in a search result, which its snippet documentation calls Read more deep links, but Google publishes no guarantee that they appear.",
-              "Google's snippet documentation, checked in December 2026, lists three practices that increase the likelihood of Read more deep links: keep content immediately visible rather than hidden in tabs or expandable sections, avoid JavaScript that controls the scroll position when the page loads, and keep the hash fragment in the URL if the page uses the history API or changes the hash on load. Headings with matching ids give each section an address such a link can point to.",
-            ],
-          },
-          {
-            h: "What are the Table of Contents Generator's limits?",
-            p: ["The Table of Contents Generator reads only the text you paste, with simple rules. Its limits, tested against its code in December 2026:"],
-            list: [
-              "One HTML heading tag anywhere makes the whole text read as HTML, so Markdown # headings around it are ignored.",
-              "Markdown heading text loses every asterisk, underscore and backtick, so a heading written as snake_case_name is listed as snakecasename. Edit such entries by hand.",
-              "An underlined Markdown heading is found only when a blank line comes before its line of text.",
-              "Headings with no Latin letters or digits all get the ids section, section-2 and so on. The links work, but you may prefer to write your own ids for them.",
-              "No URL is fetched. To see the heading outline of a live page, use the Heading Outline Extractor.",
+              "Its main job is to help readers move around a long page, but it also gives each section a clear address. Google sometimes adds links inside a snippet that jump to a section of the page, and its [snippet documentation](https://developers.google.com/search/docs/appearance/snippet) lists ways to make these Read more deep links more likely, starting with making sure content is immediately visible to a human and not hidden behind an expandable section or tabbed interface. The documentation is about visible content, not about having a contents list, and the links are never guaranteed.",
+              "Keep the list itself visible and short, place it after the introduction so the first screen still answers the reader's question, and make every entry match its heading word for word. A contents list whose links do not jump anywhere is worse than none, so click a few of them after publishing.",
             ],
           },
         ],
         faq: [
-          ["Which headings should a table of contents include?", "H2 and H3 suit most articles, which is why the Table of Contents Generator uses them by default. H2 only keeps the contents of a long guide short, and H2 to H4 suits reference pages with deep sections. The H1 is the page title, so it is usually left out."],
-          ["Where should a table of contents go on a page?", "Usually after the introduction and before the first section, so readers get the summary first and the map of the page next. The Table of Contents Generator wraps its HTML list in a nav element labelled Table of contents, so screen readers announce it as navigation."],
-          ["Does the Table of Contents Generator change my headings?", "No. The Table of Contents Generator reads your headings and prints them again with ids added. You paste the new headings into your page yourself, or keep the ids your editor makes and change the links to match."],
-          ["Can the Table of Contents Generator build a table of contents from a URL?", "No. The Table of Contents Generator works on pasted HTML or Markdown only. Copy the article from your editor's HTML or Markdown view and paste it in; the Markdown to HTML Converter can turn a Markdown draft into HTML first if your site needs HTML."],
-          ["Is my article uploaded?", "No. The Table of Contents Generator runs in your browser, and the text you paste is not sent to a server or stored."],
+          ["Does a table of contents help SEO?", "Indirectly. It helps readers reach the section they want, and headings with ids give Google clear targets for links into parts of a page. Google decides when to show those links, so treat them as a bonus rather than a goal."],
+          ["Which headings should a table of contents include?", "H2 and H3 are enough for most articles. Leave out the H1, which is the page title, and add H4 only for long reference pages."],
+          ["Why do my contents links not jump anywhere?", "The id in each link must match an id on a heading. Paste the second block, Headings with matching ids, into your page, or check what ids your CMS creates and make the links match those."],
+          ["Will the Markdown links work on GitHub?", "Yes, when the source is Markdown: the tool makes anchors the way GitHub documents them, including -1 and -2 on repeated headings and accented letters kept as they are. Other Markdown renderers make ids their own way, so test a link or two there."],
+          ["Is my article uploaded?", "No. The headings are read in your browser, and nothing you paste leaves the page."],
         ],
       },
     },
     {
       slug: "text-summarizer", name: "Text Summarizer", kind: "C",
-      lead: "Shorten a text to its key sentences. The extractive summarizer keeps the highest scoring sentences unchanged and runs in your browser, with no AI.",
+      lead: "Shorten a text to its key sentences. An extractive summarizer that picks existing sentences and runs in your browser.",
       fields: [
         { id: "text", label: "Text to summarise", type: "textarea", rows: 10, value: "Search engines discover pages by following links. A crawler starts from pages it already knows and requests every link it finds on them. Each new page is then added to a queue. Pages that many other pages link to are usually found sooner than pages with few links.\n\nAfter a page is crawled, the search engine tries to understand it. It reads the text, the headings and the title, and it notes which other pages the page links to. This step is called indexing. A page that is not in the index cannot appear in search results at all.\n\nWhen someone searches, the engine looks through its index for pages that match. It then ranks those pages using many signals, such as how well the content answers the search and how trusted the site is. The weather on the day of the search has no effect. Good internal links help at every stage, because they help crawlers find pages, help the engine understand how pages relate, and pass value between them.", placeholder: "Paste an article or a long passage" },
         { id: "n", label: "Sentences to keep", type: "number", half: true, value: 3, min: 1, max: 30 },
@@ -1646,63 +1621,70 @@
           { note: "This is an extractive summary. It selects sentences that already exist in your text and shows them in their original order. It does not rewrite, merge or shorten sentences, so a kept sentence may refer to something that was left out. No AI model is used." },
         ];
       },
-      guideUpdated: "December 2026 against the tool's sentence scoring code",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against H. P. Luhn's 1958 IBM Journal paper on automatic abstracts and this tool's own scoring code",
+      guideSources: [
+        { name: "H. P. Luhn: The Automatic Creation of Literature Abstracts, IBM Journal, April 1958", url: "https://courses.ischool.berkeley.edu/i256/f06/papers/luhn58.pdf" },
+      ],
       guide: {
         about: [
-          "The Text Summarizer is a free Passive Array tool, with no sign-up, that shortens a text to its key sentences. It is an extractive summarizer: it scores every sentence of your text, keeps the highest scoring ones unchanged and shows them in their original order. No AI model is used and no server is called. The scoring runs in your browser, so the text you paste is not uploaded or stored.",
-          "The Text Summarizer first splits the text into paragraphs at line breaks, then into sentences at a full stop, question mark, exclamation mark or ellipsis followed by a space and a capital letter, a digit, a quote mark or a bracket. It then lists the content words of each sentence: words of three or more characters, lower-cased, leaving out numbers and a list of 176 common English stop words such as the, and, which and would.",
-          "Each content word gets a frequency, the number of times it appears in the whole text. A sentence's score is the sum of the frequencies of the distinct content words it contains, counting only words that appear more than once in the text, divided by the square root of the number of distinct content words in the sentence. The square root stops long sentences from winning on length alone. Sentences of fewer than 5 words score 0, and when two sentences tie, the earlier one wins.",
-          "The result shows the summary, which downloads as summary.txt, and three figures: Sentences (kept out of the total), Words (in the summary out of the original) and Shortened by, the share of words removed. Below them, Terms that drive the scores charts the 10 most frequent content words, and Every sentence, scored lists each sentence with its position, a score from 0 to 100 relative to the top sentence, and a Kept badge.",
+          "A text summarizer shortens a piece of writing to its main points. This one is extractive: it picks the most representative sentences from your text and returns them unchanged, in their original order, so it never adds a word or a fact that was not already there.",
+          "The method goes back to [H. P. Luhn's 1958 paper](https://courses.ischool.berkeley.edu/i256/f06/papers/luhn58.pdf) in the IBM Journal, which used word frequency to compute a relative measure of significance, first for individual words and then for sentences, and printed the highest scoring sentences as an auto-abstract. This tool follows the same idea with a simple, visible scoring rule, and it runs entirely in your browser.",
+          "Alongside the summary you get the share of words removed, the ten terms that drive the scores, and a table of every sentence with its score, so you can see why each one was kept or dropped.",
         ],
         how: [
-          "Paste an article, report or long passage into the box, replacing the sample about how search engines crawl, index and rank pages. Keep the paragraph breaks.",
-          "Set Sentences to keep, from 1 to 30. The default is 3, and the Text Summarizer always keeps at least one sentence fewer than the text has.",
-          "Read the summary, which updates as you type, and check that each kept sentence makes sense without the sentences around it.",
-          "Use the Every sentence, scored table to see why a sentence was dropped, and change Sentences to keep until the summary covers the main points.",
-          "Edit the summary by hand before you use it, especially pronouns such as it or they that point back to a sentence that was left out.",
+          "Paste the text into Text to summarise. The box opens with a 12 sentence sample about how search engines work; replace it with your own.",
+          "Set Sentences to keep. Three suits a short article; for a long report, start at about one sentence in ten.",
+          "Read the Summary, then the stats row, which shows how many sentences and words were kept.",
+          "Open Every sentence, scored to check nothing essential was dropped, and raise the count if an important sentence sits just below the cut.",
+          "Copy or download the summary, then fix any pronoun that now points at a sentence that is no longer there.",
         ],
         sections: [
           {
-            h: "Does the Text Summarizer use AI?",
+            h: "How does the summarizer score sentences?",
             p: [
-              "No. The Text Summarizer uses word frequency scoring written into its code, not a language model, and it sends nothing to a server. The same text and the same number of sentences always give the same summary.",
-              "Because the Text Summarizer only selects existing sentences, it never adds facts or wording that are not in the source. The trade off is polish: it cannot paraphrase, merge two sentences into one or smooth a summary that reads abruptly.",
+              "It works in four steps. First it splits the text into paragraphs and sentences. Second it lists each sentence's content words: words of three letters or more that are not common words such as the, of or and, and are not plain numbers. Third it counts how often each content word appears across the whole text. Fourth it scores each sentence by adding up the counts of its words that appear more than once, then dividing by the square root of how many different content words the sentence has, so a long sentence cannot win on length alone. Sentences of fewer than five words score zero.",
+              "The highest scoring sentences are kept, up to the number you ask for and always at least one fewer than the text contains, then put back in their original order. Scores in the table run from 0 to 100, relative to the top sentence.",
+              "On the built in sample with three sentences kept, the summary is 48 of 171 words, 72% shorter. These six rows from the scored table show how the choice was made.",
+            ],
+            table: {
+              head: ["Sentence", "Score", "Result"],
+              rows: [
+                ["1. Search engines discover pages by following links.", "100", "Kept"],
+                ["4. Pages that many other pages link to are usually found sooner than pages with few links.", "88", "Kept"],
+                ["12. Good internal links help at every stage, because they help crawlers find pages, help the engine understand how pages relate, and pass value between them.", "83", "Kept"],
+                ["6. It reads the text, the headings and the title, and it notes which other pages the page links to.", "82", "Dropped, just below the cut"],
+                ["11. The weather on the day of the search has no effect.", "32", "Dropped"],
+                ["7. This step is called indexing.", "0", "Dropped"],
+              ],
+            },
+            after: [
+              "Sentence 7 scores zero because none of its content words, step, called and indexing, appears anywhere else in the text, even though it names the key idea of its paragraph. Sentence 11 is a deliberate distraction in the sample: search is its only repeated word, so it scores low and is left out, which is what you want.",
             ],
           },
           {
-            h: "Example: what does the Text Summarizer keep from the sample?",
+            h: "Extractive or abstractive: which summary do you need?",
             p: [
-              "The sample has 3 paragraphs, 12 sentences and 171 words on how search engines crawl, index and rank pages. With 3 sentences to keep, the Text Summarizer keeps sentences 1, 4 and 12: \"Search engines discover pages by following links\", \"Pages that many other pages link to are usually found sooner than pages with few links\" and the closing sentence that starts \"Good internal links help at every stage\", which together make a 48-word summary, 72% shorter. The most frequent content word is pages, with 10 uses, followed by search with 5 and links and page with 4 each.",
-              "The sample also hides an off-topic sentence, \"The weather on the day of the search has no effect\". It scores 32 out of 100 and is dropped, because search is its only content word repeated elsewhere. \"This step is called indexing\" scores 0, because none of its content words, step, called and indexing, appears anywhere else, although the sentence carries a key definition. That shows the method's main weakness: it rewards repetition, not importance.",
+              "An extractive summary copies whole sentences from the source, as Luhn's method and this tool do. An abstractive summary writes new sentences, the way a person or a large language model would. Abstractive summaries read more smoothly and can merge two points into one sentence, but they can also state something the source never said.",
+              "Use this tool when accuracy matters more than polish: pulling the key lines from a report, a policy or a set of meeting notes, or seeing what an article covers before you read it in full. Every sentence in the result appears word for word in the original, so you can quote it.",
+              "Write the summary yourself, or use an abstractive tool and check it, when the result will be published as it is, such as an abstract or a social post. Even then, the scored table is a quick way to find the sentences that matter most before you start.",
             ],
           },
           {
-            h: "When does an extractive summary work, and when does it fail?",
-            p: ["An extractive summary works best on factual, well organised text in which the key terms repeat, such as news reports, how-to articles, reports and meeting notes. It works poorly on text that makes its main point only once, on dialogue and on lists without full sentences. The Text Summarizer's known weaknesses, tested against its code in December 2026:"],
-            list: [
-              "Dangling references. A kept sentence that starts with It or This can point back to a sentence that was dropped.",
-              "No check for repetition. Two sentences that say nearly the same thing can both be kept, because both score highly on the same words.",
-              "No position weighting. The first sentence or the conclusion gets no bonus for where it sits.",
-              "No word stemming. Words are matched exactly after lower-casing, so page and pages, or index and indexing, count as different words.",
-              "Abbreviations break sentences. Dr. Smith or U.S. Army followed by a capital letter is split as if the sentence ended, and paragraph breaks are lost, because the kept sentences are joined with spaces.",
-              "English only. The stop word list is English, so in other languages common words are counted as content words and the scores mean little.",
-              "Size. A run takes up to 300,000 characters, so summarise longer texts in sections, and the text needs at least two sentences.",
-            ],
-          },
-          {
-            h: "Can I use the Text Summarizer to write a meta description?",
+            h: "Limits of an extractive summary",
             p: [
-              "As a starting point only. Set Sentences to keep to 1 or 2, then rewrite the result so it describes the whole page in one or two sentences and stands alone without the article around it. Google's snippet documentation says identical descriptions across a site are not helpful, and that Google builds snippets mainly from the page content, using the meta description when it describes the page more accurately.",
-              "Check the length of the rewritten description with the Character Counter before you publish it, because an extracted sentence is often longer than the space a search result shows.",
+              "A kept sentence that starts with It, This or They can lose its subject when the sentence before it is dropped. Read the summary once and replace such words with the noun they stand for.",
+              "Frequency is a sign of importance, not a measure of it. A conclusion stated in fresh words, a definition, or a sentence built around a single number can score low. Bulleted lists, headings without full stops and very short paragraphs also confuse the sentence splitter, so tidy pasted text first.",
+              "The tool accepts up to 300,000 characters, but on a long document, summarise each section separately so one dominant topic does not crowd out the rest. No AI model is used and nothing is uploaded, so the same text and count always give the same result.",
             ],
           },
         ],
         faq: [
-          ["What is the difference between extractive and abstractive summaries?", "An extractive summary copies whole sentences from the source, as the Text Summarizer does. An abstractive summary writes new sentences, which reads more smoothly but needs a language model and can introduce statements that are not in the source."],
-          ["Why did the Text Summarizer drop an important sentence?", "The score rewards content words that repeat across the text. A sentence that makes a key point in words used nowhere else, or that has fewer than 5 words, scores low. Raise Sentences to keep, or add the sentence back by hand."],
-          ["How many sentences should a summary keep?", "There is no fixed rule. Start with the default of 3 for a text of a few hundred words and raise the number for longer texts, checking that each main point appears once. The Text Summarizer keeps at most 30 sentences, and always one fewer than the text has."],
-          ["Can the Text Summarizer summarise a web page from its URL?", "No. The Text Summarizer works on pasted text only. To get clean text from a page's HTML first, use the HTML to Text Converter, then paste the result in."],
-          ["Is my text sent anywhere?", "No. The Text Summarizer works out the summary in your browser, and the text you paste is not uploaded or stored."],
+          ["What is the difference between extractive and abstractive summaries?", "An extractive summary copies whole sentences from the source. An abstractive summary writes new sentences, which reads more smoothly but needs a language model and can introduce errors."],
+          ["How many sentences should I keep?", "Enough to cover each main point once. Three to five suits a blog post. For a report, start at about one sentence in ten and check the scored table for important sentences just below the cut."],
+          ["Why was an important sentence left out?", "Its content words did not repeat elsewhere in the text, so it scored low. That often happens to conclusions, definitions and sentences built around one number. Raise Sentences to keep, or add the sentence back by hand."],
+          ["Can I use the summary as a meta description?", "Only as a starting point. A meta description is written for searchers and should fit in about 150 to 160 characters, while an extracted sentence was written for readers of the full text. Take the top sentence and rework it with the meta description generator in this toolkit."],
+          ["Is my text sent anywhere?", "No. The summary is worked out in your browser and the text is not uploaded."],
         ],
       },
     },
@@ -1938,77 +1920,68 @@
           { note: "Scripts, styles, forms and hidden templates are removed. Lists keep their bullets or numbers, table cells are joined with a | character, and quotes are marked with >. HTML entities such as &amp; are decoded." },
         ];
       },
-      guideUpdated: "December 2026 against the tool's conversion rules and Google's February 2022 comments on code to text ratio, as reported by Search Engine Roundtable",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central documentation on JavaScript SEO and image alt text, and this tool's own conversion code",
+      guideSources: [
+        { name: "Google Search Central: Understand JavaScript SEO basics", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" },
+        { name: "Google Search Central: Image SEO best practices", url: "https://developers.google.com/search/docs/appearance/google-images" },
+      ],
       guide: {
         about: [
-          "The HTML to Text Converter is a free Passive Array tool, with no sign-up, that turns HTML source into clean plain text while keeping the shape of the content: headings, paragraphs, list items, table rows and quotes. The conversion runs in your browser as you type, so the HTML you paste is not uploaded.",
-          "The HTML to Text Converter reads the markup with the browser's own HTML parser (DOMParser), which builds an inert document: scripts do not run and images are not loaded. Entities such as &amp; and &nbsp; are decoded into the characters they stand for. Text inside script, style, noscript, template, svg, iframe, canvas and object elements, and inside the form controls select, button, input and textarea, is left out.",
-          "The result is the plain text, ready to copy or to download as page.txt, followed by five figures: HTML size and Text size (both in bytes, counted as UTF-8), Words, Lines, and Text share of HTML, which is the length of the text as a percentage of the length of the HTML in characters.",
+          "This converter turns HTML source into readable plain text. It parses the markup the way a browser does, drops scripts, styles and form controls, decodes entities, and writes out the text that a visitor would read.",
+          "Unlike a simple tag stripper, it keeps the shape of the content. Headings and paragraphs are separated by blank lines, list items keep their bullets or numbers, each table row sits on its own line, and block quotes are marked. Tick the options to keep link addresses or image alt text. It is handy for pulling copy out of a page for editing, for plain text emails, and for checking what text a page really contains.",
         ],
         how: [
-          "Open the page in a browser, view its source (Ctrl+U in Chrome, Edge and Firefox on Windows) and copy the HTML, or copy the HTML from your content management system's code view.",
-          "Paste it into the HTML box. The box opens with a sample recipe page; select it all and delete it first.",
-          "Tick Keep link addresses in brackets to write each link as its text followed by its address, or untick it to keep the link text only. Tick Keep image alt text to add each image's alt text as [Image: alt text].",
-          "Read the plain text, then copy it or download page.txt. The text updates as you paste or change an option.",
+          "Paste the HTML into the box. A whole page source works, and so does a fragment copied from a CMS editor's code view. The sample is a short recipe for pour-over coffee.",
+          "Leave Keep link addresses in brackets ticked if the text should show where links go, as in a plain text email. Untick it for clean reading copy.",
+          "Tick Keep image alt text to add each image's description as a bracketed line, which helps when you check what a page says without its pictures.",
+          "Copy the plain text or download it as page.txt, and read the stats for the word count and the text share of the HTML.",
         ],
         sections: [
           {
-            h: "How does the HTML to Text Converter format each HTML element?",
-            p: ["The HTML to Text Converter writes each element in a plain text form that keeps its role visible:"],
-            list: [
-              "Headings (h1 to h6) and block elements such as p, div, section and article are separated by a blank line. Heading levels are not marked in plain text.",
-              "Lists: ul items start with a hyphen and ol items with a number, counting from the list's start attribute. Nested lists are indented under their parent item.",
-              "Tables: each row sits on its own line, with its cells joined by a | character with a space on each side. A | inside a cell becomes /, merged cells are not expanded, and a table caption is dropped.",
-              "Block quotes: each line starts with a > character.",
-              "Line breaks (br) become new lines, a horizontal rule (hr) becomes a line of 10 hyphens, and pre blocks keep their spaces and line breaks.",
-              "Links: with Keep link addresses in brackets ticked, a link is written as its text followed by its href in brackets, exactly as written in the source. Links to a #anchor or to javascript:, and links whose text is the address itself, keep the text only.",
-              "Images are dropped unless Keep image alt text is ticked, and images with no alt text are always dropped.",
-              "Bold, italic, code and other inline tags are removed and their text is kept.",
-            ],
-          },
-          {
-            h: "What does the HTML to Text Converter produce from the sample page?",
+            h: "What does the converter keep and what does it drop?",
             p: [
-              "The sample HTML is an 885-byte pour-over coffee recipe with three headings, a paragraph with a link, a bullet list, a numbered list, a block quote, a 3-column table, a horizontal rule and an image. With the default options, link addresses kept and alt text not kept, the HTML to Text Converter returns 521 bytes of text: 99 words on 23 lines, a text share of 59%.",
-              "In the result, the link becomes dripper (https://example.com/drippers/), the list items keep their hyphens and the numbers 1 to 3, the table becomes three lines such as 1 | 20 g | 320 ml, the quote starts with a > character, and the horizontal rule becomes ----------. The image is left out; ticking Keep image alt text adds [Image: Water poured over coffee in a dripper] at the end.",
+              "It drops elements that never show readable content: script, style, noscript, template, head, svg, iframe, canvas and object, plus form controls such as select, button, input and textarea. Everything else is walked in document order and written out as text. Nothing in the pasted HTML runs, and nothing is uploaded.",
+              "On the built in sample with the default options, 885 bytes of HTML become 521 bytes of text: 99 words on 23 lines, a text share of 59 percent. This is how each part of the sample comes out:",
             ],
+            table: {
+              head: ["In the HTML", "In the plain text"],
+              rows: [
+                ["h1 and h2 headings", "Their own lines, with a blank line before and after"],
+                ["A link to example.com/drippers/", "dripper (https://example.com/drippers/)"],
+                ["An unordered list of three items", "Three lines that start with a dash"],
+                ["An ordered list", "Lines numbered 1. 2. 3."],
+                ["Strong and emphasis tags", "Plain words with the tags removed"],
+                ["A blockquote", "The quote on its own line, marked as a quote"],
+                ["A table with three rows", "Cups | Coffee | Water, then one line per row"],
+                ["A horizontal rule", "A line of ten dashes"],
+                ["An image", "Nothing, or a bracketed Image line when alt text is kept"],
+              ],
+            },
+            after: ["With link addresses off and alt text on, the same sample gives 103 words on 25 lines, ending with [Image: Water poured over coffee in a dripper]."],
           },
           {
-            h: "What is the HTML to Text Converter used for?",
-            p: ["Plain text from HTML is useful wherever the words matter more than the markup:"],
-            list: [
-              "Editing copy: pull the text of a page into a document, or into the Grammar Checker, without tags.",
-              "Plain text emails: write the plain text part of an HTML email from the same source.",
-              "Content reviews: read the text in a page's source in reading order, and count its words, lines and size.",
-              "Moving content between systems: get clean text to paste into a content management system or a spreadsheet. To keep headings, bold text and links as Markdown instead, use the HTML to Markdown direction of the Markdown to HTML Converter.",
-            ],
-          },
-          {
-            h: "Does the text share of HTML matter for SEO?",
+            h: "Why is text missing from the converted page?",
             p: [
-              "No. The Text share of HTML figure shows how much of the source is text, and it is not a ranking signal. Google's John Mueller said in February 2022 that the code to text ratio is not, and never has been, a factor in SEO, and Gary Illyes added that it does not matter, according to Search Engine Roundtable.",
-              "A low text share usually means a page carries a lot of markup, inline scripts or styles. That can matter for page weight and speed, which is a separate question for a speed test. To measure the ratio of a live page by its URL, use the Text to HTML Ratio Checker.",
+              "The converter only sees the HTML you paste. Many sites build part of their content with JavaScript after the page loads, and that text is not in the source a browser's view source window shows. Google's [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) describes the same split for its own crawler: it processes JavaScript web apps in three phases, crawling, rendering and indexing, and parsing the HTML response works well for classical websites or server side rendered pages where the HTML in the HTTP response contains all content.",
+              "So if the text here is much shorter than the page you see in the browser, the missing part is probably drawn by scripts. Copy the rendered HTML instead: open the browser's developer tools, select the html element and copy its outer HTML. Converting both versions is a quick way to see how much of a page depends on JavaScript.",
+              "Text can also be missing on purpose. Words inside the dropped elements listed above are left out, so labels inside buttons, placeholder text in form fields and fallback messages in noscript tags do not appear.",
             ],
           },
           {
-            h: "What are the limits of the HTML to Text Converter?",
-            p: ["The HTML to Text Converter reads the HTML you paste, not the page a visitor sees. Its limits:"],
-            list: [
-              "Hidden text is kept. The tool does not apply CSS, so text hidden with CSS, the hidden attribute or aria-hidden is converted like any other text.",
-              "No JavaScript. Text that a page adds with JavaScript after it loads is not in the source you copied. To include it, copy the rendered HTML from the browser's developer tools instead.",
-              "Links are not resolved. Relative addresses such as /about/ are kept as written, not turned into full URLs.",
-              "Tables are flattened. Merged cells, captions and column alignment are lost, and the rows of a nested table are listed with the rows of the outer table.",
-              "A size limit. HTML over 1,500,000 characters is refused, so convert a very large page in sections.",
-              "Form controls are skipped. Text in buttons, select menus and input fields is left out, while label text is kept.",
+            h: "When should image alt text be kept?",
+            p: [
+              "Keep it when the text is meant to stand in for the whole page, for example when you check what a screen reader user or a search engine learns from the content. Google's [image SEO guidance](https://developers.google.com/search/docs/appearance/google-images) calls alt text the most important attribute for providing metadata about an image, and says Google uses alt text along with computer vision algorithms and the contents of the page to understand the subject matter of the image. Reading every alt text in sequence makes missing or keyword stuffed descriptions easy to spot.",
+              "Leave it out when you only want the readable copy, such as text for editing, translation or a word count. An image with no alt attribute, or an empty one, produces nothing either way.",
             ],
           },
         ],
         faq: [
-          ["Will the HTML to Text Converter run scripts in the HTML I paste?", "No. The HTML to Text Converter parses the HTML as an inert document with the browser's DOMParser, so scripts do not run, and script elements are discarded. Nothing you paste is uploaded."],
-          ["Can I convert a live web page by its URL?", "Not directly. Paste the page's source instead: open the page, view its source, then copy and paste it. To count the words on a live page by its URL, use the Web Page Word Counter, and to measure how much of a live page is text, use the Text to HTML Ratio Checker."],
-          ["Why is some text missing from the result?", "Text inside script, style, noscript, template, svg, iframe and form control elements is left out on purpose, images are dropped unless Keep image alt text is ticked, and table captions are not kept. Text that a page adds with JavaScript is not in the source you copied."],
-          ["How is this different from converting HTML to Markdown?", "The HTML to Text Converter writes plain text with no formatting marks except list bullets and numbers, table separators and quote marks. To keep headings, bold text, links and images as Markdown syntax, use the HTML to Markdown direction of the Markdown to HTML Converter, which uses the same HTML reader."],
-          ["Does the HTML to Text Converter keep line breaks and spacing?", "It keeps the structure, not the exact spacing. Runs of spaces and line breaks in the source collapse into one space, as they do in a browser, and the converter adds its own blank lines between blocks. Only pre blocks keep their original spaces and line breaks."],
+          ["Will it run scripts in the HTML I paste?", "No. The HTML is parsed as an inert document, script elements are discarded without running, and nothing is uploaded."],
+          ["Can I convert a live web page?", "Paste its source: open the page, view the source, select all, copy and paste it here. For text that scripts add after loading, copy the rendered HTML from the browser's developer tools instead."],
+          ["What does the text share of HTML mean?", "It is the length of the plain text divided by the length of the HTML, as a percentage. The sample scores 59 percent because it is almost all words. A full page with navigation, scripts and styles is usually far lower, which says more about the template than about the writing."],
+          ["How are tables converted?", "Each row goes on its own line, and the cells are joined by a vertical bar with a space on each side. The table stays readable, and a spreadsheet can split it back into columns on the bar."],
+          ["Is the output Markdown?", "Not quite. Lists, quotes and tables look like Markdown, but headings are plain lines without hash marks and link addresses sit in brackets after the link text, so treat the result as plain text."],
         ],
       },
     },
@@ -2016,6 +1989,9 @@
 
   /* ---------------------------------------------------------------- batch 4 helpers: Markdown, lorem ipsum, E-E-A-T */
   var RE_FENCE = /^ {0,3}(`{3,}|~{3,})\s*([\w+#.\-]*)\s*$/, RE_H = /^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/, RE_HR = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/, RE_LI = /^( {0,3})([-*+]|\d{1,9}[.)])( +|$)(.*)$/, RE_BQ = /^ {0,3}>/, RE_SEP = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
+  /* Link destinations may hold balanced parentheses, three levels deep as CommonMark asks: wiki/Python_(language). */
+  var MD_PAREN = "\\((?:[^\\s()]|\\((?:[^\\s()]|\\([^\\s()]*\\))*\\))*\\)", MD_DEST = "\\(\\s*((?:[^\\s()]|" + MD_PAREN + ")+)(?:\\s+&quot;(.*?)&quot;)?\\s*\\)";
+  var RE_MD_IMG = new RegExp("!\\[([^\\]]*)\\]" + MD_DEST, "g"), RE_MD_LINK = new RegExp("\\[([^\\]]+)\\]" + MD_DEST, "g");
   function safeUrl(u) { return /^[a-z][a-z0-9+.\-]*:/i.test(u) && !/^(https?|mailto|tel):/i.test(u) ? "#" : u; }
   function mdInline(s) {
     var hold = [], keep = function (h) { hold.push(h); return "" + (hold.length - 1) + ""; };
@@ -2024,8 +2000,8 @@
     s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, function (m, c) { return keep(esc(c)); });
     s = s.replace(/<((?:https?:\/\/|mailto:)[^\s<>]+)>/g, function (m, u) { return keep('<a href="' + esc(u) + '">' + esc(u.replace(/^mailto:/, "")) + "</a>"); });
     s = esc(s);
-    s = s.replace(/!\[([^\]]*)\]\(\s*([^\s)]+)(?:\s+&quot;(.*?)&quot;)?\s*\)/g, function (m, alt, u, t) { return keep('<img src="' + safeUrl(u) + '" alt="' + alt + '"' + (t ? ' title="' + t + '"' : "") + ">"); });
-    s = s.replace(/\[([^\]]+)\]\(\s*([^\s)]+)(?:\s+&quot;(.*?)&quot;)?\s*\)/g, function (m, text, u, t) { return keep('<a href="' + safeUrl(u) + '"' + (t ? ' title="' + t + '"' : "") + ">") + text + keep("</a>"); });
+    s = s.replace(RE_MD_IMG, function (m, alt, u, t) { return keep('<img src="' + safeUrl(u) + '" alt="' + alt + '"' + (t ? ' title="' + t + '"' : "") + ">"); });
+    s = s.replace(RE_MD_LINK, function (m, text, u, t) { return keep('<a href="' + safeUrl(u) + '"' + (t ? ' title="' + t + '"' : "") + ">") + text + keep("</a>"); });
     s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<strong>$1</strong>").replace(/(^|[^\p{L}\p{N}])__(?=\S)([\s\S]*?\S)__(?![\p{L}\p{N}])/gu, "$1<strong>$2</strong>");
     s = s.replace(/\*(?=\S)([^*]*?\S)\*/g, "<em>$1</em>").replace(/(^|[^\p{L}\p{N}_])_(?=\S)([^_]*?\S)_(?![\p{L}\p{N}_])/gu, "$1<em>$2</em>");
     s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, "<del>$1</del>");
@@ -2166,87 +2142,67 @@
           { note: "Supports headings, paragraphs, bold, italic, strikethrough, links, images, nested lists, inline and fenced code, block quotes, horizontal rules and pipe tables. Raw HTML inside the Markdown is escaped and shown as text. Footnotes, task lists, definition lists and indented code blocks are not supported." },
         ];
       },
-      guideUpdated: "December 2026 against the tool's converter code, the CommonMark spec 0.31.2 and the GitHub Flavored Markdown spec 0.29-gfm",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against the CommonMark specification (version 0.31.2), the GitHub Flavored Markdown specification and this tool's own converter",
+      guideSources: [
+        { name: "CommonMark Spec, version 0.31.2", url: "https://spec.commonmark.org/0.31.2/" },
+        { name: "GitHub Flavored Markdown Spec", url: "https://github.github.com/gfm/" },
+      ],
       guide: {
         about: [
-          "The Markdown to HTML Converter is a free Passive Array tool, with no sign-up, that turns Markdown into HTML you can paste into a content management system, an email template or a web page, and shows a preview of the result. Switch the direction and it turns HTML back into Markdown. Both conversions run in your browser, so nothing you paste is uploaded.",
-          "Markdown is a plain text formatting syntax that John Gruber released in 2004: a # starts a heading, asterisks mark emphasis and a hyphen starts a list item. CommonMark (latest version 0.31.2, January 2024) is the strict specification most Markdown parsers now follow, and GitHub Flavored Markdown (GFM, version 0.29-gfm, April 2019) adds tables, task lists, strikethrough, extended autolinks and a filter for some raw HTML tags on top of it. The Markdown to HTML Converter is a small parser of its own, not a full CommonMark or GFM implementation: it covers the common core of CommonMark plus GFM tables and strikethrough, and edge cases can come out differently.",
-          "In the Markdown to HTML direction the result is the HTML code, ready to copy or to download as converted.html, then six counts (Headings, Paragraphs, Links, Images, List items and Tables) and a Preview of the rendered HTML. In the HTML to Markdown direction the result is the Markdown, ready to copy or to download as converted.md, then four figures: HTML size and Markdown size in bytes, Words and Lines.",
+          "Markdown is a plain text way to write formatted content: a # for a heading, asterisks for emphasis, hyphens for a list. This converter turns it into clean HTML you can paste into a CMS or template, and shows a preview. Switch the direction and it does the reverse, turning HTML into Markdown.",
+          "Both converters are small and run in your browser, so nothing is uploaded. They cover the syntax most documents use: headings, paragraphs, bold and italic, links, images, ordered and unordered lists, code, block quotes, horizontal rules and simple tables. Raw HTML inside Markdown is escaped instead of passed through, and less common extensions such as footnotes are not supported, so check complex documents after converting.",
         ],
         how: [
-          "Choose the direction in Convert: Markdown to HTML, or HTML to Markdown.",
-          "Paste your Markdown or HTML into the box. The box opens with a sample Markdown coffee guide; select it all and delete it first.",
-          "Read the result, which updates as you type: the converted code, the counts and, for Markdown to HTML, the Preview. If the tool says That looks like HTML or That looks like Markdown, switch the direction.",
-          "Copy the code or download converted.html or converted.md, then check the result in your editor, especially tables, nested lists and anything on the list of unsupported syntax below.",
+          "Choose the direction under Convert: Markdown to HTML, or HTML to Markdown.",
+          "Paste your text. The sample is a short pour-over coffee guide that uses headings, emphasis, a link, a nested list, a numbered list, a quote, a table, an image and a code block.",
+          "Check the result. In the Markdown to HTML direction a preview shows how the HTML renders, and the stats count headings, paragraphs, links, images, list items and tables.",
+          "Copy the output or download it as an HTML or Markdown file. If a warning says the input looks like the other format, switch the direction.",
         ],
         sections: [
           {
-            h: "Which Markdown syntax does the Markdown to HTML Converter support?",
-            p: ["The Markdown to HTML Converter supports this syntax, checked against its code in December 2026:"],
-            list: [
-              "Headings: # to ###### at the start of a line, with any closing # characters dropped, and Setext headings underlined with = for level 1 or with two or more hyphens for level 2.",
-              "Paragraphs and line breaks: a blank line starts a new paragraph, and two spaces or a backslash at the end of a line give a line break (a br tag).",
-              "Emphasis: **bold** or __bold__, *italic* or _italic_, and ~~strikethrough~~ from GFM. An underscore inside a word, as in snake_case, is left alone.",
-              "Code: inline code between backticks, and fenced code blocks between lines of ``` or ~~~. A language name after the opening fence becomes a class such as language-js on the code tag.",
-              "Links and images: [text](address \"title\") and ![alt text](address \"title\"), plus autolinks in angle brackets such as <https://example.com> or <mailto:name@example.com>.",
-              "Lists: bullets with -, * or +, numbered items with 1. or 1), a start number other than 1 kept as a start attribute, nested lists by indentation, and loose lists, where a blank line between items wraps each item in a paragraph.",
-              "Block quotes with >, including nested quotes and lists or code inside a quote.",
-              "Horizontal rules: three or more -, * or _ characters alone on a line.",
-              "GFM pipe tables with a header row and a separator row, and column alignment set with colons (:---, :---: and ---:). The separator row must have the same number of cells as the header row.",
-              "Backslash escapes, such as \\* for a literal asterisk.",
-            ],
-          },
-          {
-            h: "What Markdown does the Markdown to HTML Converter not support?",
-            p: ["These parts of CommonMark and GFM are not converted, and come out as plain text or as an ordinary paragraph:"],
-            list: [
-              "Raw HTML. Tags typed inside the Markdown, such as a div or an iframe, are escaped and shown as text, not passed through. CommonMark passes raw HTML through, so a document that relies on it needs a full parser.",
-              "HTML entities. &copy; and &amp; are shown as typed, not turned into the characters they stand for.",
-              "Indented code blocks. Lines indented by four spaces become an ordinary paragraph, so use a fenced code block instead.",
-              "Reference links. A [text][1] link with a [1]: address line elsewhere in the document is not resolved.",
-              "GFM task lists. - [ ] and - [x] stay as text inside the list item, with no check box.",
-              "GFM extended autolinks. A bare address such as https://example.com without angle brackets is not turned into a link.",
-              "Footnotes, definition lists, heading ids, emoji shortcodes and front matter.",
-              "Bold italic with three asterisks. ***text*** produces the strong and em tags in the wrong nesting order, so write **_text_** instead.",
-            ],
-          },
-          {
-            h: "Is the HTML from the Markdown to HTML Converter safe to paste into a website?",
+            h: "Which Markdown syntax does the converter support?",
             p: [
-              "The Markdown to HTML Converter escapes raw HTML, so a script tag typed into the Markdown comes out as text. It also replaces any link or image address that starts with a scheme other than http, https, mailto or tel with #, so javascript: and data: addresses are dropped, while relative addresses such as /about/ are kept.",
-              "The Markdown to HTML Converter is not a full HTML sanitizer, though. Treat Markdown from people you do not trust as you would treat their HTML, and let your content management system or a dedicated sanitizer filter the output before you publish it.",
+              "The core follows the [CommonMark specification](https://spec.commonmark.org/0.31.2/): ATX headings with hash marks and setext headings underlined with = or -, emphasis with asterisks or underscores, links and images with optional titles, nested bullet and numbered lists, block quotes, inline code, fenced code blocks with a language name, horizontal rules and hard line breaks made with two trailing spaces.",
+              "Two extensions come from [GitHub Flavored Markdown](https://github.github.com/gfm/): pipe tables, including left, centre and right alignment from the colons in the delimiter row, and strikethrough with double tildes. The GFM spec also allows a single tilde, task list items and bare web addresses as autolinks; this converter does not support those, nor footnotes, definition lists or indented code blocks.",
+              "On the built in sample, 612 bytes of Markdown become 1,018 bytes of HTML:",
+            ],
+            table: {
+              head: ["Markdown", "HTML produced"],
+              rows: [
+                ["# Pour-over coffee guide", "An h1 heading"],
+                ["**simple** and *clean*", "strong and em elements"],
+                ["[dripper](https://example.com/drippers/)", "A link with that address"],
+                ["A bullet list with an indented item", "A ul list with a nested ul inside the second item"],
+                ["1. 2. 3.", "An ol list with three items"],
+                ["A table with ---: under Water", "A table whose Water column is aligned right"],
+                ["A fenced block marked js", "pre and code, with the class language-js"],
+              ],
+            },
+            after: ["The stats for the sample count 3 headings, 3 paragraphs, 1 link, 1 image, 7 list items and 1 table."],
+          },
+          {
+            h: "How does it handle links, parentheses and unsafe input?",
+            p: [
+              "CommonMark allows parentheses inside a link address only if they are backslash escaped or part of a balanced pair, and says implementations should support at least three levels of nesting. The converter follows that, so a Wikipedia address such as https://en.wikipedia.org/wiki/Python_(programming_language) keeps its closing parenthesis instead of ending the link early.",
+              "It also treats every input as untrusted, because the preview renders the HTML on this page. Raw HTML in the Markdown is escaped and shown as text, so a script tag appears as words rather than running. Link and image addresses that use a scheme other than http, https, mailto or tel, such as javascript or data, are replaced with a harmless # address. Titles and alt text are escaped too.",
+              "If you need raw HTML in the output, for an embed or a custom element, add it to the converted HTML afterwards rather than in the Markdown source.",
             ],
           },
           {
-            h: "How does the HTML to Markdown direction work?",
-            p: ["In the HTML to Markdown direction, the Markdown to HTML Converter reads the HTML with the browser's own HTML parser, the same reader the HTML to Text Converter uses, and writes each element as Markdown:"],
-            list: [
-              "Headings h1 to h6 become # to ######. Strong and b become **, em and i become *, del and s become ~~, and code and kbd become inline code.",
-              "Links become [text](address) and images become ![alt text](address). Links to a #anchor or to javascript: keep their text only.",
-              "Lists become - bullets or numbered items, counting from the list's start attribute, with nested items indented. Block quotes become lines starting with >, and a br tag becomes a backslash line break.",
-              "Pre blocks become fenced code blocks, with a language-name class kept as the fence language.",
-              "Tables become pipe tables with the first row as the header. Merged cells are not preserved, and a | inside a cell is escaped.",
-              "Scripts, styles, forms, iframes and svg elements are dropped, and classes, ids and inline styles are lost, because Markdown has no syntax for them.",
-            ],
-          },
-          {
-            h: "What are the limits of the Markdown to HTML Converter?",
-            p: ["The Markdown to HTML Converter is built for articles and documentation pages, not whole sites. Its limits:"],
-            list: [
-              "Input is limited to 500,000 characters. Convert a longer document in sections.",
-              "The HTML is a fragment, with no html, head or body tags and no CSS, ready to paste into an editor's code view or a template.",
-              "Preview only extras. The Preview opens links in a new tab with rel nofollow noopener and shrinks images to fit, but those attributes are not added to the HTML you copy.",
-              "Headings get no id attributes. To add ids and a linked contents list, use the Table of Contents Generator.",
-              "Edge cases differ from CommonMark, for example some emphasis rules and list indentation, so check long or complex documents after converting.",
+            h: "What happens in the HTML to Markdown direction?",
+            p: [
+              "The HTML is parsed as an inert document in your browser, scripts, styles and form controls are dropped, and the structure is written back as Markdown: hash marks for headings, asterisks for bold and italic, bracketed links, dashes and numbers for lists, a greater than sign for quotes, pipe tables and three dashes for a rule.",
+              "Markdown has fewer features than HTML, so some things cannot survive the trip. Classes, ids and inline styles are dropped, merged table cells are not preserved, and table alignment is not carried back. Converting the HTML sample turns 885 bytes of HTML into 638 bytes of Markdown, 111 words on 26 lines, with every heading, link, list, quote, table and image kept.",
             ],
           },
         ],
         faq: [
-          ["Which Markdown flavour does the Markdown to HTML Converter follow?", "The common core of CommonMark plus two GitHub Flavored Markdown extensions, pipe tables and strikethrough. The Markdown to HTML Converter is a small parser written for this page, not a full CommonMark 0.31.2 or GFM implementation, so raw HTML, reference links, task lists and footnotes are not supported."],
-          ["Why are my HTML tags shown as text?", "In the Markdown to HTML direction, the Markdown to HTML Converter escapes raw HTML inside the Markdown on purpose, so it appears as text. If the whole input is HTML, switch Convert to HTML to Markdown."],
-          ["Does HTML to Markdown keep my classes and styles?", "No. Markdown has no syntax for classes, ids or inline styles, so the Markdown to HTML Converter drops them and keeps the structure and the text."],
-          ["Is my Markdown uploaded anywhere?", "No. Both directions of the Markdown to HTML Converter run in your browser, and the text you paste is not sent to Passive Array or anyone else."],
-          ["How do I make a table in Markdown?", "Write a header row with cells separated by | characters, then a separator row such as | --- | --- |, then one row per line. Add colons to the separator to align a column: :--- left, :---: centre and ---: right. The Markdown to HTML Converter turns it into a table with a header, and needs the header and separator rows to have the same number of cells."],
+          ["Which Markdown flavour does it follow?", "The common core of CommonMark plus pipe tables and strikethrough from GitHub Flavored Markdown. Edge cases can differ from a full parser."],
+          ["Why are my HTML tags shown as text?", "In the Markdown to HTML direction, raw HTML is escaped for safety. If your input is HTML, switch the direction to HTML to Markdown."],
+          ["Does HTML to Markdown keep my classes and styles?", "No. Markdown has no way to express them, so classes, ids and inline styles are dropped. The structure and text are kept."],
+          ["Why did my link stop at a parenthesis?", "It should not, as long as the parentheses in the address are balanced, up to three levels deep. An unbalanced parenthesis has to be escaped with a backslash, or encoded as %28 or %29, as CommonMark requires."],
+          ["Is my text uploaded?", "No. Both directions run in your browser, and nothing you paste leaves the page."],
         ],
       },
     },
@@ -2285,69 +2241,61 @@
           PA.num(v.n, 3) > max ? { note: "Limited to " + fmt(max) + " " + (unit === "p" ? "paragraphs" : unit === "s" ? "sentences" : "words") + " per run." } : null,
         ];
       },
-      guideUpdated: "December 2026 against the tool's generator code",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Cicero's De finibus bonorum et malorum, book 1, in The Latin Library edition, and this tool's own generator code",
+      guideSources: [
+        { name: "Cicero: De finibus bonorum et malorum, book 1 (The Latin Library)", url: "https://www.thelatinlibrary.com/cicero/fin1.shtml" },
+      ],
       guide: {
         about: [
-          "The Lorem Ipsum Generator is a free Passive Array tool, with no sign-up, that makes lorem ipsum placeholder text by paragraphs, sentences or an exact number of words, as plain text or wrapped in HTML paragraph tags. Lorem ipsum is scrambled Latin used as dummy copy, so a layout, font or template can be judged without real words drawing the eye. The text is generated in your browser, so nothing is sent anywhere.",
-          "The Lorem Ipsum Generator builds every sentence from a fixed list of 125 Latin and Latin-looking words, such as dolor, consectetur, tempor and laborum, and never puts the same word twice in a row. Each sentence has 6 to 16 words, starts with a capital letter and ends with a full stop, and a sentence of 10 words or more gets a comma about 6 times in 10. In Paragraphs mode each paragraph has 3 to 6 sentences. In Sentences mode the sentences are grouped into paragraphs of up to 5. In Words mode the exact number of words comes back as one paragraph ending with a full stop.",
-          "The words are picked by a seeded random number generator, so the same settings always give the same text, which keeps mock-ups stable between edits. The seed is made from the Variation number and the count, so changing either one gives a different passage. The result shows four figures: Paragraphs, Sentences, Words and Characters, where Characters counts letters, spaces and punctuation with one space between paragraphs.",
+          "Lorem ipsum is placeholder text: words that look like Latin but carry no meaning, used so a layout can be judged on its type and spacing before the real copy exists. This generator makes it by paragraphs, sentences or an exact number of words, as plain text or with each paragraph wrapped in HTML paragraph tags.",
+          "The output is repeatable. The same count, unit, variation number and options always produce the same text, so a mock-up does not change every time it is regenerated, and a different variation number gives a different passage of the same size. The first sentence can be the familiar Lorem ipsum dolor sit amet, consectetur adipiscing elit, or random words from the start.",
         ],
         how: [
-          "Enter How many: the number of paragraphs, sentences or words you need. The box opens at 3.",
-          "Choose Of: Paragraphs, Sentences or Words.",
-          "Leave Start with \"Lorem ipsum dolor sit amet\" ticked to open with the classic line, or untick it for text that starts with a random sentence.",
-          "Tick Wrap paragraphs in <p> tags to get HTML, with each paragraph in its own paragraph element on its own line, or leave it unticked for plain text with a blank line between paragraphs.",
-          "Change the Variation number for a different passage with the same settings, then copy the text or download it as lorem-ipsum.txt, or as lorem-ipsum.html when the HTML option is ticked.",
+          "Enter How many and choose paragraphs, sentences or words under Of. One run gives up to 100 paragraphs, 500 sentences or 5,000 words.",
+          "Change Variation for a different passage with the same settings; the same number always returns the same text.",
+          "Untick the classic start if you do not want the familiar opening, and tick the option to wrap paragraphs in tags if you will paste straight into HTML.",
+          "Copy the text or download it as a text or HTML file, and check the stats row for the exact word and character counts.",
         ],
         sections: [
           {
-            h: "What does the Lorem Ipsum Generator give with the default settings?",
-            p: [
-              "With the default settings, 3 paragraphs, Variation 1, the classic opening ticked and no HTML tags, the Lorem Ipsum Generator returns 3 paragraphs with 16 sentences, 147 words and 1,043 characters. The first paragraph starts: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Corrupti amet qui beatae accusantium inventore odio voluptas vitae est.",
-              "Asking for 20 words instead returns one sentence of exactly 20 words that starts Lorem ipsum dolor sit amet consectetur adipiscing elit and ends with a full stop. Asking for 12 sentences with the classic opening unticked returns 3 paragraphs of 5, 5 and 2 sentences.",
-            ],
-          },
-          {
-            h: "What are the limits of the Lorem Ipsum Generator?",
-            p: ["The Lorem Ipsum Generator caps each run so the page stays fast, and it writes only one kind of text:"],
-            list: [
-              "Paragraphs: up to 100 per run.",
-              "Sentences: up to 500 per run.",
-              "Words: up to 5,000 per run, all in one paragraph.",
-              "A larger number is cut to the cap, and the result says so, for example Limited to 100 paragraphs per run. Run the tool again with another Variation number for more text.",
-              "Latin only. The word list is the classic lorem ipsum vocabulary, with no option for English, other languages or the real text of Cicero.",
-              "No structure. The output is paragraphs only, with no headings, lists or links.",
-              "In Words mode with the classic opening ticked, the first 8 words are always lorem ipsum dolor sit amet consectetur adipiscing elit, so a count under 8 returns only the start of that line.",
-            ],
-          },
-          {
             h: "Where does lorem ipsum come from?",
             p: [
-              "Lorem ipsum comes from sections 1.10.32 and 1.10.33 of De finibus bonorum et malorum (On the Ends of Good and Evil), a work of philosophy that Marcus Tullius Cicero wrote in 45 BC. The words are cut, altered and mixed, so the text is not readable Latin. Lorem itself is the end of the word dolorem, from the phrase dolorem ipsum, pain itself.",
-              "Richard McClintock, a Latin scholar at Hampden-Sydney College, published the first known explanation of the source in 1994. The often repeated claim that printers have used the text since the 1500s has no documentary evidence. The earliest documented uses are Letraset dry transfer lettering sheets from the 1960s and, from 1985, the Aldus PageMaker desktop publishing program. The 1914 Loeb Classical Library edition of De finibus splits dolorem across a page break as do- and lorem, which suggests it was the printed source.",
+              "It is adapted from De finibus bonorum et malorum, On the ends of good and evil, a philosophical dialogue by Cicero. In section 32 of book 1, in [The Latin Library's text](https://www.thelatinlibrary.com/cicero/fin1.shtml), one sentence contains the words neque porro quisquam est, qui dolorem ipsum, quia dolor sit, amet, consectetur, adipisci velit. Roughly translated, nor is there anyone who loves, pursues or wants pain itself, because it is pain.",
+              "The familiar opening takes dolorem ipsum, drops the first syllable to leave lorem ipsum, and carries on with dolor sit amet, consectetur. The rest of the traditional text keeps cutting and altering words from the same work, which is why it looks like Latin but cannot be read as Latin. This generator follows that tradition: after the optional classic opening, it builds sentences at random from a fixed list of words drawn from the traditional lorem ipsum vocabulary.",
             ],
           },
           {
-            h: "Why use lorem ipsum instead of real text?",
+            h: "How much text do the settings produce?",
             p: [
-              "Lorem ipsum keeps reviewers looking at the design rather than reading the words. Its words have a natural looking spread of lengths, so lines, paragraphs and text blocks wrap much as real copy would, which makes it useful for mock-ups, website templates, font tests and print layouts before the copy is written.",
-              "The counterargument is that placeholder text hides real content problems. A heading that fits as two lorem ipsum words may not fit the real title, and a layout tested with even paragraphs may break with real copy. When the real copy or a close draft exists, test the design with it, and check its length with the Word Counter or the Character Counter.",
+              "Paragraph mode gives each paragraph three to six sentences, chosen at random. Sentence mode groups sentences in fives, so 12 sentences come out as paragraphs of five, five and two. Word mode returns exactly the number of words you ask for as a single paragraph ending in a full stop. With the classic start ticked, the first sentence, or in word mode the first eight words, is always the classic opening.",
+              "These are the outputs at variation 1 with the classic start:",
             ],
+            table: {
+              head: ["Setting", "Paragraphs", "Sentences", "Words", "Characters"],
+              rows: [
+                ["3 paragraphs, the default", "3", "16", "147", "1,043"],
+                ["12 sentences", "3", "12", "121", "855"],
+                ["50 words", "1", "1", "50", "346"],
+              ],
+            },
+            after: ["Running the default again returns exactly the same 147 words, and changing the variation to 2 gives a different passage."],
           },
           {
-            h: "Is lorem ipsum bad for SEO?",
+            h: "Is placeholder text bad for SEO?",
             p: [
-              "Lorem ipsum is a problem for SEO only if it is published. Search engines can crawl and index placeholder text like any other text, and a page that goes live with lorem ipsum gives searchers nothing useful, so it is unlikely to rank and it looks unfinished to visitors.",
-              "Before launch, search the site and its templates for the words lorem ipsum, including image alt text, meta descriptions and template parts that rarely show, such as empty states and error messages, and replace every placeholder with real copy. If a staging site full of placeholder text has to stay online, keep it out of search with password protection.",
+              "Only if it is published. Lorem ipsum on a live page is text without meaning, and search engines can crawl and index it like any other words, so a template or product page that goes live with placeholder copy offers visitors nothing and can show nonsense in its search snippet. It also tells anyone who lands on it that the site is unfinished.",
+              "Before launch, search the site and the CMS for lorem, ipsum and dolor sit amet, including places that are easy to miss: meta descriptions, image alt text, footer columns, empty blog categories and the default text in page builder blocks. On a site that is already live, a Google search for a distinctive placeholder phrase restricted to your domain can reveal pages published by mistake.",
+              "Placeholder text can also hide design problems. Real headings and product names are often longer than lorem ipsum words, so test the layout with the longest real copy you expect before you sign it off.",
             ],
           },
         ],
         faq: [
-          ["Is the text from the Lorem Ipsum Generator random?", "Not fully. The Lorem Ipsum Generator uses a seeded random number generator, so the same count, unit, Variation number and options always give the same text. Change the Variation number, from 1 to 9,999, for a different passage."],
-          ["What does lorem ipsum mean?", "Lorem ipsum means nothing as it stands. It is a scrambled extract from De finibus bonorum et malorum, which Cicero wrote in 45 BC, with words cut, altered and added. Lorem is a fragment of dolorem, the Latin for pain."],
-          ["Can I get lorem ipsum as HTML?", "Yes. Tick Wrap paragraphs in <p> tags and the Lorem Ipsum Generator puts each paragraph inside a paragraph element, one per line, ready to paste into a template. The download is then named lorem-ipsum.html. Headings, lists and links are not generated."],
-          ["How many words are in a paragraph of lorem ipsum?", "In the Lorem Ipsum Generator, a paragraph has 3 to 6 sentences of 6 to 16 words each, so a paragraph runs from 18 to 96 words, about 50 on average. The default 3 paragraphs come to 147 words."],
-          ["Can the Lorem Ipsum Generator make placeholder text in English?", "No. The Lorem Ipsum Generator uses only its list of 125 Latin-looking words. For a mock-up that needs readable copy, write a rough draft instead, because real sentences show how headings and paragraphs will really fit."],
+          ["What does lorem ipsum mean?", "Nothing as it stands. It comes from a passage about pleasure and pain in Cicero's De finibus bonorum et malorum, with words cut and altered, so it is not readable Latin. The opening word lorem is the end of the Latin word dolorem."],
+          ["Why use lorem ipsum instead of real text?", "Readable text pulls reviewers into its meaning. Placeholder text has a natural spread of word and sentence lengths without any meaning, so attention stays on the layout, type and spacing."],
+          ["Can I get the same text again later?", "Yes. Use the same count, unit, variation number and options and the generator returns identical text, because it draws from a seeded random sequence rather than a fresh one each time."],
+          ["How do I get HTML paragraphs?", "Tick the option to wrap paragraphs in tags. Each paragraph then sits on its own line inside paragraph tags, ready to paste into HTML, and the download is saved as an HTML file."],
+          ["Is there a limit on how much text I can make?", "Each run gives up to 100 paragraphs, 500 sentences or 5,000 words. For more, run it again with a different variation number and join the results."],
         ],
       },
     },
@@ -2451,7 +2399,7 @@
     },
     {
       slug: "grammar-checker", name: "Grammar Checker", kind: "A", button: "Check text",
-      lead: "Check up to 10,000 characters for spelling, grammar and punctuation mistakes with LanguageTool, and get suggested corrections for each one.",
+      lead: "Check up to 10,000 characters for spelling, grammar and punctuation mistakes, with suggested corrections for each one.",
       fields: [
         { id: "text", label: "Your text", hint: "up to 10,000 characters", type: "textarea", rows: 9, placeholder: "Paste the text you want to check" },
         { id: "language", label: "Language", type: "select", half: true, value: "en-US", options: [["en-US", "English (US)"], ["en-GB", "English (UK)"], ["en-AU", "English (Australia)"], ["en-CA", "English (Canada)"], ["auto", "Detect automatically"], ["de-DE", "German"], ["fr", "French"], ["es", "Spanish"], ["pt-BR", "Portuguese (Brazil)"], ["it", "Italian"], ["nl", "Dutch"]] },
@@ -2486,67 +2434,66 @@
           ];
         });
       },
-      guideUpdated: "December 2026 against LanguageTool's public HTTP API documentation, LanguageTool's privacy policy (updated August 17, 2026) and Google Search Central's guidance on creating helpful, reliable, people-first content",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against LanguageTool's public API documentation and Google Search Central's guidance on helpful content",
+      guideSources: [
+        { name: "LanguageTool: Public HTTP Proofreading API", url: "https://dev.languagetool.org/public-http-api" },
+        { name: "LanguageTool on GitHub", url: "https://github.com/languagetool-org/languagetool" },
+        { name: "Google Search Central: Creating helpful, reliable, people-first content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content" },
+      ],
       guide: {
         about: [
-          "The Grammar Checker is a free Passive Array tool, with no sign-up, that checks up to 10,000 characters of text for spelling, grammar, punctuation, typography and style issues and suggests a correction for each one. The checking is done by LanguageTool, an open source proofreading engine, through LanguageTool's free public API. English (US, UK, Australia and Canada), German, French, Spanish, Portuguese (Brazil), Italian and Dutch are in the Language menu, and Detect automatically lets LanguageTool choose the language.",
-          "Unlike the Passive Array tools that run only in your browser, the Grammar Checker sends your text over the internet. When you press Check text, your browser sends the text and the chosen language to Passive Array's server, which forwards them to LanguageTool's API at api.languagetool.org and passes LanguageTool's list of issues back. Passive Array's server uses no LanguageTool account or key and does not store or cache the text, but LanguageTool receives all of it, so do not paste confidential text.",
-          "The result shows six figures (Issues, Spelling, Grammar, Punctuation and typography, Style and Words checked) and a verdict with the number of issues per 100 words. Below them come a table of every issue with its type, the flagged words, LanguageTool's explanation, up to 4 suggestions and the surrounding context, a chart of issues by LanguageTool category when there is more than one category, and a copy of the text with the first suggestion applied to each issue. The table downloads as grammar-issues.csv and the corrected text as corrected.txt.",
+          "Paste up to 10,000 characters and this tool lists the spelling, grammar, punctuation and style issues it finds. Each row shows the flagged words, an explanation, suggested replacements and the surrounding context. You also get counts by type and category, and a copy of the text with the first suggestion applied to every issue, to review and edit.",
+          "The checking is done by [LanguageTool](https://github.com/languagetool-org/languagetool), an open source proofreading engine for more than 25 languages whose core is released under the LGPL, through its free public API. Your text is sent from this site's server to LanguageTool for the check, so do not paste anything confidential.",
+          "A rule based checker is strong on typos, agreement errors and commonly confused words. It does not understand what you mean, so it will miss some mistakes and flag some correct sentences.",
         ],
         how: [
-          "Paste up to 10,000 characters into Your text. Check a longer document section by section.",
-          "Choose the Language, for example English (UK) for British spelling, or Detect automatically.",
-          "Press Check text, or press Try an example to check a sample paragraph full of mistakes.",
-          "Go through the Issues table and decide on each suggestion. The Type column shows whether an issue is spelling, grammar, punctuation, typography or style.",
-          "Copy or download the corrected text only after reading it, because the first suggestion is not always the right one.",
+          "Paste up to 10,000 characters into Your text. Check a longer document one section at a time.",
+          "Choose the Language. English (US) and English (UK) differ on spellings such as color and colour, so pick the variant your readers use.",
+          "Press Check text and read the stats row for the number of issues by type.",
+          "Work down the Issues table. Each row shows what was flagged, why, and the suggested replacements; accept only the ones that fit.",
+          "Treat the corrected text at the bottom as a draft, since it applies the first suggestion to every issue.",
         ],
         sections: [
           {
-            h: "How does the Grammar Checker sort the issues it finds?",
-            p: ["LanguageTool tags each issue with an issue type and a category, and the Grammar Checker turns those into five types:"],
-            list: [
-              "Spelling: LanguageTool's misspelling issue type, such as erors for errors. Marked in red.",
-              "Grammar: any issue that does not fit one of the other four types, such as This are or I has went. Marked in red.",
-              "Punctuation: an issue in a LanguageTool category whose name contains the word punctuation. Marked in amber.",
-              "Typography: LanguageTool's typographical issue type, such as spacing and quotation mark problems. Marked in amber.",
-              "Style: LanguageTool's style, register and locale-violation issue types, such as a US spelling in text checked as English (UK). Marked in amber.",
-            ],
-          },
-          {
-            h: "What does the Grammar Checker find in the sample text?",
+            h: "What does the grammar checker catch, and what does it miss?",
             p: [
-              "The Grammar Checker's sample is a 27-word paragraph: This are a sentence with some erors. I has went to the store yesterday and buyed three apple. Their going to love it, its a great oportunity. Checked as English (US) on December 23, 2026, LanguageTool flagged 8 issues, about 29.6 per 100 words: 4 grammar issues (This, are, has and went) and 4 spelling issues (erors, buyed, its and oportunity).",
-              "LanguageTool missed two real mistakes in the sample: three apple should be three apples, and Their going should be They're going. The corrected text also shows why every suggestion needs a human check: applying the first suggestion to both This and are turns This are into These is, which is still wrong.",
-              "LanguageTool updates its rules, so the same text can get a different list of issues on another day.",
+              "The tool's own test text shows both. Checked as US English on 20 December 2026, LanguageTool flagged 8 issues in This are a sentence with some erors. I has went to the store yesterday and buyed three apple. Their going to love it, its a great oportunity. Four were spelling and four grammar.",
+            ],
+            table: {
+              head: ["Flagged", "Type", "First suggestion"],
+              rows: [
+                ["This", "Grammar", "These"], ["are", "Grammar", "is"], ["erors", "Spelling", "errors"], ["has", "Grammar", "have"],
+                ["went", "Grammar", "gone"], ["buyed", "Spelling", "bought"], ["its", "Spelling", "it's"], ["oportunity", "Spelling", "opportunity"],
+              ],
+            },
+            after: [
+              "It missed two real mistakes: three apple should be three apples, and Their going should be They're going. Two of its first suggestions also work against each other. This and are were flagged separately, so applying both gives These is a sentence, which is still wrong; the right fix changes only one of them. Likewise, I have gone to the store yesterday swaps one error for an awkward tense, where the right fix is I went.",
+              "That is the pattern to expect from any rule based checker: reliable on spelling and simple agreement, weaker when two errors interact or when the right word depends on meaning.",
             ],
           },
           {
-            h: "Is my text private when I use the Grammar Checker?",
+            h: "Limits of the free LanguageTool API",
             p: [
-              "No. Text pasted into the Grammar Checker leaves your browser: it passes through Passive Array's server, which does not store it, to LanguageTool's public API. LanguageTool's privacy policy, updated August 17, 2026, says that inputs from LanguageTool users are not used to train its language models, but it does not say how long text sent to the free API is kept.",
-              "Treat anything you paste as shared with LanguageTool, and keep contracts, personal data, passwords and unpublished business figures out of the box. For confidential text, a LanguageTool server run on your own computer, which LanguageTool's API documentation describes as an option, or the checker built into your word processor keeps the text on your side.",
+              "LanguageTool's [public API documentation](https://dev.languagetool.org/public-http-api) limits each IP address to 20 requests and 75 KB of text a minute, and each request to 20 KB. It describes the service as free, with no guarantees about performance or availability, and says the limits may change at any time. This tool caps each check at 10,000 characters to stay inside the per request limit.",
+              "Requests reach LanguageTool from this site's server rather than from your browser, so the per minute limits are shared by everyone using the tool at that moment. If a check comes back as Not available, wait a minute and try again.",
             ],
           },
           {
-            h: "What are the limits of the Grammar Checker?",
-            p: ["The Grammar Checker is only as good as LanguageTool's rules and the free service behind it. Its limits:"],
-            list: [
-              "Rules, not understanding. LanguageTool matches patterns, so it misses some mistakes, such as three apple in the sample, and flags some correct sentences, names and technical terms.",
-              "10,000 characters per check. Longer text is refused with a message, so split it into parts.",
-              "Limits at LanguageTool. LanguageTool's public API documentation allows 20 requests and 75 KB of text per minute from one IP address, 20 KB of text per request and suggestions for up to 30 misspelled words, and says these limits may change at any time. Every check reaches LanguageTool from Passive Array's server, so at busy times a check can be refused; wait a minute and try again.",
-              "Limits at Passive Array. Passive Array's server accepts up to 40 checks an hour from one connection, a limit shared with its other tools that call slower outside services.",
-              "Up to 300 issues per check and up to 4 suggestions per issue are shown.",
-              "The corrected text applies the first suggestion to every issue that has one and skips issues that overlap, so it can introduce new errors.",
-              "No meaning or facts. The Grammar Checker cannot tell whether a statement is true or whether the tone suits the reader.",
+            h: "Do spelling and grammar mistakes affect SEO?",
+            p: [
+              "Google's guidance on [creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) lists Does the content have any spelling or stylistic issues? among the questions it suggests asking about your own pages. Careless errors are one of the signs readers use to judge whether a page was made with care.",
+              "Treat the checker as a proofreading pass before you publish, not as a quality score. A page with no flagged issues can still be thin, and a page with a couple of typos can still be the most useful result for a search.",
+              "In SEO copy, watch for suggestions that change brand names, product terms or the exact keyword a page targets. A dictionary does not know them, so the checker may flag them as misspellings that are not wrong.",
             ],
           },
         ],
         faq: [
-          ["Is the Grammar Checker free?", "Yes. The Grammar Checker is free with no sign-up and uses LanguageTool's free public API, which limits how many requests and how much text it accepts per minute. If a check is refused, wait a minute and try again."],
-          ["Which languages does the Grammar Checker support?", "The Language menu lists English (US), English (UK), English (Australia), English (Canada), German, French, Spanish, Portuguese (Brazil), Italian and Dutch. Detect automatically lets LanguageTool identify the language, which can include other languages LanguageTool supports."],
-          ["Do spelling and grammar mistakes affect SEO?", "Google Search Central's guidance on creating helpful, reliable, people-first content lists the question Does the content have any spelling or stylistic issues? among its content and quality questions, so careless errors count against a page when you judge it the way Google suggests. Mistakes also cost reader trust, and trusted pages are the ones that get read, shared and linked."],
-          ["Should I accept every suggestion?", "No. Each suggestion is LanguageTool's best guess from a rule. Check names, brand terms, technical words and quotations, which spelling rules often flag, and read the corrected text before using it, because applying every first suggestion can create new errors."],
-          ["Does the Grammar Checker store my text?", "Passive Array's server does not store or cache the text; it forwards it to LanguageTool and returns the result. LanguageTool receives the full text, and its privacy policy does not say how long API text is kept, so do not paste confidential text."],
+          ["Is the grammar checker free?", "Yes. It uses LanguageTool's free public API, which allows 20 requests and 75 KB of text a minute per IP address. Requests come from this site's server, so a busy minute can hit that limit; wait and try again."],
+          ["Which languages does it support?", "Several English variants plus German, French, Spanish, Portuguese, Italian and Dutch are in the menu, and automatic detection handles other languages LanguageTool supports."],
+          ["Is my text private?", "Your text is sent to LanguageTool's public API to be checked, as the note above the tool says. Do not paste confidential or personal information."],
+          ["Why did it flag a correct sentence?", "Rules match patterns, not meaning. Names, technical terms, deliberate fragments and informal style are common false alarms. Ignore any suggestion that would change what you meant."],
+          ["Should I use the corrected text?", "Only as a draft. It applies the first suggestion to every issue that has one, and on the test text that produced These is a sentence. Review each change before you use it."],
         ],
       },
     },
@@ -2812,7 +2759,7 @@
             ["How do I get started with " + t + "?", "Give the first step a reader can take today and link to the page where they can take it."],
           ].map(function (f) { return { q: f[0], a: "[Write 2 to 3 sentences. " + f[1] + "]" }; });
           var blocks = [
-            { stats: [["Questions", list.length], ["Average answer", Math.round(list.reduce(function (a, f) { return a + PA.words(f.a).length; }, 0) / list.length) + " words"], ["Source", ai ? "AI" : "Template"]] },
+            { stats: [["Questions", list.length], ["Average answer", ai ? Math.round(list.reduce(function (a, f) { return a + PA.words(f.a).length; }, 0) / list.length) + " words" : "Not written yet"], ["Source", ai ? "AI" : "Template"]] },
             ai ? null : { verdict: ["warn", "Template questions", "The AI writer is not available right now. These are common question patterns filled in with your topic, and each answer is a writing prompt in square brackets for you to replace."] },
             { title: "Questions and answers", csv: "faq.csv", table: { head: ["Question", ai ? "Answer" : "What to write"], rows: list.map(function (f) { return [f.q, f.a]; }) } },
             { title: "HTML", code: list.map(function (f) { return "<h3>" + esc(f.q) + "</h3>\n<p>" + esc(f.a) + "</p>"; }).join("\n\n"), download: "faq.html", mime: "text/html" },
@@ -2822,76 +2769,68 @@
           return blocks;
         });
       },
-      guideUpdated: "December 2026 against the changelog of Google Search Central's FAQ structured data documentation (May 8 and June 15, 2026) and Google's general structured data guidelines",
+      checkedOn: "2026-12-20",
+      guideUpdated: "December 2026 against Google Search Central's documentation updates and its general structured data guidelines",
+      guideSources: [
+        { name: "Google Search Central: Latest documentation updates (FAQ rich result, May and June 2026)", url: "https://developers.google.com/search/updates" },
+        { name: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies" },
+      ],
       guide: {
         about: [
-          "The FAQ Generator is a free Passive Array tool, with no sign-up, that drafts eight frequently asked questions with answers for a page topic, phrased the way people search. Enter the topic of the page, and optionally who it is for, and the FAQ Generator returns the questions and answers as a table, as HTML ready to paste into a page and, for AI-written answers, as FAQPage structured data in JSON-LD.",
-          "The FAQ Generator works in two modes. With AI writing switched off, which the page shows as a premium card above the button, it fills eight common question patterns with your topic: what it is, how it works, what it costs, how long it takes, whether it is worth it, its benefits, its downsides or risks, and how to get started. Each answer is a writing prompt in square brackets for you to replace with your own words. With AI writing on, the topic and audience are sent to Anthropic's Claude, which is asked for 8 questions phrased the way people search, with answers of 2 to 3 sentences that start with the answer itself, and to say what a fact depends on instead of inventing a figure. If the AI reply has fewer than three usable question and answer pairs, the tool uses the patterns instead.",
-          "The result shows three figures: Questions, Average answer length in words, and Source, which reads AI or Template. Under them come a Questions and answers table, which downloads as faq.csv, and the HTML, with each question as an H3 heading and each answer as a paragraph, which downloads as faq.html. AI results add a FAQPage structured data block that downloads as faq-schema.json; template results carry a Template questions warning instead.",
+          "A good FAQ section answers the questions people have just before they decide, in the words they would use to search. Enter your page topic and audience and this tool returns eight questions with answers, as a table, as HTML headings and paragraphs ready to paste, and, for AI written answers, as FAQPage structured data.",
+          "When the AI writer is available it writes both questions and answers, and is told to say what a fact depends on instead of inventing figures. When it is not, the tool fills common question patterns with your topic and gives a writing prompt for each answer, labelled as a template. Either way you must check the answers: prices, timings and policies have to be yours and have to be true.",
         ],
         how: [
-          "Type the subject of the page into Page topic, such as solar panel installation, or press Try an example to fill in both fields.",
-          "Add the Audience, such as homeowners, so the worth-it and benefits questions name the reader. Leave it empty for a general audience.",
-          "Press Generate FAQ, then check the Source figure to see whether AI or the template wrote the questions.",
-          "Delete the questions that do not suit the page, add the ones your customers really ask, and write or correct every answer with your own prices, timings and policies.",
-          "Copy the HTML or download faq.html to paste the FAQ into the page, and add FAQPage markup only for questions and answers that are visible on the page.",
+          "Enter the page topic, such as solar panel installation, and optionally the audience, such as homeowners.",
+          "Press Generate FAQ. The stats row says whether the questions came from the AI writer or from the built in template.",
+          "Edit every answer: replace each template prompt in square brackets with two or three sentences of your own, or check each AI answer against your real prices, timings and policies.",
+          "Delete questions that do not fit, add the ones your customers really ask, then paste the HTML into the page.",
+          "Add the FAQPage structured data only for answers you have checked, and only if the same questions and answers are visible on the page.",
         ],
         sections: [
           {
-            h: "What does the FAQ Generator return for an example topic?",
-            p: ["With the topic solar panel installation, the audience homeowners and AI writing off, the FAQ Generator returns 8 questions, an average answer of 21 words and the Source Template. Each answer is a writing prompt, such as: Write 2 to 3 sentences. Give a typical time frame and the main things that make it shorter or longer. The questions are:"],
-            list: [
-              "What is solar panel installation?",
-              "How does solar panel installation work?",
-              "How much does solar panel installation cost?",
-              "How long does solar panel installation take?",
-              "Is solar panel installation worth it for homeowners?",
-              "What are the benefits of solar panel installation?",
-              "What are the downsides or risks of solar panel installation?",
-              "How do I get started with solar panel installation?",
-            ],
-          },
-          {
-            h: "Do FAQ rich results still show in Google?",
+            h: "Where should FAQ questions come from?",
             p: [
-              "No. Google stopped showing FAQ rich results in Google Search on May 7, 2026, for every site, according to the changelog of Google Search Central's FAQ structured data documentation, and Google removed that documentation on June 15, 2026. A FAQ section on a page still shows to readers and can still be read by search engines and AI answer tools as ordinary page text.",
-              "FAQPage is still valid schema.org vocabulary, so the FAQ Generator still writes it for AI results. Google's general structured data guidelines say not to mark up content that is not visible to readers of the page, so add the markup, inside a script element of type application/ld+json, only when the same questions and answers appear on the page. The FAQ Schema Generator turns your final, edited questions and answers into FAQPage JSON-LD, including for template FAQs, which get no markup from the FAQ Generator.",
+              "A template or an AI can only guess at common question shapes. The questions worth answering are the ones real people ask, and the best sources are your own: the support inbox, sales calls, live chat logs, reviews and what customers ask in person. The People also ask box in Google results and the autocomplete suggestions for your topic show how people phrase those questions when they search.",
+              "Use the generator as a checklist of question types you may have missed: what it is, how it works, cost, time, whether it is worth it, benefits, risks and how to start. Keep only the questions a reader of that page would really have. For the topic solar panel installation and the audience homeowners, the template returns these eight:",
             ],
+            table: {
+              head: ["Question", "What the template asks you to write"],
+              rows: [
+                ["What is solar panel installation?", "Define it in one plain sentence, then say what it is used for."],
+                ["How does solar panel installation work?", "Describe the process in two or three steps, in the order they happen."],
+                ["How much does solar panel installation cost?", "Give your real price or range and what changes it, or what the cost depends on."],
+                ["How long does solar panel installation take?", "Give a typical time frame and what makes it shorter or longer."],
+                ["Is solar panel installation worth it for homeowners?", "Give a direct yes, no or it depends, then the conditions that decide it."],
+                ["What are the benefits of solar panel installation?", "Name the two or three benefits that matter most for homeowners, with an example."],
+                ["What are the downsides or risks of solar panel installation?", "Be honest about limits and who it does not suit."],
+                ["How do I get started with solar panel installation?", "Give the first step a reader can take today and link to where they can take it."],
+              ],
+            },
           },
           {
-            h: "How do you write FAQ answers that readers and AI search tools can use?",
+            h: "Does FAQ schema still produce rich results?",
             p: [
-              "Start each answer with the answer itself, in a full sentence that names the subject, then add the condition or detail that decides it. An answer that opens with yes, no or a figure, and names the topic instead of saying it, still makes sense when it is quoted on its own, which suits readers who scan and the AI answer tools that quote single passages.",
-              "Use your own facts. Prices, timings, guarantees and policies have to be yours and true today: the template prompts ask for your real price or price range, and the AI is told to say what a figure depends on rather than invent one. Keep answers short, as the AI is asked for 2 to 3 sentences, and give a longer explanation its own section of the page.",
-              "Take the questions from real sources. The note under a template result names your support inbox, sales calls and the People also ask box in Google as better sources than any template, and the Question Keyword Generator lists the questions people ask about a topic from Google's suggestions.",
+              "No. Google's [documentation updates page](https://developers.google.com/search/updates) recorded in May 2026 that the FAQ rich result would no longer appear in Google Search starting May 7, 2026. A June 2026 entry says the documentation for the feature was removed because it is no longer shown in Google Search results.",
+              "FAQPage is still valid schema.org vocabulary, and it still describes a page's questions and answers to any system that reads structured data. If you add it, follow Google's [general structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), which say: \"Don't mark up content that is not visible to readers of the page.\" The questions and answers in the markup should match the ones on the page.",
+              "That is why the tool offers structured data only for AI written answers and never for template prompts. Markup full of placeholder text would describe content that no reader can see.",
             ],
           },
           {
-            h: "Where should a FAQ section go on a page?",
+            h: "What makes a good FAQ answer?",
             p: [
-              "A FAQ section usually goes near the end of a page, after the main content, for the follow-up questions a reader has before deciding. If one question is the main reason people visit, answer it at the top of the page instead of hiding it in the FAQ.",
-              "Give any question that needs more than a short answer its own section with the question as the heading, and keep the FAQ for short, separate questions. Each question should appear once on a site: two pages answering the same question compete with each other.",
-            ],
-          },
-          {
-            h: "What are the limits of the FAQ Generator?",
-            p: ["The FAQ Generator drafts questions and answers. It does not research what people ask. Its limits:"],
-            list: [
-              "Template questions are generic. The same eight patterns are used for every topic, so a cost or a how long question may not fit, and the answers are prompts to replace, not answers.",
-              "The template writes the topic and audience in lower case inside the questions, so WordPress hosting becomes wordpress hosting and SEO becomes seo. Fix names by hand.",
-              "No FAQPage markup for template results. Only AI results include the structured data block.",
-              "No search data. Neither mode sees search results, the People also ask box or the questions your customers really send.",
-              "AI answers can be generic or wrong. The note under an AI result says to check every fact and edit the text to fit your page before you publish.",
-              "Only the first 150 characters of the topic and the first 120 of the audience are used, and AI questions are cut at 300 characters and AI answers at 1,200.",
+              "Start with the answer itself: yes, no, a number or a short definition, then give the one or two facts that support it. Two or three sentences is enough for most questions. If an answer needs more, it probably deserves its own section of the page rather than a place in the FAQ.",
+              "Never invent figures. Prices, timescales, guarantees and policies must be yours and must be current. Where the honest answer is that it depends, say what it depends on, as the template prompt for cost suggests, and link to the page where the reader can get a real quote or check the details.",
+              "Keep the FAQ near the end of the page, after the main content, unless one question is the main reason people arrive. In that case answer it near the top, in the body of the page, and leave the follow up questions for the FAQ.",
             ],
           },
         ],
         faq: [
-          ["How many questions should a FAQ section have?", "Five to ten well-chosen questions suit most pages: enough to cover the questions that come up repeatedly, without filler. The FAQ Generator returns eight, so delete the ones your readers do not ask and add any it missed."],
-          ["Does FAQ schema still give rich results?", "No. Google stopped showing FAQ rich results in Google Search on May 7, 2026, for every site. The markup is still valid and can help machines read the page. Google's general structured data guidelines say not to mark up content that is not visible to readers of the page, so add FAQPage markup only for questions shown on the page."],
-          ["Can I use the AI-written answers as they are?", "Check them first. The FAQ Generator's AI is told to start with the answer and not to invent figures, but it does not know your prices, timings or policies, and the note under every AI result says to check every fact and edit the text before you publish."],
-          ["Is the FAQ Generator free?", "Yes. The FAQ Generator is free, with no sign-up, and template FAQs have no usage limit. AI writing is shown as a premium feature; while it is switched off, every FAQ comes from the built-in question patterns."],
-          ["What is the difference between the FAQ Generator and the FAQ Schema Generator?", "The FAQ Generator drafts the questions and answers for a page topic. The FAQ Schema Generator turns questions and answers you already have into FAQPage JSON-LD to paste into the page. Write and edit the FAQ first, then mark it up."],
+          ["How many questions should an FAQ have?", "Five to ten well chosen questions is plenty for most pages. Answer the ones that come up repeatedly and leave out filler."],
+          ["Does FAQ schema still give rich results?", "No. Google stopped showing FAQ rich results in Google Search from May 7, 2026, for every site. The markup is still valid and can help machines read the page."],
+          ["Where should the FAQ go on the page?", "Usually near the end, after the main content. If one question is the main reason people visit, answer it at the top instead of hiding it in the FAQ."],
+          ["Why did I get template questions instead of AI answers?", "The AI writer is used only when it is available. When it is not, the tool fills eight common question patterns with your topic and gives a writing prompt in square brackets for each answer, and the stats row shows Template as the source."],
+          ["Can I publish the AI answers as they are?", "No. Read every answer and check each fact against your own business. The AI is told to say what a fact depends on instead of inventing figures, but it does not know your prices, service area or policies."],
         ],
       },
     },

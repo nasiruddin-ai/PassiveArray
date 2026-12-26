@@ -10,6 +10,9 @@ module.exports = {
   seoTitle: "YouTube Monetization Checker: Is It Monetized? | Passive Array",
   seoDescription: "Check if any YouTube channel is monetized. Free, no sign-up: paste a link or @handle for a verdict with a confidence score and every public signal behind it.",
   guideUpdated: "December 2026",
+  guideSources: [
+    { name: "YouTube Help: YouTube Partner Program overview and eligibility", url: "https://support.google.com/youtube/answer/72851" },
+  ],
   guide: [
     {
       h: "What does the YouTube monetization checker show?",

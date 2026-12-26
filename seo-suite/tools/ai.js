@@ -268,6 +268,10 @@
         });
       },
       guideUpdated: "December 2026 against the llms.txt proposal at llmstxt.org and RFC 9309 (the Robots Exclusion Protocol)",
+      guideSources: [
+        { name: "The llms.txt proposal (llmstxt.org)", url: "https://llmstxt.org/" },
+        { name: "RFC 9309: Robots Exclusion Protocol", url: "https://www.rfc-editor.org/rfc/rfc9309" },
+      ],
       guide: {
         about: [
           "The Passive Array llms.txt Generator is a free tool, with no sign-up, that writes a draft llms.txt file from a sitemap or a list of page addresses. An llms.txt file is a short Markdown file at the root of a website that introduces the site to large language models and points them to the pages worth reading. The generator reads each page's title and meta description, groups the pages by the first folder in their path, and returns a file you can download and upload as /llms.txt.",
