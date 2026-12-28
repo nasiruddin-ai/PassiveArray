@@ -1098,6 +1098,9 @@ p.center.sub { text-align: center; color: var(--muted); margin: 8px auto 18px; m
 .related-posts .rp-list { display: grid; gap: 8px; }
 .related-posts .rp-list a { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); color: var(--text); font-weight: 500; }
 .related-posts .rp-list a:hover { border-color: var(--teal); }
+/* Long link lists: columns that fit the width, one column on a phone. */
+.related-posts .rp-dir { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.related-posts .rp-dir a { padding: 9px 12px; font-size: .92rem; }
 
 /* guide layout: reading column plus a sticky sidebar */
 .guide { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 44px; align-items: start; }

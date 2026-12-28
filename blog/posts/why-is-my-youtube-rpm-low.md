@@ -7,6 +7,7 @@ keyword: why youtube rpm is low
 category: Earnings
 tools: youtube-money-calculator, youtube-channel-quality-checker, youtube-engagement-rate-calculator
 image: The usual long-form YouTube RPM range, from $0.50 at the low end to $4.00 at the high end per 1,000 views
+related: best-youtube-niches
 ---
 
 A low YouTube RPM usually comes from four things: where your viewers are, what your videos are about, how much of your viewing is Shorts, and how many of your views showed no ad. RPM is what a creator earns per 1,000 views after YouTube's revenue share, so it falls whenever views grow faster than revenue. The Passive Array [YouTube money calculator](../../creator-tools/youtube-money-calculator/) uses $0.50 to $4.00 per 1,000 views as its default range for long-form videos, and an RPM in the lower half of that range is usually a matter of audience and topic, not a fault. This guide lists the nine causes, where to check each one in YouTube Studio, and which of them you can change.

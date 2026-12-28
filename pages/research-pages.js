@@ -74,7 +74,8 @@ function keywordsPage() {
       <a href="${root}youtube-extension/">The same keyword score inside YouTube search <b>Extension</b></a>
     </section>
   </div>
-  ${rguide("keywords")}`;
+  ${rguide("keywords")}
+  ${require("./related-seo-tools.js").directorySections("research")}`;
 
   return site.shell({
     title: "YouTube Keyword Research",

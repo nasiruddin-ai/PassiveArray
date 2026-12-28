@@ -7,6 +7,7 @@ keyword: how to check youtube channel stats
 category: Growth
 tools: youtube-subscriber-count-checker, youtube-channel-quality-checker, youtube-channel-comparison
 image: How to check any YouTube channel's stats, with the free YouTube Subscriber Count Checker showing YouTube Creators
+related: youtube-play-button-levels
 ---
 
 You can check any YouTube channel's public stats for free by pasting its link or @handle into a tool that reads the official YouTube Data API, such as the Passive Array [YouTube subscriber count checker](../../creator-tools/youtube-subscriber-count-checker/). The API returns exact total views, the number of public videos, the channel creation date and per-video views, likes and comments for every channel. The subscriber count is rounded down to three significant figures, and watch time, traffic sources, demographics and revenue stay private in the owner's YouTube Studio.

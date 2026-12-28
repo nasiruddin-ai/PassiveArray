@@ -88,6 +88,21 @@ const CLASSIC = {
   "utm-url-builder": ["url-parser", "url-encoder-decoder", "url-list-cleaner", "case-converter", "ctr-calculator", "conversion-rate-calculator"],
 };
 
+/* ------------------------------------------------------------------ directories
+   Every suite category has one home on an older page about the same subject, so every suite tool has
+   a link from a page Google already crawls, not only from other new suite pages. */
+const DIRECTORY = {
+  "serp-snippet-preview": [["onpage", "On-page and meta tag tools"], ["ai", "AI search and international SEO tools"]],
+  "meta-tag-checker": [["technical", "Technical SEO and crawling tools"]],
+  "schema-markup-generator": [["schema", "Structured data tools"], ["local", "Local SEO tools"]],
+  "domain-age-checker": [["domain", "Domain, DNS and hosting tools"]],
+  "domain-finder": [["links", "Link and domain authority tools"]],
+  "plagiarism-checker": [["content", "Writing and content tools"]],
+  "jpg-to-pdf": [["speed", "Image and page speed tools"]],
+  "seo-roi-calculator": [["calc", "SEO calculators and Search Console tools"]],
+  "research": [["keywords", "Keyword research tools for Google and other search engines"]],
+};
+
 // The homepage row: everyday tools people search for by name.
 const HOME = ["word-counter", "character-counter", "whois-lookup", "dns-record-lookup", "what-is-my-ip", "http-status-code-checker",
   "redirect-chain-checker", "broken-link-checker", "pagespeed-checker", "image-compressor", "qr-code-generator", "title-tag-length-checker"];
@@ -97,6 +112,8 @@ function validate() {
     ...Object.entries(CATEGORY_POOLS).map(([k, v]) => ["CATEGORY_POOLS." + k, v]),
     ...Object.entries(CLASSIC).map(([k, v]) => ["CLASSIC." + k, v])];
   for (const [where, list] of lists) for (const s of list) if (!BY_SLUG.has(s)) throw new Error("related-seo-tools.js " + where + ": no SEO suite tool " + s);
+  const homed = new Set(Object.values(DIRECTORY).flat().map(([cat]) => cat));
+  for (const t of PA.tools) if (!homed.has(t.cat)) throw new Error("related-seo-tools.js DIRECTORY: no home page for category " + t.cat);
   for (const k of Object.keys(CATEGORY_POOLS)) for (const s of CATEGORY_POOLS[k]) if (!CREATOR_TOOLS[s]) throw new Error("related-seo-tools.js CATEGORY_POOLS." + k + ": add " + s + " to CREATOR_TOOLS");
 }
 validate();
@@ -153,4 +170,14 @@ function listSection(heading, list) {
   return `<section class="card related-posts" data-links><h2>${esc(heading)}</h2><div class="rp-list">${list.map((t) => `<a href="/${t.slug}/">${esc(t.name)}</a>`).join("")}<a href="/seo-tools/">All free SEO tools</a></div></section>`;
 }
 
-module.exports = { forPost, forCreatorTool, forClassic, blogSection, listSection, HOME: HOME.map((s) => BY_SLUG.get(s)), CREATOR_TOOLS, CATEGORY_POOLS, CLASSIC, SUITE_COUNT: PA.tools.length };
+// The category lists for one page. plain: for the self-contained web tools, which do not load shared.css.
+function directorySections(page, plain) {
+  return (DIRECTORY[page] || []).map(([cat, heading]) => {
+    const links = PA.tools.filter((t) => t.cat === cat).map((t) => `<a href="/${t.slug}/">${esc(t.name)}</a>`);
+    return plain
+      ? `<section data-links><h2>${esc(heading)}</h2><p>${links.join(" · ")}</p></section>`
+      : `<section class="card related-posts" data-links><h2>${esc(heading)}</h2><div class="rp-list rp-dir">${links.join("")}</div></section>`;
+  }).join("");
+}
+
+module.exports = { directorySections, DIRECTORY, forPost, forCreatorTool, forClassic, blogSection, listSection, HOME: HOME.map((s) => BY_SLUG.get(s)), CREATOR_TOOLS, CATEGORY_POOLS, CLASSIC, SUITE_COUNT: PA.tools.length };

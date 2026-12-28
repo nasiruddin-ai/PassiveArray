@@ -153,7 +153,7 @@ ${site.CLARITY_ID ? `    <p>We also use Microsoft Clarity, which records how pag
     <p>This site uses <strong>YouTube API Services</strong>. By using the YouTube tools you also agree to the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>, and Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. The tools read public statistics only and never access your Google account. Twitch data comes from the <a href="https://www.twitch.tv/p/legal/privacy-notice/" rel="noopener">Twitch API</a> on the same basis. Fonts are loaded from Google Fonts.</p>
 
     <h2>The Chrome extension</h2>
-    <p>Passive Array for YouTube has its own <a href="../youtube-extension/privacy/">privacy policy</a>, which describes what the extension reads on YouTube pages and what it sends to this site.</p>
+    <p>Passive Array for YouTube has its own <a href="../youtube-extension/privacy/">privacy policy</a>, which describes what the extension reads on YouTube pages and what it sends to this site. The Passive Array SEO extension has a separate <a href="../seo-extension/privacy/">SEO extension privacy policy</a>.</p>
 
     <h2>Children</h2>
     <p>The site is not directed at children under 13 and collects no personal information from anyone beyond what you choose to type into a form.</p>
