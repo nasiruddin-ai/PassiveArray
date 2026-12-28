@@ -13,6 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const { tools } = require("./tools");
 const seoLinks = require("../pages/related-seo-tools.js"); // topic links into the SEO suite
+const { isWaiting } = require("../pages/index-priority.js");
 // Long-form guides live one per tool in creator-tools/guides/<slug>.js and are merged in here.
 for (const t of tools) {
   const f = path.join(__dirname, "guides", t.slug + ".js");
@@ -458,7 +459,7 @@ function guideHtml(t) {
   const faq = t.faq && t.faq.length ? `<section class="guide-sec guide-faq" id="faq"><h2>${esc(faqTitle)}</h2><div class="faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</div></section>` : "";
   const toc = secs.map((s) => `<a href="#${s.id}">${esc(s.h)}</a>`).join("") + (faq ? `<a href="#faq">${esc(faqTitle)}</a>` : "");
   // Related links in the sidebar: the cluster mates of a creator tool, if this is one.
-  const mates = t.slug && typeof clusterMates === "function" ? clusterMates(t.slug).slice(0, 4) : [];
+  const mates = t.slug && typeof clusterMates === "function" ? relatedTools(t.slug) : [];
   const related = mates.length ? `<div class="ga-box"><h3>Related tools</h3>${mates.map((o) => `<a href="/creator-tools/${o.slug}/">${esc(anchorName(o))}</a>`).join("")}</div>` : "";
   const aside = `<aside class="guide-aside" aria-label="On this page">
     <div class="ga-box"><h3>On this page</h3><nav class="ga-toc">${toc}</nav></div>
@@ -542,6 +543,34 @@ function clusterMates(slug) {
   const out = [];
   for (const c of CLUSTERS) if (c.includes(slug)) for (const s of c) if (s !== slug && !out.includes(s)) out.push(s);
   return out.map((s) => tools.find((o) => o.slug === s)).filter(Boolean);
+}
+// The sidebar's related tools. Usually the first four cluster mates. A page Google already crawls
+// shows six and shares them out among the tools still waiting for a first crawl: cluster mates
+// first, then tools for the same platform and job, each new link going to the least linked.
+let SHARED = null;
+function relatedTools(slug) {
+  if (!SHARED) {
+    SHARED = new Map();
+    const waits = (o) => isWaiting(`/creator-tools/${o.slug}/`);
+    const links = new Map(tools.map((o) => [o, 0]));
+    for (const t of tools.filter((o) => !waits(o))) {
+      const mates = clusterMates(t.slug);
+      if (!mates.length) continue;
+      const fit = (o) => (mates.includes(o) ? 3 : 0) + (o.platform === t.platform ? (intentOf(o) === intentOf(t) ? 1 : 0.5) : 0);
+      const list = [];
+      while (list.length < 6) {
+        const best = tools.filter((o) => o !== t && waits(o) && fit(o) && !list.includes(o))
+          .map((o) => [fit(o) / (1 + links.get(o)) ** 2, o]).sort((a, b) => b[0] - a[0])[0];
+        if (!best || list.length >= 4) break;
+        list.push(best[1]);
+        links.set(best[1], links.get(best[1]) + 1);
+      }
+      // Always keep the closest cluster mates too, crawled or not.
+      for (const o of mates) if (list.length < 6 && !list.includes(o)) list.push(o);
+      SHARED.set(t.slug, list);
+    }
+  }
+  return SHARED.get(slug) || clusterMates(slug).slice(0, 4);
 }
 function siblingMates(slug) {
   const primaries = [];

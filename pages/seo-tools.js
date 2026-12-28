@@ -472,6 +472,7 @@ function page(slug) {
   ${t.body}
   ${g ? site.guideHtml(g) : ""}
   ${seoLinks.listSection("Tools that go with this one", seoLinks.forClassic(slug))}
+  ${seoLinks.directorySections(slug)}
   <section class="card related-posts"><h2>More free SEO tools</h2><div class="rp-list">${others.join("")}<a href="../domain-age-checker/">Domain Age Checker</a><a href="../research/">YouTube Keyword Research</a></div></section>`;
   const pageLd = site.webPageLd(t.name, SITE + "/" + slug + "/", (g && g.seoDescription) || t.lead);
   return site.shell({

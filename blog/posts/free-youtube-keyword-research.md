@@ -7,6 +7,7 @@ keyword: youtube keyword research tool free
 category: YouTube SEO
 tools: youtube-keyword-generator, youtube-tag-generator, youtube-title-analyzer
 image: Free YouTube keyword research, with the Passive Array YouTube Keyword Generator showing ideas for photography tips
+related: youtube-algorithm-explained
 ---
 
 Free YouTube keyword research needs two things that cost nothing: YouTube's own search autocomplete, which shows the phrases people actually type, and the first ten search results, which show whether a new video can compete. A [paid keyword tool](../tubebuddy-vs-vidiq/) sells the same two things, plus a search volume figure that no tool outside YouTube can measure. The free Passive Array [YouTube keyword research tool](../../research/) does both steps from live YouTube data, with no account, and the five steps below show how to do the same by hand.

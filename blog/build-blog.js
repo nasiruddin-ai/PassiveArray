@@ -25,6 +25,7 @@ const fs = require("fs");
 const path = require("path");
 const site = require("../creator-tools/build-tools.js");
 const seoLinks = require("../pages/related-seo-tools.js");
+const { isWaiting } = require("../pages/index-priority.js");
 
 const POSTS_DIR = path.join(__dirname, "posts");
 const IMAGES_DIR = path.join(__dirname, "images");
@@ -317,7 +318,7 @@ ${p.faq.length ? `<section class="guide-faq" id="faq"><h2>Frequently asked quest
   </div>
   ${toolCards(p.tools, root)}
   ${seoLinks.blogSection(seoLinks.forPost(p))}
-  ${related.length ? `<section class="tools-used"><h2>More in ${esc(p.category.label)}</h2><div class="grid c3">${related.map((r) => card(r, root)).join("")}</div></section>` : ""}
+  ${related.length ? `<section class="tools-used" data-links><h2>Read next</h2><div class="grid c3">${related.map((r) => card(r, root)).join("")}</div></section>` : ""}
   ${signupBand("Get the weekly creator report", "Benchmarks, rate changes and new tools, one email a week.")}
   <nav class="post-nav">
     ${prev ? `<a href="../${prev.slug}/"><span>Newer</span>${esc(prev.title)}</a>` : "<span></span>"}
@@ -423,6 +424,10 @@ function indexPage(posts, counts) {
   ${rest.length > SHOW ? `<div class="blog-more"><button type="button" class="btn ghost" data-show-all>Show all ${posts.length} articles</button></div>` : ""}
   <p class="empty" style="display:none">No article matches. Try another word.</p>
   </div>
+  <section class="tools-used blog-all" data-links>
+    <h2>All articles by topic</h2>
+    ${CATEGORIES.map((c) => [c, posts.filter((p) => p.category.slug === c.slug)]).filter(([, list]) => list.length).map(([c, list]) => `<h3 style="margin:22px 0 10px">${esc(c.label)}</h3><div class="card related-posts"><div class="rp-list rp-dir">${list.map((p) => `<a href="${root}blog/${p.slug}/">${esc(p.title)}</a>`).join("")}</div></div>`).join("")}
+  </section>
   <section class="tools-used">
     <h2>Browse by what you need</h2>
     <div class="grid c3">${CATEGORIES.map((c) => `<a class="card" href="${root}blog/category/${c.slug}/"><span class="tagline"><span class="plat" style="color:var(--deep)">${esc(c.label.toUpperCase())}</span><span class="muted" style="font-size:.78rem">${counts[c.slug] || 0} article${(counts[c.slug] || 0) === 1 ? "" : "s"}</span></span><h3>${esc(c.who)}</h3><p>${esc(c.blurb)}</p></a>`).join("")}</div>
@@ -438,6 +443,46 @@ function indexPage(posts, counts) {
   });
 }
 
+/* ------------------------------------------------------------------ read next */
+const READ_NEXT = 6;
+const LOOSE = new Set("how to a an the is do does can be on for of your you in with by and what why did my i vs much long youtube guide video count find use".split(" "));
+const topicWords = (p) => new Set((p.slug + " " + (p.keyword || "")).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !LOOSE.has(w)).map((w) => w.replace(/s$/, "")));
+
+// Six posts for each article: the hand-picked ones, then the closest by topic and category. Posts
+// already linked often score lower, so links spread over the whole blog instead of piling onto the
+// newest three. On articles Google already crawls, posts still waiting for a first crawl go ahead.
+function readNext(posts) {
+  const url = (p) => `/blog/${p.slug}/`;
+  const words = new Map(posts.map((p) => [p, topicWords(p)]));
+  const df = {};
+  for (const set of words.values()) for (const w of set) df[w] = (df[w] || 0) + 1;
+  const links = new Map(posts.map((p) => [p, 0]));
+  const out = new Map();
+  const fit = (p, r) => {
+    let topic = r.category.slug === p.category.slug ? 1 : 0;
+    for (const w of words.get(r)) if (words.get(p).has(w)) topic += 2 / Math.sqrt(df[w]);
+    return topic;
+  };
+  const crawledFirst = posts.filter((p) => !isWaiting(url(p))).concat(posts.filter((p) => isWaiting(url(p))));
+  for (const p of crawledFirst) {
+    const list = p.related.map((s) => posts.find((r) => r.slug === s)).filter(Boolean).slice(0, READ_NEXT);
+    list.forEach((r) => links.set(r, links.get(r) + 1));
+    while (list.length < READ_NEXT) {
+      let best = null, top = 0;
+      for (const r of posts) {
+        if (r === p || list.includes(r)) continue;
+        const score = fit(p, r) * (isWaiting(url(r)) && !isWaiting(url(p)) ? 2 : 1) / (1 + links.get(r));
+        if (score > top) { best = r; top = score; }
+      }
+      if (!best) break;
+      list.push(best);
+      links.set(best, links.get(best) + 1);
+    }
+    out.set(p, list);
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------------ build */
 function buildInto(outDir, posts) {
   posts = posts || loadPosts();
@@ -447,12 +492,11 @@ function buildInto(outDir, posts) {
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, "index.html"), indexPage(posts, counts));
 
+  const next = readNext(posts);
   posts.forEach((p, i) => {
     const dir = path.join(outDir, p.slug);
     fs.mkdirSync(dir, { recursive: true });
-    const picked = p.related.map((s) => posts.find((r) => r.slug === s)).filter(Boolean);
-    const related = picked.concat(posts.filter((r) => r.category.slug === p.category.slug && r.slug !== p.slug && !picked.includes(r))).slice(0, 3);
-    fs.writeFileSync(path.join(dir, "index.html"), postPage(p, posts[i - 1], posts[i + 1], related));
+    fs.writeFileSync(path.join(dir, "index.html"), postPage(p, posts[i - 1], posts[i + 1], next.get(p)));
     const imgs = path.join(IMAGES_DIR, p.slug);
     if (fs.existsSync(imgs)) for (const f of fs.readdirSync(imgs)) fs.copyFileSync(path.join(imgs, f), path.join(dir, f));
   });
@@ -466,4 +510,4 @@ function buildInto(outDir, posts) {
   return { posts: posts.length, categories: CATEGORIES.length };
 }
 
-module.exports = { loadPosts, buildInto, markdown, CATEGORIES };
+module.exports = { readNext, loadPosts, buildInto, markdown, CATEGORIES };

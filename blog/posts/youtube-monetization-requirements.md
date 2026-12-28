@@ -7,6 +7,7 @@ keyword: youtube monetization requirements
 category: Earnings
 tools: youtube-monetization-checker, youtube-subscriber-count-checker, youtube-money-calculator
 image: YouTube monetization requirements: 1,000 subscribers plus 4,000 public watch hours in 12 months or 10 million Shorts views in 90 days
+related: youtube-copyright-claim-vs-strike
 ---
 
 To earn ad revenue on YouTube as of December 2026, a channel needs **1,000 subscribers** plus either **4,000 public watch hours in the last 12 months** or **10 million public Shorts views in the last 90 days**, according to YouTube Help. A lower tier for fan funding opens at **500 subscribers** with 3 public uploads in 90 days and either 3,000 watch hours or 3 million Shorts views. From **1 February 2027**, new applicants need **8,000 watch hours in 365 days or 20 million Shorts views in 90 days**, and channels already in the program need 10 million qualified Shorts views every 90 days to earn from Shorts.
